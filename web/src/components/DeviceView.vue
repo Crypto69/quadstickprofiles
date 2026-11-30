@@ -147,8 +147,47 @@ function showing(...parts: PartKey[]) {
 }
 
 /** The hole columns to draw — all of them, or just the picked one. */
-const shownHoles = computed(() =>
+const pickedHoles = computed(() =>
   FRONT_HOLES.filter((h) => showing(h.prefix as PartKey)),
+)
+
+/* --- hide unused --------------------------------------------------------------- */
+/**
+ * "Hide unused" trims the hole grid to what this mode actually does: a hole with
+ * nothing on any of its four pressures loses its column, then a pressure with
+ * nothing on any hole still shown loses its row. What is left stays a grid, so a
+ * free cell beside a used one stays put — the shape is what makes it readable.
+ *
+ * The cell being edited never hides, or the slot would vanish under the pointer
+ * the moment its last mapping is removed. The setting lives in this component, so
+ * it holds while you move between modes.
+ */
+const hideUnused = ref(false)
+
+function cellUsed(prefix: string, suffix: string) {
+  const input = inputFor(prefix, suffix)
+  return docStore.mappingsForInput(input).length > 0 || props.selectedInput === input
+}
+
+const usedHoles = computed(() =>
+  pickedHoles.value.filter((h) => STRENGTHS.some((s) => cellUsed(h.prefix, s.suffix))),
+)
+
+/** The hole columns to draw — all of them, the picked one, or only the used ones. */
+const shownHoles = computed(() => (hideUnused.value ? usedHoles.value : pickedHoles.value))
+
+/** The pressure rows to draw — all four, or only those used on a shown hole. */
+const shownStrengths = computed(() =>
+  hideUnused.value
+    ? STRENGTHS.filter((s) => shownHoles.value.some((h) => cellUsed(h.prefix, s.suffix)))
+    : STRENGTHS,
+)
+
+/** Nothing to hide: every shown hole and pressure is already in use. */
+const nothingUnused = computed(
+  () =>
+    usedHoles.value.length === pickedHoles.value.length &&
+    STRENGTHS.every((s) => usedHoles.value.some((h) => cellUsed(h.prefix, s.suffix))),
 )
 
 const pickedName = computed(() => {
@@ -298,9 +337,25 @@ function jackSlots(inputs: number[]) {
     </p>
 
     <!-- the four holes at four pressures ------------------------------------- -->
-    <section v-if="shownHoles.length">
-      <h3>Mouthpiece and side tube</h3>
-      <div class="grid-scroll">
+    <section v-if="pickedHoles.length">
+      <div class="grid-head">
+        <h3>Mouthpiece and side tube</h3>
+        <label class="check">
+          <input v-model="hideUnused" type="checkbox" :disabled="nothingUnused && !hideUnused" />
+          Hide unused
+        </label>
+      </div>
+      <p v-if="hideUnused && shownHoles.length" class="hint" role="status">
+        Showing {{ shownHoles.length }} of {{ pickedHoles.length }}
+        {{ pickedHoles.length === 1 ? 'part' : 'parts' }} and
+        {{ shownStrengths.length }} of {{ STRENGTHS.length }} pressures.
+        Untick to put something on a free one.
+      </p>
+      <p v-if="hideUnused && !shownHoles.length" class="hint" role="status">
+        Nothing on {{ pickedPart ? pickedName : 'the mouthpiece or side tube' }} in this mode.
+        Untick to put something there.
+      </p>
+      <div v-if="shownHoles.length" class="grid-scroll">
       <table class="grid" :class="{ narrow: shownHoles.length < FRONT_HOLES.length }">
         <thead>
           <tr>
@@ -313,7 +368,7 @@ function jackSlots(inputs: number[]) {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="s in STRENGTHS" :key="s.title" :class="[s.action, s.strength]">
+          <tr v-for="s in shownStrengths" :key="s.title" :class="[s.action, s.strength]">
             <th scope="row">{{ s.title }}</th>
             <td v-for="h in shownHoles" :key="h.prefix" :class="{ lit: lit(h.prefix) }">
               <InputSlot
@@ -462,6 +517,38 @@ function jackSlots(inputs: number[]) {
 
 h3 {
   font-size: var(--text-base);
+  margin: 0 0 var(--sp-2);
+}
+
+/* The hole grid's heading, with its "Hide unused" box pushed to the right. */
+.grid-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.grid-head h3 {
+  margin: 0;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+}
+.check:has(input:disabled) {
+  color: var(--ink-faint);
+  cursor: default;
+}
+.grid-head + .hint {
   margin: 0 0 var(--sp-2);
 }
 h4 {

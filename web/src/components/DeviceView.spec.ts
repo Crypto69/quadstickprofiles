@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import DeviceView from './DeviceView.vue'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
-import { FRONT_HOTSPOTS, FRONT_LEDS, REAR_HOTSPOTS, STRENGTHS } from '@/device/layout'
+import { FRONT_HOLES, FRONT_HOTSPOTS, FRONT_LEDS, REAR_HOTSPOTS, STRENGTHS, inputFor } from '@/device/layout'
 import { budget, catalog, editableProfile, stubFetch, validation } from '@/test/factories'
 
 async function setup(selectedInput: string | null = null) {
@@ -451,5 +451,81 @@ describe('DeviceView', () => {
     const slot = w.findAll('.slot').find((s) => s.attributes('aria-label')?.startsWith('Centre sip'))
     await slot!.trigger('click')
     expect(w.emitted('select')!.at(-1)).toEqual(['mp_center_sip'])
+  })
+
+  describe('hide unused', () => {
+    const holeGrid = (w: ReturnType<typeof mount>) => w.find('section .grid-head').element.parentElement!
+    const headers = (w: ReturnType<typeof mount>) =>
+      [...holeGrid(w).querySelectorAll('thead th:not(.corner)')].map((h) => h.textContent!.trim()).filter(Boolean)
+    const rows = (w: ReturnType<typeof mount>) =>
+      [...holeGrid(w).querySelectorAll('tbody th')].map((h) => h.textContent!.trim())
+    const box = (w: ReturnType<typeof mount>) => w.find('.grid-head input[type="checkbox"]')
+
+    // Mode 2 has only a side tube puff, like a mode whose only job is "back a mode".
+    async function onSecondMode(selectedInput: string | null = null) {
+      const ctx = await setup(selectedInput)
+      ctx.docStore.selectedModeKey = ctx.docStore.doc!.modes[1]!.key
+      await ctx.w.vm.$nextTick()
+      return ctx
+    }
+
+    it('starts off, with every hole and pressure on show', async () => {
+      const { w } = await onSecondMode()
+      expect((box(w).element as HTMLInputElement).checked).toBe(false)
+      expect(headers(w)).toEqual(['Left hole', 'Centre hole', 'Right hole', 'Side tube'])
+      expect(rows(w)).toEqual(['Soft puff', 'Puff', 'Sip', 'Soft sip'])
+    })
+
+    it('drops the holes and pressures nothing uses', async () => {
+      const { w } = await onSecondMode()
+      await box(w).setValue(true)
+      expect(headers(w)).toEqual(['Side tube'])
+      expect(rows(w)).toEqual(['Puff'])
+      expect(w.text()).toContain('Showing 1 of 4 parts and 1 of 4 pressures')
+    })
+
+    it('keeps a free cell that shares a row or column with a used one', async () => {
+      const { w } = await setup()
+      // mode 1: centre sip, right sip and side tube sip; the left hole is free
+      await box(w).setValue(true)
+      expect(headers(w)).toEqual(['Centre hole', 'Right hole', 'Side tube'])
+      expect(rows(w)).toEqual(['Sip'])
+    })
+
+    it('brings everything back when unticked', async () => {
+      const { w } = await onSecondMode()
+      await box(w).setValue(true)
+      await box(w).setValue(false)
+      expect(headers(w)).toHaveLength(4)
+      expect(rows(w)).toHaveLength(4)
+      expect(w.text()).not.toContain('Showing 1 of 4')
+    })
+
+    it('never hides the cell being edited', async () => {
+      const { w } = await onSecondMode('mp_left_puff_soft')
+      await box(w).setValue(true)
+      expect(headers(w)).toEqual(['Left hole', 'Side tube'])
+      expect(rows(w)).toEqual(['Soft puff', 'Puff'])
+    })
+
+    it('works with a part picked on the photo, and says when that part is empty', async () => {
+      const { w } = await setup()
+      await spotFor(w, 'mp_left').trigger('click')
+      await box(w).setValue(true)
+      expect(w.find('.grid-head + .hint').exists()).toBe(true)
+      expect(w.text()).toContain('Nothing on Left')
+      const labels = w.findAll('.slot').map((s) => s.attributes('aria-label') ?? '')
+      expect(labels.some((l) => l.startsWith('Left '))).toBe(false)
+    })
+
+    it('greys the box out when there is nothing to hide', async () => {
+      const { w, docStore } = await setup()
+      const mode = docStore.doc!.modes[0]!.key
+      for (const h of FRONT_HOLES) {
+        for (const s of STRENGTHS) docStore.addMapping(mode, { inputs: [inputFor(h.prefix, s.suffix)], output: 'x' })
+      }
+      await w.vm.$nextTick()
+      expect(box(w).attributes('disabled')).toBeDefined()
+    })
   })
 })
