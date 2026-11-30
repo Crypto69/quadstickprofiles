@@ -6,6 +6,10 @@
   <a href="https://github.com/Crypto69/quadstickprofiles/actions/workflows/ci.yml"><img src="https://github.com/Crypto69/quadstickprofiles/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
+<p align="center">
+  <strong><a href="https://crypto69.github.io/quadstickwebsite/">Visit the website</a></strong>
+</p>
+
 A self-hosted app for QuadStick game profiles: read them, check them against what the
 device will actually accept, convert between PlayStation and Xbox button names, and
 print a reference card. It can also back up the QuadStick's flash drive, and test the
