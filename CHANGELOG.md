@@ -3,6 +3,19 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.28 — 30 November 2026
+
+### Hide unused
+
+On **The device** page, the grid for the mouthpiece and side tube has a new
+**Hide unused** box. Tick it to see only what this mode really uses: a hole with
+nothing on it is hidden, and so is a pressure (soft or hard sip or puff) with
+nothing on it.
+
+What stays keeps its place in the grid, so it is still easy to read. Untick the box
+when you want to put something on a free hole or pressure. It stays ticked while
+you move between modes.
+
 ## 1.27 — 26 November 2026
 
 ### Fewer false alarms
