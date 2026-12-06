@@ -339,6 +339,16 @@ jobs:
           else
             echo "::warning::CHANGELOG.md has no '## $v' section; the release says only how to run it"
           fi
+      # The website's "Download for Mac" button links to
+      # releases/latest/download/QuadStickProfileStudio-macos-arm64.dmg, which only
+      # works with a name that never changes, so the disk image also goes up under
+      # that name. It still ends -macos-arm64.dmg; the in-app update may pick either,
+      # and both are the same file with their own SHA-256 from GitHub.
+      - name: The disk image under a name that never changes, for the website
+        run: |
+          for dmg in artifacts/QuadStickProfileStudio-*-macos-arm64.dmg; do break; done
+          [ -f "$dmg" ] || { echo "::error::no disk image in artifacts"; ls -l artifacts; exit 1; }
+          cp "$dmg" artifacts/QuadStickProfileStudio-macos-arm64.dmg
       - uses: softprops/action-gh-release@v2
         with:
           name: QuadStick Profile Studio ${{ needs.version.outputs.app_version }}
