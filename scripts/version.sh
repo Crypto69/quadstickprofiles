@@ -7,7 +7,9 @@
 #                <VERSION file>.<commits since VERSION last changed>, so every
 #                deployed commit gets its own number without anyone editing
 #                anything, and bumping VERSION to 2 starts 2.0. Without git only
-#                the major is known.
+#                the major is known. With QS_VERSION_FROM_LAST_TAG=1 (deploy.sh,
+#                so the NAS shows the release it is built from) a commit after a
+#                tag gets that newest v* tag instead; GIT_SHA tells them apart.
 #   GIT_SHA      short commit, "-dirty" when the tree has uncommitted changes,
 #                "unknown" without git.
 #   BUILD_TIME   UTC, minute precision.
@@ -40,6 +42,9 @@ BUILD_TIME="$(date -u +%Y-%m-%dT%H:%MZ)"
 tag=""
 if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"
 elif [ -n "$GIT" ]; then tag="$($GIT describe --tags --exact-match HEAD 2>/dev/null || true)"; fi
+if [ -z "$tag" ] && [ "$QS_VERSION_FROM_LAST_TAG" = 1 ] && [ -n "$GIT" ]; then
+  tag="$($GIT describe --tags --abbrev=0 --match 'v[0-9]*' HEAD 2>/dev/null || true)"
+fi
 
 case "$tag" in
   v[0-9]*) APP_VERSION="${tag#v}" ;;

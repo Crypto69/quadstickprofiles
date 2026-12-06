@@ -39,11 +39,12 @@ if [ -n "$GIT" ]; then
 fi
 
 # The version stamp (GIT_SHA with -dirty, BUILD_TIME, APP_VERSION as
-# <VERSION file>.<commits since it changed>, or the tag on a v* tag) is computed
+# the newest v* tag at or behind this commit, so the NAS shows the release it
+# is built from; <VERSION file>.<commits> only if there is no tag) is computed
 # by scripts/version.sh, the same script the GitHub workflows and the desktop
 # build use. It honours the docker alpine/git fallback through GIT=.
 [ -n "$GIT" ] || echo "note: git not found; NOT pulled, commit read from .git (dirty check skipped)"
-eval "$(GIT="$GIT" sh scripts/version.sh)"
+eval "$(GIT="$GIT" QS_VERSION_FROM_LAST_TAG=1 sh scripts/version.sh)"
 export GIT_SHA BUILD_TIME APP_VERSION
 
 # Data lives inside the checkout, so it sits on whichever volume the repo was
