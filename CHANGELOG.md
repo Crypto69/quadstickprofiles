@@ -3,6 +3,27 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.29 — 6 December 2026
+
+### The app tells you when there is a new version
+
+The app now checks for a newer version when it starts. When there is one, an
+**Update to …** button appears at the top right. Press it and the app downloads the
+new version and checks that it really comes from us.
+
+- **Mac:** a window opens with the app and your Applications folder. Quit the app,
+  drag the new one onto Applications, and open it again.
+- **Windows:** the new zip is in your Downloads folder. Quit the app, unzip it, and
+  use the new folder instead of the old one.
+
+Your profiles are kept. You can also ask at any time: **About** → **Check for
+updates**. The Microsoft Store and Mac App Store versions do not do this: their
+store updates them.
+
+### A disk image for the Mac
+
+The Mac download is now a `.dmg`. Open it and drag the app onto Applications.
+
 ## 1.28 — 30 November 2026
 
 ### Hide unused

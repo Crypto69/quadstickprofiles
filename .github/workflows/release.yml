@@ -1,6 +1,11 @@
 # A `v*` tag (e.g. v1.7) produces a GitHub Release with:
 #   - desktop zips for Windows (x64) and macOS (arm64), built by desktop/build.*
 #     and checked headless with scripts/desktop_check.sh
+#   - the macOS disk image (.dmg): the same app with a drag-to-Applications window.
+#     It is what the in-app update downloads (desktop/update.py picks the release
+#     file ending -macos-arm64.dmg, and -windows-x64.zip on Windows), so those two
+#     endings must never change. scripts/update_check.sh proves each build can
+#     update to its own file.
 #   - multi-arch api and web images on GHCR, tagged <version> and latest
 #   - docker-compose.release.yml + env.example (a copy of .env.example) for Docker anywhere
 # The version is scripts/version.sh's: the tag without the v. The NAS is not
@@ -161,6 +166,9 @@ jobs:
           [ "$n" -eq 1 ] || { echo "::error::expected one Developer ID Application certificate in the throwaway keychain, found $n"; echo "$line"; exit 1; }
           echo "$line"
           echo "CODESIGN_IDENTITY=$(printf '%s\n' "$line" | sed -n 's/^ *[0-9][0-9]*) \([0-9A-Fa-f]\{40\}\) .*/\1/p')" >> "$GITHUB_ENV"
+          # The disk image is made by notarize.sh below, from the stapled app;
+          # build.sh would only make one that has to be thrown away.
+          echo "SKIP_DMG=1" >> "$GITHUB_ENV"
         shell: bash
       - name: Build
         run: ${{ matrix.build }}
@@ -181,7 +189,7 @@ jobs:
           echo "$APPLE_API_KEY_P8" | base64 --decode > "$APPLE_API_KEY_PATH"
           for zip in "desktop/dist/QuadStickProfileStudio-${{ needs.version.outputs.app_version }}-macos-"*.zip; do break; done
           [ -f "$zip" ] || { echo "::error::no macOS zip for ${{ needs.version.outputs.app_version }} in desktop/dist"; ls -l desktop/dist; exit 1; }
-          sh desktop/notarize.sh "desktop/dist/QuadStick Profile Studio.app" "$zip"
+          sh desktop/notarize.sh "desktop/dist/QuadStick Profile Studio.app" "$zip" "${zip%.zip}.dmg"
           rm -f "$APPLE_API_KEY_PATH"
           # Written only after notarize.sh succeeded, so the release notes can say
           # "signed and notarised" on the strength of this file and nothing else.
@@ -214,13 +222,48 @@ jobs:
           fi
           sh scripts/desktop_check.sh "$dir/${{ matrix.binary }}"
         shell: bash
+      - name: Check the disk image
+        if: runner.os == 'macOS'
+        run: |
+          for dmg in "desktop/dist/QuadStickProfileStudio-${{ needs.version.outputs.app_version }}-macos-"*.dmg; do break; done
+          [ -f "$dmg" ] || { echo "::error::no disk image for ${{ needs.version.outputs.app_version }} in desktop/dist"; ls -l desktop/dist; exit 1; }
+          echo "$dmg ($(du -m "$dmg" | cut -f1) MB)"
+          hdiutil verify "$dmg"
+          if [ "${{ steps.signing.outputs.enabled }}" = "true" ]; then
+            codesign --verify --strict --verbose=2 "$dmg"
+            xcrun stapler validate "$dmg"
+            spctl --assess --type open --context context:primary-signature -vv "$dmg"
+          fi
+          mnt="$RUNNER_TEMP/dmg-mount"
+          mkdir -p "$mnt"
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mnt"
+          trap 'hdiutil detach "$mnt" -quiet || true' EXIT
+          [ "$(readlink "$mnt/Applications")" = "/Applications" ] || { echo "::error::no Applications link in the disk image"; exit 1; }
+          [ -f "$mnt/.background.tiff" ] || { echo "::error::no window background in the disk image"; exit 1; }
+          if [ "${{ steps.signing.outputs.enabled }}" = "true" ]; then
+            app="$mnt/QuadStick Profile Studio.app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            xcrun stapler validate "$app"
+            spctl --assess --type execute -vv "$app"
+          fi
+        shell: bash
+      # The update feature, end to end, against this build's own release file:
+      # found, downloaded, SHA-256 and (signed macOS) Developer ID team checked.
+      - name: Update check - this build can update to its own release file
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then ext=dmg; else ext=zip; fi
+          for file in "desktop/dist/QuadStickProfileStudio-${{ needs.version.outputs.app_version }}-"*."$ext"; do break; done
+          [ -f "$file" ] || { echo "::error::no .$ext for ${{ needs.version.outputs.app_version }} in desktop/dist"; ls -l desktop/dist; exit 1; }
+          sh scripts/update_check.sh "$file" "${{ matrix.built }}"
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.label }}
-          # The marker travels with the zips; `files:` in the release job matches
-          # only *.zip, so it is never attached to the release itself.
+          # The marker travels with the files; `files:` in the release job names
+          # only *.zip and *.dmg, so it is never attached to the release itself.
           path: |
             desktop/dist/*.zip
+            desktop/dist/*.dmg
             desktop/dist/macos-notarised.txt
           if-no-files-found: error
 
@@ -261,8 +304,14 @@ jobs:
           unsigned, so SmartScreen shows "Windows protected your PC" once: click
           *More info* → *Run anyway*.
 
-          **macOS (Apple Silicon):** \`QuadStickProfileStudio-$v-macos-arm64.zip\`.
+          **macOS (Apple Silicon):** \`QuadStickProfileStudio-$v-macos-arm64.dmg\`:
+          open it and drag QuadStick Profile Studio onto Applications. (The
+          \`.zip\` is the same app without the disk image.)
           $mac
+
+          **Updating:** from 1.29 on, the app tells you when a newer version is
+          out and fetches it for you (the Microsoft Store and Mac App Store
+          versions are updated by their store).
 
           Where your data and exports live: \`desktop/README.md\`.
 
@@ -297,5 +346,6 @@ jobs:
           generate_release_notes: true
           files: |
             artifacts/*.zip
+            artifacts/*.dmg
             docker-compose.release.yml
             env.example

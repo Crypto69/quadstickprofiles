@@ -26,6 +26,7 @@ on:
     paths:
       - packaging/windows/**
       - desktop/make_msix.ps1
+      - desktop/update.py
       - .github/workflows/store-windows.yml
   workflow_dispatch:
 
@@ -106,6 +107,17 @@ jobs:
           alias="$(cat "$RUNNER_TEMP/alias.txt")"
           [ -e "$alias" ] || { echo "::error::the app's command alias was not created: $alias"; ls -la "$(dirname "$alias")"; exit 1; }
           sh scripts/desktop_check.sh "$alias"
+
+      # The Store updates this build, so it must never look for updates itself
+      # (desktop/update.py). A feed is given on purpose: being in a package alone must say no.
+      - name: The update check is off in the package
+        shell: bash
+        run: |
+          alias="$(cat "$RUNNER_TEMP/alias.txt")"
+          home="$(cygpath -m "$RUNNER_TEMP/qs-update-off")"
+          QS_DESKTOP_HOME="$home" QS_UPDATE_FEED="https://example.invalid/feed.json" "$alias" --update-check || true
+          cat "$home/logs/update-check.json"; echo
+          python -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s["enabled"] is False and "Microsoft Store" in s["off_reason"], s' "$home/logs/update-check.json"
 
       - name: Stop anything the check left running
         if: always()

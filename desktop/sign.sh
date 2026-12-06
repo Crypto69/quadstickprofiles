@@ -5,6 +5,11 @@
 # entitlements next to this script, secure timestamp, so it can be notarised.
 #
 #   sh desktop/sign.sh "desktop/dist/QuadStick Profile Studio.app"
+#   sh desktop/sign.sh desktop/dist/QuadStickProfileStudio-1.29-macos-arm64.dmg
+#
+# A .dmg is signed as one file (no entitlements or hardened runtime: those are for
+# code). The in-app update only opens a disk image that carries the same Developer
+# ID team as the app that downloaded it (desktop/update.py).
 #
 # CODESIGN_IDENTITY selects the certificate: a full name, a substring of one, or
 # a 40-character SHA-1 hash. The default matches a "Developer ID Application"
@@ -36,6 +41,14 @@ fi
 HASH="$(printf '%s\n' "$matches" | sed -n 's/^ *[0-9][0-9]*) \([0-9A-Fa-f]\{40\}\) .*/\1/p')"
 [ -n "$HASH" ] || { echo "sign.sh: could not read the hash out of: $matches" >&2; exit 1; }
 echo "sign.sh: signing with $matches"
+
+case "$APP" in
+  *.dmg)
+    codesign --force --timestamp --sign "$HASH" "$APP"
+    codesign --verify --strict --verbose=2 "$APP"
+    echo "sign.sh: signed and verified $APP"
+    exit 0 ;;
+esac
 
 sign() {
   codesign --force --timestamp --options runtime \

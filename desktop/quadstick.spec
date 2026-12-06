@@ -5,7 +5,7 @@
 #       --distpath desktop/dist --workpath desktop/build
 import sys
 from pathlib import Path
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
 
 HERE = Path(SPECPATH).resolve()
 ROOT = HERE.parent
@@ -44,6 +44,12 @@ hiddenimports = collect_submodules("app") + [
     "pydantic_settings", "openpyxl", "multipart", "python_multipart",
     "alembic.runtime.migration", "alembic.script", "alembic.command",
 ]
+# The update check verifies https through the OS's own certificates (update.py): a
+# frozen Python's default context looks for a file that only exists on the build machine.
+ts_datas, ts_binaries, ts_hidden = collect_all("truststore")
+datas += ts_datas
+hiddenimports += ts_hidden
+
 excludes = ["psycopg", "psycopg_binary", "psycopg_pool", "uvloop", "httptools",
             "playwright", "pytest", "tkinter", "_tkinter"]
 
@@ -55,6 +61,7 @@ for candidate in ("icons/app.icns" if sys.platform == "darwin" else "icons/app.i
 a = Analysis(
     [str(HERE / "launcher.py")],
     pathex=[str(HERE), *SRC],
+    binaries=ts_binaries,
     datas=datas,
     hiddenimports=hiddenimports,
     excludes=excludes,

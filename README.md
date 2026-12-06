@@ -8,6 +8,8 @@
 
 <p align="center">
   <strong><a href="https://crypto69.github.io/quadstickwebsite/">Visit the website</a></strong>
+  ·
+  <strong><a href="https://apps.microsoft.com/detail/9P7SJPX358H5">Get it from the Microsoft Store</a></strong>
 </p>
 
 A self-hosted app for QuadStick game profiles: read them, check them against what the
@@ -251,7 +253,8 @@ animations showing what you do next to what the console sees.
 
 ### Running it
 
-- Desktop app: one zip for Windows or macOS, no Docker needed.
+- Desktop app: from the [Microsoft Store](https://apps.microsoft.com/detail/9P7SJPX358H5) on Windows, or one zip for
+  Windows or macOS. No Docker needed.
 - Or Docker on a NAS. Or the `qsprofile` command line for checking, converting and
   rendering cards.
 
@@ -275,6 +278,10 @@ samples/             rendered cards (PDF) and a converted CSV to try on the devi
 ```
 
 ## Install it
+
+On Windows, the easiest way is the
+[Microsoft Store](https://apps.microsoft.com/detail/9P7SJPX358H5). It is free, it updates
+itself, and Windows does not ask "Run anyway?" the way it does for the zip.
 
 No NAS? `docs/INSTALL.md` covers the desktop app (a zip for Windows or macOS, no
 Docker) and prebuilt Docker images, both from the

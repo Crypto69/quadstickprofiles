@@ -25,6 +25,7 @@ on:
       - desktop/mac_native.py
       - desktop/desktop_api.py
       - desktop/launcher.py
+      - desktop/update.py
       - desktop/quadstick.spec
       - scripts/desktop_check.sh
       - .github/workflows/store-mac.yml
@@ -66,6 +67,17 @@ jobs:
         run: sh desktop/build_mas.sh --sandbox-test
       - name: Start it headless inside the sandbox
         run: sh scripts/desktop_check.sh --sandboxed "desktop/dist/QuadStick Profile Studio.app/Contents/MacOS/QuadStick Profile Studio"
+      # The App Store updates this build, so it must never look for updates itself
+      # (desktop/update.py). A feed is given on purpose: the sandbox alone must say no.
+      - name: The update check is off in the sandbox
+        run: |
+          app="desktop/dist/QuadStick Profile Studio.app"
+          id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")"
+          QS_DESKTOP_HOME="tmp/qs-update-off" QS_UPDATE_FEED="https://example.invalid/feed.json" \
+            "$app/Contents/MacOS/QuadStick Profile Studio" --update-check
+          result="$HOME/Library/Containers/$id/Data/tmp/qs-update-off/logs/update-check.json"
+          cat "$result"; echo
+          python -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s["enabled"] is False and "App Store" in s["off_reason"], s' "$result"
 
       # All seven or none, as in release.yml: a partial set would build something
       # that looks signed and is then refused by App Store Connect.

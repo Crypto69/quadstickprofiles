@@ -23,6 +23,45 @@ export interface DesktopApi {
    * it refuses or the drive is not plugged in. The only call that writes to the drive.
    */
   write_quadstick_drive?(files: { name: string; data: string }[]): Promise<DriveState>
+  // "Update available" (desktop/update.py). Absent in older builds and test stubs;
+  // `enabled: false` in the store builds, which their stores update.
+  update_state?(): Promise<UpdateState>
+  /** Ask GitHub now (About > Check for updates). Answers at once; poll the state. */
+  update_check?(): Promise<UpdateState>
+  /** Download, check and open the update. Answers at once; poll the state. */
+  update_download?(): Promise<UpdateState>
+  update_cancel?(): Promise<UpdateState>
+}
+
+export type UpdateStatus =
+  | 'idle'
+  | 'checking'
+  | 'current'
+  | 'available'
+  | 'downloading'
+  | 'verifying'
+  | 'ready'
+  | 'error'
+
+export interface UpdateState {
+  enabled: boolean
+  status: UpdateStatus
+  os?: 'mac' | 'windows' | 'other'
+  app?: string
+  /** This copy's version. */
+  current?: string
+  /** The newer version on offer, '' when none. */
+  latest?: string
+  /** The release's "What's new" part, Markdown. */
+  notes?: string
+  /** The release page on GitHub: the way to fetch it by hand. */
+  page?: string
+  /** One sentence: what went wrong, or what to do now. */
+  message?: string
+  name?: string
+  size?: number
+  received?: number
+  file?: string
 }
 
 export interface DriveState {

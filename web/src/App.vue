@@ -3,6 +3,9 @@ import { onMounted, ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import { useCatalogStore } from '@/stores/catalog'
 import AboutDialog from '@/components/AboutDialog.vue'
+import UpdateButton from '@/components/UpdateButton.vue'
+import UpdateDialog from '@/components/UpdateDialog.vue'
+import { startUpdatePolling } from '@/composables/useUpdate'
 import logoMark from '@/assets/logo-mark.png'
 
 const catalog = useCatalogStore()
@@ -14,6 +17,7 @@ onMounted(() => {
   catalog.load().catch(() => {
     /* the banner below reports it; the views handle the empty catalog */
   })
+  startUpdatePolling() // desktop app only; nothing happens in a browser
 })
 </script>
 
@@ -34,11 +38,13 @@ onMounted(() => {
     </nav>
     <div class="spacer" />
     <p v-if="catalog.loading" class="hint" role="status">Loading the keyword catalog…</p>
+    <UpdateButton />
     <button class="about-btn" type="button" @click="aboutOpen = true">About</button>
     <span class="version" title="Deployed version">v{{ appVersion }}</span>
   </header>
 
   <AboutDialog :open="aboutOpen" @close="aboutOpen = false" />
+  <UpdateDialog />
 
   <p v-if="catalog.error" class="banner banner--error" role="alert">
     Could not reach the API: {{ catalog.error }}

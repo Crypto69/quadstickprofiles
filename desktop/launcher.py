@@ -8,6 +8,9 @@ at it. The smoke test is in README.md here.
     python desktop/launcher.py --headless   # server only, prints the URL (used by CI
                                             # and the build check; Ctrl+C to stop)
     python desktop/launcher.py --drive-check   # what it sees of the QuadStick's drive
+    python desktop/launcher.py --update-check  # look for an update, fetch and check it,
+                                               # print the state as JSON (update.py)
+                                               # and write it to logs/update-check.json
 """
 import logging
 import multiprocessing
@@ -210,6 +213,21 @@ def main(argv=None) -> int:
         print(json.dumps({"volumes": readable, "drive": state}), flush=True)
         return 0
 
+    import update
+    updates, own = update.download_folder(data, bool(os.environ.get("QS_DESKTOP_HOME")))
+    updater = update.Updater(os.environ.get("QS_APP_VERSION", "dev"), updates, own)
+
+    if "--update-check" in argv:
+        # The update feature once, without a window: scripts/update_check.sh runs it
+        # against a made-up feed to prove a build can fetch and check its own file.
+        import json
+        state = updater.state() if not updater.enabled else update.run_once(updater)
+        state["off_reason"] = updater.off_reason
+        text = json.dumps(state)
+        (logs / "update-check.json").write_text(text, encoding="utf-8")   # the Windows build
+        print(text, flush=True)                                           # has no console
+        return 0
+
     lock = SingleInstance(data / "launcher.lock")
     if not lock.acquire():
         log.info("another instance holds the lock; exiting")
@@ -240,7 +258,10 @@ def main(argv=None) -> int:
         except KeyboardInterrupt:
             pass
     else:
-        open_window(f"{origin}/", DesktopApi(exports, origin, data), data / "webview")
+        updater.start()                      # quiet in the background; off in store builds
+        open_window(f"{origin}/", DesktopApi(exports, origin, data, updater=updater),
+                    data / "webview")
+        updater.stop()
 
     log.info("window closed; stopping the server")
     server.should_exit = True

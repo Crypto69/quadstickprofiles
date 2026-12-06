@@ -2,11 +2,18 @@
 // What this app is and why it was written, plus where to find the rest of the
 // accessibility work. The text follows the top of README.md; keep them in step.
 import ModalDialog from './ModalDialog.vue'
+import { useUpdate } from '@/composables/useUpdate'
 
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 
 const appVersion = __APP_VERSION__
+const update = useUpdate()
+
+function checkForUpdates() {
+  emit('close')
+  update.check()
+}
 
 // Icons are inline paths on a 24×24 grid: the app is offline, so nothing is
 // fetched from an icon CDN and no font is pulled in for four glyphs.
@@ -41,7 +48,18 @@ const links = [
 <template>
   <ModalDialog :open="open" title="About QuadStick Profile Studio" @close="emit('close')">
     <div class="about">
-      <p class="version">Version {{ appVersion }}</p>
+      <p class="version">
+        Version {{ appVersion }}
+        <!-- the desktop app from GitHub only: the store builds are updated by their store -->
+        <button
+          v-if="update.state.value.enabled"
+          class="btn btn--small"
+          type="button"
+          @click="checkForUpdates"
+        >
+          Check for updates
+        </button>
+      </p>
 
       <p>
         An application for QuadStick game profiles: read them, check them against what
@@ -102,6 +120,10 @@ const links = [
   line-height: 1.55;
 }
 .version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }

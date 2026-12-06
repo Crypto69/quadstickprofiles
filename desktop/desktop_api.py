@@ -21,7 +21,10 @@ The Mac App Store build runs in Apple's sandbox, where a mounted drive may be se
 but not opened. There the drive is still found by name, but it is opened through a
 bookmark (`mac_native`) that only picking it in the folder dialog creates. Until it
 has been picked once, `quadstick_drive` answers `needs_permission` and the page says
-to choose it; after that it works as above, every launch, for that drive."""
+to choose it; after that it works as above, every launch, for that drive.
+
+The update_* calls are the "Update available" button (desktop/update.py). They are
+here, not HTTP routes, so no other web page can reach them."""
 import base64
 import binascii
 import errno
@@ -298,8 +301,9 @@ def volume_name(folder: Path, volumes: list[tuple[str, Path]]) -> str | None:
 
 class DesktopApi:
     def __init__(self, exports_dir: Path, origin: str, data_dir: Path | None = None,
-                 bookmarks=None):
+                 bookmarks=None, updater=None):
         self._exports = Path(exports_dir).resolve()
+        self._updater = updater          # desktop/update.py; None = no update feature
         self._origin = origin.rstrip("/")
         self._memory = Path(data_dir) / "drive.json" if data_dir else None
         # Only in the sandbox: how a drive picked once is opened again (mac_native).
@@ -473,3 +477,27 @@ class DesktopApi:
             mac_native.open_url(url)         # no osascript child: the sandbox stops it
         else:
             webbrowser.open(url)
+
+    # ------------------------------------------------------------------ updates
+    # desktop/update.py does the work; these only pass it on. Without an updater (the
+    # build check, the tests) the page sees `enabled: false` and shows nothing.
+    def update_state(self) -> dict:
+        if self._updater is None:
+            return {"enabled": False, "status": "idle"}
+        return self._updater.state()
+
+    def update_check(self) -> dict:
+        if self._updater is not None:
+            self._updater.check(user=True)
+        return self.update_state()
+
+    def update_download(self) -> dict:
+        if self._updater is not None:
+            self._updater.download()
+        return self.update_state()
+
+    def update_cancel(self) -> dict:
+        if self._updater is not None:
+            self._updater.cancel()
+        return self.update_state()
+

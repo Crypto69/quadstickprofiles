@@ -1,7 +1,11 @@
-# The desktop build's extra packages: the window, the packer and the per-OS folder
-# helper. Install from the repo root together with the app itself:
+# The desktop build's extra packages: the window, the packer, the per-OS folder
+# helper, the OS's own certificate store for the update check (update.py) and the
+# disk image builder (make_dmg.sh, macOS only). Install from the repo root together
+# with the app itself:
 #   pip install -e core -e api -r desktop/requirements.txt
 # Postgres is deliberately not here; the desktop build runs on SQLite.
 pywebview>=6.2,<7
 pyinstaller>=6.22,<7
 platformdirs>=4.3,<5
+truststore>=0.10,<1
+dmgbuild>=1.6,<2; sys_platform == "darwin"

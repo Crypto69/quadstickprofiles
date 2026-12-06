@@ -28,6 +28,44 @@ Upgrading is "replace the app folder". The data folder is never inside it. A new
 build upgrades the database on first launch (`alembic upgrade head` from the stamp
 the first launch wrote; see `api/app/standalone.py`).
 
+## Updates
+
+The copy from GitHub Releases says when a newer version is out (`update.py`). A few
+seconds after it starts, and every 12 hours while it stays open, it reads
+`https://api.github.com/repos/Crypto69/quadstickprofiles/releases/latest`: one plain
+GET, no token, nothing about the user. A newer tag puts an **Update to 1.30** button
+in the header; *About* → *Check for updates* asks at once.
+
+Pressing the button downloads this computer's file from the release and checks it:
+
+| | file (found by how its name ends) | goes to | checked against | then |
+|---|---|---|---|---|
+| macOS | `…-macos-arm64.dmg` | `updates/` in the data folder | GitHub's SHA-256 **and** the same Developer ID team as the running app | the disk image opens; drag the app onto Applications |
+| Windows | `…-windows-x64.zip` | `Downloads` | GitHub's SHA-256 | shown in Explorer; unzip and use the new folder |
+
+The app never replaces itself. A file that fails a check is deleted and not opened.
+Those two name endings are a promise to every copy already installed: **never rename
+them** in `build.sh` / `build.ps1`. A release whose file for this computer is not
+there yet (still uploading) counts as "nothing new". The dialog shows the release's
+"What's new in …" part, which `release.yml` copies from `CHANGELOG.md`.
+
+The calls go through the window's bridge (`DesktopApi.update_*`), not HTTP routes, so
+no other web page can start a download.
+
+Off, with no button and no menu entry, in the **Mac App Store** and **Microsoft
+Store** builds (their stores update them; `store-mac.yml` and `store-windows.yml`
+check it is off), in a run from a checkout, and in Docker (no `desktop/` there).
+`QS_UPDATE_FEED=off` turns it off anywhere.
+
+Testing without publishing anything: `QS_UPDATE_FEED=<path or URL>` reads the release
+from there instead (and turns the check on in a checkout), `QS_UPDATE_OPEN=0`
+downloads and checks without opening. `--update-check` runs it once without a window
+and writes the result to `logs/update-check.json`. `scripts/update_check.sh <file>
+<app>` uses all three: it offers the build's own release file as version 99.0 and
+expects it to be fetched and checked, a wrong SHA-256 to be refused, an unsigned disk
+image to be refused by a signed app, and `off` to be off. `release.yml` runs it on
+every build.
+
 ## Build it
 
 Needs Node 22 and Python 3.12. From the repo root:
@@ -38,7 +76,10 @@ sh desktop/build.sh                                   # macOS / Linux
 powershell -ExecutionPolicy Bypass -File desktop\build.ps1   # Windows
 ```
 
-Output: `desktop/dist/QuadStickProfileStudio-<version>-<os>-<arch>.zip`. The version
+Output: `desktop/dist/QuadStickProfileStudio-<version>-<os>-<arch>.zip`, and on
+macOS also `….dmg`, the same app in a disk image whose window says "drag to
+Applications" (`make_dmg.sh`, from `dmg/settings.py` and the picture
+`dmg/make_background.py` draws; `SKIP_DMG=1` leaves it out). The version
 comes from `scripts/version.sh` (a `v*` tag, else `<VERSION>.<commits since>`), and
 is written to `desktop/version.txt` for `/api/version`. The build is one folder
 (`QuadStick Profile Studio/` on Windows, `QuadStick Profile Studio.app` on macOS),
@@ -59,6 +100,12 @@ python desktop/launcher.py --headless    # server only; prints the URL
   file, hardened runtime, `entitlements.plist` — the two exceptions CPython needs
   under the hardened runtime), and release.yml then runs `notarize.sh`. Both
   scripts work from a checkout too; their headers show how.
+
+  The disk image is signed too (`sign.sh <file>.dmg`), and in the release it is
+  notarised and stapled. Order matters: notarise and staple the app, *then* make
+  the disk image from it, then sign, notarise and staple the image
+  (`notarize.sh <app> <zip> <dmg>` does all of it; two trips to Apple). An image
+  made earlier would hold an app with no ticket, which an offline Mac refuses.
 
   `sign.sh` resolves the identity to exactly one certificate and passes `codesign`
   its SHA-1 hash, because a name that matches two (a Developer ID Application and
