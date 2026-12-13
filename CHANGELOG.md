@@ -3,6 +3,25 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.30 — 13 December 2026
+
+### Notes in the wrong column
+
+Columns A to J of a sheet are for the QuadStick: A is the output, B the function,
+and C to J the inputs. Notes go in column K or later, where the QuadStick ignores
+them.
+
+When you import a sheet with a note in columns A to J, the app now tells you which
+row and column it is in and asks you to move it to column K. A note there is not
+harmless: the QuadStick reads it as a button or an input and skips it, so the row
+may not work. The warning stays until you fix it.
+
+It also catches a note the import would lose without saying so: one in a row with
+no output, or after column C in a row that changes a setting.
+
+If an input cell holds a function, like `delay_on 250`, the app now says it
+belongs in column B. Before, it called this a note.
+
 ## 1.29 — 6 December 2026
 
 ### The app tells you when there is a new version
