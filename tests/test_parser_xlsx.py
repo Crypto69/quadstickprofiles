@@ -163,3 +163,47 @@ def test_a_workbook_with_no_infrared_sheet_counts_none(tmp_path):
     cfg, problems = load(str(_workbook(tmp_path)))
     assert cfg.infrared_blocks == 0
     assert not [x for x in problems if "Infrared" in x[3]], problems
+
+
+# ------------------------------------------------------- notes in A..J
+def _one_mode(tmp_path, rows):
+    wb = Workbook()
+    _mode_sheet(wb.active, "Mode", "Mode", [["increment_mode", "normal", "right_sip"], *rows])
+    p = tmp_path / "notes.xlsx"
+    wb.save(p)
+    return load(str(p))
+
+
+def test_a_note_in_a_row_with_no_output_is_called_a_comment_on_import(tmp_path):
+    """Columns A to J are the QuadStick's, K onward are comments. A row with no output
+    is skipped by the device and not kept, so only the import can name the note."""
+    cfg, problems = _one_mode(tmp_path, [["", "", "", "jump with this one"],              # row 5
+                                         ["x", "normal", "lip", "", "", "", "", "", "", "", "fine here"]])
+    said = [(x[2], x[3]) for x in problems if x[0] == "warning"]
+    assert (5, "Row 5: column D looks like a comment ('jump with this one'); this row has no output, so "
+               "the QuadStick skips it and the note is lost. Columns A to J are read by the QuadStick; "
+               "move comments to column K or later") in said
+    assert cfg.modes[0].mappings[-1].comment == "fine here"
+    assert not [m for r, m in said if r == 6], said                    # column K is the right place
+
+
+def test_cells_after_c_on_a_preference_row_are_reported_not_dropped_silently(tmp_path):
+    """A preference row is key, (B), value in C. D to J are not kept, so say so;
+    a note there gets the comment wording."""
+    cfg, problems = _one_mode(tmp_path, [["mouse_speed", "", "40", "faster aim", "", "x"]])
+    said = [x[3] for x in problems if x[0] == "warning" and x[2] == 5]
+    assert any(m.startswith("Row 5: column D looks like a comment ('faster aim'); a preference row "
+                            "only reads column C") for m in said), said
+    assert ("Row 5: column F holds 'x', but a preference row only reads column C; "
+            "the cell is left out on import") in said
+    assert cfg.modes[0].mappings[-1].value == "40"
+
+
+def test_a_note_among_the_inputs_is_said_once_on_import(tmp_path):
+    """Notes in cells the profile keeps are validate()'s to report (they stay in the
+    editor until fixed); the parser does not say them a second time."""
+    from qsprofile import validate
+    cfg, problems = _one_mode(tmp_path, [["x", "normal", "lip", "my jump button"]])
+    assert not [x for x in problems if "looks like a comment" in x[3]]
+    said = [x[3] for x in validate(cfg, problems) if "looks like a comment" in x[3]]
+    assert len(said) == 1 and said[0].startswith("Row 5: column D looks like a comment ('my jump button')")

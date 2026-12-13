@@ -389,3 +389,43 @@ def function_errors(name, params):
     if len(params) == 2 and params[0] == 0:
         return [f"'{name} 0 {params[1]}': the firmware reads a packed 0 as no parameters, so the second one is lost"]
     return []
+
+
+# ------------------------------------------------------- comment columns
+# A..J belong to the QuadStick: A output, B function, C..J the inputs it matches.
+# K onward are comments: the device ignores them, the .xlsx export keeps K.
+KEYWORD_COLUMNS = "ABCDEFGHIJ"
+COMMENT_COLUMN = "K"
+_KEYWORD_SHAPE = re.compile(r"^[A-Za-z0-9_]+$")
+
+
+def is_keyword(word):
+    """A name the firmware knows in some column: an output (either console's
+    name), a function, an input or a preference."""
+    return (output_label(word) is not None or word in XBOX_TO_PS or word in FUNCTIONS
+            or classify_input(word) is not None or word in PREFERENCES)
+
+
+def looks_like_comment(text):
+    """True when a cell in A..J holds a note rather than a keyword: more than one
+    word, or one word with characters no keyword has ('Jump!'), and not starting
+    with a keyword. 'delay_on 250' in an input cell starts with a function, so it
+    is a misplaced function, not a note; 'hold 5' or 'tab 250 100' (a word and
+    numbers) is a mistyped function; a lone unknown word ('jump') is reported as an
+    unknown keyword."""
+    t = (text or "").strip()
+    words = t.split()
+    if not words or is_keyword(words[0]):
+        return False
+    if _KEYWORD_SHAPE.match(words[0]) and all(w.isdigit() for w in words[1:]):
+        return False
+    return True
+
+
+def misplaced_comment(row, col, text, consequence):
+    """The one wording for a note in a keyword column, so the parser and the
+    validator say it the same way (the import merges identical findings)."""
+    t = text.strip()
+    shown = t if len(t) <= 30 else t[:30] + "…"
+    return (f"Row {row}: column {col} looks like a comment ('{shown}'); {consequence}. "
+            f"Columns A to J are read by the QuadStick; move comments to column {COMMENT_COLUMN} or later")

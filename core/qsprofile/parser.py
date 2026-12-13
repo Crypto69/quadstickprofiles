@@ -11,7 +11,8 @@ import csv
 import io
 from openpyxl import load_workbook
 from .model import Config, Mode, Mapping
-from .catalog import parse_function, canonical_output, output_label, XBOX_TO_PS, PREFERENCES
+from .catalog import (parse_function, canonical_output, output_label, XBOX_TO_PS, PREFERENCES,
+                      KEYWORD_COLUMNS, looks_like_comment, misplaced_comment)
 
 SHEET_TYPES = {"Profile Name", "Preferences", "Infrared"}
 HELPER_SHEETS = {"inputs", "outputs", "voice"}   # dropdown-list tabs in the official template;
@@ -103,6 +104,18 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
     def get(r, c):
         return rows[r][c] if r < len(rows) and c < len(rows[r]) else ""
 
+    def dropped_cells(i, first, consequence, other=None):
+        # Cells this parse does not keep. validate() reports notes in the cells the
+        # model keeps (A, B, the inputs, a preference value) and goes on reporting them
+        # in the editor; these are lost here, so only the import can say so.
+        for c in range(first, KEYWORD_COLS):
+            v = get(i, c)
+            if v and looks_like_comment(v):
+                problems.append(("warning", number, i + 1,
+                                 misplaced_comment(i + 1, KEYWORD_COLUMNS[c], v, consequence)))
+            elif v and other:
+                problems.append(("warning", number, i + 1, other(KEYWORD_COLUMNS[c], v)))
+
     mode = Mode(number=number, name=name, label=get(0, 2), channel=get(2, 2).lower())
     if get(0, 10) and get(2, 10).lower() == "usb":
         problems.append(("info", number, 1, "Legacy 'Alternate' block in columns K–R is ignored "
@@ -126,6 +139,8 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
                 parked.append(i + 1)
             else:
                 ended_at = i + 1
+            if filled:
+                dropped_cells(i, 1, "this row has no output, so the QuadStick skips it and the note is lost")
             continue
         comment = " ".join(get(i, c) for c in range(10, len(rows[i])) if get(i, c))
         output = canonical_output(out, console)
@@ -137,6 +152,9 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
             # verbatim in `function` so the file round-trips; validate() warns if it is filled.
             mode.mappings.append(Mapping(row=i + 1, output=out, function=get(i, 1), params=[], inputs=[],
                                          comment=comment, kind="preference", value=get(i, 2)))
+            dropped_cells(i, 3, "a preference row only reads column C, so the note is lost",
+                          lambda col, v: (f"Row {i+1}: column {col} holds '{v[:30]}', but a preference row "
+                                          "only reads column C; the cell is left out on import"))
             continue
         cell = get(i, 1)
         # an empty B cell is kept empty: the device treats it as normal, and the

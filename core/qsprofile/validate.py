@@ -9,7 +9,7 @@ from .catalog import (classify_input, output_label, MODE_CHANGE_OUTPUTS,
                      MAX_MODES, MAX_ROWS_PER_MODE, MAX_KEYWORD_CHARS, MAX_LINE_BYTES,
                      DEFAULT_FIRMWARE, EMULATION_MODES, hidden_drive_modes, firmware_phrase,
                      function_errors, check_csv_filename,
-                     unsafe_text, MODE_OVERRIDABLE)
+                     unsafe_text, MODE_OVERRIDABLE, looks_like_comment, misplaced_comment)
 from .preferences import THRESHOLD_ORDER
 
 RESERVED = {"default.csv", "prefs.csv"}
@@ -139,6 +139,10 @@ def validate(cfg, problems=None, firmware=None):
                 # documented, deliberate feature, and profiles in the wild use it.
                 # The "not verified" note is about this app's knowledge, not about
                 # the file — flagging it as a problem blamed the owner for ours.
+                if looks_like_comment(m.value):
+                    warn(n, m.row, misplaced_comment(m.row, "C", m.value,
+                                                     f"a preference row reads its value from column C, so "
+                                                     f"{m.output} is set to this text"))
                 info(n, m.row, f"Row {m.row} sets {m.output} = {m.value} for this mode only{what}. "
                                "Per-mode preference overrides are documented but not yet verified on a device")
                 if m.function:
@@ -152,9 +156,17 @@ def validate(cfg, problems=None, firmware=None):
             # three are warnings (decided 2026-11-23): the file still loads and the row
             # just does less than it says. Errors stay for what the device misreads.
             if output_label(m.output) is None:
-                warn(n, m.row, f"Row {m.row}: unknown output '{m.output}'; the QuadStick skips the whole row")
+                if looks_like_comment(m.output):
+                    warn(n, m.row, misplaced_comment(m.row, "A", m.output,
+                                                     "column A is the output, so the QuadStick skips the whole row"))
+                else:
+                    warn(n, m.row, f"Row {m.row}: unknown output '{m.output}'; the QuadStick skips the whole row")
+            fcell = " ".join([m.function, *map(str, m.params)])
             if not m.function:
                 info(n, m.row, f"Row {m.row} has no function; the QuadStick treats it as normal")
+            elif m.function not in FUNCTIONS and looks_like_comment(fcell):
+                warn(n, m.row, misplaced_comment(m.row, "B", fcell, "column B is the output function, so the "
+                                                 "QuadStick reads the row as normal"))
             elif m.function not in FUNCTIONS:
                 warn(n, m.row, f"Row {m.row}: unknown output function '{m.function}'; the QuadStick "
                                "reads the cell as normal")
@@ -170,13 +182,15 @@ def validate(cfg, problems=None, firmware=None):
                 c = classify_input(inp)
                 if c is None:
                     col = COLS[ix] if ix < len(COLS) else "?"
-                    if " " in inp or len(inp) > 24:
-                        warn(n, m.row, f"Row {m.row}: column {col} looks like a comment ('{inp[:30]}…') but is "
-                                       f"read as an input; the QuadStick skips the cell, {so}. Move comments "
-                                       "to column K or later")
+                    if looks_like_comment(inp):
+                        warn(n, m.row, misplaced_comment(m.row, col, inp, f"columns C to J are inputs, so the "
+                                                         f"QuadStick skips the cell, {so}"))
                     else:
+                        first = inp.split()[0]
+                        moved = (f". '{first}' is an output function: it belongs in column B"
+                                 if first in FUNCTIONS else "")
                         warn(n, m.row, f"Row {m.row}: unknown input '{inp}' in column {col}; the QuadStick "
-                                       f"skips the cell, {so}")
+                                       f"skips the cell, {so}{moved}")
                 elif c["kind"] == "legacy":
                     warn(n, m.row, f"'{inp}' is an older input name ({LEGACY_INPUTS[inp]}); firmware 2373 still accepts it")
             if m.is_sequence():

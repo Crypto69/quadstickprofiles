@@ -3,6 +3,7 @@ Each test builds the smallest Config that trips one rule."""
 import pathlib
 import pytest
 from qsprofile import Config, Mode, Mapping, load, validate, write_csv
+from qsprofile.catalog import looks_like_comment
 
 FX = pathlib.Path(__file__).parent.parent / "fixtures"
 
@@ -117,7 +118,8 @@ def test_words_the_firmware_does_not_know_are_warnings_that_say_what_it_does():
                   row(output="x", function="hold", inputs=["mp_left_sip"])    ,      # row 5
                   row(output="circle", inputs=["circle"]),                            # row 6
                   row(output="square", inputs=["triangle", "mp_left_puff"]),          # row 7
-                  row(output="triangle", inputs=["delay_on 250 then"]),               # row 8
+                  row(output="triangle", inputs=["use this to jump"]),                # row 8
+                  row(output="x", inputs=["lip", "delay_on 250"]),                    # row 9
                   row(output="increment_mode", inputs=["right_sip"])])
     f = validate(c)
     assert not errors(f), errors(f)
@@ -128,7 +130,41 @@ def test_words_the_firmware_does_not_know_are_warnings_that_say_what_it_does():
                "so circle never fires") in said
     assert (7, "Row 7: unknown input 'triangle' in column C; the QuadStick skips the cell, "
                "so square fires on mp_left_puff alone") in said
-    assert any(r == 8 and "looks like a comment" in m and "column K" in m for r, m in said)
+    assert (8, "Row 8: column C looks like a comment ('use this to jump'); columns C to J are inputs, "
+               "so the QuadStick skips the cell, so triangle never fires. Columns A to J are read by the "
+               "QuadStick; move comments to column K or later") in said
+    # a function in an input cell is not a note: say where it belongs instead
+    assert (9, "Row 9: unknown input 'delay_on 250' in column D; the QuadStick skips the cell, "
+               "so x fires on lip alone. 'delay_on' is an output function: it belongs in column B") in said
+
+
+def test_notes_in_the_output_function_and_value_columns_are_called_comments():
+    """Columns A to J are the QuadStick's; a note in any of them is read as a
+    keyword. Kept cells are checked here so the warning stays until it is fixed."""
+    c = cfg(rows=[row(output="increment_mode", inputs=["right_sip"]),
+                  row(output="Movement controls", inputs=[]),                         # row 5
+                  row(output="x", function="use", params=["for", "jump"]),            # row 6
+                  row(output="square", function="hold", params=[5]),                  # row 7
+                  row(output="mouse_speed", function="", inputs=[], kind="preference",
+                      value="see notes"),                                             # row 8
+                  row(output="circle", inputs=["Jump!"])])                            # row 9
+    said = {(x[2], x[3]) for x in warnings(validate(c))}
+    by_row = {r: m for r, m in said if "looks like a comment" in m}
+    assert by_row[5].startswith("Row 5: column A looks like a comment ('Movement controls'); column A is the output")
+    assert by_row[6].startswith("Row 6: column B looks like a comment ('use for jump'); column B is the output function")
+    assert by_row[8].startswith("Row 8: column C looks like a comment ('see notes'); a preference row reads its value")
+    assert by_row[9].startswith("Row 9: column C looks like a comment ('Jump!')")
+    assert 7 not in by_row                                   # a mistyped function, not a note
+    assert any(r == 7 and "unknown output function 'hold'" in m for r, m in said)
+    assert all(m.endswith("move comments to column K or later") for m in by_row.values())
+
+
+@pytest.mark.parametrize("text, note", [
+    ("use this to jump", True), ("Jump!", True), ("(sprint)", True), ("250 ms", True),
+    ("jump", False), ("hold 5", False), ("tab 250 100", False), ("delay_on 250", False),
+    ("delay_on 250 then", False), ("mp_left_sip", False), ("left_bumper", False), ("", False)])
+def test_what_counts_as_a_comment(text, note):
+    assert looks_like_comment(text) is note
 
 
 def test_only_rows_the_firmware_accepts_count_towards_the_128():
