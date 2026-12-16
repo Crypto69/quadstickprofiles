@@ -9,7 +9,7 @@ import ModalDialog from './ModalDialog.vue'
 import type { Download } from '@/api/client'
 import { api } from '@/api/client'
 import type { Backup } from '@/api/types'
-import { saveBlob } from '@/composables/useDownload'
+import { deliver } from '@/composables/useDownload'
 import { isDesktop } from '@/desktop'
 import type { DriveFile } from '@/lib/driveFiles'
 import { backupWhen, backupZipName, filesFromFolderPicker, sizeLabel } from '@/lib/driveFiles'
@@ -115,7 +115,8 @@ async function downloadChosen() {
   try {
     const dl = await api.downloadBackup(b.id, backupZipName(new Date(b.created_at)))
     downloaded.value = dl
-    saveBlob(dl.blob, dl.filename, dl.exportPath)
+    const done = await deliver(dl)
+    if (downloaded.value?.blob === dl.blob) downloaded.value = done
   } catch (e) {
     restoreError.value = say(e)
   } finally {
@@ -232,10 +233,13 @@ function fileCount(b: Backup) {
       </ol>
 
       <p v-if="downloaded" class="saved" role="status">
-        <template v-if="desktop && downloaded.exportPath">
-          Saved to <span class="mono">{{ downloaded.exportPath }}</span>.
+        <template v-if="desktop && downloaded.savedPath">
+          Saved to <span class="mono">{{ downloaded.savedPath }}</span>.
         </template>
-        <template v-else>Saved as <span class="mono">{{ downloaded.filename }}</span>.</template>
+        <template v-else-if="desktop && downloaded.savedPath === null">
+          Not saved: the Save dialog was cancelled.
+        </template>
+        <template v-else-if="!desktop">Saved as <span class="mono">{{ downloaded.filename }}</span>.</template>
       </p>
       <p v-if="restoreError" class="banner banner--error" role="alert">{{ restoreError }}</p>
 

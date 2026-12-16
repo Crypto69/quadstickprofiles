@@ -7,9 +7,10 @@ it when its executable is signed with `com.apple.security.app-sandbox`
 (`desktop/mas.entitlements.plist`), and then sets APP_SANDBOX_CONTAINER_ID. Inside it:
 
 - `~` is the app's container (`~/Library/Containers/<bundle id>/Data`), so the data
-  folder and the logs move there by themselves. Exports go to the real Downloads
-  folder (`real_home()`), the one folder outside the container the entitlements allow
-  without asking, so *Show in folder* shows somewhere a person can find again.
+  folder, the logs and the exports working copy move there by themselves. Nothing is
+  written outside it unasked: an export or a backup is saved where the person picks
+  in a Save dialog (`DesktopApi.save_export`), which is what App Review asks for
+  (guideline 2.4.5(i)).
 - The QuadStick's drive cannot be opened just because it is mounted. The person
   picks it once in a folder dialog; the app keeps a security-scoped bookmark of it
   (`create_bookmark`) and opens the drive through that bookmark from then on
@@ -21,7 +22,6 @@ it when its executable is signed with `com.apple.security.app-sandbox`
 Every function here is safe to call on a Mac without the sandbox; none is imported
 on Windows or Linux."""
 import os
-import pwd
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -33,11 +33,6 @@ _CREATE_WITH_SECURITY_SCOPE = 1 << 11
 _RESOLVE_WITHOUT_UI = 1 << 8
 _RESOLVE_WITHOUT_MOUNTING = 1 << 9
 _RESOLVE_WITH_SECURITY_SCOPE = 1 << 10
-
-
-def real_home() -> Path:
-    """The person's own home folder, not the sandbox container `~` points at."""
-    return Path(pwd.getpwuid(os.getuid()).pw_dir)
 
 
 def quiet_system_files() -> None:

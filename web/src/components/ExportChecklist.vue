@@ -5,7 +5,7 @@
 import { computed, ref, watch } from 'vue'
 import ModalDialog from './ModalDialog.vue'
 import type { Download } from '@/api/client'
-import { saveBlob } from '@/composables/useDownload'
+import { saveBlob, useSavesWithDialog } from '@/composables/useDownload'
 import { isDesktop } from '@/desktop'
 import { ledSentence, ledsFor } from '@/device/layout'
 
@@ -72,25 +72,48 @@ function toggle(i: number) {
   done.value = next
 }
 
-// In the desktop build the file is already on disk, so the button shows it instead.
+// In the desktop build the file is already on disk, so the button shows it instead —
+// or, in the Mac App Store build, opens the Save dialog again.
 const desktop = isDesktop()
+const asksWhere = useSavesWithDialog()
 
-function saveAgain() {
-  if (props.download) saveBlob(props.download.blob, props.download.filename, props.download.exportPath)
+/** Where the file is now: from the first save, then from "Save the file again". */
+const savedAgain = ref<string | null | undefined>(undefined)
+watch(
+  () => props.download,
+  () => (savedAgain.value = undefined),
+)
+const savedPath = computed(() =>
+  savedAgain.value !== undefined ? savedAgain.value : props.download?.savedPath,
+)
+
+async function saveAgain() {
+  if (!props.download) return
+  const r = await saveBlob(props.download.blob, props.download.filename, props.download.exportPath)
+  if (r.how === 'saved') savedAgain.value = r.path
 }
+
+const againLabel = computed(() => {
+  if (!desktop) return 'Save the file again'
+  if (!asksWhere.value) return 'Show in folder'
+  return savedPath.value ? 'Save another copy' : 'Save the file'
+})
 </script>
 
 <template>
   <ModalDialog :open="open" title="Put this profile on the QuadStick" @close="emit('close')">
     <p v-if="download">
-      <b>{{ download.filename }}</b> was saved from <b>{{ profileName }}</b>.
+      <b>{{ download.filename }}</b> was made from <b>{{ profileName }}</b>.
     </p>
-    <p v-if="download?.exportPath" class="hint">
-      <template v-if="desktop">Saved to <span class="mono">{{ download.exportPath }}</span>.</template>
-      <template v-else
-        >The server also wrote it to <span class="mono">{{ download.exportPath }}</span
-        >, so you can reach it from the exports share.</template
-      >
+    <p v-if="desktop && savedPath" class="hint">
+      Saved to <span class="mono">{{ savedPath }}</span>.
+    </p>
+    <p v-else-if="desktop && savedPath === null" class="hint">
+      Not saved yet: press <b>Save the file</b> and choose where.
+    </p>
+    <p v-else-if="!desktop && download?.exportPath" class="hint">
+      The server also wrote it to <span class="mono">{{ download.exportPath }}</span>, so you
+      can reach it from the exports share.
     </p>
 
     <ol class="steps">
@@ -109,7 +132,7 @@ function saveAgain() {
 
     <template #actions>
       <button v-if="download" class="btn" type="button" @click="saveAgain">
-        {{ desktop ? 'Show in folder' : 'Save the file again' }}
+        {{ againLabel }}
       </button>
       <button class="btn btn--primary" type="button" @click="emit('close')">Done</button>
     </template>

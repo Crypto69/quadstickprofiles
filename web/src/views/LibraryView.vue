@@ -8,7 +8,7 @@ import ValidationBadge from '@/components/ValidationBadge.vue'
 import type { Download } from '@/api/client'
 import { api } from '@/api/client'
 import type { Console, ProfileSummary } from '@/api/types'
-import { saveBlob } from '@/composables/useDownload'
+import { deliver } from '@/composables/useDownload'
 import { openExternal } from '@/composables/useExternalLink'
 import { useFilePicker } from '@/composables/useFilePicker'
 import { unknownFirmwareWarning } from '@/device/flashDrive'
@@ -135,7 +135,8 @@ async function doExport(p: ProfileSummary) {
   exported.value = dl
   exportedFrom.value = p.name
   // Hand the file over straight away; the checklist can save it again.
-  saveBlob(dl.blob, dl.filename, dl.exportPath)
+  const done = await deliver(dl)
+  if (exported.value?.blob === dl.blob) exported.value = done
 }
 
 function printCard(p: ProfileSummary) {

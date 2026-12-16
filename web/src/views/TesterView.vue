@@ -138,7 +138,7 @@ async function downloadProfile() {
   exportError.value = ''
   try {
     const d = await api.exportTesterProfile()
-    saveBlob(d.blob, d.filename, d.exportPath)
+    void saveBlob(d.blob, d.filename, d.exportPath)
     exported.value = d
   } catch (e) {
     exportError.value = errorText(e)

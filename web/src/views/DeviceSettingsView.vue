@@ -14,7 +14,7 @@ import FindingsList from '@/components/FindingsList.vue'
 import ModalDialog from '@/components/ModalDialog.vue'
 import PreferencesEditor from '@/components/PreferencesEditor.vue'
 import type { Download } from '@/api/client'
-import { saveBlob } from '@/composables/useDownload'
+import { deliver } from '@/composables/useDownload'
 import { isDesktop } from '@/desktop'
 import { useFilePicker } from '@/composables/useFilePicker'
 import { useCatalogStore } from '@/stores/catalog'
@@ -69,7 +69,8 @@ async function doExport() {
   const dl = await prefs.exportFile()
   if (!dl) return
   exported.value = dl
-  saveBlob(dl.blob, dl.filename, dl.exportPath)
+  const done = await deliver(dl)
+  if (exported.value?.blob === dl.blob) exported.value = done
 }
 </script>
 
@@ -198,7 +199,10 @@ async function doExport() {
       <b>{{ exported.filename }}</b> was saved.
     </p>
     <p v-if="exported?.exportPath" class="hint">
-      <template v-if="desktop">Saved to <span class="mono">{{ exported.exportPath }}</span>.</template>
+      <template v-if="desktop">
+        <template v-if="exported.savedPath">Saved to <span class="mono">{{ exported.savedPath }}</span>.</template>
+        <template v-else-if="exported.savedPath === null">Not saved: the Save dialog was cancelled.</template>
+      </template>
       <template v-else
         >The server also wrote it to <span class="mono">{{ exported.exportPath }}</span>.</template
       >

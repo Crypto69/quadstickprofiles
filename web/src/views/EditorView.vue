@@ -27,7 +27,7 @@ import type { Download } from '@/api/client'
 import { ApiError, api } from '@/api/client'
 import { describe } from '@/api/errors'
 import type { Channel, Validation } from '@/api/types'
-import { saveBlob } from '@/composables/useDownload'
+import { deliver } from '@/composables/useDownload'
 import { openExternal } from '@/composables/useExternalLink'
 import { unknownFirmwareWarning } from '@/device/flashDrive'
 import { PAD_LAYOUTS, padPart } from '@/device/pad'
@@ -303,7 +303,9 @@ async function doExport() {
   try {
     const dl = await api.exportCsv(profileId.value)
     exported.value = dl
-    saveBlob(dl.blob, dl.filename, dl.exportPath)
+    // the checklist opens at once; where the file went follows when it is known
+    const done = await deliver(dl)
+    if (exported.value?.blob === dl.blob) exported.value = done
   } catch (e) {
     if (e instanceof ApiError && e.isValidationBlock) {
       // the API's own re-check said no: show its findings, not just the sentence

@@ -104,6 +104,12 @@ export interface Download {
    * Latin-1 and a home directory can be called Łukasz; an ASCII path is unchanged.
    */
   exportPath: string | null
+  /**
+   * Desktop app only: where the file is now, once handed over (`saveBlob`). The
+   * exports folder in most builds; in the Mac App Store build, wherever the person
+   * picked in the Save dialog, or null when they cancelled it.
+   */
+  savedPath?: string | null
 }
 
 /** Undo the server's percent-encoding of `X-Export-Path`. A malformed value is

@@ -32,6 +32,7 @@ import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import webbrowser
 from contextlib import contextmanager
@@ -301,8 +302,14 @@ def volume_name(folder: Path, volumes: list[tuple[str, Path]]) -> str | None:
 
 class DesktopApi:
     def __init__(self, exports_dir: Path, origin: str, data_dir: Path | None = None,
-                 bookmarks=None, updater=None):
+                 bookmarks=None, updater=None, ask_where: bool | None = None):
         self._exports = Path(exports_dir).resolve()
+        # Mac App Store and Windows builds: every file is saved where the person
+        # picks in a Save dialog (App Review, guideline 2.4.5(i): no pre-set
+        # locations; Windows does the same so the two stores match). The exports
+        # folder is then only the app's own working copy, out of sight. The GitHub
+        # Mac build keeps a folder people know and shows the file there.
+        self._ask_where = (SANDBOXED or IS_WINDOWS) if ask_where is None else ask_where
         self._updater = updater          # desktop/update.py; None = no update feature
         self._origin = origin.rstrip("/")
         self._memory = Path(data_dir) / "drive.json" if data_dir else None
@@ -310,11 +317,21 @@ class DesktopApi:
         self._bookmarks = bookmarks if bookmarks is not None else (
             mac_native.Bookmarks() if SANDBOXED else None)
 
-    def reveal(self, path: str) -> None:
+    def _exported(self, path: str) -> Path | None:
+        """The file the API wrote, if `path` really is one in the exports folder."""
         target = Path(path).resolve()
         if self._exports not in target.parents or not target.is_file():
-            log.warning("reveal refused: %s", path)
-            return
+            log.warning("refused, not an export: %s", path)
+            return None
+        return target
+
+    def reveal(self, path: str) -> None:
+        target = self._exported(path)
+        if target is not None:
+            self._show(target)
+
+    @staticmethod
+    def _show(target: Path) -> None:
         log.info("reveal %s", target)
         if IS_MAC:
             mac_native.reveal(target)
@@ -322,6 +339,35 @@ class DesktopApi:
             subprocess.Popen(["explorer", f"/select,{target}"])
         else:
             subprocess.Popen(["xdg-open", str(target.parent)])
+
+    def saves_with_dialog(self) -> bool:
+        """True when `save_export` asks where (the Mac App Store and Windows builds)."""
+        return self._ask_where
+
+    def save_export(self, path: str) -> str | None:
+        """Hand over a file the API wrote: answers where it now is, or None when the
+        person cancelled (or `path` is not an export).
+
+        In the Mac App Store build a standard Save dialog asks where, with the file's
+        own name filled in; the file is copied there and shown in Finder. Elsewhere it
+        is shown where it already is, in the exports folder."""
+        target = self._exported(path)
+        if target is None:
+            return None
+        if not self._ask_where:
+            self._show(target)
+            return str(target)
+        import webview
+        picked = webview.windows[0].create_file_dialog(
+            webview.FileDialog.SAVE, save_filename=target.name)
+        if not picked:
+            return None
+        dest = Path(picked[0] if isinstance(picked, (list, tuple)) else picked)
+        if dest.resolve() != target:
+            shutil.copyfile(target, dest)
+        log.info("saved %s as %s", target.name, dest)
+        self._show(dest)
+        return str(dest)
 
     # ------------------------------------------------------------- the QuadStick drive
     def _memory_data(self) -> dict:

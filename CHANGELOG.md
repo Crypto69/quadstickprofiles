@@ -3,6 +3,21 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.32 — 16 December 2026
+
+### You choose where files are saved
+
+On Windows and in the Mac App Store app, exporting a profile or saving a backup
+now opens the normal **Save** dialog. Pick a folder, press Save, and the app shows
+you the file there. Nothing lands in a folder you did not pick.
+
+- Pressed Cancel by mistake? The export box says the file is not saved yet. Press
+  **Save the file** to choose again.
+- After saving, **Save another copy** puts the same file somewhere else too, like
+  a USB stick.
+- The Mac app from GitHub works as before: files go to
+  `Documents/QuadStick exports` and Finder shows them.
+
 ## 1.31 — 16 December 2026
 
 ### Start from the game controller

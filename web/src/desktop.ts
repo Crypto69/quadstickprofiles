@@ -6,6 +6,15 @@
 export interface DesktopApi {
   /** Show an exported file in Finder / Explorer. Only paths inside the exports folder. */
   reveal(path: string): Promise<void>
+  /**
+   * Hand over a file the API wrote: in the Mac App Store build a Save dialog asks
+   * where (Apple refuses pre-set locations), elsewhere it is shown where it is.
+   * Answers where the file is now, or null when the dialog was cancelled. Optional:
+   * builds before 1.32 only have `reveal`.
+   */
+  save_export?(path: string): Promise<string | null>
+  /** True when `save_export` asks where: the Mac App Store build. */
+  saves_with_dialog?(): Promise<boolean>
   /** Open a URL of this app in the system browser (printing lives there). */
   open_external(url: string): Promise<void>
   // The QuadStick's drive. A web page cannot see what is plugged in; the desktop app

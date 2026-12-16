@@ -4,7 +4,7 @@ Three ways to run the same app. Pick the row that matches what you have.
 
 | You have | Use | Where the data lives |
 |---|---|---|
-| a Windows or macOS laptop, nothing else | **Desktop app** (below) | your user profile; exports in `Documents/QuadStick exports` |
+| a Windows or macOS laptop, nothing else | **Desktop app** (below) | your user profile; exports go where you pick (Mac: `Documents/QuadStick exports`) |
 | Docker Desktop (or any Docker) | **Docker anywhere** (below) | a Postgres volume next to the compose file; exports in `./exports` |
 | a NAS you administer | `docs/DEPLOY-NAS.md` | the NAS |
 

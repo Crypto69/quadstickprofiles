@@ -45,8 +45,10 @@ def user_folders():
     relative one is under `~`, which in the sandbox is the app's container.
 
     In the Mac App Store build `~` is that container, so the data and the logs land
-    there by themselves; exports go to the real Downloads folder, the one place
-    outside it the sandbox lets the app write (see mac_native.py)."""
+    there by themselves. There and on Windows the exports folder sits in the data
+    folder: it is only the app's working copy, and every file is saved where the
+    person picks in a Save dialog (DesktopApi.save_export; App Review 2.4.5(i)
+    refuses pre-set locations)."""
     override = os.environ.get("QS_DESKTOP_HOME")
     if override:
         base = Path.home() / override
@@ -55,8 +57,8 @@ def user_folders():
         import platformdirs
         data = Path(platformdirs.user_data_dir(APP_NAME, appauthor=False))
         logs = Path(platformdirs.user_log_dir(APP_NAME, appauthor=False))
-        if SANDBOXED:
-            exports = mac_native.real_home() / "Downloads" / "QuadStick exports"
+        if SANDBOXED or IS_WINDOWS:
+            exports = data / "exports"
         else:
             exports = Path.home() / "Documents" / "QuadStick exports"
     for d in (data, logs, exports):

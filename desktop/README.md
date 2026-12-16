@@ -12,7 +12,7 @@ macOS).
 |---|---|---|
 | database `studio.sqlite`, `launcher.lock`, WebView storage | `%LOCALAPPDATA%\QuadStick Profile Studio` | `~/Library/Application Support/QuadStick Profile Studio` |
 | `launcher.log` | `%LOCALAPPDATA%\QuadStick Profile Studio\Logs` | `~/Library/Logs/QuadStick Profile Studio` |
-| exported `.csv` / `.xlsx` | `Documents\QuadStick exports` | `~/Documents/QuadStick exports` |
+| exported `.csv` / `.xlsx` | saved where you pick in a Save dialog (working copy in `…\Studio\exports`) | `~/Documents/QuadStick exports` (Mac App Store build: a Save dialog, like Windows) |
 
 Set `QS_DESKTOP_HOME=<folder>` to put all three under one folder instead (the build
 check and CI do this so they never touch a real profile). A relative folder is under
@@ -21,8 +21,8 @@ check and CI do this so they never touch a real profile). A relative folder is u
 The Mac App Store build runs in Apple's App Sandbox, where `~` is the app's container:
 the data and the log are under
 `~/Library/Containers/ai.myaccessibility.quadstickprofilestudio/Data/Library/…`, and
-exports go to `~/Downloads/QuadStick exports` (the one folder outside the container
-it may write without asking). See "Mac App Store" below.
+so is the exports folder, which there is only a working copy: every export and backup
+is saved where the person picks in a Save dialog. See "Mac App Store" below.
 
 Upgrading is "replace the app folder". The data folder is never inside it. A newer
 build upgrades the database on first launch (`alembic upgrade head` from the stamp
@@ -153,7 +153,10 @@ What the sandbox changes, all in `mac_native.py`:
   after a restart. Until then the device page says the drive is plugged in and asks
   for that one pick (`needs_permission`). A different stick is a different drive and
   is picked once too.
-- **Exports** go to `~/Downloads/QuadStick exports`; *Show in folder* works there.
+- **Exports and backups** are saved where the person picks in a standard Save dialog,
+  then shown in Finder (`DesktopApi.save_export`). Nothing is written to a pre-set
+  folder outside the container: App Review refused 1.31 for that (guideline
+  2.4.5(i), `~/Downloads`), and the `files.downloads.read-write` entitlement is gone.
 - No `osascript` or `open`: Finder, the browser and message boxes go through AppKit
   (both builds).
 
@@ -201,8 +204,10 @@ macOS first, then Windows. Delete nothing between steps unless it says so.
    `schema: created` and lists the imports.
 2. Import `fixtures/ddfortnite.xlsx` through *Import*.
 3. Open a profile, change one mapping, save; reopen it and see the change.
-4. *Export*: the checklist says "Saved to …/QuadStick exports/…"; *Show in folder*
-   reveals the file in Finder / Explorer.
+4. *Export*: macOS (GitHub build) says "Saved to …/QuadStick exports/…" and *Show
+   in folder* reveals it in Finder. Windows opens a Save dialog; pick a folder, the
+   checklist says "Saved to <that path>" and Explorer shows the file. Cancel it once:
+   the checklist says "Not saved yet" and *Save the file* asks again.
 5. *Print detailed sheets* and *Print summary* open in the system browser; the Print
    button there prints.
 6. Quit, relaunch: the data is still there; the log says `schema: upgraded`.
@@ -217,7 +222,8 @@ macOS first, then Windows. Delete nothing between steps unless it says so.
     dialog and says "Backed up N files". With no QuadStick plugged in, *Choose the
     drive…* takes any drive with a `.csv` on top and is remembered (`drive.json` in the
     data folder). *Restore a backup…* → *Save the backup
-    (.zip)* writes the zip to `QuadStick exports` and reveals it.
+    (.zip)* writes the zip to `QuadStick exports` and reveals it (Windows: asks
+    where in a Save dialog first).
     *Put my profiles on the QuadStick…* (enabled only while the drive is found): tick
     two profiles, press *Back up, then put 2 profiles on*. A new backup appears, the
     list shows the two (plus the drive's own `default.csv` when neither is one),

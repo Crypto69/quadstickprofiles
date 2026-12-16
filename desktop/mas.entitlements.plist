@@ -14,15 +14,13 @@
   <true/>
   <key>com.apple.security.network.client</key>
   <true/>
-  <!-- Import a profile, and pick the QuadStick's drive in the folder dialog. -->
+  <!-- Import a profile, pick the QuadStick's drive in the folder dialog, and save an
+       export or a backup where the person picks in the Save dialog. -->
   <key>com.apple.security.files.user-selected.read-write</key>
   <true/>
   <!-- Keep the drive that was picked, so it is opened again without asking
        (security-scoped bookmark, desktop/mac_native.py). -->
   <key>com.apple.security.files.bookmarks.app-scope</key>
-  <true/>
-  <!-- Exports and backup zips are saved to Downloads/QuadStick exports. -->
-  <key>com.apple.security.files.downloads.read-write</key>
   <true/>
 </dict>
 </plist>
