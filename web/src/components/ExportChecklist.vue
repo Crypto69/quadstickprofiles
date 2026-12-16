@@ -3,14 +3,17 @@
 // This is the checklist for it: what was written, where it went, and
 // the physical steps on the device — including the two things that can go wrong.
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ModalDialog from './ModalDialog.vue'
 import type { Download } from '@/api/client'
 import { saveBlob, useSavesWithDialog } from '@/composables/useDownload'
 import { isDesktop } from '@/desktop'
 import { ledSentence, ledsFor } from '@/device/layout'
 
+const { t } = useI18n()
+
 /** A worked example of the LED rule, from the same table the screen and card use. */
-const example = (n: number) => `${ledSentence(ledsFor(n))} is file ${n}`
+const example = (n: number) => t('checklist.example', { leds: ledSentence(ledsFor(n)), n })
 
 const props = defineProps<{
   open: boolean
@@ -31,36 +34,16 @@ watch(
 
 const steps = computed(() => [
   {
-    title: `Copy ${props.download?.filename ?? 'the file'} onto the QuadStick's flash drive`,
-    detail:
-      'Plug the QuadStick into this computer with the data cable. It shows up as a USB drive. ' +
-      'Copy the file to the top level of that drive, not into a folder.',
+    title: t('checklist.copyTitle', { file: props.download?.filename ?? t('checklist.theFile') }),
+    detail: t('checklist.copyDetail'),
   },
+  { title: t('checklist.defaultTitle'), detail: t('checklist.defaultDetail') },
+  { title: t('checklist.ejectTitle'), detail: t('checklist.ejectDetail') },
   {
-    title: 'Do not replace default.csv',
-    detail:
-      'default.csv is always file number 1. If it is broken the flash drive stops appearing, ' +
-      'and getting it back needs a hardware reset. Leave it alone.',
+    title: t('checklist.pickTitle'),
+    detail: t('checklist.pickDetail', { ex7: example(7), ex12: example(12), ex16: example(16) }),
   },
-  {
-    title: 'Eject the drive, then unplug and replug the QuadStick',
-    detail:
-      'The QuadStick only re-reads its drive at power-on. At boot it deletes every non-.csv ' +
-      'file (except joystick.bin) and every dot-file, so keep backups off the stick.',
-  },
-  {
-    title: 'Pick the file on the device',
-    detail:
-      'Long hard sip on the side tube. Then move the joystick until the status LEDs show the ' +
-      'file you want. Then press the lip button. Files are in alphabetical order. Files 1 to 5 ' +
-      'light that one LED purple. 6 to 9: LED 5 purple plus one more — add them ' +
-      `(${example(7)}). 10 to 14: LED 5 blue plus one more — add ten (${example(12)}). ` +
-      `15 and 16: LED 5 red (${example(16)}).`,
-  },
-  {
-    title: 'Check it in the game',
-    detail: 'Print the reference card first if you want the mapping next to you while you try it.',
-  },
+  { title: t('checklist.gameTitle'), detail: t('checklist.gameDetail') },
 ])
 
 const allDone = computed(() => done.value.size === steps.value.length)
@@ -94,27 +77,39 @@ async function saveAgain() {
 }
 
 const againLabel = computed(() => {
-  if (!desktop) return 'Save the file again'
-  if (!asksWhere.value) return 'Show in folder'
-  return savedPath.value ? 'Save another copy' : 'Save the file'
+  if (!desktop) return t('checklist.saveAgain')
+  if (!asksWhere.value) return t('checklist.showInFolder')
+  return savedPath.value ? t('checklist.saveAnother') : t('checklist.saveFile')
 })
 </script>
 
 <template>
-  <ModalDialog :open="open" title="Put this profile on the QuadStick" @close="emit('close')">
-    <p v-if="download">
-      <b>{{ download.filename }}</b> was made from <b>{{ profileName }}</b>.
-    </p>
-    <p v-if="desktop && savedPath" class="hint">
-      Saved to <span class="mono">{{ savedPath }}</span>.
-    </p>
-    <p v-else-if="desktop && savedPath === null" class="hint">
-      Not saved yet: press <b>Save the file</b> and choose where.
-    </p>
-    <p v-else-if="!desktop && download?.exportPath" class="hint">
-      The server also wrote it to <span class="mono">{{ download.exportPath }}</span>, so you
-      can reach it from the exports share.
-    </p>
+  <ModalDialog :open="open" :title="t('checklist.title')" @close="emit('close')">
+    <i18n-t v-if="download" keypath="checklist.madeFrom" tag="p" scope="global">
+      <template #file><b>{{ download.filename }}</b></template>
+      <template #profile><b>{{ profileName }}</b></template>
+    </i18n-t>
+    <i18n-t v-if="desktop && savedPath" keypath="checklist.savedTo" tag="p" class="hint" scope="global">
+      <template #path><span class="mono">{{ savedPath }}</span></template>
+    </i18n-t>
+    <i18n-t
+      v-else-if="desktop && savedPath === null"
+      keypath="checklist.notSaved"
+      tag="p"
+      class="hint"
+      scope="global"
+    >
+      <template #button><b>{{ t('checklist.saveFile') }}</b></template>
+    </i18n-t>
+    <i18n-t
+      v-else-if="!desktop && download?.exportPath"
+      keypath="checklist.serverWrote"
+      tag="p"
+      class="hint"
+      scope="global"
+    >
+      <template #path><span class="mono">{{ download.exportPath }}</span></template>
+    </i18n-t>
 
     <ol class="steps">
       <li v-for="(s, i) in steps" :key="i" :class="{ done: done.has(i) }">
@@ -128,13 +123,15 @@ const againLabel = computed(() => {
       </li>
     </ol>
 
-    <p v-if="allDone" class="all-done" role="status">That's everything. Have fun.</p>
+    <p v-if="allDone" class="all-done" role="status">{{ t('checklist.allDone') }}</p>
 
     <template #actions>
       <button v-if="download" class="btn" type="button" @click="saveAgain">
         {{ againLabel }}
       </button>
-      <button class="btn btn--primary" type="button" @click="emit('close')">Done</button>
+      <button class="btn btn--primary" type="button" @click="emit('close')">
+        {{ t('checklist.done') }}
+      </button>
     </template>
   </ModalDialog>
 </template>

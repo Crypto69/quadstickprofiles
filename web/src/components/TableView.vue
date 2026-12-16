@@ -13,6 +13,7 @@ import FunctionPicker from './FunctionPicker.vue'
 import type { EditMapping } from '@/stores/document'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
+import { findingText } from '@/i18n/findings'
 
 const ROW_OFFSET = 4 // data rows start at spreadsheet row 4
 
@@ -124,7 +125,7 @@ const rowProblems = computed(() => {
   return docStore
     .findingsFor(docStore.selectedModeNumber)
     .filter((f) => f.row !== null && known.has(f.row))
-    .map((f, i) => ({ id: `${f.row}-${i}`, row: f.row as number, severity: f.severity, message: f.message }))
+    .map((f, i) => ({ id: `${f.row}-${i}`, row: f.row as number, severity: f.severity, message: findingText(f) }))
 })
 </script>
 

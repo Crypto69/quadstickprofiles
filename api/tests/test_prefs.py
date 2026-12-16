@@ -68,8 +68,9 @@ def test_an_unknown_key_is_kept_and_reported_once_at_import(client, tmp_path):
     r = client.put("/prefs", json={"preferences": {"some_future_setting": "1"}})
     assert r.status_code == 200
     assert r.json()["preferences"] == {"some_future_setting": "1"}
-    assert not [f for f in r.json()["validation"]["findings"] if f["code"] == "unknown_preference"]
-    assert not [f for f in client.get("/prefs").json()["validation"]["findings"] if f["code"] == "unknown_preference"]
+    unknown = ("pref_unknown", "prefs_unknown_key")    # core/qsprofile/messages.py
+    assert not [f for f in r.json()["validation"]["findings"] if f["code"] in unknown]
+    assert not [f for f in client.get("/prefs").json()["validation"]["findings"] if f["code"] in unknown]
     src = tmp_path / "prefs.csv"
     src.write_bytes(b"Preferences,\r\n,,,,\r\nPreference,Value,Units,Description,\r\n"
                     b"some_future_setting,1,,,\r\nvolume,20,,,\r\n\r\n")
@@ -78,8 +79,9 @@ def test_an_unknown_key_is_kept_and_reported_once_at_import(client, tmp_path):
     assert r.status_code == 200, r.text
     reports = [f for f in r.json()["validation"]["findings"] if "some_future_setting" in f["message"]]
     assert len(reports) == 1 and "not a preference this app knows" in reports[0]["message"]
-    assert reports[0]["code"] == "unknown_preference" and reports[0]["severity"] == "info"
-    assert [f for f in r.json()["validation"]["findings"] if f["code"] == "unknown_preference"] == reports
+    assert reports[0]["code"] == "prefs_unknown_key" and reports[0]["severity"] == "info"
+    assert reports[0]["params"] == {"key": "some_future_setting"}
+    assert [f for f in r.json()["validation"]["findings"] if f["code"] in unknown] == reports
     assert r.json()["preferences"] == {"some_future_setting": "1", "volume": "20"}
 
 
@@ -167,7 +169,7 @@ def test_importing_a_profile_by_mistake_is_refused_and_leaves_the_globals_untouc
     assert r.status_code == 422, r.text
     detail = r.json()["detail"]
     assert "is a profile" in detail["message"] and "unchanged" in detail["message"]
-    assert any("profile .csv rather than prefs.csv" in f["message"] and f["code"] == "not_a_prefs_file"
+    assert any("profile .csv rather than prefs.csv" in f["message"] and f["code"] == "prefs_file_has_modes"
                for f in detail["validation"]["findings"])
     assert client.get("/prefs").json()["preferences"] == {"volume": "40", "brightness": "7"}
 

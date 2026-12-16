@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import ExportChecklist from '@/components/ExportChecklist.vue'
 import FindingsList from '@/components/FindingsList.vue'
 import ModalDialog from '@/components/ModalDialog.vue'
@@ -18,6 +19,7 @@ import { useProfilesStore } from '@/stores/profiles'
 
 const store = useProfilesStore()
 const catalog = useCatalogStore()
+const { t, d } = useI18n()
 
 const exported = ref<Download | null>(null)
 const exportedFrom = ref('')
@@ -103,7 +105,7 @@ const showEmulationGroup = computed(() => emulationChips.value.length > 1)
 const showFilters = computed(() => showConsoleGroup.value || showEmulationGroup.value)
 
 function consoleLabel(c: Console) {
-  return c === 'xbox' ? 'Xbox' : 'PlayStation'
+  return t(`console.${c}`)
 }
 
 /** The other naming set, i.e. what "convert" would produce. */
@@ -113,8 +115,8 @@ function otherConsole(c: Console): Console {
 
 function updated(iso: string | null) {
   if (!iso) return '—'
-  const d = new Date(iso)
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+  // in the page's language, not the system's: "16 dic 2026" beside Spanish words
+  return d(new Date(iso), { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 /**
@@ -180,19 +182,8 @@ const jobName = ref('')
  *  is never rewritten from under them. */
 const jobFilename = ref('')
 
-const JOB_TITLES: Record<NameJob['kind'], string> = {
-  duplicate: 'Make a copy',
-  convert: 'Convert to the other button names',
-  rename: 'Rename this profile',
-}
-const JOB_CONFIRM: Record<NameJob['kind'], string> = {
-  duplicate: 'Make the copy',
-  convert: 'Convert',
-  rename: 'Save',
-}
-
-const jobTitle = computed(() => (job.value ? JOB_TITLES[job.value.kind] : ''))
-const jobConfirm = computed(() => (job.value ? JOB_CONFIRM[job.value.kind] : ''))
+const jobTitle = computed(() => (job.value ? t(`library.job.${job.value.kind}Title`) : ''))
+const jobConfirm = computed(() => (job.value ? t(`library.job.${job.value.kind}Confirm`) : ''))
 
 /** What the filename field will send: what was typed, else what the name suggests. */
 const jobFilenameFinal = computed(
@@ -281,43 +272,43 @@ const suggestedFilename = computed(
 <template>
   <div class="stack">
     <header class="head">
-      <h1>Profiles</h1>
+      <h1>{{ t('library.title') }}</h1>
       <div class="spacer" />
       <div class="field search">
-        <label for="search">Search by game or name</label>
+        <label for="search">{{ t('library.searchLabel') }}</label>
         <input
           id="search"
           v-model="store.search"
           class="input"
           type="search"
-          placeholder="Fortnite…"
+          :placeholder="t('library.searchPlaceholder')"
           autocomplete="off"
         />
       </div>
-      <button class="btn" type="button" @click="pickFile">Import a file…</button>
+      <button class="btn" type="button" @click="pickFile">{{ t('library.importFile') }}</button>
       <button class="btn btn--primary" type="button" @click="newProfile.open = true">
-        New profile
+        {{ t('library.newProfile') }}
       </button>
       <input
         ref="fileInput"
         class="sr-only"
         type="file"
         accept=".csv,.xlsx"
-        :aria-label="'Choose a .xlsx or .csv profile to import'"
+        :aria-label="t('library.chooseFile')"
         @change="onFileChosen"
       />
     </header>
 
-    <p class="hint">
-      Import the <b>.xlsx</b> you downloaded from the Google Sheet (File → Download → Excel), or a
-      <b>.csv</b> copied off the QuadStick. Nothing is sent anywhere; this runs on your own machine.
-    </p>
+    <i18n-t keypath="library.intro" tag="p" class="hint" scope="global">
+      <template #xlsx><b>.xlsx</b></template>
+      <template #csv><b>.csv</b></template>
+    </i18n-t>
 
     <!-- Filters. Only groups that can actually narrow the list appear; with one profile,
          or one kind of profile, the whole bar would be clutter above the answer. -->
-    <section v-if="showFilters" class="filters" aria-label="Filter profiles">
+    <section v-if="showFilters" class="filters" :aria-label="t('library.filters')">
       <fieldset v-if="showConsoleGroup" class="group">
-        <legend>Button names</legend>
+        <legend>{{ t('library.buttonNames') }}</legend>
         <label
           v-for="c in consoleChips"
           :key="c"
@@ -335,7 +326,7 @@ const suggestedFilename = computed(
       </fieldset>
 
       <fieldset v-if="showEmulationGroup" class="group">
-        <legend>Device</legend>
+        <legend>{{ t('library.deviceGroup') }}</legend>
         <label
           v-for="e in emulationChips"
           :key="e.mode"
@@ -359,35 +350,37 @@ const suggestedFilename = computed(
         type="button"
         @click="store.clearFilters()"
       >
-        Clear filters
+        {{ t('library.clearFilters') }}
       </button>
     </section>
 
     <p v-if="store.error" class="banner banner--error" role="alert">{{ store.error }}</p>
 
-    <p v-if="store.loading" role="status">Loading…</p>
+    <p v-if="store.loading" role="status">{{ t('library.loading') }}</p>
 
     <p v-else-if="empty && searching">
-      No profile matches “{{ store.search }}”.
+      {{ t('library.noSearchMatch', { search: store.search }) }}
       <button class="btn btn--small btn--quiet" type="button" @click="store.search = ''">
-        Clear the search
+        {{ t('library.clearSearch') }}
       </button>
     </p>
 
     <p v-else-if="filteredOut">
-      No profile matches the filters you ticked.
+      {{ t('library.noFilterMatch') }}
       <button class="btn btn--small btn--quiet" type="button" @click="store.clearFilters()">
-        Clear filters
+        {{ t('library.clearFilters') }}
       </button>
     </p>
 
     <section v-else-if="empty" class="card empty">
-      <h2>Nothing here yet</h2>
-      <p>
-        Import a profile to get started. A Google Sheet download (<span class="mono">.xlsx</span>)
-        and a file from the QuadStick (<span class="mono">.csv</span>) both work.
-      </p>
-      <button class="btn btn--primary" type="button" @click="pickFile">Import a file…</button>
+      <h2>{{ t('library.emptyTitle') }}</h2>
+      <i18n-t keypath="library.emptyText" tag="p" scope="global">
+        <template #xlsx><span class="mono">.xlsx</span></template>
+        <template #csv><span class="mono">.csv</span></template>
+      </i18n-t>
+      <button class="btn btn--primary" type="button" @click="pickFile">
+        {{ t('library.importFile') }}
+      </button>
     </section>
 
     <ul v-else class="profiles">
@@ -398,14 +391,13 @@ const suggestedFilename = computed(
           </h2>
           <p class="facts">
             <span v-if="p.game">{{ p.game }}</span>
-            <span>{{ consoleLabel(p.console) }} names</span>
+            <span>{{ t('library.consoleNames', { console: consoleLabel(p.console) }) }}</span>
             <span class="mono">{{ p.csv_filename }}</span>
-            <span>{{ p.mode_count }} {{ p.mode_count === 1 ? 'mode' : 'modes' }}</span>
-            <span>Edited {{ updated(p.updated_at) }}</span>
+            <span>{{ t('library.modes', { n: p.mode_count }, p.mode_count) }}</span>
+            <span>{{ t('library.edited', { date: updated(p.updated_at) }) }}</span>
           </p>
           <p v-if="driveWarning(p)" class="drive-warning">
-            Emulation mode {{ p.emulation_mode }} hides the flash drive on firmware
-            {{ p.firmware }}. A mistake in this profile needs the side-tube recovery.
+            {{ t('library.hidesDrive', { mode: p.emulation_mode ?? '', firmware: p.firmware }) }}
           </p>
           <p v-else-if="driveWarning(p) === null" class="drive-warning">
             {{ unknownFirmwareWarning(p.firmware, p.emulation_mode ?? '') }}
@@ -417,32 +409,32 @@ const suggestedFilename = computed(
         </div>
 
         <div class="actions">
-          <RouterLink class="btn btn--small" :to="`/profiles/${p.id}`">Open</RouterLink>
+          <RouterLink class="btn btn--small" :to="`/profiles/${p.id}`">{{ t('library.open') }}</RouterLink>
           <button
             class="btn btn--small"
             type="button"
             :disabled="store.busyId === p.id || !store.canExport(p)"
-            :title="store.canExport(p) ? '' : 'Fix the errors first — the QuadStick would not read this'"
+            :title="store.canExport(p) ? '' : t('library.fixErrorsFirst')"
             @click="doExport(p)"
           >
-            Export CSV
+            {{ t('library.exportCsv') }}
           </button>
           <button class="btn btn--small" type="button" @click="printCard(p)">
-            Print detailed sheets
+            {{ t('library.printDetailed') }}
           </button>
           <button class="btn btn--small" type="button" @click="printSummary(p)">
-            Print summary
+            {{ t('library.printSummary') }}
           </button>
           <button class="btn btn--small" type="button" @click="printControls(p)">
-            Print control table
+            {{ t('library.printControls') }}
           </button>
           <button
             class="btn btn--small"
             type="button"
-            title="Change the name and the filename the QuadStick loads it by"
+            :title="t('library.renameTitle')"
             @click="openJob({ kind: 'rename', profile: p })"
           >
-            Rename
+            {{ t('library.rename') }}
           </button>
           <button
             class="btn btn--small"
@@ -450,19 +442,19 @@ const suggestedFilename = computed(
             :disabled="store.busyId === p.id"
             @click="openJob({ kind: 'duplicate', profile: p })"
           >
-            Duplicate
+            {{ t('library.duplicate') }}
           </button>
           <button
             class="btn btn--small"
             type="button"
             :disabled="store.busyId === p.id"
-            :title="`Make a copy using ${consoleLabel(otherConsole(p.console))} button names`"
+            :title="t('library.convertTitle', { console: consoleLabel(otherConsole(p.console)) })"
             @click="openJob({ kind: 'convert', profile: p, target: otherConsole(p.console) })"
           >
-            To {{ consoleLabel(otherConsole(p.console)) }}
+            {{ t('library.convertTo', { console: consoleLabel(otherConsole(p.console)) }) }}
           </button>
           <button class="btn btn--small btn--danger" type="button" @click="confirmDelete = p">
-            Delete
+            {{ t('library.delete') }}
           </button>
         </div>
       </li>
@@ -472,17 +464,19 @@ const suggestedFilename = computed(
   <!-- import findings ------------------------------------------------------ -->
   <ModalDialog
     :open="store.lastImport !== null"
-    title="Imported"
+:title="t('library.imported')"
     @close="store.dismissImport()"
   >
     <template v-if="store.lastImport">
-      <p>
-        <b>{{ store.lastImport.profile.name }}</b> imported with
-        {{ store.lastImport.profile.modes.length }} modes, stored under
-        {{ consoleLabel(store.lastImport.profile.console) }} names.
-      </p>
+      <i18n-t keypath="library.importedText" tag="p" scope="global">
+        <template #name><b>{{ store.lastImport.profile.name }}</b></template>
+        <template #modes>{{
+          t('library.modes', { n: store.lastImport.profile.modes.length }, store.lastImport.profile.modes.length)
+        }}</template>
+        <template #console>{{ consoleLabel(store.lastImport.profile.console) }}</template>
+      </i18n-t>
       <p v-if="store.lastImport.findings.errors" class="hint">
-        Export stays blocked until the errors are fixed.
+        {{ t('library.importBlocked') }}
       </p>
       <FindingsList :validation="store.lastImport.findings" :collapse-info="false" />
     </template>
@@ -493,16 +487,18 @@ const suggestedFilename = computed(
         :to="`/profiles/${store.lastImport.profile.id}`"
         @click="store.dismissImport()"
       >
-        Open it
+        {{ t('library.openIt') }}
       </RouterLink>
-      <button class="btn" type="button" @click="store.dismissImport()">Stay here</button>
+      <button class="btn" type="button" @click="store.dismissImport()">
+        {{ t('library.stayHere') }}
+      </button>
     </template>
   </ModalDialog>
 
   <!-- export refused ------------------------------------------------------- -->
   <ModalDialog
     :open="store.blocked !== null"
-    title="Export refused"
+:title="t('library.exportRefused')"
     @close="store.dismissBlocked()"
   >
     <template v-if="store.blocked">
@@ -516,9 +512,11 @@ const suggestedFilename = computed(
         :to="`/profiles/${store.blocked.profileId}`"
         @click="store.dismissBlocked()"
       >
-        Open the profile
+        {{ t('library.openProfile') }}
       </RouterLink>
-      <button class="btn" type="button" @click="store.dismissBlocked()">Close</button>
+      <button class="btn" type="button" @click="store.dismissBlocked()">
+        {{ t('library.close') }}
+      </button>
     </template>
   </ModalDialog>
 
@@ -533,12 +531,12 @@ const suggestedFilename = computed(
   <!-- new profile ---------------------------------------------------------- -->
   <ModalDialog
     :open="newProfile.open"
-    title="New profile"
+:title="t('library.newProfile')"
     @close="newProfile.open = false"
   >
     <div class="stack">
       <fieldset class="starts">
-        <legend>Start from</legend>
+        <legend>{{ t('library.startFrom') }}</legend>
         <label class="start" :class="{ on: newProfile.from === null }">
           <input
             type="radio"
@@ -547,42 +545,47 @@ const suggestedFilename = computed(
             @change="chooseStart(null)"
           />
           <span>
-            <b>Nothing</b>
-            <small>An empty profile. You add every mode and mapping yourself.</small>
+            <b>{{ t('library.nothing') }}</b>
+            <small>{{ t('library.nothingText') }}</small>
           </span>
         </label>
         <label
-          v-for="t in store.templates"
-          :key="t.id"
+          v-for="tpl in store.templates"
+          :key="tpl.id"
           class="start"
-          :class="{ on: newProfile.from === t.id }"
+          :class="{ on: newProfile.from === tpl.id }"
         >
           <input
             type="radio"
             name="start"
-            :checked="newProfile.from === t.id"
-            @change="chooseStart(t.id)"
+            :checked="newProfile.from === tpl.id"
+            @change="chooseStart(tpl.id)"
           />
           <span>
-            <b>{{ t.name }}</b>
-            <small>{{ t.template_note }}</small>
+            <b>{{ tpl.name }}</b>
+            <small>{{ tpl.template_note }}</small>
             <small class="facts">
-              {{ t.mode_count }} modes · {{ consoleLabel(t.console) }} names
+              {{
+                t('library.templateFacts', {
+                  modes: t('library.modes', { n: tpl.mode_count }, tpl.mode_count),
+                  console: consoleLabel(tpl.console),
+                })
+              }}
             </small>
           </span>
         </label>
       </fieldset>
 
       <div class="field">
-        <label for="np-name">Name</label>
+        <label for="np-name">{{ t('library.name') }}</label>
         <input id="np-name" v-model="newProfile.name" class="input" type="text" />
       </div>
       <div class="field">
-        <label for="np-game">Game (optional)</label>
+        <label for="np-game">{{ t('library.game') }}</label>
         <input id="np-game" v-model="newProfile.game" class="input" type="text" />
       </div>
       <div class="field">
-        <label for="np-file">Filename on the QuadStick</label>
+        <label for="np-file">{{ t('library.filename') }}</label>
         <input
           id="np-file"
           v-model="newProfile.filename"
@@ -590,21 +593,23 @@ const suggestedFilename = computed(
           type="text"
           :placeholder="suggestedFilename"
         />
-        <p class="hint">
-          Must end in <span class="mono">.csv</span>, with no spaces or commas. Not
-          <span class="mono">default.csv</span> — that one is special.
-        </p>
+        <i18n-t keypath="library.filenameHint" tag="p" class="hint" scope="global">
+          <template #csv><span class="mono">.csv</span></template>
+          <template #reserved><span class="mono">default.csv</span></template>
+        </i18n-t>
       </div>
     </div>
     <template #actions>
-      <button class="btn" type="button" @click="newProfile.open = false">Cancel</button>
+      <button class="btn" type="button" @click="newProfile.open = false">
+        {{ t('library.cancel') }}
+      </button>
       <button
         class="btn btn--primary"
         type="button"
         :disabled="!newProfile.name.trim() || store.loading"
         @click="createProfile"
       >
-        Create
+        {{ t('library.create') }}
       </button>
     </template>
   </ModalDialog>
@@ -614,25 +619,17 @@ const suggestedFilename = computed(
        this profile be called, and what should its file on the QuadStick be called. -->
   <ModalDialog :open="job !== null" :title="jobTitle" @close="closeJob()">
     <div v-if="job" class="stack">
-      <p v-if="job.kind === 'duplicate'">
-        A copy of <b>{{ job.profile.name }}</b>. It gets its own file, so both can sit on
-        the QuadStick at once.
-      </p>
-      <p v-else-if="job.kind === 'convert'">
-        A copy of <b>{{ job.profile.name }}</b> using
-        {{ consoleLabel(job.target) }} button names. The original is left as it is.
-      </p>
-      <p v-else>
-        <b>{{ job.profile.name }}</b> keeps all its modes and mappings. Renaming the file
-        here does not rename the copy already on the QuadStick — export it again.
-      </p>
+      <i18n-t :keypath="`library.job.${job.kind}Text`" tag="p" scope="global">
+        <template #name><b>{{ job.profile.name }}</b></template>
+        <template #console>{{ job.kind === 'convert' ? consoleLabel(job.target) : '' }}</template>
+      </i18n-t>
 
       <div class="field">
-        <label for="job-name">Name</label>
+        <label for="job-name">{{ t('library.name') }}</label>
         <input id="job-name" v-model="jobName" class="input" type="text" />
       </div>
       <div class="field">
-        <label for="job-file">Filename on the QuadStick</label>
+        <label for="job-file">{{ t('library.filename') }}</label>
         <input
           id="job-file"
           v-model="jobFilename"
@@ -640,17 +637,16 @@ const suggestedFilename = computed(
           type="text"
           :placeholder="csvFilenameForName(jobName)"
         />
-        <p class="hint">
-          Follows the name unless you type your own. Must end in
-          <span class="mono">.csv</span>, with no spaces or commas.
-        </p>
+        <i18n-t keypath="library.job.filenameHint" tag="p" class="hint" scope="global">
+          <template #csv><span class="mono">.csv</span></template>
+        </i18n-t>
       </div>
 
       <!-- the page banner sits behind the scrim, so a failure has to be said here -->
       <p v-if="store.error" class="banner banner--error" role="alert">{{ store.error }}</p>
     </div>
     <template #actions>
-      <button class="btn" type="button" @click="closeJob()">Cancel</button>
+      <button class="btn" type="button" @click="closeJob()">{{ t('library.cancel') }}</button>
       <button
         class="btn btn--primary"
         type="button"
@@ -665,24 +661,25 @@ const suggestedFilename = computed(
   <!-- delete --------------------------------------------------------------- -->
   <ModalDialog
     :open="confirmDelete !== null"
-    title="Delete this profile?"
+:title="t('library.deleteTitle')"
     @close="confirmDelete = null"
   >
-    <p v-if="confirmDelete">
-      <b>{{ confirmDelete.name }}</b> will be removed from this app. Any copy already on the
-      QuadStick's flash drive stays there.
-    </p>
+    <i18n-t v-if="confirmDelete" keypath="library.deleteText" tag="p" scope="global">
+      <template #name><b>{{ confirmDelete.name }}</b></template>
+    </i18n-t>
     <!-- the page banner sits behind the scrim, so a failure has to be said here -->
     <p v-if="store.error" class="banner banner--error" role="alert">{{ store.error }}</p>
     <template #actions>
-      <button class="btn" type="button" @click="confirmDelete = null">Keep it</button>
+      <button class="btn" type="button" @click="confirmDelete = null">
+        {{ t('library.keepIt') }}
+      </button>
       <button
         class="btn btn--danger"
         type="button"
         :disabled="confirmDelete !== null && store.busyId === confirmDelete.id"
         @click="doDelete"
       >
-        Delete
+        {{ t('library.delete') }}
       </button>
     </template>
   </ModalDialog>

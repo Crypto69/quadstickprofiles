@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 from qsprofile import catalog as C
 from qsprofile.catalog import check_csv_filename, check_firmware, unsafe_text
+from qsprofile.messages import params_json
 from .catalog_seed import output_family_group
 
 Console = Literal["playstation", "xbox"]
@@ -107,15 +108,18 @@ class Finding(BaseModel):
     severity: Severity
     mode: int | None
     row: int | None
-    message: str
-    # core findings are 4-tuples with no code; a router that must recognise one kind of
-    # finding again later (prefs: the unknown-key note) tags it here and keys on this,
-    # never on the message text
+    message: str                     # English, always: the fallback when a page has no words for `code`
+    # Which sentence this is (core/qsprofile/messages.py) and what fills its blanks, so
+    # the page can say it in its own language. A param is a plain value, a nested
+    # {code, params} sentence part, or a {join, items} list. Routers key on the code,
+    # never on the message text. None for a message that has no code.
     code: str | None = None
+    params: dict | None = None
 
     @classmethod
-    def from_tuple(cls, t, code: str | None = None):
-        return cls(severity=t[0], mode=t[1], row=t[2], message=t[3], code=code)
+    def from_tuple(cls, t):
+        return cls(severity=t[0], mode=t[1], row=t[2], message=t[3],
+                   code=getattr(t[3], "code", None), params=params_json(t[3]))
 
 
 # What the device actually does, per severity. The editor shows this verbatim in its

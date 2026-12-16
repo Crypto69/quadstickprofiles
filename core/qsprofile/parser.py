@@ -11,6 +11,7 @@ import csv
 import io
 from openpyxl import load_workbook
 from .model import Config, Mode, Mapping
+from .messages import Msg
 from .catalog import (parse_function, canonical_output, output_label, XBOX_TO_PS, PREFERENCES,
                       KEYWORD_COLUMNS, looks_like_comment, misplaced_comment)
 
@@ -23,8 +24,6 @@ KEYWORD_COLS = 10          # A..J are read by the device; K onward are comments
 # for every mode. So parsing an Infrared block as a mode would silently rewrite it into a
 # profile block. Refuse instead: the IR layout is undocumented and no fixture covers it,
 # and this project adds a fixture before it adds format behaviour.
-_INFRARED_MESSAGE = ("{where} is an Infrared block; this tool does not support IR blocks "
-                     "yet, so it cannot store or export this file without damaging it")
 
 
 def sheet_type(a1):
@@ -38,10 +37,8 @@ def sheet_type(a1):
 
 
 def _noncanonical(where, a1, kind):
-    return ("info", None, None,
-            f"{where} starts with '{a1}' rather than '{kind}'; the QuadStick accepts anything "
-            f"starting with '{kind.split()[0]}', so it is read as a {kind} block. Export writes "
-            f"the canonical '{kind}', so the file changes on re-export")
+    return ("info", None, None, Msg("noncanonical_header", where=where, found=a1, kind=kind,
+                                    word=kind.split()[0]))
 
 
 def _cell(v):
@@ -66,12 +63,10 @@ def hygiene(raw_rows, mode_number, problems):
         for c, v in enumerate(row[:KEYWORD_COLS]):
             if i >= 3 and v and v != v.strip():
                 problems.append(("info", mode_number, i + 1,
-                                 f"Row {i+1} column {'ABCDEFGHIJ'[c]} had surrounding whitespace in '{v.strip()}'; "
-                                 "removed on import (the QuadStick would not have matched it)"))
+                                 Msg("whitespace_removed", row=i + 1, col="ABCDEFGHIJ"[c], text=v.strip())))
             if "\n" in v or "\r" in v:
                 problems.append(("warning", mode_number, i + 1,
-                                 f"Row {i+1} column {'ABCDEFGHIJ'[c]} contains a line break; the QuadStick reads it as "
-                                 "extra lines and may stop reading this mode early. Joined into one line on import"))
+                                 Msg("line_break_in_cell", row=i + 1, col="ABCDEFGHIJ"[c])))
         clean.append([" ".join(v.split()) if ("\n" in v or "\r" in v) else v.strip() for v in row])
     return clean
 
@@ -118,8 +113,7 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
 
     mode = Mode(number=number, name=name, label=get(0, 2), channel=get(2, 2).lower())
     if get(0, 10) and get(2, 10).lower() == "usb":
-        problems.append(("info", number, 1, "Legacy 'Alternate' block in columns K–R is ignored "
-                         "(the QuadStick reads columns K onward as comments)"))
+        problems.append(("info", number, 1, Msg("legacy_alternate")))
     ended_at = None                      # xlsx: the first row with nothing in A..J
     parked = []                          # xlsx: rows above it with an empty output cell
     left_out = []                        # xlsx: rows below it that hold anything
@@ -133,14 +127,13 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
         if not out:
             if source == "csv":
                 problems.append(("warning" if filled else "info", number, i + 1,
-                                 f"Row {i+1} has no output; the QuadStick skips it"
-                                 + (" (its other cells are lost)" if filled else "")))
+                                 Msg("no_output_lost" if filled else "no_output", row=i + 1)))
             elif filled:
                 parked.append(i + 1)
             else:
                 ended_at = i + 1
             if filled:
-                dropped_cells(i, 1, "this row has no output, so the QuadStick skips it and the note is lost")
+                dropped_cells(i, 1, Msg("consequence_no_output"))
             continue
         comment = " ".join(get(i, c) for c in range(10, len(rows[i])) if get(i, c))
         output = canonical_output(out, console)
@@ -152,9 +145,8 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
             # verbatim in `function` so the file round-trips; validate() warns if it is filled.
             mode.mappings.append(Mapping(row=i + 1, output=out, function=get(i, 1), params=[], inputs=[],
                                          comment=comment, kind="preference", value=get(i, 2)))
-            dropped_cells(i, 3, "a preference row only reads column C, so the note is lost",
-                          lambda col, v: (f"Row {i+1}: column {col} holds '{v[:30]}', but a preference row "
-                                          "only reads column C; the cell is left out on import"))
+            dropped_cells(i, 3, Msg("consequence_pref_only_c"),
+                          lambda col, v: Msg("pref_row_extra_cell", row=i + 1, col=col, text=v[:30]))
             continue
         cell = get(i, 1)
         # an empty B cell is kept empty: the device treats it as normal, and the
@@ -166,27 +158,23 @@ def parse_mode_rows(rows, number, name, problems, console="playstation", source=
         cells = [get(i, c) for c in range(2, 10)]
         filled = [c for c, v in enumerate(cells) if v]
         if filled and any(not cells[c] for c in range(filled[-1])):
-            problems.append(("info", number, i + 1,
-                             f"Row {i+1} has an empty input cell before column "
-                             f"{'CDEFGHIJ'[filled[-1]]}; the inputs are closed up on import "
-                             "(order kept), so the exported row differs from the file"))
+            problems.append(("info", number, i + 1, Msg("input_gap", row=i + 1, col="CDEFGHIJ"[filled[-1]])))
         inputs = [v for v in cells if v]
         m = Mapping(row=i + 1, output=output, function=fname, params=params, inputs=inputs, comment=comment)
         mode.mappings.append(m)          # a bad function cell is kept as-is; validate() reports it
     for n, row in enumerate(parked):
         kept = sum(1 for m in mode.mappings if m.row > row)
-        problems.append(("warning", number, row,
-                         f"Row {row} has no output; the QuadStick skips it (its other cells are lost)"
-                         + (f". The official add-on stops reading the sheet at this row; this app keeps "
-                            f"the {kept} row{'' if kept == 1 else 's'} below it, as the QuadStick itself "
-                            "reads them" if n == 0 and kept else "")))
+        if n == 0 and kept:
+            msg = Msg("parked_first_one" if kept == 1 else "parked_first_many", row=row, kept=kept)
+        else:
+            msg = Msg("no_output_lost", row=row)
+        problems.append(("warning", number, row, msg))
     if left_out:
-        rows_said = (f"Row {left_out[0]}" if len(left_out) == 1
-                     else f"Rows {left_out[0]} to {left_out[-1]} ({len(left_out)} rows)")
-        problems.append(("warning", number, left_out[0],
-                         f"{rows_said} under the empty row {ended_at} "
-                         f"{'is' if len(left_out) == 1 else 'are'} left out; the QuadStick and the "
-                         "add-on both stop reading a mode at an empty row"))
+        if len(left_out) == 1:
+            msg = Msg("left_out_one", row=left_out[0], ended=ended_at)
+        else:
+            msg = Msg("left_out_many", first=left_out[0], last=left_out[-1], count=len(left_out), ended=ended_at)
+        problems.append(("warning", number, left_out[0], msg))
     return mode
 
 
@@ -211,13 +199,11 @@ def parse_xlsx(path):
                 # Left out, not a fault in the profile: the firmware only loads a block
                 # whose first line starts with one of the three words, so a notes tab
                 # never reaches the device by any route.
-                problems.append(("warning", None, 1,
-                                 f"Sheet '{ws.title}' is left out: cell A1 is '{a1}', and the "
-                                 "QuadStick only reads a sheet whose A1 is one of "
-                                 + ", ".join(sorted(SHEET_TYPES))))
+                problems.append(("warning", None, 1, Msg("sheet_left_out", sheet=ws.title, a1=a1,
+                                                         types=", ".join(sorted(SHEET_TYPES)))))
                 continue
             if a1 != kind:
-                problems.append(_noncanonical(f"Sheet '{ws.title}' cell A1", a1, kind))
+                problems.append(_noncanonical(Msg("where_sheet_a1", sheet=ws.title), a1, kind))
             if kind == "Preferences":
                 for r in rows[3:]:
                     if r and r[0]:
@@ -225,8 +211,7 @@ def parse_xlsx(path):
                 continue
             if kind == "Infrared":
                 cfg.infrared_blocks += 1
-                problems.append(("error", None, 1, _INFRARED_MESSAGE.format(
-                    where=f"Sheet '{ws.title}'")))
+                problems.append(("error", None, 1, Msg("infrared", where=Msg("where_sheet", sheet=ws.title))))
                 continue
             mode_no += 1
             rows = hygiene(raw, mode_no, problems)
@@ -251,10 +236,7 @@ def _read_csv_text(path, problems):
         return data.decode("utf-8-sig")
     except UnicodeDecodeError as e:
         line = data.count(b"\n", 0, e.start) + 1
-        problems.append(("warning", None, line,
-                         f"Line {line} is not UTF-8 (byte 0x{data[e.start]:02x}); read as "
-                         "Windows-1252. The QuadStick reads ASCII only, so fix that cell "
-                         "before export"))
+        problems.append(("warning", None, line, Msg("not_utf8", line=line, byte=f"{data[e.start]:02x}")))
         return data.removeprefix(b"\xef\xbb\xbf").decode("cp1252", errors="replace")
 
 
@@ -288,8 +270,8 @@ def parse_csv(path):
     for lineno, r in enumerate(allrows, start=first_line):
         if r == []:
             if cur is not None:
-                ended = ("the Preferences block" if cur[0][0].strip().startswith("Preferences")
-                         else f"mode {modes_seen}")
+                ended = (Msg("ended_prefs") if cur[0][0].strip().startswith("Preferences")
+                         else Msg("ended_mode", n=modes_seen))
             cur = None
             continue
         kind = sheet_type(r[0].strip())
@@ -298,13 +280,11 @@ def parse_csv(path):
             if kind == "Profile Name":
                 modes_seen += 1
             if r[0].strip() != kind:
-                problems.append(_noncanonical(f"Line {lineno}", r[0].strip(), kind))
+                problems.append(_noncanonical(Msg("where_line", line=lineno), r[0].strip(), kind))
         elif cur is not None:
             cur.append(r)
         elif ended is not None and any(c.strip() for c in r):
-            problems.append(("error", None, None,
-                             f"Line {lineno} comes after the empty line that ended {ended}; "
-                             "the QuadStick ignores it"))
+            problems.append(("error", None, None, Msg("after_end", line=lineno, ended=ended)))
     n = 0
     for raw in blocks:
         kind = sheet_type(raw[0][0].strip())
@@ -316,8 +296,8 @@ def parse_csv(path):
             continue
         if kind == "Infrared":
             cfg.infrared_blocks += 1
-            problems.append(("error", None, None, _INFRARED_MESSAGE.format(
-                where=f"The block starting '{raw[0][0].strip()}'")))
+            problems.append(("error", None, None,
+                             Msg("infrared", where=Msg("where_block", text=raw[0][0].strip()))))
             continue
         n += 1
         b = hygiene(raw, n, problems)

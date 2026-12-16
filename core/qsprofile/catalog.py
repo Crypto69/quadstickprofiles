@@ -8,6 +8,7 @@ Postgres later without changing the parser or validator.
 """
 import re
 from .preferences import PREFERENCES, MODE_OVERRIDABLE, CATEGORIES as PREFERENCE_CATEGORIES
+from .messages import Msg
 
 # ---------------------------------------------------------------- inputs
 TUBES = {
@@ -66,24 +67,23 @@ def check_csv_filename(name):
     callers that want to say what the device will call it compare with .lower()."""
     s = "" if name is None else str(name)
     if not s:
-        return "the filename is empty; it must end in .csv"
+        return Msg("filename_empty")
     if not s.isascii():
-        return f"'{s}' has non-ASCII characters; the QuadStick reads plain ASCII names"
+        return Msg("filename_non_ascii", name=s)
     if any(ch.isspace() for ch in s):
-        return f"'{s}' contains whitespace; use _ or - between words"
+        return Msg("filename_whitespace", name=s)
     bad = sorted(set(s) & _FILENAME_FORBIDDEN)
     if bad:
-        return f"'{s}' contains {' '.join(bad)}; a filename may not contain / \\ : * ? \" < > | or a comma"
+        return Msg("filename_forbidden", name=s, chars=" ".join(bad), forbidden='/ \\ : * ? " < > |')
     if s.startswith("."):
-        return f"'{s}' starts with a dot; the QuadStick deletes dot-files when it boots"
+        return Msg("filename_dot", name=s)
     if len(s) > MAX_CSV_FILENAME_CHARS:
-        return (f"'{s}' is {len(s)} characters; the QuadStick stores at most "
-                f"{MAX_CSV_FILENAME_CHARS} including .csv, and a longer name never loads")
+        return Msg("filename_too_long", name=s, length=len(s), max=MAX_CSV_FILENAME_CHARS)
     low = s.lower()
     if not low.endswith(".csv"):
-        return f"'{s}' must end in .csv"
+        return Msg("filename_not_csv", name=s)
     if not CSV_FILENAME_RE.match(low):
-        return f"'{s}' has characters the QuadStick cannot use; use letters, digits, _ - and ."
+        return Msg("filename_bad_chars", name=s)
     return None
 
 
@@ -149,9 +149,8 @@ def firmware_phrase(firmware):
     one it has a table for."""
     fw = firmware or DEFAULT_FIRMWARE
     if fw in HIDDEN_DRIVE_MODES:
-        return f" on firmware {fw}"
-    return (f", assuming firmware {DEFAULT_FIRMWARE} ({fw} is not a firmware version "
-            f"this app knows)")
+        return Msg("firmware_known", firmware=fw)
+    return Msg("firmware_assumed", default=DEFAULT_FIRMWARE, firmware=fw)
 
 
 def classify_input(name):
@@ -320,11 +319,11 @@ def unsafe_text(value):
     silently become '?'. Decision D4: reject at validation and at the API edge."""
     s = "" if value is None else str(value)
     if "," in s:
-        return "contains a comma, which the QuadStick reads as the next cell"
+        return Msg("text_comma")
     if "\r" in s or "\n" in s:
-        return "contains a line break, which the QuadStick reads as a new line"
+        return Msg("text_line_break")
     if not s.isascii():
-        return "contains non-ASCII characters; the device file is plain ASCII"
+        return Msg("text_non_ascii")
     return None
 
 # ------------------------------------------------------- output functions
@@ -361,7 +360,7 @@ def parse_function(cell):
     firmware reads parameters with atoi."""
     parts = str(cell).strip().split()
     if not parts:
-        return None, [], "Function cell is empty"
+        return None, [], Msg("function_empty")
     name = parts[0]
     params = [int(t) if _INT_RE.match(t) else t for t in parts[1:]]
     errs = function_errors(name, params)
@@ -372,22 +371,21 @@ def function_errors(name, params):
     """Why the firmware would misread this function cell; first failing rule wins,
     so the list is empty or has one message."""
     if name not in FUNCTIONS:
-        return [f"Unknown output function '{name}'"]
+        return [Msg("function_unknown", name=name)]
     max_p, _ = FUNCTIONS[name]
     params = list(params or [])
     if len(params) > max_p:
-        return [f"'{name}' takes at most {max_p} parameter(s), got {len(params)}"]
+        return [Msg("function_too_many_params", name=name, max=max_p, count=len(params))]
     shown = " ".join(str(p) for p in params)
     if any(isinstance(p, bool) or not isinstance(p, int) for p in params):
-        return [f"Parameters for '{name}' must be whole numbers written plainly (no +, no leading zero), "
-                f"got '{shown}' (the firmware reads them with atoi)"]
+        return [Msg("function_params_not_plain", name=name, shown=shown)]
     for p in params:
         if p < 0 or p > MAX_FUNCTION_PARAM:
-            return [f"'{name} {shown}': parameter {p} is outside 0–{MAX_FUNCTION_PARAM} (14-bit field)"]
+            return [Msg("function_param_range", name=name, shown=shown, value=p, max=MAX_FUNCTION_PARAM)]
     if name == "repeat" and params and params[0] == 0:
-        return ["'repeat 0' divides by zero in the firmware; the rate must be 1 or more"]
+        return [Msg("function_repeat_zero")]
     if len(params) == 2 and params[0] == 0:
-        return [f"'{name} 0 {params[1]}': the firmware reads a packed 0 as no parameters, so the second one is lost"]
+        return [Msg("function_packed_zero", name=name, second=params[1])]
     return []
 
 
@@ -424,8 +422,9 @@ def looks_like_comment(text):
 
 def misplaced_comment(row, col, text, consequence):
     """The one wording for a note in a keyword column, so the parser and the
-    validator say it the same way (the import merges identical findings)."""
+    validator say it the same way (the import merges identical findings). `consequence`
+    is a Msg (messages.py): what the device does with the cell."""
     t = text.strip()
     shown = t if len(t) <= 30 else t[:30] + "…"
-    return (f"Row {row}: column {col} looks like a comment ('{shown}'); {consequence}. "
-            f"Columns A to J are read by the QuadStick; move comments to column {COMMENT_COLUMN} or later")
+    return Msg("comment_in_keyword_column", row=row, col=col, text=shown, consequence=consequence,
+               comment_col=COMMENT_COLUMN)

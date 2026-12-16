@@ -14,6 +14,7 @@ from qsprofile import load, convert, write_csv, write_xlsx, render, render_summa
 from qsprofile import catalog as C
 from qsprofile.catalog import check_csv_filename
 from qsprofile.validate import budget as core_budget
+from qsprofile.messages import Msg, Joined
 from .. import models as M, schemas as S
 from ..bridge import (profile_from_config, config_from_profile, device_label,
                       actions_for_profile, findings_for_profile, has_errors,
@@ -312,17 +313,15 @@ async def import_profile(file: UploadFile = File(...), game: str | None = Form(N
         was = cfg.filename
         cfg.filename = C.csv_filename_for_name(Path(was).stem if was else cfg.name)
         problems.append(("warning", None, 2,
-                         (f"A2 is '{was}': {problem}. " if was else "A2 holds no filename. ")
-                         + f"Saved here as {cfg.filename}; change it in the editor if you want another name"))
+                         Msg("import_filename_fixed", was=was, problem=problem, filename=cfg.filename) if was
+                         else Msg("import_filename_missing", filename=cfg.filename)))
     # a mode is called what its tab is called, and that is what the export writes in C1
     # (bridge.device_label). A sheet whose C1 says something else is told so, once, and
     # the findings below then describe the profile as it is stored.
-    renamed = [f"'{m.label}' becomes '{m.name}'" for m in cfg.modes if m.label and m.label != m.name]
+    renamed = [Msg("label_renamed", label=m.label, name=m.name)
+               for m in cfg.modes if m.label and m.label != m.name]
     if renamed:
-        problems.append(("info", None, None,
-                         "Each mode is named after its sheet tab, and the export writes that name "
-                         "to the QuadStick. The label in cell C1 differed and is not used: "
-                         + "; ".join(renamed)))
+        problems.append(("info", None, None, Msg("import_labels_differ", renamed=Joined(renamed, "semicolon"))))
     for m in cfg.modes:
         m.label = device_label(m.name, m.label)
     import_findings = _merge_findings(problems, findings_for_profile(M.Profile(firmware=firmware), cfg))

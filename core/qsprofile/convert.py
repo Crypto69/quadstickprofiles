@@ -8,6 +8,7 @@ import copy
 import re
 from openpyxl import Workbook
 from .catalog import display_output, NO_XBOX_EQUIVALENT, PREFERENCES, PS_BUTTONS
+from .messages import Msg
 
 HEADER_A3 = {"playstation": "Output or Function", "xbox": "XBox Outputs"}
 _BAD_TITLE = re.compile(r"[\[\]:*?/\\]")      # what Excel (and openpyxl) refuse in a sheet name
@@ -38,8 +39,7 @@ def convert(cfg, target):
         for mode in new.modes:
             for m in mode.active():
                 if m.output in NO_XBOX_EQUIVALENT:
-                    notes.append(("warning", mode.number, m.row,
-                                  f"'{m.output}' has no Xbox equivalent; row kept but the input will do nothing on Xbox"))
+                    notes.append(("warning", mode.number, m.row, Msg("no_xbox_equivalent", output=m.output)))
     return new, notes
 
 
@@ -175,13 +175,10 @@ def read_prefs_csv(path):
     cfg, problems = parse_csv(path)
     findings = list(problems)
     if cfg.modes:
-        findings.append(("warning", None, None,
-                         f"{len(cfg.modes)} profile mode(s) found in a preferences file; "
-                         "they are ignored. Is this a profile .csv rather than prefs.csv?"))
+        findings.append(("warning", None, None, Msg("prefs_file_has_modes", count=len(cfg.modes))))
     for key in cfg.preferences:
         if key not in PREFERENCES:
-            findings.append(("info", None, None,
-                             f"'{key}' is not a preference this app knows; it is kept as it is"))
+            findings.append(("info", None, None, Msg("prefs_unknown_key", key=key)))
     return cfg.preferences, findings
 
 

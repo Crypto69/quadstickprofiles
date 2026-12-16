@@ -36,6 +36,7 @@ import { useControllerChoice } from '@/composables/useControllerChoice'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 import { usePrefsStore } from '@/stores/prefs'
+import { findingText } from '@/i18n/findings'
 
 const props = defineProps<{ id: string }>()
 
@@ -611,7 +612,7 @@ function printControls() {
         <li v-for="(f, i) in toFix" :key="`fix-${i}`" :class="f.severity">
           <button type="button" class="jump" @click="goToFinding(f)">
             <b v-if="f.mode !== null">Mode {{ f.mode }}<template v-if="f.row"> · row {{ f.row }}</template></b>
-            <span>{{ f.message }}</span>
+            <span>{{ findingText(f) }}</span>
           </button>
         </li>
       </ul>
@@ -628,7 +629,7 @@ function printControls() {
           <li v-for="(f, i) in notes" :key="`note-${i}`" class="info">
             <button type="button" class="jump" @click="goToFinding(f)">
               <b v-if="f.mode !== null">Mode {{ f.mode }}<template v-if="f.row"> · row {{ f.row }}</template></b>
-              <span>{{ f.message }}</span>
+              <span>{{ findingText(f) }}</span>
             </button>
           </li>
         </ul>

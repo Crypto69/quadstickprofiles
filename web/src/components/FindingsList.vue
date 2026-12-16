@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { findingText } from '@/i18n/findings'
 import type { Finding, Severity, Validation } from '@/api/types'
 
 const props = withDefaults(
@@ -13,7 +14,7 @@ const props = withDefaults(
   { collapseInfo: true },
 )
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const ORDER: Severity[] = ['error', 'warning', 'info']
 
@@ -30,7 +31,11 @@ const hiddenCount = computed(() => findings.value.length - shown.value.length)
 /** Consequence lines for the severities actually present, worst first. */
 const consequences = computed(() => {
   const c = props.validation?.consequence ?? {}
-  return ORDER.filter((s) => c[s]).map((s) => ({ severity: s, text: c[s] as string }))
+  // The API says these in English; another language has its own copy of the three lines.
+  return ORDER.filter((s) => c[s]).map((s) => ({
+    severity: s,
+    text: locale.value === 'en' ? (c[s] as string) : t(`findings.consequence.${s}`),
+  }))
 })
 
 function where(f: Finding) {
@@ -52,7 +57,7 @@ function where(f: Finding) {
         <span class="sev">{{ t(`findings.severity.${f.severity}`) }}</span>
         <span>
           <b v-if="where(f)" class="where">{{ where(f) }}</b>
-          {{ f.message }}
+          {{ findingText(f) }}
         </span>
       </li>
     </ul>

@@ -89,10 +89,28 @@ export interface Finding {
   severity: Severity
   mode: number | null
   row: number | null
+  /** English, always. Show it through `findingText()`, which says it in the page's language. */
   message: string
-  /** A stable identifier for the rule, so a view never has to match on prose. */
-  code?: string
+  /**
+   * Which sentence this is (core/qsprofile/messages.py), stable, so a view never has
+   * to match on prose and a language file can say it in its own words.
+   */
+  code?: string | null
+  /** What fills the sentence's blanks. */
+  params?: Record<string, FindingParam> | null
 }
+
+/** A sentence part with its own code: "so cross never fires". */
+export interface FindingPart {
+  code: string
+  params?: Record<string, FindingParam> | null
+}
+
+/**
+ * A blank's value: a keyword, a number or a name as written (never translated), a
+ * sentence part, or a list said as one phrase ("sip then puff").
+ */
+export type FindingParam = string | number | FindingPart | { join: string; items: FindingParam[] }
 
 export interface ModeBudget {
   number: number

@@ -41,27 +41,9 @@ def _as_dict(db: Session) -> dict[str, str]:
     return {r.key: r.value for r in _rows(db)}
 
 
-# Finding.code values this router keys on. Core findings carry no code, so _coded()
-# is the one place that reads a core message; everything after it reads the code.
-UNKNOWN_PREFERENCE = "unknown_preference"   # a key the catalog does not know (kept and exported as it is)
-NOT_A_PREFS_FILE = "not_a_prefs_file"       # the upload has mode blocks: a profile, not prefs.csv
-
-
-def _coded(t: tuple, unknown: set[str]) -> S.Finding:
-    """A core 4-tuple as a Finding, tagged. read_prefs_csv and validate_preferences
-    each note an unknown key (worded differently, both quoting the key); read_prefs_csv
-    warns when the file has mode blocks. Recognised here, once, from what core gives."""
-    severity, _, _, message = t
-    code = None
-    if severity == "info" and any(f"'{k}'" in message for k in unknown):
-        code = UNKNOWN_PREFERENCE
-    elif severity == "warning" and "rather than prefs.csv" in message:
-        code = NOT_A_PREFS_FILE
-    return S.Finding.from_tuple(t, code=code)
-
-
-def _unknown(prefs: dict[str, str]) -> set[str]:
-    return {k for k in prefs if k not in C.PREFERENCES}
+# Finding.code values (core/qsprofile/messages.py) this router keys on.
+UNKNOWN_PREFERENCE = "pref_unknown"           # validate_preferences: a key the catalog does not know
+NOT_A_PREFS_FILE = "prefs_file_has_modes"     # read_prefs_csv: the upload is a profile, not prefs.csv
 
 
 def _findings(prefs: dict[str, str], firmware: int = C.DEFAULT_FIRMWARE) -> list[S.Finding]:
@@ -71,8 +53,7 @@ def _findings(prefs: dict[str, str], firmware: int = C.DEFAULT_FIRMWARE) -> list
     the caller asked about. An unknown key is reported once, by read_prefs_csv at
     import (the one source), so the UNKNOWN_PREFERENCE finding core's
     validate_preferences makes about it is dropped here."""
-    unknown = _unknown(prefs)
-    return [f for f in (_coded(t, unknown) for t in validate_preferences(prefs, firmware, "global"))
+    return [f for f in (S.Finding.from_tuple(t) for t in validate_preferences(prefs, firmware, "global"))
             if f.code != UNKNOWN_PREFERENCE]
 
 
@@ -120,7 +101,7 @@ async def import_prefs(file: UploadFile = File(...), firmware: int = Firmware,
             prefs, raw_problems = read_prefs_csv(str(tmp))
         except Exception as e:
             raise HTTPException(422, f"Could not read {file.filename}: {e}")
-    problems = [_coded(t, _unknown(prefs)) for t in raw_problems]
+    problems = [S.Finding.from_tuple(t) for t in raw_problems]
     # an empty parse or a profile uploaded by mistake must not wipe the stored set
     mistaken = any(f.code == NOT_A_PREFS_FILE for f in problems)
     if not prefs or mistaken:
@@ -135,7 +116,7 @@ async def import_prefs(file: UploadFile = File(...), firmware: int = Firmware,
     db.add_all([M.Preference(scope="global", key=k, value=v) for k, v in prefs.items()])
     db.commit()
     stored = _as_dict(db)
-    # the parser's problems (the one UNKNOWN_PREFERENCE source) and then the value rules
+    # the parser's problems (the one unknown-key report) and then the value rules
     findings = problems + [f for f in _findings(stored, fw) if f not in problems]
     return S.PrefsOut(preferences=stored, validation=S.ValidationOut.from_findings(findings))
 

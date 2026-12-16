@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 /**
  * Where the callouts sit on the device photos, as data rather than hard-coded CSS,
  * so the positions can be tested and adjusted in one place.
@@ -327,9 +328,13 @@ export function fileLedsFor(fileNumber: number): LedPattern {
  * The pattern in words — "LED 5 blue", "LED 2 purple and LED 5 blue" — for people who
  * cannot tell the colours apart on screen, and for the caption under the photo.
  */
+/** "LED 5 blue and LED 2 purple", in the page's language. */
 export function ledSentence(leds: LedPattern): string {
-  const lit = leds.flatMap((c, i) => (c === 'off' ? [] : [`LED ${i + 1} ${c}`]))
-  return lit.length ? lit.join(' and ') : 'no LED'
+  const { t } = i18n.global
+  const lit = leds.flatMap((c, i) =>
+    c === 'off' ? [] : [t('led.lit', { n: i + 1, colour: t(`led.colour.${c}`) })],
+  )
+  return lit.length ? lit.join(t('led.and')) : t('led.none')
 }
 
 /**
