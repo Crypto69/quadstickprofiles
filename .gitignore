@@ -26,6 +26,9 @@ docs/prior-art-qcm.md
 docs/research-report.md
 docs/validation-rules.md
 
+# app store pictures, videos and listings, kept locally
+store-assets/
+
 # desktop build output
 desktop/version.txt
 CODE-REVIEW-2026-09-15.md
