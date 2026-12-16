@@ -6,6 +6,7 @@ in ~/Downloads by themselves. Windows asks the same way. The GitHub Mac build sh
 file in its exports folder, as before."""
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -101,13 +102,21 @@ def test_the_store_mac_and_windows_ask_by_default(exported, monkeypatch, sandbox
     exports, _ = exported
     monkeypatch.setattr(desktop_api, "SANDBOXED", sandboxed)
     monkeypatch.setattr(desktop_api, "IS_WINDOWS", windows)
-    assert DesktopApi(exports, "http://127.0.0.1").saves_with_dialog() is asks
+    # bookmarks: a stand-in, so the sandboxed case needs no mac_native (CI is Linux)
+    assert DesktopApi(exports, "http://127.0.0.1", bookmarks=object()).saves_with_dialog() is asks
 
 
 def test_the_store_entitlements_no_longer_reach_downloads():
     plist = (Path(__file__).resolve().parents[1] / "desktop" / "mas.entitlements.plist").read_text()
     assert "files.downloads" not in plist
     assert "files.user-selected.read-write" in plist
+
+
+def fake_platformdirs(monkeypatch, tmp_path):
+    """user_folders asks platformdirs; CI's test job does not install it."""
+    monkeypatch.setitem(sys.modules, "platformdirs", SimpleNamespace(
+        user_data_dir=lambda *a, **k: str(tmp_path / "data"),
+        user_log_dir=lambda *a, **k: str(tmp_path / "logs")))
 
 
 @pytest.mark.parametrize("sandboxed, windows", [(True, False), (False, True)])
@@ -117,9 +126,7 @@ def test_the_store_mac_and_windows_keep_exports_in_the_data_folder(
     monkeypatch.delenv("QS_DESKTOP_HOME", raising=False)
     monkeypatch.setattr(launcher, "SANDBOXED", sandboxed)
     monkeypatch.setattr(launcher, "IS_WINDOWS", windows)
-    import platformdirs
-    monkeypatch.setattr(platformdirs, "user_data_dir", lambda *a, **k: str(tmp_path / "data"))
-    monkeypatch.setattr(platformdirs, "user_log_dir", lambda *a, **k: str(tmp_path / "logs"))
+    fake_platformdirs(monkeypatch, tmp_path)
     data, logs, exports = launcher.user_folders()
     assert exports == data / "exports"
     assert "Downloads" not in str(exports)
@@ -131,8 +138,6 @@ def test_the_github_mac_build_keeps_its_documents_folder(tmp_path, monkeypatch):
     monkeypatch.setattr(launcher, "SANDBOXED", False)
     monkeypatch.setattr(launcher, "IS_WINDOWS", False)
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    import platformdirs
-    monkeypatch.setattr(platformdirs, "user_data_dir", lambda *a, **k: str(tmp_path / "data"))
-    monkeypatch.setattr(platformdirs, "user_log_dir", lambda *a, **k: str(tmp_path / "logs"))
+    fake_platformdirs(monkeypatch, tmp_path)
     _, _, exports = launcher.user_folders()
     assert exports == tmp_path / "home" / "Documents" / "QuadStick exports"
