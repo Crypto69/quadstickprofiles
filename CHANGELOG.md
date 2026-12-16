@@ -3,6 +3,29 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.33 — 16 December 2026
+
+### The app speaks eight languages
+
+You can now use the app in English, Spanish, French, German, Portuguese (Brazil),
+Japanese, Chinese (Simplified) and Korean.
+
+- The app starts in your computer's language if it is one of these. To change it,
+  use the language menu at the top.
+- Warnings, help pages and printed sheets are translated too.
+- Your profiles stay the same. The words the QuadStick reads are never translated.
+- The translations were made and checked by AI, not yet by native speakers. If
+  something reads wrong, please tell us on GitHub.
+
+### Clearer help
+
+Three help texts were wrong, and are now right:
+
+- A row with no output is skipped. The QuadStick still reads the rows after it.
+- File 10 shows one light: LED 5 in blue. Files 11 to 14 show a second light too.
+- If the QuadStick's flash drive disappears, you need a hardware reset to get it
+  back.
+
 ## 1.32 — 16 December 2026
 
 ### You choose where files are saved
