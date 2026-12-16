@@ -73,7 +73,7 @@ typographic apostrophe ’ (U+2019), ellipsis … (U+2026). "%" : "85 %" with a 
 - "registered" (tester verdict) : reconnu ; "reported" (by the device) : signalé
 - joystick "all the way up" : à fond vers le haut
 - wraps around (mode order) : boucle (« il boucle : après le dernier mode, vous revenez au premier »)
-- recovery via side tube : récupération au tube latéral
+- hardware reset : réinitialisation matérielle
 - release page (GitHub) : page de la version ; What's new : Nouveautés ; disk image : image disque
 - file sizes : octet(s) / Ko / Mo ; percent : « 85 % » (space before %)
 - "Put N profiles on" (button) : « Sauvegarder, puis copier {n} profils »

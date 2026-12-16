@@ -14,7 +14,7 @@
     }
   },
   "table": {
-    "hideUnused": "Ocultar a {n} linha que nada aciona | Ocultar as {n} linhas que nada aciona",
+    "hideUnused": "Ocultar a {n} linha que não é acionada por nada | Ocultar as {n} linhas que não são acionadas por nada",
     "showing": "Mostrando {shown} de {total}. As linhas ocultas continuam no arquivo, e os números de linha abaixo continuam sendo os do próprio arquivo.",
     "caption": "Todas as linhas deste modo, na ordem em que o QuadStick as lê",
     "colRow": "Linha",
@@ -38,7 +38,7 @@
     "allUnused": "Todas as linhas deste modo estão esperando uma entrada. Desmarque a caixa acima para vê-las.",
     "problemRow": "Linha {row}",
     "addRow": "Adicionar uma linha",
-    "notesHint": "As notas ficam neste aplicativo. O QuadStick nunca as vê e para de ler um modo na primeira linha sem saída."
+    "notesHint": "As notas ficam neste aplicativo. O QuadStick nunca as vê e pula qualquer linha sem saída."
   },
   "mappingEditor": {
     "olderName": "nome antigo",
@@ -47,7 +47,7 @@
     "sequenceHint": "Isto é uma sequência — mais de uma entrada, feitas em ordem. O aplicativo a mantém exatamente como está, porque as sequências ainda não foram verificadas em um dispositivo.",
     "sentence": "{input} pressiona {output}.",
     "sentenceAs": "{input} pressiona {output} como {function}.",
-    "nothingOutput": "nada ainda",
+    "nothingOutput": "uma saída ainda não escolhida",
     "chooseOutput": "escolha uma saída…",
     "outputOption": "{shown} — {label}",
     "outputLabel": "Saída pressionada quando você usa {input}",

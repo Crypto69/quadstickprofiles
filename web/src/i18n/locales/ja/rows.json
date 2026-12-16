@@ -38,7 +38,7 @@
     "allUnused": "このモードの行はすべて入力が割り当てられていません。表示するには上のチェックを外してください。",
     "problemRow": "{row} 行目",
     "addRow": "行を追加",
-    "notesHint": "メモはこのアプリの中だけに残ります。QuadStick がメモを見ることはありません。また、QuadStick は出力のない最初の行でそのモードの読み込みをやめます。"
+    "notesHint": "メモはこのアプリの中だけに残ります。QuadStick がメモを見ることはありません。また、QuadStick は出力のない行を飛ばします。"
   },
   "mappingEditor": {
     "olderName": "旧名",

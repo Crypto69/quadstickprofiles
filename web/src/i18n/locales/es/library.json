@@ -10,7 +10,7 @@
   "buttonNames": "Nombres de botones",
   "deviceGroup": "Dispositivo",
   "emulationChip": {
-    "noDrive": "PS4 / PS5, sin memoria",
+    "noDrive": "PS4 / PS5, sin memoria flash",
     "wireless": "PS4 inalámbrico"
   },
   "clearFilters": "Quitar filtros",
@@ -23,7 +23,7 @@
   "consoleNames": "Nombres de {console}",
   "modes": "{n} modo | {n} modos",
   "edited": "Editado el {date}",
-  "hidesDrive": "El modo de emulación {mode} oculta la memoria flash en el firmware {firmware}. Si este perfil tiene un error, tendrás que recuperarlo por el tubo lateral.",
+  "hidesDrive": "El modo de emulación {mode} oculta la memoria flash en el firmware {firmware}. Si este perfil tiene un error, hará falta un reinicio por hardware.",
   "open": "Abrir",
   "exportCsv": "Exportar CSV",
   "fixErrorsFirst": "Corrige primero los errores: el QuadStick no leería esto",

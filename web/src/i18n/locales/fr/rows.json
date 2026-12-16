@@ -14,8 +14,8 @@
     }
   },
   "table": {
-    "hideUnused": "Masquer la {n} ligne que rien ne déclenche | Masquer les {n} lignes que rien ne déclenche",
-    "showing": "{shown} affichées sur {total}. Les lignes masquées restent dans le fichier, et les numéros de ligne ci-dessous sont toujours ceux du fichier.",
+    "hideUnused": "Masquer {n} ligne que rien ne déclenche | Masquer les {n} lignes que rien ne déclenche",
+    "showing": "Lignes affichées : {shown} sur {total}. Les lignes masquées restent dans le fichier, et les numéros de ligne ci-dessous sont toujours ceux du fichier.",
     "caption": "Toutes les lignes de ce mode, dans l’ordre où le QuadStick les lit",
     "colRow": "Ligne",
     "colOutput": "Sortie",
@@ -38,7 +38,7 @@
     "allUnused": "Toutes les lignes de ce mode attendent une entrée. Décochez la case ci-dessus pour les voir.",
     "problemRow": "Ligne {row}",
     "addRow": "Ajouter une ligne",
-    "notesHint": "Les notes restent dans cette application. Le QuadStick ne les voit jamais, et il arrête de lire un mode à la première ligne sans sortie."
+    "notesHint": "Les notes restent dans cette application. Le QuadStick ne les voit jamais, et il ignore toute ligne sans sortie."
   },
   "mappingEditor": {
     "olderName": "ancien nom",
@@ -66,7 +66,7 @@
   },
   "functionPicker": {
     "label": "Comportement",
-    "unknown": "Le QuadStick ne connaît pas {function} et le lit comme {normal}. Choisissez celle que vous vouliez.",
+    "unknown": "Le QuadStick ne connaît pas {function} et lit cette fonction comme {normal}. Choisissez celle que vous vouliez.",
     "notWholeNumber": "{value} n’est pas un nombre entier ; le QuadStick le lit comme 0. Tapez un nombre pour le remplacer.",
     "param": {
       "repeatRate": {
@@ -145,7 +145,7 @@
     "mappedAria": "{input} : {count} assigné(s)"
   },
   "modeMap": {
-    "diagramAria": "Comment le {count} mode est relié | Comment les {count} modes sont reliés",
+    "diagramAria": "Comment {count} mode est relié | Comment les {count} modes sont reliés",
     "trapWarning": "Impossible de quitter {modes} : rien n’y change de mode, donc le seul moyen d’en sortir est de débrancher le QuadStick.",
     "trappedMode": "le mode {n} ({name})",
     "listSeparator": ", ",

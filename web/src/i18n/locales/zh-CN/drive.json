@@ -66,7 +66,7 @@
     "afterTitle": "完成后的 QuadStick",
     "alreadyThere": "（已在上面）",
     "keptDefault": "{file} 保持不变：勾选的配置文件中没有同名的。QuadStick 启动时会加载它。",
-    "removed": "已从驱动器上移除：{files}。它们仍保留在备份中。",
+    "removed": "将从驱动器上移除：{files}。它们仍会保留在备份中。",
     "othersStay": "{file} 和驱动器上的其他所有文件都保持不变。应用中保存的内容会写入驱动器。",
     "errorBackup": "**{when}** 的备份保存着驱动器原来的样子。如果 QuadStick 工作不正常，就恢复它。",
     "cancel": "取消",

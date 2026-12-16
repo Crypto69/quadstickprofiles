@@ -12,7 +12,7 @@
   "ejectTitle": "Expulsa la unidad y luego desconecta y vuelve a conectar el QuadStick",
   "ejectDetail": "El QuadStick solo vuelve a leer su unidad al encenderse. Al arrancar borra todos los archivos que no son .csv (salvo joystick.bin) y todos los que empiezan por punto, así que guarda las copias de seguridad fuera del QuadStick.",
   "pickTitle": "Elige el archivo en el dispositivo",
-  "pickDetail": "Sorbe largo y fuerte por el tubo lateral. Luego mueve el joystick hasta que los LED de estado muestren el archivo que quieres. Después pulsa el botón de labio. Los archivos van en orden alfabético. Los archivos 1 a 5 encienden en morado el LED con su número. Del 6 al 9: LED 5 morado y uno más; súmalos ({ex7}). Del 10 al 14: LED 5 azul y uno más; súmale diez ({ex12}). 15 y 16: LED 5 rojo ({ex16}).",
+  "pickDetail": "Sorbe largo y fuerte por el tubo lateral. Luego mueve el joystick hasta que los LED de estado muestren el archivo que quieres. Después pulsa el botón de labio. Los archivos van en orden alfabético. Los archivos 1 a 5 encienden en morado el LED con su número. Del 6 al 9: LED 5 morado y uno más; súmalos ({ex7}). 10: solo el LED 5 azul. Del 11 al 14: LED 5 azul y uno más; súmale diez ({ex12}). 15 y 16: LED 5 rojo ({ex16}).",
   "example": "{leds} indica el archivo {n}",
   "gameTitle": "Pruébalo en el juego",
   "gameDetail": "Imprime primero la tarjeta de referencia si quieres tener las asignaciones a mano mientras lo pruebas.",

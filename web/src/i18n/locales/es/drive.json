@@ -64,7 +64,7 @@
     "hasErrors": "Tiene {n} error, así que no se puede poner. {fix} | Tiene {n} errores, así que no se puede poner. {fix}",
     "fixIt": "Corregirlo",
     "afterTitle": "El QuadStick después",
-    "alreadyThere": "(ya está)",
+    "alreadyThere": "(ya está ahí)",
     "keptDefault": "{file} se queda como está: ninguno de los perfiles marcados se llama así. El QuadStick arranca con él.",
     "removed": "Se quitan de la memoria: {files}. Siguen en la copia.",
     "othersStay": "{file} y todos los demás archivos de la memoria se quedan como están. Lo que está guardado en la aplicación va a la memoria.",

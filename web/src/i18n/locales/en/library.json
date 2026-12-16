@@ -23,7 +23,7 @@
   "consoleNames": "{console} names",
   "modes": "{n} mode | {n} modes",
   "edited": "Edited {date}",
-  "hidesDrive": "Emulation mode {mode} hides the flash drive on firmware {firmware}. A mistake in this profile needs the side-tube recovery.",
+  "hidesDrive": "Emulation mode {mode} hides the flash drive on firmware {firmware}. A mistake in this profile needs a hardware reset.",
   "open": "Open",
   "exportCsv": "Export CSV",
   "fixErrorsFirst": "Fix the errors first — the QuadStick would not read this",

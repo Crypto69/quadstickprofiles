@@ -190,11 +190,11 @@
     "pref": {
       "joystick_deflection_maximum": {
         "label": "Joystick-Empfindlichkeit",
-        "description": "Wie weit sich der Stick bewegen muss, um ein volles Signal zu geben – auch „voller Ausschlag“ genannt. Ein kleinerer Wert ist empfindlicher, weil schon ein kleinerer Druck dasselbe bewirkt."
+        "description": "Wie weit sich der Joystick bewegen muss, um ein volles Signal zu geben – auch „voller Ausschlag“ genannt. Ein kleinerer Wert ist empfindlicher, weil schon ein kleinerer Druck dasselbe bewirkt."
       },
       "joystick_deflection_minimum": {
         "label": "Totzone in der Joystick-Mitte",
-        "description": "Wie weit sich der Stick bewegen muss, bevor es zählt. Ein größerer Wert ist nahe der Mitte weniger empfindlich und verhindert, dass ein ruhender Stick driftet."
+        "description": "Wie weit sich der Joystick bewegen muss, bevor es zählt. Ein größerer Wert ist nahe der Mitte weniger empfindlich und verhindert, dass ein ruhender Joystick driftet."
       },
       "deflection_multiplier_up": {
         "label": "Ausschlag-Faktor oben",
@@ -226,15 +226,15 @@
       },
       "anti_dead_zone": {
         "label": "Anti-Totzone",
-        "description": "Gibt jedem Stick-Wert einen festen Zuschlag in die Richtung, in die der Stick zeigt, um über eine Totzone hinwegzukommen, die das Spiel selbst hinzufügt. Null ist aus."
+        "description": "Gibt jedem Joystick-Wert einen festen Zuschlag in die Richtung, in die der Joystick zeigt, um über eine Totzone hinwegzukommen, die das Spiel selbst hinzufügt. Null ist aus."
       },
       "joystick_warning": {
         "label": "Joystick-Warnausschlag",
-        "description": "Dein QuadStick ignoriert das. Ältere Modelle haben hier gewarnt, wenn du den Stick zu weit gedrückt hast."
+        "description": "Dein QuadStick ignoriert das. Ältere Modelle haben hier gewarnt, wenn du den Joystick zu weit gedrückt hast."
       },
       "joystick_alarm": {
         "label": "Joystick-Alarmausschlag",
-        "description": "Dein QuadStick ignoriert das. Ältere Modelle haben hier einen Alarm ausgelöst, wenn du den Stick zu weit gedrückt hast."
+        "description": "Dein QuadStick ignoriert das. Ältere Modelle haben hier einen Alarm ausgelöst, wenn du den Joystick zu weit gedrückt hast."
       },
       "enable_auto_zero": {
         "label": "Sensoren automatisch nullen",
@@ -298,7 +298,7 @@
       },
       "mouse_speed": {
         "label": "Mausgeschwindigkeit",
-        "description": "Wie schnell sich der Zeiger bei gleichem Druck auf den Stick bewegt."
+        "description": "Wie schnell sich der Zeiger bei gleichem Druck auf den Joystick bewegt."
       },
       "mouse_response_curve": {
         "label": "Maus-Kennlinie",
@@ -339,7 +339,7 @@
       },
       "bluetooth_remote_adapter": {
         "label": "Bluetooth-Fernadapter",
-        "description": "Macht den QuadStick zu einem Bluetooth-Adapter für ein anderes Gerät. Solange das an ist und der Bluetooth-Gerätemodus ssp ist, liest er sein eigenes Mundstück und seinen Stick nicht mehr aus."
+        "description": "Macht den QuadStick zu einem Bluetooth-Adapter für ein anderes Gerät. Solange das an ist und der Bluetooth-Gerätemodus ssp ist, liest er sein eigenes Mundstück und seinen Joystick nicht mehr aus."
       },
       "bluetooth_throttle": {
         "label": "Bluetooth-Drossel",
@@ -375,7 +375,7 @@
       },
       "enable_DS3_emulation": {
         "label": "USB-Emulationsmodus",
-        "description": "Welchen Controller der QuadStick nachahmt. Die Konsole muss den gewählten kennen. Die Modi 2 und 3 sind am PC beide Xbox, aber mit unterschiedlichen Vor- und Nachteilen. Im Modus 2 ist der QuadStick ein einfaches Gamepad, und ein Programm auf dem Rechner muss daraus einen Xbox-Controller machen: QuadStick Manager tut das, solange er geöffnet ist, und x360ce tut es pro Spiel. Läuft keins von beiden, sieht ein Spiel, das dich A drücken lässt, überhaupt keinen Controller. Modus 3 braucht kein laufendes Programm, weil sich der QuadStick als echter Xbox-360-Controller meldet – aber mehr bietet er in diesem Modus auch nicht: keine Tastatur, keine Maus und kein Laufwerk."
+        "description": "Welchen Controller der QuadStick nachahmt. Die Konsole muss den gewählten kennen. Die Modi 2 und 3 sind am PC beide Xbox, aber mit unterschiedlichen Vor- und Nachteilen. Im Modus 2 ist der QuadStick ein einfaches Gamepad, und ein Programm auf dem Rechner muss daraus einen Xbox-Controller machen: QuadStick Manager tut das, solange er geöffnet ist, und x360ce tut es pro Spiel. Läuft keins von beiden, sieht ein Spiel, das dich auffordert, A zu drücken, überhaupt keinen Controller. Modus 3 braucht kein laufendes Programm, weil sich der QuadStick als echter Xbox-360-Controller meldet – aber mehr bietet er in diesem Modus auch nicht: keine Tastatur, keine Maus und kein Laufwerk."
       },
       "titan_two": {
         "label": "Titan-Two-Adapter",
@@ -539,7 +539,7 @@
       "modes": "Modi",
       "consoleNames": "Tastennamen",
       "output": "Ausgabe",
-      "softHardNote": "Sanftes Saugen oder Pusten ist leicht – der QuadStick piept. Kräftiges ist fest – er klickt. Links + Mitte heißt: an beiden Öffnungen gleichzeitig saugen oder pusten.",
+      "softHardNote": "Sanftes Saugen oder Pusten heißt mit wenig Druck – der QuadStick piept. Kräftiges heißt mit viel Druck – er klickt. Links + Mitte heißt: an beiden Öffnungen gleichzeitig saugen oder pusten.",
       "modesHeading": "Modi in diesem Profil",
       "ledNote": "Die fünf LEDs zeigen, welcher Modus aktiv ist. Modus 1–5: eine LED leuchtet lila; 6–9: LED 5 bleibt lila, und eine weitere kommt dazu. Ab Modus 10 wird LED 5 blau (allein bei 10, mit einer lila LED bei 11–14), bei 15 und 16 rot. Der Buchstabe im Punkt nennt die Farbe: {p} lila, {b} blau, {r} rot.",
       "changingMode": "Modus wechseln",
@@ -585,7 +585,7 @@
       "mode": "Modus {n}"
     },
     "controls": {
-      "title": "{game} – QuadStick-Steuertabelle",
+      "title": "{game} – QuadStick-Steuerungstabelle",
       "subtitle": "jede Eingabe, jeder Modus – {file}",
       "zone": {
         "left": "Linke Öffnung",

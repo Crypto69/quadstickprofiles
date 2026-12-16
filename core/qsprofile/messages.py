@@ -83,17 +83,17 @@ MESSAGES = {
     "url_comma": "The sheet URL '{text}' contains a comma; the QuadStick ignores line 1 after its first "
                  "word, but this app will read the name back cut short",
     "emulation_hides_drive": "enable_DS3_emulation = {value} ({label}) hides the flash drive{firmware}; a "
-                             "mistake in this profile needs the side-tube recovery procedure",
+                             "mistake in this profile needs a hardware reset",
     "emulation_hides_drive_row": "enable_DS3_emulation = {value} ({label}) (row {row}, this mode only) hides "
-                                 "the flash drive{firmware}; a mistake in this profile needs the side-tube "
-                                 "recovery procedure",
+                                 "the flash drive{firmware}; a mistake in this profile needs a hardware "
+                                 "reset",
     "emulation_hides_drive_reserved": "enable_DS3_emulation = {value} ({label}) hides the flash "
-                                      "drive{firmware}; a mistake in this profile needs the side-tube recovery "
-                                      "procedure. In {filename} that applies at every boot, so it must be "
+                                      "drive{firmware}; a mistake in this profile needs a hardware "
+                                      "reset. In {filename} that applies at every boot, so it must be "
                                       "changed before export",
     "emulation_hides_drive_row_reserved": "enable_DS3_emulation = {value} ({label}) (row {row}, this mode only) "
-                                          "hides the flash drive{firmware}; a mistake in this profile needs the "
-                                          "side-tube recovery procedure. In {filename} that applies at every "
+                                          "hides the flash drive{firmware}; a mistake in this profile needs a "
+                                          "hardware reset. In {filename} that applies at every "
                                           "boot, so it must be changed before export",
     "channel_unsafe": "C3 '{text}' {problem}",
     "channel_empty": "C3 is empty; expected one of {channels}. Export writes usb",
@@ -156,7 +156,7 @@ MESSAGES = {
     "pref_choice": "{label} ({key}) is '{value}'; it must be one of {options}",
     "prefs_emulation_hides_drive": "enable_DS3_emulation = {value} ({label}) hides the flash drive{firmware}. "
                                    "Set device-wide in prefs.csv, that applies to every profile at every boot, "
-                                   "so a mistake needs the side-tube recovery; change it before export",
+                                   "so a mistake needs a hardware reset; change it before export",
 
     # ---- reading a file (parser)
     "noncanonical_header": "{where} starts with '{found}' rather than '{kind}'; the QuadStick accepts anything "

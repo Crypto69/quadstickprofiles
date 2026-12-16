@@ -92,7 +92,7 @@
     "delete": "삭제",
     "clash": "이 모드의 LED 표시가 모드 {modes}의 LED 표시와 같아서 기기에서 구별할 수 없어요.",
     "addLabel": "모드 추가",
-    "addPlaceholder": "운전",
+    "addPlaceholder": "Driving",
     "add": "추가",
     "count": "모드 {max}개 중 {count}개.",
     "full": "QuadStick이 읽을 수 있는 최대 개수예요.",

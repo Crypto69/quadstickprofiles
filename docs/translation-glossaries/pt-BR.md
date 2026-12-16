@@ -18,7 +18,6 @@ Fixed by the existing files (library.json, finding.json, checklist.json, badge.j
 | firmware | firmware | |
 | emulation mode | modo de emulação | |
 | side tube | tubo lateral | |
-| side-tube recovery | recuperação pelo tubo lateral | |
 | Lip Button | botão labial | lower case in running text |
 | sip (verb / noun) | sugar / sucção | checklist: "sucção longa e forte no tubo lateral" |
 | puff (verb / noun) | soprar / sopro | |
@@ -83,7 +82,7 @@ Terms from Editor, rows, controller tab, device page, settings:
 | press (n., one button press) / tap | aperto / toque | "Presses per second" = Apertos por segundo |
 | latch on | travar ligado | |
 | step (%) / every (ms) | Passo (%) / A cada (ms) | |
-| {from} noun phrases | "as configurações do próprio QuadStick", "o valor padrão do próprio QuadStick", "o QuadStick" | slotted as "quem decide é {from}" / "Deixar para {from}" to avoid por+o contractions |
+| {from} noun phrases | "as configurações do próprio QuadStick", "o valor padrão do próprio QuadStick", "o QuadStick" | slotted as "segue {from}" / "Deixar para {from}" to avoid por+o contractions and singular/plural agreement |
 | unset (button) | Remover | |
 | PS face buttons | Triângulo / Círculo / Quadrado / X | symbol added by code |
 | Create / Options / Touchpad / PS button | Create / Options / Touch pad / Botão PS | Sony BR keeps English names |

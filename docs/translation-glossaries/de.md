@@ -50,7 +50,7 @@ to a placeholder (it is in tester `reached.*`); update `percent` uses "{percent}
 | import / export | importieren / exportieren | |
 | backup / back up | Sicherung / sichern | restore = wiederherstellen |
 | tick / untick (checkbox) | anhaken / Haken entfernen | |
-| reference card / summary card | Übersichtskarte | |
+| reference card | Übersichtskarte | the summary sheet is a different printout: Kurzübersicht |
 | preference / setting | Einstellung | |
 | error / warning / info | Fehler / Warnung / Hinweis | |
 | aim down sights | über Kimme und Korn zielen (Zielen) | |
@@ -95,4 +95,4 @@ to a placeholder (it is in tester `reached.*`); update `percent` uses "{percent}
 | auto-fire (card badge) | Dauerfeuer; delay_off badge = Nachlauf; hold to latch = einrasten | card.fnWord |
 | sequence "A then B" | "{first} dann {next}"; thenNote quotes „dann“ | card |
 | LED colour letters (card dots) | L (Lila), B (Blau), R (Rot) | card.led.letter |
-| reference card / summary / control table titles | QuadStick-Übersicht / QuadStick-Kurzübersicht / QuadStick-Steuertabelle | card.* |
+| reference card / summary / control table titles | QuadStick-Übersicht / QuadStick-Kurzübersicht / QuadStick-Steuerungstabelle | card.* |

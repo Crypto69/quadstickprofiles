@@ -68,7 +68,7 @@
     "caption": "Cliquez sur un bouton pour choisir ce qui l’actionne sur le QuadStick dans ce mode.",
     "nothingPresses": "Rien ne l’actionne encore",
     "outputPressedBy": "{output} : {inputs}",
-    "summaryMore": "{list} · +{n} autres"
+    "summaryMore": "{list} · +{n} de plus"
   },
   "editor": {
     "otherNames": "Ce profil utilise les noms {console}. C’est le même bouton ; le fichier l’appelle par le nom en gris.",

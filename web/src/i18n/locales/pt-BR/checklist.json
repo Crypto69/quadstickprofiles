@@ -12,7 +12,7 @@
   "ejectTitle": "Ejete o drive, depois desconecte e reconecte o QuadStick",
   "ejectDetail": "O QuadStick só relê o drive quando é ligado. Ao iniciar, ele apaga todo arquivo que não seja .csv (exceto o joystick.bin) e todo arquivo que começa com ponto, então guarde os backups fora dele.",
   "pickTitle": "Escolha o arquivo no dispositivo",
-  "pickDetail": "Faça uma sucção longa e forte no tubo lateral. Depois mova o joystick até os LEDs de status mostrarem o arquivo que você quer. Então pressione o botão labial. Os arquivos ficam em ordem alfabética. Os arquivos 1 a 5 acendem o LED de mesmo número em roxo. 6 a 9: LED 5 roxo mais outro — some os dois ({ex7}). 10 a 14: LED 5 azul mais outro — some dez ({ex12}). 15 e 16: LED 5 vermelho ({ex16}).",
+  "pickDetail": "Faça uma sucção longa e forte no tubo lateral. Depois mova o joystick até os LEDs de status mostrarem o arquivo que você quer. Então pressione o botão labial. Os arquivos ficam em ordem alfabética. Os arquivos 1 a 5 acendem o LED de mesmo número em roxo. 6 a 9: LED 5 roxo mais outro — some os dois ({ex7}). 10: só o LED 5 azul. 11 a 14: LED 5 azul mais outro — some dez ({ex12}). 15 e 16: LED 5 vermelho ({ex16}).",
   "example": "{leds}: arquivo {n}",
   "gameTitle": "Teste no jogo",
   "gameDetail": "Imprima o cartão de referência antes, se quiser ter o mapeamento ao seu lado enquanto testa.",

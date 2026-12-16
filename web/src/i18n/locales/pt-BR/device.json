@@ -46,7 +46,7 @@
     "rearAlt": "A traseira do QuadStick, com os conectores {top}, {lip}, {bottom} e {usb}",
     "ledKey": "No modo {mode}, o QuadStick acende {leds}.",
     "pickHint": "Clique em uma parte da imagem para ver só o que ela faz.",
-    "sipPuffHint": "Sugar é puxar o ar; soprar é soltar o ar. Um leve é feito com pouca força — o QuadStick dá um bipe. Um forte é feito com firmeza — ele dá um clique.",
+    "sipPuffHint": "Sugar é puxar o ar; soprar é soltar o ar. Uma sucção ou um sopro leve é feito com pouca força — o QuadStick dá um bipe. Um forte é feito com firmeza — ele dá um clique.",
     "showingOnly": "Mostrando só: {part}.",
     "showWholeDevice": "Mostrar o dispositivo inteiro",
     "mouthpieceHeading": "Bocal e tubo lateral",
@@ -60,7 +60,7 @@
     "combosHeading": "Dois ou três furos juntos",
     "joystickEmpty": "Nada no joystick neste modo — ele não faz nada aqui.",
     "jacksHeading": "Conectores de acionador",
-    "jackNumbering": "A numeração segue o que está impresso na caixa: o conector de cima é **7–8**, não 3–4."
+    "jackNumbering": "A numeração segue o que está impresso na carcaça do aparelho: o conector de cima é **7–8**, não 3–4."
   },
   "profiles": {
     "title": "No QuadStick",

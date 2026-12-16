@@ -38,7 +38,7 @@
     "allUnused": "Todas las filas de este modo esperan una entrada. Desmarca la casilla de arriba para verlas.",
     "problemRow": "Fila {row}",
     "addRow": "Añadir una fila",
-    "notesHint": "Las notas se quedan en esta aplicación. El QuadStick nunca las ve, y deja de leer un modo en la primera fila sin salida."
+    "notesHint": "Las notas se quedan en esta aplicación. El QuadStick nunca las ve, y se salta cualquier fila sin salida."
   },
   "mappingEditor": {
     "olderName": "nombre antiguo",
@@ -146,7 +146,7 @@
   },
   "modeMap": {
     "diagramAria": "Cómo se conecta el {count} modo | Cómo se conectan los {count} modos",
-    "trapWarning": "No puedes salir de {modes}: nada ahí dentro cambia de modo, así que la única forma de salir es desconectar el QuadStick.",
+    "trapWarning": "Sin forma de salir: {modes}. Nada ahí dentro cambia de modo, así que la única forma de salir es desconectar el QuadStick.",
     "trappedMode": "el modo {n} ({name})",
     "listSeparator": ", ",
     "noTraps": "Todos los modos tienen una forma de salir."

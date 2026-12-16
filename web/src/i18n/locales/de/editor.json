@@ -37,7 +37,7 @@
     "channel": {
       "label": "Verbunden über",
       "mixed": "gemischt – je nach Modus verschieden",
-      "hint": "Jeder Modus hat eine eigene; eine Auswahl hier setzt sie für alle.",
+      "hint": "Jeder Modus hat seine eigene Verbindungsart; eine Auswahl hier setzt sie für alle.",
       "usb": "USB-Kabel",
       "bluetooth": "Bluetooth",
       "both": "USB-Kabel und Bluetooth",
@@ -69,7 +69,7 @@
     "save": "Speichern",
     "saved": "Gespeichert",
     "printCard": "Ausführliche Blätter drucken",
-    "printSummary": "Übersicht drucken",
+    "printSummary": "Kurzübersicht drucken",
     "printControls": "Steuerungstabelle drucken",
     "exportCsv": "CSV exportieren",
     "exportBlockedTitle": "Behebe zuerst die Fehler – der QuadStick würde das nicht lesen"

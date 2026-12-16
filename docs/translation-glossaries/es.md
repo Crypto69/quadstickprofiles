@@ -12,7 +12,7 @@ Fixed by existing files (library.json, finding.json, checklist.json, badge, nav�
 - error / warning / info → error / aviso / nota; "No problems found" → Sin problemas
 - computer → equipo ("tu propio equipo"); Google Sheet → la Google Sheet
 - add-on (official) → complemento (oficial); setting/preference → ajuste / preferencia
-- recovery procedure → procedimiento de recuperación (por el tubo lateral)
+- hardware reset → reinicio por hardware
 - Learn nav → "Cómo funciona"; Tester nav → "Probarlo"; Device nav → "El dispositivo"
 - Cancel → Cancelar; Close → Cerrar; Save → Guardar; Done → Hecho; Delete → Eliminar
 

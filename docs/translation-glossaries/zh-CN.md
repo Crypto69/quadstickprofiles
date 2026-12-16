@@ -46,7 +46,6 @@ Ellipsis: keep "…" as in English. Arrows (→) keep. Never translate keywords,
 | add-on (QuadStick Google Sheets add-on) | 插件 | official add-on = 官方插件 |
 | reserved (default.csv) | 保留文件名 | |
 | duplicate (verb, button) | 创建副本 | |
-| side-tube recovery | 通过侧管恢复 | |
 | power-cycle | 断电重启 | |
 | boot / power-on | 启动 / 通电 | |
 | join "then" (input lists) | " 然后 " | findingJoin.then |

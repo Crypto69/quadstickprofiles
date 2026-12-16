@@ -51,7 +51,7 @@
     "showWholeDevice": "Afficher tout l’appareil",
     "mouthpieceHeading": "Embout buccal et tube latéral",
     "hideUnused": "Masquer les inutilisés",
-    "hiddenSummary": "{shown} partie sur {total} et {shownPressures} pressions sur {totalPressures} affichées. | {shown} parties sur {total} et {shownPressures} pressions sur {totalPressures} affichées.",
+    "hiddenSummary": "Affichage : {shown} sur {total} partie et {shownPressures} sur {totalPressures} pressions. | Affichage : {shown} sur {total} parties et {shownPressures} sur {totalPressures} pressions.",
     "untickFree": "Décochez pour assigner quelque chose à une partie libre.",
     "nothingOnPart": "{part} : rien dans ce mode.",
     "nothingOnMouthpiece": "Rien sur l’embout buccal ni sur le tube latéral dans ce mode.",

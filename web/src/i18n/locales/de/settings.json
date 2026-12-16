@@ -38,7 +38,7 @@
     "cancelled": "Nicht gespeichert: Der Speichern-Dialog wurde abgebrochen.",
     "serverWrote": "Der Server hat sie außerdem nach {path} geschrieben.",
     "stepCopy": "Kopiere {file} in die oberste Ebene des Flash-Speichers des QuadStick und ersetze die Datei, die schon dort liegt.",
-    "stepReplug": "Wirf das Laufwerk aus, dann zieh den QuadStick ab und steck ihn wieder an – er liest sein Laufwerk nur beim Einschalten neu ein. Beim Start löscht er jede Datei, die keine .csv ist (außer {file}), und jede Punktdatei – bewahre Sicherungen also nicht auf dem Stick auf.",
+    "stepReplug": "Wirf das Laufwerk aus, dann zieh den QuadStick ab und steck ihn wieder an – er liest sein Laufwerk nur beim Einschalten neu ein. Beim Start löscht er jede Datei, die keine .csv ist (außer {file}), und jede Punktdatei – bewahre Sicherungen also nicht auf diesem Laufwerk auf.",
     "stepDefault": "Lass {file} in Ruhe – das ist ein Profil, keine Einstellungsdatei, und ist sie kaputt, verschwindet der Flash-Speicher.",
     "done": "Fertig"
   },

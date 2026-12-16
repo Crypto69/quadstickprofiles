@@ -139,7 +139,7 @@
       "firmwareModes": "Firmware **{firmware}**: modes **{modes}** hide the drive.",
       "firmwareModesYours": "Firmware **{firmware}**: modes **{modes}** hide the drive — this is the one your device runs.",
       "psMode": "Your PlayStation profiles use mode {mode} ({name}), which keeps the drive visible. Good.",
-      "aside": "If you do need one of the hiding modes, keep a profile you know works on the drive first. Getting out otherwise means the side-tube recovery: long hard sip, joystick to another file, lip press.",
+      "aside": "If you do need one of the hiding modes, keep a profile you know works on the drive first. Otherwise, getting the drive back needs a hardware reset.",
       "photoAlt": "The back of the QuadStick, showing its jacks and USB sockets"
     }
   },

@@ -44,7 +44,7 @@ describe('ExportChecklist', () => {
     // the LED rule, which is not guessable: LED 5's colour says which round of five
     expect(text).toMatch(/1 to 5 light that one LED purple/i)
     expect(text).toMatch(/6 to 9: LED 5 purple plus one more/i)
-    expect(text).toMatch(/10 to 14: LED 5 blue plus one more/i)
+    expect(text).toMatch(/10: LED 5 blue on its own\. 11 to 14: LED 5 blue plus one more/i)
     expect(text).toMatch(/15 and 16: LED 5 red/i)
     // the worked examples come from the same table as the card and the mode rail
     expect(text).toContain('LED 2 purple and LED 5 purple is file 7')

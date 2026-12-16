@@ -139,7 +139,7 @@
       "firmwareModes": "Firmware **{firmware}**: os modos **{modes}** escondem o drive.",
       "firmwareModesYours": "Firmware **{firmware}**: os modos **{modes}** escondem o drive — é o firmware que o seu dispositivo usa.",
       "psMode": "Seus perfis de PlayStation usam o modo {mode} ({name}), que mantém o drive visível. Ótimo.",
-      "aside": "Se você precisar mesmo de um desses modos, deixe antes no drive um perfil que você sabe que funciona. Senão, a única saída é a recuperação pelo tubo lateral: sucção longa e forte, joystick até outro arquivo, botão labial.",
+      "aside": "Se você precisar mesmo de um desses modos, deixe antes no drive um perfil que você sabe que funciona. Senão, recuperar o drive exige um reset de hardware.",
       "photoAlt": "A traseira do QuadStick, mostrando os conectores e as portas USB"
     }
   },

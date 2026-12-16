@@ -45,7 +45,7 @@
     "frontAlt": "QuadStick の前面：マウスピース、サイドチューブ、リップボタン、ジョイスティック",
     "rearAlt": "QuadStick の背面：{top}、{lip}、{bottom}、{usb} の各ジャック",
     "ledKey": "{mode} では、QuadStick は {leds} を点灯します。",
-    "pickHint": "写真の部分をクリックすると、その部分の働きだけを表示します。",
+    "pickHint": "写真の中の部分をクリックすると、その部分の働きだけを表示します。",
     "sipPuffHint": "「吸う」は息を吸い込むこと、「吹く」は息を吹き出すことです。「弱く」はそっと行うことで、QuadStick がビープ音を鳴らします。「強く」はしっかり行うことで、カチッと音がします。",
     "showingOnly": "{part} だけを表示しています。",
     "showWholeDevice": "デバイス全体を表示",

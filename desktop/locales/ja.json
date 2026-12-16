@@ -5,7 +5,7 @@
   "drive.tooBig": "そのフォルダーには QuadStick のドライブよりはるかに多くのデータがあります。QuadStick のドライブそのものを選んでください。",
   "drive.readFailed": "ドライブ {name} を読み込めませんでした。QuadStick を抜いて挿し直してから、もう一度試してください。",
   "drive.pickOne": "QuadStick に入れるプロファイルを 1 つ以上選んでください。",
-  "drive.badName": "書き込んでいません：{problem}.",
+  "drive.badName": "書き込んでいません：{problem}。",
   "drive.prefsInName": "「{name}」は名前に prefs.csv を含むため、QuadStick では選べません。プロファイルの名前を変更してください。",
   "drive.sameName": "{name} という名前のプロファイルが 2 つあります。どちらかを外してください。",
   "drive.notAProfile": "{name} は QuadStick のプロファイルではありません。",

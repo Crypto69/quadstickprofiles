@@ -143,8 +143,8 @@ def check_firmware(firmware):
     if firmware in FIRMWARE_VERSIONS:
         return None
     return f"Unknown firmware {firmware}; known: {', '.join(map(str, FIRMWARE_VERSIONS))}"
-# enable_DS3_emulation values that hide the flash drive (a mistake then needs the
-# side-tube recovery procedure). 2373: union of QCM's code ({1, 3, 5, 6, 7}, from the
+# enable_DS3_emulation values that hide the flash drive (a mistake then needs a
+# hardware reset). 2373: union of QCM's code ({1, 3, 5, 6, 7}, from the
 # firmware USB descriptors) and its FORMAT.md ({5, 6, 7}); modes 1 and 3 are unverified
 # on the owner's device. 1476 per the older manual.
 HIDDEN_DRIVE_MODES = {2373: {1, 3, 5, 6, 7}, 1476: {3, 5, 7}}

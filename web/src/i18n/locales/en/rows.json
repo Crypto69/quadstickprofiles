@@ -38,7 +38,7 @@
     "allUnused": "Every row in this mode is waiting for an input. Untick the box above to see them.",
     "problemRow": "Row {row}",
     "addRow": "Add a row",
-    "notesHint": "Notes stay in this app. The QuadStick never sees them, and it stops reading a mode at the first row with no output."
+    "notesHint": "Notes stay in this app. The QuadStick never sees them, and it skips any row with no output."
   },
   "mappingEditor": {
     "olderName": "older name",

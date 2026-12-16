@@ -139,7 +139,7 @@
       "firmwareModes": "Firmware **{firmware}**: Die Modi **{modes}** verbergen den Flash-Speicher.",
       "firmwareModesYours": "Firmware **{firmware}**: Die Modi **{modes}** verbergen den Flash-Speicher – diese Firmware läuft auf deinem Gerät.",
       "psMode": "Deine PlayStation-Profile verwenden Modus {mode} ({name}), bei dem der Flash-Speicher sichtbar bleibt. Gut so.",
-      "aside": "Wenn du doch einen der verbergenden Modi brauchst, leg vorher ein Profil auf den Flash-Speicher, von dem du weißt, dass es funktioniert. Sonst kommst du nur über die Wiederherstellung per Seitenschlauch heraus: lang und kräftig saugen, mit dem Joystick eine andere Datei wählen, Lippentaste drücken.",
+      "aside": "Wenn du doch einen der verbergenden Modi brauchst, leg vorher ein Profil auf den Flash-Speicher, von dem du weißt, dass es funktioniert. Sonst ist ein Hardware-Reset nötig, um den Speicher zurückzubekommen.",
       "photoAlt": "Die Rückseite des QuadStick mit ihren Buchsen und USB-Anschlüssen"
     }
   },

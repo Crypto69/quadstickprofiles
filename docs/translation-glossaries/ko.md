@@ -21,7 +21,6 @@
 | Lip Button / lip button | 입술 버튼 |
 | lip jack | 입술 잭 |
 | side tube | 측면 튜브 |
-| side-tube recovery | 측면 튜브 복구 (절차) |
 | mouthpiece | 마우스피스 |
 | hole (left/centre/right) | 왼쪽/가운데/오른쪽 구멍 |
 | joystick | 조이스틱 |
@@ -137,6 +136,6 @@ file names, .csv/.xlsx, Preferences / Profile Name / Reference Card / Alternate
 | modes that hide the drive | 드라이브를 숨기는 에뮬레이션 모드 (headings and blurbs too) |
 | starter profile (template) | 시작 프로필 |
 | refused (export/import/convert) | 내보내기 거부됨 / 가져오기 거부됨 / 변환 거부됨 |
-| macOS menu | 정보, 서비스, 보기, 편집, 가리기, 기타 가리기, 모두 보기, 종료, 전체 화면 시작, 오려두기, 복사하기, 붙여넣기, 전체 선택 (pywebview appends the app name after About/Hide/Quit) |
+| macOS menu | {app}에 관하여, 서비스, 보기, 편집, {app} 가리기, 기타 가리기, 모두 보기, {app} 종료, 전체 화면 시작, 오려두기, 복사하기, 붙여넣기, 전체 선택 (desktop/launcher.py puts the app name at {app}) |
 | Applications (macOS folder) | 응용 프로그램 |
 | {app} particle | app name is fixed (…Studio) → 가 / 를 |

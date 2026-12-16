@@ -139,7 +139,7 @@
       "firmwareModes": "Firmware **{firmware}**: los modos **{modes}** ocultan la memoria.",
       "firmwareModesYours": "Firmware **{firmware}**: los modos **{modes}** ocultan la memoria. Es el que usa tu dispositivo.",
       "psMode": "Tus perfiles de PlayStation usan el modo {mode} ({name}), que mantiene visible la memoria. Bien.",
-      "aside": "Si de verdad necesitas uno de los modos que la ocultan, deja antes en la memoria un perfil que sepas que funciona. Si no, para salir tendrás que hacer la recuperación por el tubo lateral: sorbo largo y fuerte, joystick hasta otro archivo y pulsación del botón de labio.",
+      "aside": "Si de verdad necesitas uno de los modos que la ocultan, deja antes en la memoria un perfil que sepas que funciona. Si no, recuperar la memoria requiere un reinicio por hardware.",
       "photoAlt": "La parte trasera del QuadStick, con sus conectores y puertos USB"
     }
   },
@@ -200,7 +200,7 @@
       "source": "{file}, modos 1 a 5"
     },
     "autoSprint": {
-      "title": "Sprint automático al empujar el stick",
+      "title": "Sprint automático al empujar el joystick",
       "what": "Empujar el joystick hacia arriba también hace clic en el stick izquierdo, que es el sprint en un mando. Así que al avanzar corres, sin sorber nada.",
       "source": "{file}, modos 6 y 7"
     },

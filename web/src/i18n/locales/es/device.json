@@ -50,7 +50,7 @@
     "showingOnly": "Solo se muestra: {part}.",
     "showWholeDevice": "Mostrar todo el dispositivo",
     "mouthpieceHeading": "Boquilla y tubo lateral",
-    "hideUnused": "Ocultar sin usar",
+    "hideUnused": "Ocultar lo que no se usa",
     "hiddenSummary": "Se muestran {shown} de {total} parte y {shownPressures} de {totalPressures} presiones. | Se muestran {shown} de {total} partes y {shownPressures} de {totalPressures} presiones.",
     "untickFree": "Desmarca la casilla para poner algo en una libre.",
     "nothingOnPart": "{part}: nada en este modo.",

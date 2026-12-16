@@ -58,7 +58,7 @@
     "whereMode": "Modo {mode}",
     "whereModeRow": "Modo {mode} · linha {row}",
     "notesSummary": "O que este perfil faz",
-    "notesCount": "{n} observação — nada para corrigir | {n} observações — nada para corrigir",
+    "notesCount": "{n} nota — nada para corrigir | {n} notas — nada para corrigir",
     "allGood": "Este perfil vai carregar e se comportar como está escrito."
   },
   "bottomBar": {

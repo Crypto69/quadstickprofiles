@@ -71,14 +71,14 @@
     "summaryMore": "{list} · 另有 {n} 项"
   },
   "editor": {
-    "otherNames": "这个配置文件使用 {console} 名称。这是同一个按键，文件中用灰色的名称称呼它。",
+    "otherNames": "这个配置文件使用 {console} 按键名称。这是同一个按键，文件中用灰色的名称称呼它。",
     "gameAction": "在游戏中的作用",
     "gameActionPlaceholder": "跳跃、换弹、地图…",
     "nothingPresses": "此模式下 QuadStick 上没有任何输入按下它。",
-    "sequence": "当你依次 {inputs} 时按下。",
+    "sequence": "当你依次使用 {inputs} 时按下。",
     "sequenceHint": "这是一个序列。本应用会原样保留它，因为序列尚未在设备上验证过。",
-    "pressedWhen": "当你 {input} 时按下",
-    "pressedWhenAs": "当你 {input} 时按下，方式为 {function}",
+    "pressedWhen": "通过 {input} 按下",
+    "pressedWhenAs": "通过 {input} 按下，方式为 {function}",
     "inputPicker": "由什么按下",
     "choose": "请选择…",
     "currentInput": "（当前）{input}",

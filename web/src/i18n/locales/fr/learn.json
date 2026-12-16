@@ -134,12 +134,12 @@
       "defaultWhy": "`default.csv` est toujours le fichier numéro un, et le QuadStick en dépend. S’il est abîmé ou absent, **la mémoire flash n’apparaît plus** quand vous branchez l’appareil sur un ordinateur, et la récupérer demande une réinitialisation matérielle.",
       "defaultAdvice": "Donnez aux nouveaux profils leur propre nom de fichier. L’application n’exporte jamais par-dessus `default.csv` sans vous prévenir.",
       "hidingHeading": "Les modes qui masquent la mémoire flash",
-      "hidingIntro": "Le QuadStick peut se faire passer pour plusieurs manettes différentes. Certains de ces modes l’imitent si bien que la mémoire flash disparaît elle aussi : si quelque chose tourne mal, vous ne pouvez alors plus y copier un profil corrigé.",
+      "hidingIntro": "Le QuadStick peut se faire passer pour plusieurs manettes différentes. Certaines de ces imitations sont si complètes que la mémoire flash disparaît elle aussi : si quelque chose tourne mal, vous ne pouvez alors plus y copier un profil corrigé.",
       "dependsOnFirmware": "Lesquels ? Cela dépend du firmware :",
       "firmwareModes": "Firmware **{firmware}** : les modes **{modes}** masquent la mémoire flash.",
       "firmwareModesYours": "Firmware **{firmware}** : les modes **{modes}** masquent la mémoire flash. C’est celui de votre appareil.",
       "psMode": "Vos profils PlayStation utilisent le mode {mode} ({name}), qui laisse la mémoire flash visible. Parfait.",
-      "aside": "Si vous avez vraiment besoin d’un de ces modes, mettez d’abord sur la mémoire flash un profil dont vous savez qu’il fonctionne. Sinon, pour en sortir, il faut passer par la récupération au tube latéral : longue aspiration forte, joystick jusqu’à un autre fichier, appui sur le bouton des lèvres.",
+      "aside": "Si vous avez vraiment besoin d’un de ces modes, mettez d’abord sur la mémoire flash un profil dont vous savez qu’il fonctionne. Sinon, récupérer le lecteur demande une réinitialisation matérielle.",
       "photoAlt": "L’arrière du QuadStick, avec ses prises jack et ses ports USB"
     }
   },
@@ -200,7 +200,7 @@
       "source": "{file}, modes 1 à 5"
     },
     "autoSprint": {
-      "title": "Sprint automatique en poussant le stick",
+      "title": "Sprint automatique en poussant le joystick",
       "what": "Pousser le joystick vers le haut déclenche aussi le clic du stick gauche, qui sert à sprinter sur une manette. Avancer fait donc sprinter, sans aucune aspiration.",
       "source": "{file}, modes 6 et 7"
     },

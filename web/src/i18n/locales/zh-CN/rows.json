@@ -38,15 +38,15 @@
     "allUnused": "这个模式中的每一行都还没有输入。取消勾选上方的复选框即可看到它们。",
     "problemRow": "第 {row} 行",
     "addRow": "添加一行",
-    "notesHint": "备注只保存在本应用中。QuadStick 永远看不到它们；而且它读取模式时，遇到第一个没有输出的行就会停止。"
+    "notesHint": "备注只保存在本应用中。QuadStick 永远看不到它们，并且会跳过任何没有输出的行。"
   },
   "mappingEditor": {
     "olderName": "旧名称",
     "nothingYet": "目前使用它还不会有任何反应。",
-    "sequenceSentence": "当你依次 {inputs} 时，按下 {output}。",
+    "sequenceSentence": "当你依次使用 {inputs} 时，按下 {output}。",
     "sequenceHint": "这是一个序列——多个输入按顺序执行。本应用会原样保留它，因为序列尚未在设备上验证过。",
-    "sentence": "当你 {input} 时，按下 {output}。",
-    "sentenceAs": "当你 {input} 时，以 {function} 方式按下 {output}。",
+    "sentence": "通过 {input} 按下 {output}。",
+    "sentenceAs": "通过 {input} 以 {function} 方式按下 {output}。",
     "nothingOutput": "（尚未选择）",
     "chooseOutput": "选择输出…",
     "outputOption": "{shown} — {label}",
@@ -55,7 +55,7 @@
     "hideDetails": "隐藏详细信息",
     "remove": "移除",
     "actionLabel": "在游戏中的作用",
-    "actionPlaceholder": "开火、跳跃、瞄准…",
+    "actionPlaceholder": "开火、跳跃、开镜瞄准…",
     "actionHint": "打印出的参考卡会显示这里的内容，而不是按键名称。",
     "noteLabel": "给自己的备注",
     "noteHint": "只保存在本应用中——备注永远不会写入 QuadStick。",

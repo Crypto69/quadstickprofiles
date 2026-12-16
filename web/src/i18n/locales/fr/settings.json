@@ -11,7 +11,7 @@
     "firmwareLabel": "Firmware du QuadStick",
     "firmwareHint": "Détermine quels modes d’émulation de manette masquent la mémoire flash. L’appareil du propriétaire a le firmware {firmware}.",
     "driveHidden": "Le mode d’émulation {mode} masque la mémoire flash avec le firmware {firmware}. Réglé pour tout l’appareil, cela s’applique à chaque profil à chaque démarrage : vous ne pourriez pas y copier un fichier corrigé, et récupérer le lecteur demande une réinitialisation matérielle. Choisissez un mode qui le laisse visible, ou réglez-le plutôt dans un seul profil.",
-    "driveUnknown": "Cette application ne connaît pas le firmware {firmware} ; elle ne peut donc pas savoir si le mode d’émulation {mode} laisse la mémoire flash visible. Réglé pour tout l’appareil, une erreur masquerait le lecteur pour chaque profil.",
+    "driveUnknown": "Cette application ne connaît pas le firmware {firmware} ; elle ne peut donc pas savoir si le mode d’émulation {mode} laisse la mémoire flash visible. Comme ce mode est réglé pour tout l’appareil, une erreur masquerait le lecteur pour chaque profil.",
     "loading": "Chargement…",
     "inheritedFrom": "la valeur intégrée du QuadStick",
     "checks": "Vérifications"
@@ -51,7 +51,7 @@
     "theQuadStick": "le QuadStick",
     "noMatch": "Rien ne correspond à « {search} ».",
     "otherCategory": "Autres",
-    "groupCount": "{set} définis sur {total}"
+    "groupCount": "Définis : {set} sur {total}"
   },
   "field": {
     "on": "Activé",

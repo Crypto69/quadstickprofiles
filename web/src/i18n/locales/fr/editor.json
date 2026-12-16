@@ -94,7 +94,7 @@
     "addLabel": "Ajouter un mode",
     "addPlaceholder": "Conduite",
     "add": "Ajouter",
-    "count": "{count} modes sur {max}.",
+    "count": "Modes : {count} sur {max}.",
     "full": "C’est le maximum que le QuadStick peut lire.",
     "wayOut": "Un nouveau mode commence avec une sortie : aspirer dans le tube latéral passe au mode suivant, souffler revient au précédent.",
     "deleteTitle": "Supprimer ce mode ?",

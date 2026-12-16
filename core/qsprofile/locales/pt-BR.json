@@ -315,7 +315,7 @@
       },
       "brightness": {
         "label": "Brilho dos LEDs",
-        "description": "O brilho das luzes de modo na caixa."
+        "description": "O brilho das luzes de modo na carcaça do aparelho."
       },
       "enable_rumble": {
         "label": "Vibração",
@@ -375,7 +375,7 @@
       },
       "enable_DS3_emulation": {
         "label": "Modo de emulação USB",
-        "description": "Qual controle o QuadStick finge ser. O console precisa reconhecer o que você escolher. Os modos 2 e 3 são ambos Xbox em um PC, mas cada um tem sua troca. No modo 2, o QuadStick é um gamepad comum, e um programa no computador precisa transformá-lo em um controle de Xbox: o QuadStick Manager faz isso enquanto está aberto, e o x360ce faz isso jogo a jogo. Sem nenhum dos dois rodando, um jogo que pede para você apertar A não vê controle nenhum. O modo 3 não precisa de nada rodando, porque o QuadStick se apresenta como um controle de Xbox 360 de verdade, mas isso é tudo o que ele oferece nesse modo: sem teclado, sem mouse e sem drive."
+        "description": "Qual controle o QuadStick finge ser. O console precisa reconhecer o que você escolher. Os modos 2 e 3 são ambos Xbox em um PC, mas cada um tem suas próprias vantagens e desvantagens. No modo 2, o QuadStick é um gamepad comum, e um programa no computador precisa transformá-lo em um controle de Xbox: o QuadStick Manager faz isso enquanto está aberto, e o x360ce faz isso jogo a jogo. Sem nenhum dos dois rodando, um jogo que pede para você apertar A não vê controle nenhum. O modo 3 não precisa de nada rodando, porque o QuadStick se apresenta como um controle de Xbox 360 de verdade, mas isso é tudo o que ele oferece nesse modo: sem teclado, sem mouse e sem drive."
       },
       "titan_two": {
         "label": "Adaptador Titan Two",

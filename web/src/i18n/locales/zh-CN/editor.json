@@ -3,7 +3,7 @@
   "loadFailed": "无法加载这个配置文件。",
   "backToLibrary": "返回配置文件库",
   "allProfiles": "← 所有配置文件",
-  "consoleNames": "{console} 名称",
+  "consoleNames": "{console} 按键名称",
   "leaveUnsaved": "你有未保存的更改。不保存就离开吗？",
   "driveBanner": "在固件 {firmware} 上，模拟模式 {mode} 会隐藏闪存盘。万一这个配置文件有问题，你无法直接复制新文件覆盖它——请在驱动器上保留一个确认可用的配置文件。",
   "tabs": {
@@ -69,8 +69,8 @@
     "save": "保存",
     "saved": "已保存",
     "printCard": "打印详细页",
-    "printSummary": "打印摘要",
-    "printControls": "打印控制表",
+    "printSummary": "打印速查表",
+    "printControls": "打印操作表",
     "exportCsv": "导出 CSV",
     "exportBlockedTitle": "请先修正错误，否则 QuadStick 无法读取"
   },
@@ -92,7 +92,7 @@
     "delete": "删除",
     "clash": "这个模式的指示灯与模式 {modes} 看起来一样，在设备上无法区分。",
     "addLabel": "添加模式",
-    "addPlaceholder": "驾驶",
+    "addPlaceholder": "Driving",
     "add": "添加",
     "count": "已有 {count} 个模式，最多 {max} 个。",
     "full": "这是 QuadStick 能读取的上限。",

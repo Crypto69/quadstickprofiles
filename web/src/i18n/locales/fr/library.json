@@ -19,7 +19,7 @@
   "consoleNames": "Noms {console}",
   "modes": "{n} mode | {n} modes",
   "edited": "Modifié le {date}",
-  "hidesDrive": "Le mode d’émulation {mode} masque la mémoire flash avec le firmware {firmware}. Une erreur dans ce profil demande la récupération par le tube latéral.",
+  "hidesDrive": "Le mode d’émulation {mode} masque la mémoire flash avec le firmware {firmware}. Une erreur dans ce profil demande une réinitialisation matérielle.",
   "open": "Ouvrir",
   "exportCsv": "Exporter en CSV",
   "fixErrorsFirst": "Corrigez d’abord les erreurs : le QuadStick ne lirait pas ce profil",

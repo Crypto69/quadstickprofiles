@@ -190,11 +190,11 @@
     "pref": {
       "joystick_deflection_maximum": {
         "label": "Sensibilité du joystick",
-        "description": "Jusqu’où le stick doit aller pour donner un signal complet, ce qu’on appelle aussi le débattement maximal. Plus la valeur est basse, plus il est sensible, car une poussée plus petite fait le même effet."
+        "description": "Jusqu’où le joystick doit aller pour donner un signal complet, ce qu’on appelle aussi le débattement maximal. Plus la valeur est basse, plus il est sensible, car une poussée plus petite fait le même effet."
       },
       "joystick_deflection_minimum": {
         "label": "Zone morte centrale du joystick",
-        "description": "Jusqu’où le stick doit aller avant que le mouvement compte. Plus la valeur est grande, moins il est sensible près du centre, ce qui empêche un stick au repos de dériver."
+        "description": "Jusqu’où le joystick doit aller avant que le mouvement compte. Plus la valeur est grande, moins il est sensible près du centre, ce qui empêche un joystick au repos de dériver."
       },
       "deflection_multiplier_up": {
         "label": "Multiplicateur de débattement vers le haut",
@@ -226,15 +226,15 @@
       },
       "anti_dead_zone": {
         "label": "Anti-zone morte",
-        "description": "Ajoute une poussée fixe à chaque lecture du stick, dans la direction où il pointe, pour franchir une zone morte que le jeu ajoute de lui-même. Zéro la désactive."
+        "description": "Ajoute une poussée fixe à chaque lecture du joystick, dans la direction où il pointe, pour franchir une zone morte que le jeu ajoute de lui-même. Zéro la désactive."
       },
       "joystick_warning": {
         "label": "Débattement d’avertissement du joystick",
-        "description": "Votre QuadStick l’ignore. Les anciens modèles vous avertissaient à ce point quand vous poussiez le stick trop loin."
+        "description": "Votre QuadStick l’ignore. Les anciens modèles vous avertissaient à ce point quand vous poussiez le joystick trop loin."
       },
       "joystick_alarm": {
         "label": "Débattement d’alarme du joystick",
-        "description": "Votre QuadStick l’ignore. Les anciens modèles déclenchaient une alarme à ce point quand vous poussiez le stick trop loin."
+        "description": "Votre QuadStick l’ignore. Les anciens modèles déclenchaient une alarme à ce point quand vous poussiez le joystick trop loin."
       },
       "enable_auto_zero": {
         "label": "Remise à zéro automatique des capteurs",
@@ -298,7 +298,7 @@
       },
       "mouse_speed": {
         "label": "Vitesse de la souris",
-        "description": "À quelle vitesse le pointeur bouge pour une même poussée sur le stick."
+        "description": "À quelle vitesse le pointeur bouge pour une même poussée sur le joystick."
       },
       "mouse_response_curve": {
         "label": "Courbe de réponse de la souris",
@@ -339,7 +339,7 @@
       },
       "bluetooth_remote_adapter": {
         "label": "Adaptateur Bluetooth distant",
-        "description": "Fait du QuadStick un adaptateur Bluetooth pour un autre appareil. Il cesse de lire son propre embout buccal et son stick tant que ce réglage est activé et que le mode d’appareil Bluetooth est ssp."
+        "description": "Fait du QuadStick un adaptateur Bluetooth pour un autre appareil. Il cesse de lire son propre embout buccal et son joystick tant que ce réglage est activé et que le mode d’appareil Bluetooth est ssp."
       },
       "bluetooth_throttle": {
         "label": "Limitation Bluetooth",
@@ -529,7 +529,7 @@
       "statusLeds": "LED d’état",
       "sideTubeNote": "change de mode",
       "lipNote": "lèvre ou menton",
-      "joystickNote": "toute la tête bouge",
+      "joystickNote": "bougez toute la tête",
       "ledsNote": "mode actif"
     },
     "settingsInMode": "Réglages dans ce mode",

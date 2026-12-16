@@ -26,7 +26,7 @@
     "saveTitle": "Enregistrez la sauvegarde.",
     "saveText": "Elle se présente sous la forme d’un seul fichier, {file}.",
     "openTitle": "Ouvrez le .zip.",
-    "openText": "Il contient le {n} fichier du lecteur. | Il contient les {n} fichiers du lecteur.",
+    "openText": "Il contient {n} fichier du lecteur. | Il contient les {n} fichiers du lecteur.",
     "copyTitle": "Copiez ces fichiers à la racine du lecteur du QuadStick.",
     "copyText": "Choisissez « Remplacer » quand on vous le demande. Les fichiers du lecteur qui ne sont pas dans la sauvegarde y restent ; supprimez-les si vous voulez retrouver le lecteur exactement comme il était.",
     "ejectTitle": "Éjectez le lecteur, puis débranchez le QuadStick et rebranchez-le.",

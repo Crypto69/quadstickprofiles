@@ -38,7 +38,7 @@
     "allUnused": "이 모드의 모든 행이 입력을 기다리고 있어요. 보려면 위의 체크를 해제하세요.",
     "problemRow": "{row}행",
     "addRow": "행 추가",
-    "notesHint": "메모는 이 앱에만 남아요. QuadStick은 메모를 보지 못하고, 출력이 없는 첫 행에서 그 모드를 더 읽지 않아요."
+    "notesHint": "메모는 이 앱에만 남아요. QuadStick은 메모를 보지 못하고, 출력이 없는 행은 건너뛰어요."
   },
   "mappingEditor": {
     "olderName": "옛 이름",
@@ -55,7 +55,7 @@
     "hideDetails": "접기",
     "remove": "제거",
     "actionLabel": "게임에서 하는 일",
-    "actionPlaceholder": "사격, 점프, 조준…",
+    "actionPlaceholder": "사격, 점프, 정조준…",
     "actionHint": "인쇄된 카드에는 버튼 이름 대신 이 내용이 나와요.",
     "noteLabel": "나만 볼 메모",
     "noteHint": "이 앱에만 저장돼요 — 메모는 QuadStick에 절대 기록되지 않아요.",
@@ -145,7 +145,7 @@
     "mappedAria": "{input}: 매핑 {count}개"
   },
   "modeMap": {
-    "diagramAria": "모드 {count}개의 연결 방식 | 모드 {count}개의 연결 방식",
+    "diagramAria": "모드 {count}개가 서로 이어지는 방식 | 모드 {count}개가 서로 이어지는 방식",
     "trapWarning": "{modes}에서는 빠져나올 수 없어요 — 그 안에 모드를 바꾸는 것이 없어서 QuadStick을 뽑는 수밖에 없어요.",
     "trappedMode": "모드 {n} ({name})",
     "listSeparator": ", ",

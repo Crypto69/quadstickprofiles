@@ -12,7 +12,7 @@
   "ejectTitle": "Eject the drive, then unplug and replug the QuadStick",
   "ejectDetail": "The QuadStick only re-reads its drive at power-on. At boot it deletes every non-.csv file (except joystick.bin) and every dot-file, so keep backups off the stick.",
   "pickTitle": "Pick the file on the device",
-  "pickDetail": "Long hard sip on the side tube. Then move the joystick until the status LEDs show the file you want. Then press the lip button. Files are in alphabetical order. Files 1 to 5 light that one LED purple. 6 to 9: LED 5 purple plus one more — add them ({ex7}). 10 to 14: LED 5 blue plus one more — add ten ({ex12}). 15 and 16: LED 5 red ({ex16}).",
+  "pickDetail": "Long hard sip on the side tube. Then move the joystick until the status LEDs show the file you want. Then press the lip button. Files are in alphabetical order. Files 1 to 5 light that one LED purple. 6 to 9: LED 5 purple plus one more — add them ({ex7}). 10: LED 5 blue on its own. 11 to 14: LED 5 blue plus one more — add ten ({ex12}). 15 and 16: LED 5 red ({ex16}).",
   "example": "{leds} is file {n}",
   "gameTitle": "Check it in the game",
   "gameDetail": "Print the reference card first if you want the mapping next to you while you try it.",

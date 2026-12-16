@@ -41,7 +41,6 @@ or lowercase_with_underscores stay as they are.
 | comment | コメント | |
 | sequence | シーケンス | |
 | toggle | トグル | |
-| side-tube recovery | サイドチューブによる復旧手順 | |
 | hardware reset | ハードウェアリセット | |
 | status LEDs | ステータス LED | |
 | clean (badge) | 問題なし | |

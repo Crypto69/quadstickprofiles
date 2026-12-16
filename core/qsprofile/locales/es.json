@@ -190,11 +190,11 @@
     "pref": {
       "joystick_deflection_maximum": {
         "label": "Sensibilidad del joystick",
-        "description": "Cuánto tiene que moverse el stick para dar la señal completa, lo que también se llama desviación máxima. Más bajo es más sensible, porque un empuje menor hace lo mismo."
+        "description": "Cuánto tiene que moverse el joystick para dar la señal completa, lo que también se llama desviación máxima. Más bajo es más sensible, porque un empuje menor hace lo mismo."
       },
       "joystick_deflection_minimum": {
         "label": "Zona muerta central del joystick",
-        "description": "Cuánto tiene que moverse el stick antes de que cuente. Más alto es menos sensible cerca del centro, y así el stick en reposo no se desvía solo."
+        "description": "Cuánto tiene que moverse el joystick antes de que cuente. Más alto es menos sensible cerca del centro, y así el joystick en reposo no se desvía solo."
       },
       "deflection_multiplier_up": {
         "label": "Multiplicador de desviación arriba",
@@ -226,15 +226,15 @@
       },
       "anti_dead_zone": {
         "label": "Anti zona muerta",
-        "description": "Añade un empuje fijo a cada lectura del stick, en la dirección a la que apunta, para superar una zona muerta que añade el propio juego. Cero es desactivado."
+        "description": "Añade un empuje fijo a cada lectura del joystick, en la dirección a la que apunta, para superar una zona muerta que añade el propio juego. Cero es desactivado."
       },
       "joystick_warning": {
         "label": "Desviación de aviso del joystick",
-        "description": "Tu QuadStick no lo tiene en cuenta. Los antiguos avisaban aquí si empujabas el stick demasiado."
+        "description": "Tu QuadStick no lo tiene en cuenta. Los antiguos avisaban aquí si empujabas el joystick demasiado."
       },
       "joystick_alarm": {
         "label": "Desviación de alarma del joystick",
-        "description": "Tu QuadStick no lo tiene en cuenta. Los antiguos hacían sonar una alarma aquí si empujabas el stick demasiado."
+        "description": "Tu QuadStick no lo tiene en cuenta. Los antiguos hacían sonar una alarma aquí si empujabas el joystick demasiado."
       },
       "enable_auto_zero": {
         "label": "Puesta a cero automática de los sensores",
@@ -250,7 +250,7 @@
       },
       "sip_puff_delay_soft": {
         "label": "Retardo de sorbo/soplo suave",
-        "description": "Cuánto espera un sorbo o soplo suave antes de contar. Más largo ignora una respiración sin querer."
+        "description": "Cuánto espera un sorbo o soplo suave antes de contar. Con un retardo más largo se ignoran las respiraciones involuntarias."
       },
       "sip_puff_delay_hard": {
         "label": "Retardo de sorbo/soplo fuerte",
@@ -298,7 +298,7 @@
       },
       "mouse_speed": {
         "label": "Velocidad del ratón",
-        "description": "Lo rápido que se mueve el puntero con el mismo empuje del stick."
+        "description": "Lo rápido que se mueve el puntero con el mismo empuje del joystick."
       },
       "mouse_response_curve": {
         "label": "Curva de respuesta del ratón",
@@ -501,7 +501,7 @@
       "dpad": "Cruceta",
       "dpadLine": "{dpad} {zones}",
       "dpadZone": "{zone} {action}",
-      "alsoHolds": "Empujar hacia {direction} también mantiene {button}",
+      "alsoHolds": "Empujar el joystick ({direction}) también mantiene {button}",
       "nothing": "El joystick no hace nada en este modo"
     },
     "lip": {

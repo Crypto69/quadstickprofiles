@@ -40,7 +40,7 @@
   "update.readyMac": "Das Disk-Image ist geöffnet und geprüft. Beende {app}, zieh das neue {app} in den Ordner „Programme“ und ersetze dabei das alte, dann öffne es wieder. Deine Profile bleiben, wo sie sind.",
   "update.readyWindows": "{file} liegt in {folder} und ist geprüft. Beende {app}, entpacke die Datei und verwende den neuen Ordner {app} anstelle des alten. Deine Profile bleiben, wo sie sind.",
   "update.readyOther": "Die neue Version liegt unter {path}.",
-  "webview.global.quitConfirmation": "Möchtest du wirklich beenden?",
+  "webview.global.quitConfirmation": "Möchtest du die App wirklich beenden?",
   "webview.global.ok": "OK",
   "webview.global.quit": "Beenden",
   "webview.global.cancel": "Abbrechen",

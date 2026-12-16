@@ -69,7 +69,7 @@
     "save": "保存",
     "saved": "保存済み",
     "printCard": "詳細シートを印刷",
-    "printSummary": "概要を印刷",
+    "printSummary": "早見表を印刷",
     "printControls": "操作表を印刷",
     "exportCsv": "CSV をエクスポート",
     "exportBlockedTitle": "先にエラーを修正してください。このままでは QuadStick が読み込めません"
@@ -92,7 +92,7 @@
     "delete": "削除",
     "clash": "このモードの LED はモード {modes} と同じ光り方です。デバイス上で見分けられません。",
     "addLabel": "モードを追加",
-    "addPlaceholder": "運転",
+    "addPlaceholder": "Driving",
     "add": "追加",
     "count": "{max} モード中 {count} モード。",
     "full": "QuadStick が読み込めるのはここまでです。",
