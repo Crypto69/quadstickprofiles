@@ -280,6 +280,17 @@ def _windows_volumes() -> list[tuple[str, Path]]:
     return out
 
 
+def _windows_languages() -> list[str]:
+    """The Windows display language ("es-MX"). GetUserDefaultLocaleName is the
+    regional format, which is the closer match to what people mean by "my language"
+    than the install's UI language when they differ (an English Windows set to Spain)."""
+    import ctypes
+    buf = ctypes.create_unicode_buffer(85)                  # LOCALE_NAME_MAX_LENGTH
+    if ctypes.windll.kernel32.GetUserDefaultLocaleName(buf, len(buf)):
+        return [buf.value]
+    return []
+
+
 def find_drive(remembered: str | None, volumes: list[tuple[str, Path]]) -> tuple[str, Path] | None:
     """The drive with the remembered name; failing that, one called QuadStick."""
     for wanted in (remembered, DEFAULT_NAME):
@@ -513,6 +524,19 @@ class DesktopApi:
         else:
             self._remember(name)
         return self.quadstick_drive()
+
+    def system_languages(self) -> list[str]:
+        """The operating system's languages, most wanted first, as BCP 47 tags. The
+        page picks its own language from these until the person chooses one. Empty
+        when the system will not say: the page then falls back to the web view's."""
+        try:
+            if IS_MAC:
+                return mac_native.preferred_languages()
+            if IS_WINDOWS:
+                return _windows_languages()
+        except Exception as e:  # noqa: BLE001 - a language guess must never break the app
+            log.warning("system languages unavailable: %s", e)
+        return []
 
     def open_external(self, url: str) -> None:
         if not url.startswith(self._origin + "/"):

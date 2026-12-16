@@ -1,0 +1,46 @@
+{
+  "app": {
+    "skipToMain": "Ir al contenido principal",
+    "nameFirst": "QuadStick",
+    "nameRest": "Profile Studio",
+    "loadingCatalog": "Cargando el catálogo de palabras clave…",
+    "apiUnreachable": "No se pudo conectar con la API: {error}",
+    "tryAgain": "Reintentar",
+    "deployedVersion": "Versión instalada"
+  },
+  "nav": {
+    "label": "Principal",
+    "profiles": "Perfiles",
+    "device": "El dispositivo",
+    "tester": "Probarlo",
+    "learn": "Cómo funciona",
+    "about": "Acerca de"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "about": {
+    "title": "Acerca de QuadStick Profile Studio",
+    "version": "Versión {version}",
+    "checkForUpdates": "Buscar actualizaciones",
+    "intro": "Una aplicación para los perfiles de juego del QuadStick: léelos, compruébalos frente a lo que el dispositivo acepta de verdad, convierte entre los nombres de botones de PlayStation y Xbox, e imprime una tarjeta de referencia. Todo funciona en tu propio equipo: no se sube nada a ningún sitio. Copiar el {csv} a la memoria flash del QuadStick sigue siendo manual a propósito, y la aplicación te guía paso a paso.",
+    "whyTitle": "Por qué lo hice",
+    "why1": "Recibí mi QuadStick gracias a la increíble ayuda de David Nelson, de {link}, que ayuda a llevar equipos de juego adaptados a personas de toda Australia. Al principio me costó mucho entender cómo funcionaba, incluidos los perfiles y los modos.",
+    "why2": "Empecé a trastear con los perfiles, pero esa hoja de cálculo me estaba volviendo loco. No era lo bastante clara, así que pensé que tenía que aprender por mi cuenta cómo funcionaba todo. Me hice una aplicación con la que ahora configuro las cosas mucho más rápido, y por el camino aprendí mucho más sobre cómo funciona todo.",
+    "why3": "Ojalá también te ayude a ti. Si es así, escríbeme: estoy muy abierto a comentarios y cambios, así que dime si hay algo más que quieras.",
+    "moreTitle": "Más de MyAccessibility.ai",
+    "more": "Una organización sin ánimo de lucro que crea software de accesibilidad gratuito, archivos de impresión 3D y recursos para personas con lesión medular y discapacidad.",
+    "feedback": "Preguntas o comentarios:"
+  },
+  "findings": {
+    "severity": {
+      "error": "error",
+      "warning": "aviso",
+      "info": "nota"
+    },
+    "mode": "Modo {n}",
+    "row": "fila {n}",
+    "moreNotShown": "{n} nota más sin mostrar. | {n} notas más sin mostrar.",
+    "none": "No se encontraron problemas."
+  }
+}

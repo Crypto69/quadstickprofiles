@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // What this app is and why it was written, plus where to find the rest of the
 // accessibility work. The text follows the top of README.md; keep them in step.
+import { useI18n } from 'vue-i18n'
 import ModalDialog from './ModalDialog.vue'
 import { useUpdate } from '@/composables/useUpdate'
 
@@ -8,6 +9,7 @@ defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 
 const appVersion = __APP_VERSION__
+const { t } = useI18n()
 const update = useUpdate()
 
 function checkForUpdates() {
@@ -46,10 +48,10 @@ const links = [
 </script>
 
 <template>
-  <ModalDialog :open="open" title="About QuadStick Profile Studio" @close="emit('close')">
+  <ModalDialog :open="open" :title="t('about.title')" @close="emit('close')">
     <div class="about">
       <p class="version">
-        Version {{ appVersion }}
+        {{ t('about.version', { version: appVersion }) }}
         <!-- the desktop app from GitHub only: the store builds are updated by their store -->
         <button
           v-if="update.state.value.enabled"
@@ -57,43 +59,27 @@ const links = [
           type="button"
           @click="checkForUpdates"
         >
-          Check for updates
+          {{ t('about.checkForUpdates') }}
         </button>
       </p>
 
-      <p>
-        An application for QuadStick game profiles: read them, check them against what
-        the device will actually accept, convert between PlayStation and Xbox button names,
-        and print a reference card. Everything runs on your own machine — nothing is
-        uploaded anywhere. Copying the <code>.csv</code> onto the QuadStick's flash drive
-        stays manual on purpose, and the app walks you through it.
-      </p>
+      <i18n-t keypath="about.intro" tag="p" scope="global">
+        <template #csv><code>.csv</code></template>
+      </i18n-t>
 
-      <h3>Why I built this</h3>
-      <p>
-        I received my QuadStick with the amazing help of David Nelson from
-        <a href="http://www.innovativeat.com.au/" target="_blank" rel="noopener noreferrer"
-          >innovativeat.com.au</a
-        >, who helps supply adaptive gaming equipment to people across Australia. Getting my
-        head around how it worked, including how profiles and modes worked, was quite
-        difficult at first.
-      </p>
-      <p>
-        I started playing with the profiles but that spreadsheet was driving me crazy. It
-        just wasn't clear enough, so I figured I needed to teach myself how the whole thing
-        worked. I built myself an app that lets me configure things much faster now, and
-        taught myself a lot more about how it all works along the way.
-      </p>
-      <p>
-        Hopefully it helps you too. If it does, drop me a message — I'm very open to
-        feedback and changes, so let me know if there's something else you want.
-      </p>
+      <h3>{{ t('about.whyTitle') }}</h3>
+      <i18n-t keypath="about.why1" tag="p" scope="global">
+        <template #link>
+          <a href="http://www.innovativeat.com.au/" target="_blank" rel="noopener noreferrer"
+            >innovativeat.com.au</a
+          >
+        </template>
+      </i18n-t>
+      <p>{{ t('about.why2') }}</p>
+      <p>{{ t('about.why3') }}</p>
 
-      <h3>More from MyAccessibility.ai</h3>
-      <p>
-        A nonprofit making free accessibility software, 3D print files and resources for
-        people with spinal cord injuries and disabilities.
-      </p>
+      <h3>{{ t('about.moreTitle') }}</h3>
+      <p>{{ t('about.more') }}</p>
       <ul class="links">
         <li v-for="link in links" :key="link.href">
           <a class="btn btn--quiet" :href="link.href" target="_blank" rel="noopener noreferrer">
@@ -107,7 +93,7 @@ const links = [
       </ul>
 
       <p class="foot">
-        Questions or feedback:
+        {{ t('about.feedback') }}
         <a href="mailto:support@myaccessibility.ai">support@myaccessibility.ai</a>
       </p>
     </div>

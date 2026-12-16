@@ -53,6 +53,14 @@ def reveal(path: Path) -> None:
         [NSURL.fileURLWithPath_(str(path))])
 
 
+def preferred_languages() -> list[str]:
+    """The person's languages from System Settings, most wanted first ("es-MX", "en-GB").
+    The web view cannot be trusted for this: WKWebView reports the languages the app
+    bundle declares, so an English-only bundle says "en" on a Spanish Mac."""
+    from Foundation import NSLocale
+    return [str(x) for x in NSLocale.preferredLanguages()]
+
+
 def open_url(url: str) -> bool:
     """Open a web address in the default browser."""
     from AppKit import NSWorkspace

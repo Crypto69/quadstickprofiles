@@ -1,0 +1,46 @@
+{
+  "app": {
+    "skipToMain": "Skip to main content",
+    "nameFirst": "QuadStick",
+    "nameRest": "Profile Studio",
+    "loadingCatalog": "Loading the keyword catalog…",
+    "apiUnreachable": "Could not reach the API: {error}",
+    "tryAgain": "Try again",
+    "deployedVersion": "Deployed version"
+  },
+  "nav": {
+    "label": "Main",
+    "profiles": "Profiles",
+    "device": "The device",
+    "tester": "Test it",
+    "learn": "How it works",
+    "about": "About"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "about": {
+    "title": "About QuadStick Profile Studio",
+    "version": "Version {version}",
+    "checkForUpdates": "Check for updates",
+    "intro": "An application for QuadStick game profiles: read them, check them against what the device will actually accept, convert between PlayStation and Xbox button names, and print a reference card. Everything runs on your own machine — nothing is uploaded anywhere. Copying the {csv} onto the QuadStick's flash drive stays manual on purpose, and the app walks you through it.",
+    "whyTitle": "Why I built this",
+    "why1": "I received my QuadStick with the amazing help of David Nelson from {link}, who helps supply adaptive gaming equipment to people across Australia. Getting my head around how it worked, including how profiles and modes worked, was quite difficult at first.",
+    "why2": "I started playing with the profiles but that spreadsheet was driving me crazy. It just wasn't clear enough, so I figured I needed to teach myself how the whole thing worked. I built myself an app that lets me configure things much faster now, and taught myself a lot more about how it all works along the way.",
+    "why3": "Hopefully it helps you too. If it does, drop me a message — I'm very open to feedback and changes, so let me know if there's something else you want.",
+    "moreTitle": "More from MyAccessibility.ai",
+    "more": "A nonprofit making free accessibility software, 3D print files and resources for people with spinal cord injuries and disabilities.",
+    "feedback": "Questions or feedback:"
+  },
+  "findings": {
+    "severity": {
+      "error": "error",
+      "warning": "warning",
+      "info": "info"
+    },
+    "mode": "Mode {n}",
+    "row": "row {n}",
+    "moreNotShown": "{n} more note not shown. | {n} more notes not shown.",
+    "none": "No problems found."
+  }
+}

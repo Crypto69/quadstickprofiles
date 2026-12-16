@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { Finding, Severity, Validation } from '@/api/types'
 
 const props = withDefaults(
@@ -11,6 +12,8 @@ const props = withDefaults(
   }>(),
   { collapseInfo: true },
 )
+
+const { t } = useI18n()
 
 const ORDER: Severity[] = ['error', 'warning', 'info']
 
@@ -32,8 +35,8 @@ const consequences = computed(() => {
 
 function where(f: Finding) {
   const bits: string[] = []
-  if (f.mode !== null) bits.push(`Mode ${f.mode}`)
-  if (f.row !== null) bits.push(`row ${f.row}`)
+  if (f.mode !== null) bits.push(t('findings.mode', { n: f.mode }))
+  if (f.row !== null) bits.push(t('findings.row', { n: f.row }))
   return bits.join(', ')
 }
 </script>
@@ -46,7 +49,7 @@ function where(f: Finding) {
 
     <ul>
       <li v-for="(f, i) in shown" :key="i" :class="f.severity">
-        <span class="sev">{{ f.severity }}</span>
+        <span class="sev">{{ t(`findings.severity.${f.severity}`) }}</span>
         <span>
           <b v-if="where(f)" class="where">{{ where(f) }}</b>
           {{ f.message }}
@@ -55,10 +58,10 @@ function where(f: Finding) {
     </ul>
 
     <p v-if="hiddenCount > 0" class="hint">
-      {{ hiddenCount }} more {{ hiddenCount === 1 ? 'note' : 'notes' }} not shown.
+      {{ t('findings.moreNotShown', { n: hiddenCount }, hiddenCount) }}
     </p>
   </div>
-  <p v-else class="hint">No problems found.</p>
+  <p v-else class="hint">{{ t('findings.none') }}</p>
 </template>
 
 <style scoped>

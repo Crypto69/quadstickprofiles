@@ -15,6 +15,12 @@ export interface DesktopApi {
   save_export?(path: string): Promise<string | null>
   /** True when `save_export` asks where: the Mac App Store build. */
   saves_with_dialog?(): Promise<boolean>
+  /**
+   * The operating system's languages, most wanted first ("es-MX"). The web view's
+   * own `navigator.languages` only lists what the app bundle declares. Optional:
+   * builds before multilingual support do not have it.
+   */
+  system_languages?(): Promise<string[]>
   /** Open a URL of this app in the system browser (printing lives there). */
   open_external(url: string): Promise<void>
   // The QuadStick's drive. A web page cannot see what is plugged in; the desktop app

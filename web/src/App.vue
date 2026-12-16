@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useCatalogStore } from '@/stores/catalog'
 import AboutDialog from '@/components/AboutDialog.vue'
 import UpdateButton from '@/components/UpdateButton.vue'
 import UpdateDialog from '@/components/UpdateDialog.vue'
+import LanguagePicker from '@/components/LanguagePicker.vue'
 import { startUpdatePolling } from '@/composables/useUpdate'
 import logoMark from '@/assets/logo-mark.png'
 
 const catalog = useCatalogStore()
+const { t } = useI18n()
 const appVersion = __APP_VERSION__
 const aboutOpen = ref(false)
 
@@ -22,33 +25,34 @@ onMounted(() => {
 </script>
 
 <template>
-  <a class="skip-link sr-only" href="#main">Skip to main content</a>
+  <a class="skip-link sr-only" href="#main">{{ t('app.skipToMain') }}</a>
 
   <header class="top">
     <RouterLink to="/" class="brand">
       <!-- the emblem from the logo; the name next to it is the accessible text -->
       <img class="brand__mark" :src="logoMark" alt="" width="44" height="44" />
-      <span class="brand__name">QuadStick <span>Profile Studio</span></span>
+      <span class="brand__name">{{ t('app.nameFirst') }} <span>{{ t('app.nameRest') }}</span></span>
     </RouterLink>
-    <nav aria-label="Main">
-      <RouterLink to="/">Profiles</RouterLink>
-      <RouterLink to="/device">The device</RouterLink>
-      <RouterLink to="/tester">Test it</RouterLink>
-      <RouterLink to="/learn">How it works</RouterLink>
+    <nav :aria-label="t('nav.label')">
+      <RouterLink to="/">{{ t('nav.profiles') }}</RouterLink>
+      <RouterLink to="/device">{{ t('nav.device') }}</RouterLink>
+      <RouterLink to="/tester">{{ t('nav.tester') }}</RouterLink>
+      <RouterLink to="/learn">{{ t('nav.learn') }}</RouterLink>
     </nav>
     <div class="spacer" />
-    <p v-if="catalog.loading" class="hint" role="status">Loading the keyword catalog…</p>
+    <p v-if="catalog.loading" class="hint" role="status">{{ t('app.loadingCatalog') }}</p>
     <UpdateButton />
-    <button class="about-btn" type="button" @click="aboutOpen = true">About</button>
-    <span class="version" title="Deployed version">v{{ appVersion }}</span>
+    <LanguagePicker />
+    <button class="about-btn" type="button" @click="aboutOpen = true">{{ t('nav.about') }}</button>
+    <span class="version" :title="t('app.deployedVersion')">v{{ appVersion }}</span>
   </header>
 
   <AboutDialog :open="aboutOpen" @close="aboutOpen = false" />
   <UpdateDialog />
 
   <p v-if="catalog.error" class="banner banner--error" role="alert">
-    Could not reach the API: {{ catalog.error }}
-    <button class="btn btn--small" type="button" @click="catalog.load(true)">Try again</button>
+    {{ t('app.apiUnreachable', { error: catalog.error }) }}
+    <button class="btn btn--small" type="button" @click="catalog.load(true)">{{ t('app.tryAgain') }}</button>
   </p>
 
   <main id="main">

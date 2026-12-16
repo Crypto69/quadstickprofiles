@@ -6,5 +6,10 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import { router } from './router'
+import { i18n, setupLocale } from './i18n'
 
-createApp(App).use(createPinia()).use(router).mount('#app')
+// The language is settled before the first paint, so nothing flashes in English
+// first. Its file is part of the app: no network wait.
+void setupLocale().finally(() => {
+  createApp(App).use(createPinia()).use(router).use(i18n).mount('#app')
+})
