@@ -3,6 +3,29 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.31 — 16 December 2026
+
+### Start from the game controller
+
+A profile now has a new tab next to **The device**: **PS5 controller**. It shows a
+PlayStation 5 controller. Click a button on it, say Circle, and choose what on the
+QuadStick presses it: a sip, a puff, the lip button, a switch. It works the other
+way round from The device, which starts from the QuadStick.
+
+- Every button has its own label on the picture, Create and the PS button too.
+- The D-pad is four buttons: up, down, left and right can each do something
+  different. The diagonals are in the list under the picture.
+- L3 and R3, pressing a stick in, are buttons of their own.
+- You can also say what each button does in the game, like "Jump". That is what the
+  printed card shows.
+- Buttons nothing presses yet have a dashed outline.
+
+### Xbox too
+
+The tab has a small arrow. Click it and choose **Xbox controller** to see an Xbox
+controller instead. The app remembers your choice for every profile until you
+change it. The buttons are the same: A on Xbox is Cross on PlayStation.
+
 ## 1.30 — 13 December 2026
 
 ### Notes in the wrong column
