@@ -1,0 +1,351 @@
+<script setup lang="ts">
+/**
+ * Edits one PS5 button from the controller's side: "Circle is pressed when you
+ * [input]". It writes the same rows the device view does — a row is an output and
+ * the input that fires it — only grouped by output instead of by input.
+ *
+ * Every field is a catalog list, never free text, apart from the game action and
+ * the note, which never reach the device. Sequence rows (more than one input) are
+ * shown read-only, as in the device view.
+ */
+import { computed, nextTick, ref, watch } from 'vue'
+import FunctionPicker from './FunctionPicker.vue'
+import type { PadKind, PadPart } from '@/device/pad'
+import { INPUT_KIND_TITLES } from '@/device/pad'
+import type { EditMapping } from '@/stores/document'
+import { useCatalogStore } from '@/stores/catalog'
+import { useDocumentStore } from '@/stores/document'
+
+const props = defineProps<{ part: PadPart; kind: PadKind }>()
+
+const catalog = useCatalogStore()
+const docStore = useDocumentStore()
+
+const modeKey = computed(() => docStore.selectedMode?.key ?? null)
+const modeName = computed(() => docStore.selectedMode?.name)
+/**
+ * The drawing and the profile can use different names: an Xbox drawing over a
+ * PlayStation-named profile, say. The button is the same output either way; the
+ * grey keyword is what the file will call it.
+ */
+const namesDiffer = computed(() => {
+  const fileXbox = docStore.doc?.console === 'xbox'
+  return fileXbox !== (props.kind === 'xbox')
+})
+const fileNames = computed(() => (docStore.doc?.console === 'xbox' ? 'Xbox' : 'PlayStation'))
+
+const expandedKey = ref<string | null>(null)
+
+/**
+ * The D-pad diagonals and the touchpad swipes are folded away until asked for.
+ * One already in use always shows, so nothing mapped is ever hidden.
+ */
+const showExtra = ref(false)
+watch(
+  () => props.part.key,
+  () => {
+    showExtra.value = false
+    expandedKey.value = null
+  },
+)
+
+/**
+ * Rows added from this panel. One stays on screen while its input is still blank;
+ * a blank row that was already in the file is only counted (see `emptyCount`), or
+ * an imported profile's spare rows would fill the D-pad with empty pickers.
+ */
+const addedHere = ref(new Set<string>())
+
+function rowsFor(output: string) {
+  return docStore
+    .mappingsForOutput(output)
+    .filter((r) => r.inputs.length > 0 || addedHere.value.has(r.key))
+}
+
+function emptyCount(output: string) {
+  return docStore.mappingsForOutput(output).length - rowsFor(output).length
+}
+
+function used(output: string) {
+  return rowsFor(output).length > 0
+}
+
+const shownOutputs = computed(() =>
+  props.part.outputs.filter(
+    (o) => showExtra.value || !props.part.extra?.includes(o.name) || used(o.name),
+  ),
+)
+const hiddenCount = computed(() => props.part.outputs.length - shownOutputs.value.length)
+
+/** Inputs grouped for the picker: current names only, under the profile's own names. */
+const inputGroups = computed(() => {
+  const groups = new Map<string, { name: string; label: string }[]>()
+  for (const i of catalog.currentInputs) {
+    const title = INPUT_KIND_TITLES[i.kind ?? ''] ?? 'Other'
+    if (!groups.has(title)) groups.set(title, [])
+    groups.get(title)!.push({ name: i.name, label: docStore.inputName(i.name, i.label ?? i.name) })
+  }
+  return [...groups.entries()].map(([title, items]) => ({ title, items }))
+})
+
+const knownInputs = computed(() => new Set(catalog.currentInputs.map((i) => i.name)))
+/** An input the catalog does not offer (an older name) still shows as the row's value. */
+function unknownInput(row: EditMapping) {
+  const i = row.inputs[0]
+  return i && !knownInputs.value.has(i) ? i : null
+}
+
+function inputWords(inputs: string[]) {
+  return inputs.map((i) => docStore.inputName(i, catalog.inputLabel(i))).join(' then ')
+}
+
+function fnText(row: EditMapping) {
+  const fn = row.function || 'normal'
+  return fn === 'normal' && !row.params.length
+    ? ''
+    : `${fn}${row.params.length ? ' ' + row.params.join(' ') : ''}`
+}
+
+/** Adds a row for this output and puts focus on its input picker, the next step. */
+async function add(output: string) {
+  if (!modeKey.value) return
+  const row = docStore.addMapping(modeKey.value, { output, inputs: [] })
+  if (!row) return
+  addedHere.value.add(row.key)
+  await nextTick()
+  document.getElementById(`pad-in-${row.key}`)?.focus()
+}
+
+function setInput(row: EditMapping, input: string) {
+  if (!modeKey.value) return
+  docStore.updateMapping(modeKey.value, row.key, { inputs: input ? [input] : [] })
+}
+
+function update(row: EditMapping, patch: Partial<EditMapping>) {
+  if (!modeKey.value) return
+  docStore.updateMapping(modeKey.value, row.key, patch)
+}
+
+function remove(row: EditMapping) {
+  if (!modeKey.value) return
+  docStore.deleteMapping(modeKey.value, row.key)
+}
+
+function actionFor(output: string) {
+  return docStore.actionFor(output, modeName.value) ?? ''
+}
+
+function setAction(output: string, value: string) {
+  docStore.setAction(output, value, modeName.value ?? null)
+}
+
+const heading = computed(() =>
+  props.part.glyph ? `${props.part.name} ${props.part.glyph}` : props.part.name,
+)
+
+/** One heading per output only where the part has several (the D-pad, a stick). */
+const several = computed(() => props.part.outputs.length > 1)
+</script>
+
+<template>
+  <div class="editor">
+    <header>
+      <h3>{{ heading }}</h3>
+    </header>
+    <p v-if="namesDiffer" class="hint">
+      This profile uses {{ fileNames }} names. It is the same button; the file calls it
+      by the name in grey.
+    </p>
+
+    <section v-for="o in shownOutputs" :key="o.name" class="output">
+      <h4 v-if="several">
+        {{ o.label }} <code class="mono">{{ catalog.outputLabel(o.name, docStore.doc?.console) }}</code>
+      </h4>
+      <p v-else class="keyword">
+        <code class="mono">{{ catalog.outputLabel(o.name, docStore.doc?.console) }}</code>
+      </p>
+
+      <div class="field">
+        <label :for="`pad-act-${o.name}`">What it does in the game</label>
+        <input
+          :id="`pad-act-${o.name}`"
+          class="input"
+          type="text"
+          :value="actionFor(o.name)"
+          placeholder="Jump, Reload, Map…"
+          @input="setAction(o.name, ($event.target as HTMLInputElement).value)"
+        />
+      </div>
+
+      <p v-if="!rowsFor(o.name).length" class="hint">
+        Nothing on the QuadStick presses this in this mode.
+      </p>
+
+      <ul class="rows">
+        <li v-for="row in rowsFor(o.name)" :key="row.key" class="row-card">
+          <template v-if="row.inputs.length > 1">
+            <p class="sentence">
+              Pressed when you do <b>{{ inputWords(row.inputs) }}</b> in that order.
+            </p>
+            <p class="hint">
+              A sequence. The app keeps it exactly as it is, because sequences are not
+              verified on a device yet.
+            </p>
+          </template>
+
+          <template v-else>
+            <p class="sentence">
+              <label :for="`pad-in-${row.key}`">Pressed when you</label>
+              <select
+                :id="`pad-in-${row.key}`"
+                class="inline"
+                :value="row.inputs[0] ?? ''"
+                @change="setInput(row, ($event.target as HTMLSelectElement).value)"
+              >
+                <option value="" disabled>choose…</option>
+                <option v-if="unknownInput(row)" :value="unknownInput(row)!">
+                  (current) {{ unknownInput(row) }}
+                </option>
+                <optgroup v-for="g in inputGroups" :key="g.title" :label="g.title">
+                  <option v-for="i in g.items" :key="i.name" :value="i.name">{{ i.label }}</option>
+                </optgroup>
+              </select>
+              <span v-if="fnText(row)"> as <b>{{ fnText(row) }}</b></span>
+            </p>
+
+            <div class="row-actions">
+              <button
+                class="btn btn--small btn--quiet"
+                type="button"
+                :aria-expanded="expandedKey === row.key"
+                @click="expandedKey = expandedKey === row.key ? null : row.key"
+              >
+                {{ expandedKey === row.key ? 'Hide details' : 'Details' }}
+              </button>
+              <button class="btn btn--small btn--danger" type="button" @click="remove(row)">
+                Remove
+              </button>
+            </div>
+
+            <div v-if="expandedKey === row.key" class="details">
+              <FunctionPicker
+                :fn="row.function"
+                :params="row.params"
+                @update="(fn, params) => update(row, { function: fn, params })"
+              />
+              <div class="field">
+                <label :for="`pad-c-${row.key}`">Note to yourself</label>
+                <input
+                  :id="`pad-c-${row.key}`"
+                  class="input"
+                  type="text"
+                  :value="row.comment ?? ''"
+                  @input="update(row, { comment: ($event.target as HTMLInputElement).value || null })"
+                />
+                <p class="hint">Kept in this app only — notes are never written to the QuadStick.</p>
+              </div>
+            </div>
+          </template>
+        </li>
+      </ul>
+
+      <p v-if="emptyCount(o.name)" class="hint">
+        The file also has {{ emptyCount(o.name) === 1 ? 'a row' : `${emptyCount(o.name)} rows` }}
+        for this with nothing to press it. Harmless; the Rows tab shows
+        {{ emptyCount(o.name) === 1 ? 'it' : 'them' }}.
+      </p>
+
+      <button class="btn btn--small add" type="button" @click="add(o.name)">
+        {{ rowsFor(o.name).length ? 'Add another way to press it' : 'Choose what presses it' }}
+      </button>
+    </section>
+
+    <button
+      v-if="hiddenCount > 0"
+      class="btn btn--small btn--quiet add"
+      type="button"
+      @click="showExtra = true"
+    >
+      Show {{ hiddenCount }} more
+    </button>
+  </div>
+</template>
+
+<style scoped>
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+header h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+.output h4 {
+  margin: 0;
+  font-size: var(--text-base);
+}
+.output code,
+.keyword code {
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+.keyword {
+  margin: 0;
+}
+.add {
+  align-self: flex-start;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.row-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-3);
+  background: var(--paper);
+}
+.sentence {
+  margin: 0;
+  line-height: 1.8;
+}
+.sentence label {
+  margin-right: var(--sp-1);
+}
+select.inline {
+  min-height: var(--target);
+  max-width: 100%;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.row-actions {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+</style>

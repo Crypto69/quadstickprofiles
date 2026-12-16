@@ -5,6 +5,7 @@ import { defineComponent, h } from 'vue'
 import { RouterView, createMemoryHistory, createRouter } from 'vue-router'
 import EditorView from './EditorView.vue'
 import DeviceView from '@/components/DeviceView.vue'
+import { reloadControllerChoice } from '@/composables/useControllerChoice'
 import { useDocumentStore } from '@/stores/document'
 import { budget, catalog, conflict, editableProfile, prefs, stubFetch, validation } from '@/test/factories'
 
@@ -174,6 +175,70 @@ describe('EditorView', () => {
     device.vm.$emit('hover', [])
     await settle()
     expect(w.find('.side').classes()).not.toContain('lit')
+    w.unmount()
+  })
+
+  it('has a PS5 controller tab that edits a button from the controller side', async () => {
+    const { w, docStore } = await page()
+    button('PS5 controller')!.click()
+    await settle()
+    const cross = document.body.querySelector('.entry[data-part="cross"]') as HTMLButtonElement
+    cross.click()
+    await settle()
+    const select = document.body.querySelector('.pad-cols .side select') as HTMLSelectElement
+    expect(select.value).toBe('mp_center_sip')
+    select.value = 'lip'
+    select.dispatchEvent(new Event('change'))
+    await settle()
+    expect(docStore.mappingsForOutput('x')[0]!.inputs).toEqual(['lip'])
+    expect(docStore.dirty).toBe(true)
+    w.unmount()
+  })
+
+  it('switches the controller tab to Xbox from its arrow, and remembers it', async () => {
+    localStorage.clear()
+    reloadControllerChoice()
+    const { w } = await page()
+    const arrow = document.body.querySelector('button[aria-label="Choose the controller"]') as HTMLButtonElement
+    expect(arrow.getAttribute('aria-expanded')).toBe('false')
+    arrow.click()
+    await settle()
+    expect(arrow.getAttribute('aria-expanded')).toBe('true')
+    const xbox = [...document.body.querySelectorAll('[role="menuitemradio"]')].find((b) =>
+      (b.textContent ?? '').includes('Xbox'),
+    ) as HTMLButtonElement
+    xbox.click()
+    await settle()
+    // the tab is renamed, shown, and the menu is gone
+    expect(button('Xbox controller')).toBeTruthy()
+    expect(button('PS5 controller')).toBeUndefined()
+    expect(document.body.querySelector('[role="menu"]')).toBeNull()
+    expect(document.body.querySelector('.entry[data-part="a"]')).not.toBeNull()
+    expect(localStorage.getItem('qs.controller')).toBe('xbox')
+    w.unmount()
+
+    // a fresh visit starts on Xbox
+    reloadControllerChoice()
+    const again = await page()
+    expect(button('Xbox controller')).toBeTruthy()
+    again.w.unmount()
+    localStorage.clear()
+    reloadControllerChoice()
+  })
+
+  it('closes the controller menu on Escape and on a click elsewhere', async () => {
+    const { w } = await page()
+    const arrow = document.body.querySelector('button[aria-label="Choose the controller"]') as HTMLButtonElement
+    arrow.click()
+    await settle()
+    arrow.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await settle()
+    expect(document.body.querySelector('[role="menu"]')).toBeNull()
+    arrow.click()
+    await settle()
+    document.body.querySelector('h1')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await settle()
+    expect(document.body.querySelector('[role="menu"]')).toBeNull()
     w.unmount()
   })
 

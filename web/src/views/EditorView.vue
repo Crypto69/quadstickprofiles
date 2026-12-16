@@ -8,7 +8,7 @@
  * POST /api/profiles/validate. Saving is explicit, and export stays blocked while
  * there are errors.
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import BottomBar from '@/components/BottomBar.vue'
 import DeviceView from '@/components/DeviceView.vue'
@@ -18,6 +18,8 @@ import MappingEditor from '@/components/MappingEditor.vue'
 import ModalDialog from '@/components/ModalDialog.vue'
 import ModeMap from '@/components/ModeMap.vue'
 import ModeRail from '@/components/ModeRail.vue'
+import PadButtonEditor from '@/components/PadButtonEditor.vue'
+import PadView from '@/components/PadView.vue'
 import PreferencesEditor from '@/components/PreferencesEditor.vue'
 import TableView from '@/components/TableView.vue'
 import ValidationBadge from '@/components/ValidationBadge.vue'
@@ -28,6 +30,9 @@ import type { Channel, Validation } from '@/api/types'
 import { saveBlob } from '@/composables/useDownload'
 import { openExternal } from '@/composables/useExternalLink'
 import { unknownFirmwareWarning } from '@/device/flashDrive'
+import { PAD_LAYOUTS, padPart } from '@/device/pad'
+import type { PadKind } from '@/device/pad'
+import { useControllerChoice } from '@/composables/useControllerChoice'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 import { usePrefsStore } from '@/stores/prefs'
@@ -38,9 +43,71 @@ const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 const prefs = usePrefsStore()
 
-type Tab = 'device' | 'table' | 'map' | 'settings'
+type Tab = 'device' | 'pad' | 'table' | 'map' | 'settings'
+const TABS: Tab[] = ['device', 'pad', 'table', 'map', 'settings']
+const TAB_NAMES: Record<Exclude<Tab, 'pad'>, string> = {
+  device: 'The device',
+  table: 'Rows',
+  map: 'Mode map',
+  settings: 'Settings',
+}
 const tab = ref<Tab>('device')
 const selectedInput = ref<string | null>(null)
+/* --- the controller tab --------------------------------------------------- */
+/**
+ * PS5 or Xbox: the owner's choice, remembered across profiles and visits. The tab
+ * is named after it, and its arrow opens a two-item menu to change it.
+ */
+const { controller, choose: chooseController } = useControllerChoice()
+const padLayout = computed(() => PAD_LAYOUTS[controller.value])
+const CONTROLLERS = [PAD_LAYOUTS.ps5, PAD_LAYOUTS.xbox]
+
+/** The button picked in the controller view, e.g. 'circle' or 'dpad_n'. */
+const selectedPadKey = ref<string | null>(null)
+const selectedPad = computed(() => padPart(padLayout.value, selectedPadKey.value))
+const padSide = ref<HTMLElement | null>(null)
+
+const controllerMenu = ref(false)
+const controllerArrow = ref<HTMLButtonElement | null>(null)
+
+function closeControllerMenu(refocus = false) {
+  controllerMenu.value = false
+  if (refocus) controllerArrow.value?.focus()
+}
+
+/**
+ * Pick from the menu: switch the drawing and show it. A button both drawings have
+ * (the D-pad, the sticks) stays picked; one only the old drawing had clears.
+ */
+function pickController(kind: PadKind) {
+  chooseController(kind)
+  tab.value = 'pad'
+  closeControllerMenu(true)
+}
+
+/** The menu closes on a click anywhere else, as a menu is expected to. */
+function onDocClick(e: MouseEvent) {
+  if (!controllerMenu.value) return
+  const t = e.target as Node | null
+  if (t && (e.target as HTMLElement).closest?.('.tab-split')) return
+  closeControllerMenu()
+}
+onMounted(() => document.addEventListener('click', onDocClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
+
+/**
+ * Pick a controller button. Where the editor sits below the picture (a narrow window) it
+ * can be off screen, so bring its top into view — picking a button and seeing
+ * nothing happen reads as a broken click.
+ */
+async function selectPad(key: string) {
+  selectedPadKey.value = key
+  await nextTick()
+  const el = padSide.value
+  if (!el || typeof el.getBoundingClientRect !== 'function') return
+  const top = el.getBoundingClientRect().top
+  if (top > window.innerHeight - 120) el.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+}
 /**
  * The inputs owned by the part being pointed at on the device photo. It exists so
  * the link the photo draws reaches this pane too: point at the left tube and
@@ -298,18 +365,66 @@ function printControls() {
 
       <main class="work">
         <div class="tabs" role="tablist" aria-label="Editor views">
-          <button
-            v-for="t in (['device', 'table', 'map', 'settings'] as Tab[])"
-            :key="t"
-            class="tab"
-            type="button"
-            role="tab"
-            :aria-selected="tab === t"
-            :class="{ on: tab === t }"
-            @click="tab = t"
-          >
-            {{ { device: 'The device', table: 'Rows', map: 'Mode map', settings: 'Settings' }[t] }}
-          </button>
+          <template v-for="t in TABS" :key="t">
+            <!-- The controller tab carries its own arrow: the tab shows the drawing,
+                 the arrow opens a menu to change which controller it draws. Two
+                 buttons side by side rather than one with a hidden gesture, so each
+                 is one plain click. -->
+            <div
+              v-if="t === 'pad'"
+              class="tab-split"
+              :class="{ on: tab === 'pad' }"
+              @keydown.esc="closeControllerMenu(true)"
+            >
+              <button
+                class="tab tab-main"
+                type="button"
+                role="tab"
+                :aria-selected="tab === 'pad'"
+                :class="{ on: tab === 'pad' }"
+                @click="tab = 'pad'"
+              >
+                {{ padLayout.name }}
+              </button>
+              <button
+                ref="controllerArrow"
+                class="tab tab-arrow"
+                type="button"
+                aria-haspopup="menu"
+                :aria-expanded="controllerMenu"
+                aria-label="Choose the controller"
+                :class="{ on: tab === 'pad' }"
+                @click="controllerMenu = !controllerMenu"
+              >
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div v-if="controllerMenu" class="tab-menu" role="menu" aria-label="Controller">
+                <button
+                  v-for="c in CONTROLLERS"
+                  :key="c.kind"
+                  type="button"
+                  role="menuitemradio"
+                  :aria-checked="controller === c.kind"
+                  :class="{ chosen: controller === c.kind }"
+                  @click="pickController(c.kind)"
+                >
+                  <span class="tick" aria-hidden="true">{{ controller === c.kind ? '✓' : '' }}</span>
+                  {{ c.name }}
+                </button>
+              </div>
+            </div>
+            <button
+              v-else
+              class="tab"
+              type="button"
+              role="tab"
+              :aria-selected="tab === t"
+              :class="{ on: tab === t }"
+              @click="tab = t"
+            >
+              {{ TAB_NAMES[t] }}
+            </button>
+          </template>
         </div>
 
         <div v-if="mode" class="mode-head">
@@ -335,6 +450,19 @@ function printControls() {
               <MappingEditor v-if="selectedInput" :input="selectedInput" />
               <p v-else class="hint">
                 Click anything on the device to see what it does and change it.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- the game controller: start from the button, pick what presses it --- -->
+        <section v-show="tab === 'pad'" class="pane">
+          <div class="pad-cols">
+            <PadView :layout="padLayout" :selected="selectedPadKey" @select="selectPad" />
+            <div ref="padSide" class="side card">
+              <PadButtonEditor v-if="selectedPad" :part="selectedPad" :kind="padLayout.kind" />
+              <p v-else class="hint">
+                Click a button on the controller to choose what on the QuadStick presses it.
               </p>
             </div>
           </div>
@@ -717,6 +845,73 @@ function printControls() {
   border-color: var(--mode);
   color: #fff;
 }
+.tab:focus-visible {
+  outline: var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The controller tab and its arrow read as one tab split in two. */
+.tab-split {
+  position: relative;
+  display: flex;
+}
+.tab-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.tab-arrow {
+  min-width: var(--target);
+  padding: 0 var(--sp-2);
+  border-left-width: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  font-size: var(--text-base);
+}
+.tab-arrow.on {
+  border-left: 1px solid rgb(255 255 255 / 45%);
+}
+.tab-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 13rem;
+  padding: var(--sp-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.tab-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.tab-menu button:hover {
+  background: var(--paper-sunk);
+}
+.tab-menu button.chosen {
+  color: var(--mode);
+}
+.tab-menu button:focus-visible {
+  outline: var(--focus);
+  outline-offset: -2px;
+}
+.tick {
+  width: 1em;
+}
 
 .mode-head {
   margin-bottom: var(--sp-3);
@@ -752,6 +947,23 @@ function printControls() {
 @container (min-width: 1340px) {
   .device-cols {
     grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+}
+/* The controller drawing reads fine well below its full size, so its editor joins
+   it much sooner than the device pane's does: clicking a button should show its
+   editor beside it, not a screen further down. */
+.pad-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+.pad-cols > * {
+  min-width: 0;
+}
+@container (min-width: 900px) {
+  .pad-cols {
+    grid-template-columns: minmax(0, 1fr) 22rem;
   }
 }
 .pane {

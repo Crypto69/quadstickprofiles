@@ -422,6 +422,17 @@ export const useDocumentStore = defineStore('document', () => {
     )
   }
 
+  /**
+   * Every row in the selected mode that presses this output, whatever fires it —
+   * including a row with no input yet, so one just added from the controller view
+   * stays on screen while its input is picked.
+   */
+  function mappingsForOutput(output: string): EditMapping[] {
+    return (selectedMode.value?.mappings ?? []).filter(
+      (r) => r.kind === 'mapping' && r.output === output,
+    )
+  }
+
   // ---------------------------------------------------------------- labels
   function actionFor(output: string, modeName?: string): string | null {
     if (!doc.value) return null
@@ -478,7 +489,7 @@ export const useDocumentStore = defineStore('document', () => {
     dirty, selectedMode, selectedModeNumber, budget, canExport, fileFindings, worst,
     load, check, checkSoon, save, revert, findingsFor,
     selectMode, addMode, renameMode, deleteMode, moveMode,
-    addMapping, updateMapping, deleteMapping, mappingsForInput,
+    addMapping, updateMapping, deleteMapping, mappingsForInput, mappingsForOutput,
     actionFor, setAction, inputName, setInputName, setPreference,
   }
 })
