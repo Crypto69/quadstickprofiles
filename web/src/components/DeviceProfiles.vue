@@ -8,6 +8,7 @@
 // so there — and in the desktop app while the QuadStick is unplugged — the list is
 // what the newest backup holds, and says so.
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import FileLeds from './FileLeds.vue'
 import ReplaceDrive from './ReplaceDrive.vue'
 import { MAX_SELECTABLE_FILES } from '@/device/layout'
@@ -18,6 +19,7 @@ import { shellMessage, useDriveStore } from '@/stores/drive'
 /** How often the desktop app looks at the drive again. */
 const LOOK_EVERY_MS = 3000
 
+const { t } = useI18n()
 const store = useBackupsStore()
 const drive = useDriveStore()
 const latest = computed(() => store.latest)
@@ -60,28 +62,34 @@ const skipped = computed(() => skippedByTheSwitch(paths.value))
 
 <template>
   <section class="card on-device" aria-labelledby="on-device-title">
-    <h2 id="on-device-title">On the QuadStick</h2>
+    <h2 id="on-device-title">{{ t('device.profiles.title') }}</h2>
 
     <!-- The desktop app: what it sees on the drive, or what to plug in. -->
     <div v-if="drive.live" class="drive">
-      <p v-if="drive.found" role="status">
-        Reading the drive <b>{{ drive.state?.name }}</b> now.
-      </p>
-      <p v-else-if="drive.needsPermission" role="status">
-        The drive <b>{{ drive.state?.name }}</b> is plugged in. Press
-        <b>Choose the drive…</b> and then <b>Open</b>, once, so the app is allowed to use it.
-      </p>
-      <p v-else-if="drive.state" role="status">
-        Plug in the QuadStick. The app looks for the drive called
-        <b>{{ drive.state.name }}</b>.
-      </p>
+      <i18n-t v-if="drive.found" keypath="device.profiles.reading" tag="p" role="status" scope="global">
+        <template #name><b>{{ drive.state?.name }}</b></template>
+      </i18n-t>
+      <i18n-t
+        v-else-if="drive.needsPermission"
+        keypath="device.profiles.needsPermission"
+        tag="p"
+        role="status"
+        scope="global"
+      >
+        <template #name><b>{{ drive.state?.name }}</b></template>
+        <template #choose><b>{{ t('device.profiles.chooseDrive') }}</b></template>
+        <template #open><b>{{ t('device.profiles.openButton') }}</b></template>
+      </i18n-t>
+      <i18n-t v-else-if="drive.state" keypath="device.profiles.plugIn" tag="p" role="status" scope="global">
+        <template #name><b>{{ drive.state.name }}</b></template>
+      </i18n-t>
       <button
         class="btn btn--small"
         :class="{ 'btn--primary': drive.needsPermission }"
         type="button"
         @click="chooseDrive"
       >
-        {{ drive.found ? 'Use a different drive…' : 'Choose the drive…' }}
+        {{ drive.found ? t('device.profiles.useDifferentDrive') : t('device.profiles.chooseDrive') }}
       </button>
       <ReplaceDrive v-if="drive.writable" />
     </div>
@@ -89,42 +97,37 @@ const skipped = computed(() => skippedByTheSwitch(paths.value))
       {{ chooseError || drive.error }}
     </p>
 
-    <p v-if="!fromDrive && !store.loaded" role="status">Loading…</p>
+    <p v-if="!fromDrive && !store.loaded" role="status">{{ t('device.profiles.loading') }}</p>
     <p v-else-if="!fromDrive && !latest" class="hint">
-      <template v-if="drive.live">Once it is plugged in, the profiles on it show here,</template>
-      <template v-else>Back up the QuadStick above, and the profiles on it show here,</template>
-      with the lights that pick each one.
+      {{ drive.live ? t('device.profiles.emptyLive') : t('device.profiles.emptyBrowser') }}
     </p>
     <template v-else>
       <p class="hint">
         <template v-if="fromDrive" />
-        <template v-else-if="latest && drive.live">
-          Until then, this is what the newest backup holds, from
-          <b>{{ backupWhen(latest.created_at) }}</b>.
-        </template>
-        <template v-else-if="latest">
-          From the backup taken <b>{{ backupWhen(latest.created_at) }}</b>. Back up again after
-          you change the drive.
-        </template>
-        To pick a profile: long hard sip on the side tube, move the joystick until the lights
-        match, then press the lip.
+        <i18n-t v-else-if="latest && drive.live" keypath="device.profiles.untilThen" scope="global">
+          <template #when><b>{{ backupWhen(latest.created_at) }}</b></template>
+        </i18n-t>
+        <i18n-t v-else-if="latest" keypath="device.profiles.fromBackup" scope="global">
+          <template #when><b>{{ backupWhen(latest.created_at) }}</b></template>
+        </i18n-t>
+        {{ t('device.profiles.howToPick') }}
       </p>
 
       <p v-if="rows.length === 0">
-        {{ fromDrive ? 'There are no profiles on the drive.' : 'That backup has no profiles in it.' }}
+        {{ fromDrive ? t('device.profiles.noneOnDrive') : t('device.profiles.noneInBackup') }}
       </p>
 
       <table v-else class="list">
         <thead>
           <tr>
-            <th scope="col" class="num">File</th>
+            <th scope="col" class="num">{{ t('device.profiles.fileHeading') }}</th>
             <th scope="col" class="lights-head">
-              <span class="sr-only">Lights</span>
+              <span class="sr-only">{{ t('device.profiles.lightsHeading') }}</span>
               <span class="leds" aria-hidden="true">
                 <span v-for="i in 5" :key="i" class="led-num">{{ i }}</span>
               </span>
             </th>
-            <th scope="col">Profile</th>
+            <th scope="col">{{ t('device.profiles.profileHeading') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -133,7 +136,7 @@ const skipped = computed(() => skippedByTheSwitch(paths.value))
             <td>
               <FileLeds :n="r.n" />
               <small v-if="!r.reachable" class="past">
-                past {{ MAX_SELECTABLE_FILES }}: the QuadStick cannot pick it
+                {{ t('device.profiles.pastMax', { max: MAX_SELECTABLE_FILES }) }}
               </small>
             </td>
             <td class="mono name">{{ r.name }}</td>
@@ -141,11 +144,10 @@ const skipped = computed(() => skippedByTheSwitch(paths.value))
         </tbody>
       </table>
 
-      <p v-if="skipped.length" class="hint skipped">
-        Not on the list: <span class="mono">{{ skipped.join(', ') }}</span>. The QuadStick
-        leaves out any file with <span class="mono">prefs.csv</span> in its name, so it can
-        never be picked. Rename it to use it as a profile.
-      </p>
+      <i18n-t v-if="skipped.length" keypath="device.profiles.skipped" tag="p" class="hint skipped" scope="global">
+        <template #files><span class="mono">{{ skipped.join(', ') }}</span></template>
+        <template #prefs><span class="mono">prefs.csv</span></template>
+      </i18n-t>
     </template>
   </section>
 </template>

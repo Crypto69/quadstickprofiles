@@ -8,6 +8,7 @@
  * default: the level below (the device, or the profile) then decides.
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { PreferenceEntry } from '@/api/types'
 
 const props = defineProps<{
@@ -21,6 +22,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{ update: [value: string] }>()
 
+const { t } = useI18n()
+
 const id = computed(() => `pref-${props.name}`)
 const set = computed(() => props.value !== undefined && props.value !== '')
 
@@ -31,13 +34,30 @@ const placeholder = computed(() => {
   return props.entry.default ?? ''
 })
 
+/**
+ * The catalog's unit words, by the English the catalog spells them in. A unit
+ * not listed here (or one the catalog already translated) shows as it came.
+ */
+const UNIT_KEYS = {
+  percent: 'settings.field.units.percent',
+  milliseconds: 'settings.field.units.milliseconds',
+  'raw axis counts': 'settings.field.units.rawAxisCounts',
+} as const
+
+function unitWord(unit: string): string {
+  const key = UNIT_KEYS[unit as keyof typeof UNIT_KEYS]
+  return key ? t(key) : unit
+}
+
 const range = computed(() => {
   const { minimum: lo, maximum: hi, unit } = props.entry
   if (lo === undefined && hi === undefined) return null
-  const u = unit ? ` ${unit}` : ''
-  if (lo !== undefined && hi !== undefined) return `${lo} to ${hi}${u}`
-  if (lo !== undefined) return `${lo} or more${u}`
-  return `up to ${hi}${u}`
+  const p = { min: String(lo), max: String(hi), unit: unit ? unitWord(unit) : '' }
+  if (lo !== undefined && hi !== undefined) {
+    return unit ? t('settings.field.rangeUnit', p) : t('settings.field.range', p)
+  }
+  if (lo !== undefined) return unit ? t('settings.field.atLeastUnit', p) : t('settings.field.atLeast', p)
+  return unit ? t('settings.field.upToUnit', p) : t('settings.field.upTo', p)
 })
 
 const choices = computed(() =>
@@ -46,6 +66,14 @@ const choices = computed(() =>
     label: props.entry.optionLabels?.[v] ?? v,
   })),
 )
+
+/** The blank choice: who decides, and what that will be where it is known. */
+const leaveItTo = computed(() => {
+  const from = props.inheritedFrom ?? t('settings.editor.theQuadStick')
+  if (!placeholder.value) return t('settings.field.leaveItTo', { from })
+  const value = choices.value.find((c) => c.value === placeholder.value)?.label ?? placeholder.value
+  return t('settings.field.leaveItToValue', { from, value })
+})
 
 /** A toggle is stored as "0" or "1", so the checkbox maps to those. */
 const checked = computed(() => props.value === '1')
@@ -75,8 +103,8 @@ function clear() {
       <template v-if="entry.editor === 'toggle'">
         <span class="toggle">
           <input :id="id" type="checkbox" :checked="checked" @change="onToggle" />
-          <span>{{ checked ? 'On' : 'Off' }}</span>
-          <span v-if="!set" class="inherit-note">(not set)</span>
+          <span>{{ checked ? t('settings.field.on') : t('settings.field.off') }}</span>
+          <span v-if="!set" class="inherit-note">{{ t('settings.field.notSet') }}</span>
         </span>
       </template>
 
@@ -88,11 +116,7 @@ function clear() {
         :value="value ?? ''"
         @change="onInput"
       >
-        <option value="">
-          Leave it to {{ inheritedFrom ?? 'the QuadStick' }}{{
-            placeholder ? ` (${choices.find((c) => c.value === placeholder)?.label ?? placeholder})` : ''
-          }}
-        </option>
+        <option value="">{{ leaveItTo }}</option>
         <option v-for="c in choices" :key="c.value" :value="c.value">{{ c.label }}</option>
       </select>
 
@@ -123,13 +147,15 @@ function clear() {
 
       <div class="help">
         <p v-if="range && entry.editor === 'integer'" class="hint">
-          {{ range }}<span v-if="entry.default">, normally {{ entry.default }}</span>
+          {{ entry.default ? t('settings.field.rangeNormally', { range, default: entry.default }) : range }}
         </p>
         <p v-if="entry.description" class="hint desc">{{ entry.description }}</p>
         <p v-if="!set && inheritedFrom" class="hint inherited">
-          Not set here — {{ inheritedFrom }} decides<span v-if="inheritedValue">
-            ({{ inheritedValue }})</span
-          >.
+          {{
+            inheritedValue
+              ? t('settings.field.notSetHereValue', { from: inheritedFrom, value: inheritedValue })
+              : t('settings.field.notSetHere', { from: inheritedFrom })
+          }}
         </p>
       </div>
     </div>
@@ -138,10 +164,10 @@ function clear() {
       v-if="set"
       class="btn btn--small btn--quiet"
       type="button"
-      :aria-label="`Stop setting ${entry.label} here`"
+      :aria-label="t('settings.field.unsetLabel', { label: entry.label })"
       @click="clear"
     >
-      Unset
+      {{ t('settings.field.unset') }}
     </button>
   </div>
 </template>

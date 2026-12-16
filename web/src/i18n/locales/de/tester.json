@@ -1,0 +1,185 @@
+{
+  "title": "Teste deinen QuadStick",
+  "lede": "Sieh jedes Saugen und Pusten, jeden Druck auf die Lippentaste und jede Joystick-Bewegung in dem Moment, in dem der QuadStick sie meldet, und prüfe jeden Schlauch einzeln. Gut auch zum Üben. Diese Seite hört nur zu: Sie ändert nie etwas am Gerät.",
+  "loadError": "Der Tester konnte nicht geladen werden: {error}",
+  "setup": {
+    "profileTitle": "Das Testprofil auf den QuadStick bringen",
+    "profileText": "Der Tester braucht ein eigenes Profil, {file}. Darüber erfährt die Seite, in welchem Modus der QuadStick ist und welcher Schlauch benutzt wurde. Kopiere es als neue Datei drauf; deine anderen Profile behalten ihre Nummern.",
+    "download": "{file} herunterladen",
+    "connectTitle": "Verbinden",
+    "insecure": "Dieser Browser lässt nur sichere Seiten auf USB zugreifen, und diese Seite kam über einfaches http von einem anderen Rechner. Öffne den Tester auf dem Rechner, an dem der QuadStick angeschlossen ist: in der Desktop-App oder unter der HTTPS-Adresse der App (der Tailscale-Schritt in der NAS-Anleitung).",
+    "desktopNoUsb": "Das App-Fenster kann nicht auf USB zugreifen. Öffne diese Seite in Chrome oder Edge auf diesem Rechner.",
+    "openInBrowser": "Tester im Browser öffnen",
+    "copyAddress": "Wenn sie sich in Safari oder Firefox öffnet, kopiere diese Adresse in Chrome oder Edge: {address}",
+    "browserNoUsb": "Dieser Browser kann keine USB-Geräte lesen. Öffne diese Seite in Chrome oder Edge.",
+    "connected": "Verbunden: {device}",
+    "plugIn": "Schließ den QuadStick mit seinem Datenkabel an und wähle ihn dann in der Liste des Browsers aus. Der Browser merkt ihn sich, sodass er sich beim nächsten Mal von selbst verbindet.",
+    "connect": "QuadStick verbinden",
+    "disconnect": "Trennen"
+  },
+  "hid": {
+    "openFailed": "Der QuadStick wurde gefunden, ließ sich aber nicht öffnen. Schließ jede andere App und jeden Tab, der ihn gerade liest, und versuch es dann noch einmal. ({detail})",
+    "refused": "Der Browser hat abgelehnt: {detail}"
+  },
+  "legend": {
+    "sip": "Saugen",
+    "puff": "Pusten",
+    "gentle": "blass = sanft",
+    "next": "als Nächstes"
+  },
+  "mode": {
+    "heading": "Modus",
+    "waiting": "Warte auf die erste Meldung des QuadStick …",
+    "notConnected": "Noch nicht verbunden.",
+    "leds": "Der QuadStick zeigt {leds}.",
+    "notQstest": "Nicht das Testprofil",
+    "notQstestText": "Der QuadStick ist in keinem der Modi von qstest. So wählst du es aus: am Seitenschlauch lang und kräftig saugen, den Joystick bewegen, bis die LEDs die Dateinummer von qstest zeigen, dann die Lippentaste drücken.",
+    "notQstestHat": "Der QuadStick ist in keinem der Modi von qstest (das Steuerkreuz meldet {hat}). So wählst du es aus: am Seitenschlauch lang und kräftig saugen, den Joystick bewegen, bis die LEDs die Dateinummer von qstest zeigen, dann die Lippentaste drücken."
+  },
+  "guided": {
+    "heading": "Geführter Test",
+    "progress": "· {section} · Schritt {step} von {total}",
+    "askMode": "Wechsle in {mode}: {name}",
+    "modeN": "Modus {n}",
+    "askJoy": "Drück den Joystick {direction} und lass ihn dann zurück in die Mitte",
+    "allTheWay": {
+      "up": "ganz nach oben",
+      "down": "ganz nach unten",
+      "left": "ganz nach links",
+      "right": "ganz nach rechts"
+    },
+    "askOne": "{action} am {tube} Schlauch",
+    "askTwo": "{action} gleichzeitig am {first} + {second} Schlauch",
+    "askSide": "{action} am Seitenschlauch",
+    "askAction": {
+      "hardSip": "Kräftig saugen",
+      "hardPuff": "Kräftig pusten",
+      "gentleSip": "Sanft saugen",
+      "gentlePuff": "Sanft pusten"
+    },
+    "askLip": "Drück die {lipButton}",
+    "lipButton": "Lippentaste",
+    "wrongMode": "Wechsle für diesen Schritt zurück in {mode}.",
+    "hintMode": "Seitenschlauch: Saugen für den nächsten Modus, Pusten für den vorherigen. Die gelben Ringe zeigen die LEDs für Modus {n}.",
+    "hintJoy": "Es zählt, sobald der Joystick mindestens 85 % seines Wegs erreicht.",
+    "hintInput": "Dann loslassen. Das Ergebnis zeigt, was der QuadStick gemeldet hat.",
+    "registered": "Erkannt: {got}",
+    "notAsked": "Nicht das Verlangte. Der QuadStick hat gemeldet: {got}. Versuch es einfach noch mal.",
+    "done": "Fertig: {passed} von {total} wie verlangt erkannt.",
+    "intro": "Starte den Test, und er führt dich Schlauch für Schlauch durch alles – oder wähle einen einzelnen Abschnitt.",
+    "start": "Test starten",
+    "startAgain": "Neu starten",
+    "skip": "Überspringen",
+    "back": "Zurück",
+    "oneSection": "Oder ein Abschnitt:",
+    "section": {
+      "joystick": "Joystick",
+      "hard": "Kräftig",
+      "gentle": "Sanft",
+      "combinations": "Kombinationen",
+      "everything": "Alles"
+    }
+  },
+  "step": {
+    "goToMode": "in Modus {n} wechseln",
+    "joy": {
+      "up": "Joystick ganz nach oben",
+      "down": "Joystick ganz nach unten",
+      "left": "Joystick ganz nach links",
+      "right": "Joystick ganz nach rechts"
+    },
+    "modeReached": "Modus {n}, {name}",
+    "reached": {
+      "up": "{pct} % nach oben erreicht (X {x}, Y {y})",
+      "down": "{pct} % nach unten erreicht (X {x}, Y {y})",
+      "left": "{pct} % nach links erreicht (X {x}, Y {y})",
+      "right": "{pct} % nach rechts erreicht (X {x}, Y {y})"
+    },
+    "skipped": "übersprungen",
+    "and": " + "
+  },
+  "input": {
+    "lip": "Lippentaste",
+    "hardSip": "kräftiges Saugen {where}",
+    "hardPuff": "kräftiges Pusten {where}",
+    "gentleSip": "sanftes Saugen {where}",
+    "gentlePuff": "sanftes Pusten {where}",
+    "where": {
+      "left": "am linken Schlauch",
+      "center": "am mittleren Schlauch",
+      "right": "am rechten Schlauch",
+      "side": "am Seitenschlauch",
+      "two": "am {first} + {second} Schlauch"
+    }
+  },
+  "tube": {
+    "left": "linken",
+    "center": "mittleren",
+    "right": "rechten"
+  },
+  "live": {
+    "heading": "Gerade jetzt",
+    "buttons": "Tasten: {list}",
+    "buttonSeparator": ", ",
+    "nothing": "Nichts gedrückt.",
+    "joystick": "Joystick {value}",
+    "stick": "X {x} ({xPct}), Y {y} ({yPct})",
+    "toward": {
+      "up": "{pct} nach oben",
+      "down": "{pct} nach unten",
+      "left": "{pct} nach links",
+      "right": "{pct} nach rechts"
+    }
+  },
+  "button": {
+    "square": "Quadrat",
+    "cross": "Kreuz",
+    "circle": "Kreis",
+    "triangle": "Dreieck",
+    "touchpad": "Touchpad"
+  },
+  "results": {
+    "heading": "Ergebnisse",
+    "number": "#",
+    "asked": "Verlangt",
+    "registered": "Erkannt",
+    "outcome": "Ergebnis",
+    "skipped": "übersprungen"
+  },
+  "photo": {
+    "left": "links",
+    "center": "Mitte",
+    "right": "rechts",
+    "side": "Seite",
+    "lip": "Lippe",
+    "pressed": "GEDRÜCKT",
+    "press": "DRÜCKEN",
+    "sip": "SAUGEN",
+    "puff": "PUSTEN",
+    "gentleSip": "SANFT SAUGEN",
+    "gentlePuff": "SANFT PUSTEN",
+    "changeMode": "SAUGEN ▸ / PUSTEN ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "Joystick",
+      "help": "Beweg den Joystick nach oben, unten, links und rechts. Die Werte erscheinen live. Die Lippentaste funktioniert auch."
+    },
+    "2": {
+      "name": "Kräftiges Saugen & Pusten",
+      "help": "Kräftig saugen oder pusten, an einem der drei Schläuche des Mundstücks."
+    },
+    "3": {
+      "name": "Sanftes Saugen & Pusten",
+      "help": "Sanft saugen oder pusten, an einem der drei Schläuche des Mundstücks."
+    },
+    "4": {
+      "name": "Kombinationen",
+      "help": "Zwei Schläuche gleichzeitig: links + Mitte oder rechts + Mitte, kräftig oder sanft. Sanftes Saugen oder Pusten am Seitenschlauch erscheint hier auch (kräftiges wechselt den Modus)."
+    },
+    "5": {
+      "name": "Alles",
+      "help": "Jede Eingabe an einem einzelnen Schlauch, kräftig und sanft, alles auf einmal. Übe nach Belieben. Zeigt, ob kräftiges Saugen auf dem Weg auch als sanftes erkannt wird."
+    }
+  }
+}

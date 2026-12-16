@@ -1,0 +1,83 @@
+{
+  "fileCount": "{n} 个文件 | {n} 个文件",
+  "size": {
+    "bytes": "{n} 字节 | {n} 字节",
+    "kb": "{n} KB",
+    "mb": "{n} MB"
+  },
+  "powersOn": "它只在通电时读取自己的驱动器。",
+  "backup": {
+    "title": "QuadStick 备份",
+    "justSaved": "已于 {when} 备份 {n} 个文件。 | 已于 {when} 备份 {n} 个文件。",
+    "lastBackedUp": "上次备份：**{when}**（{n} 个文件）。 | 上次备份：**{when}**（{n} 个文件）。",
+    "never": "尚未备份。",
+    "hintLive": "插上 QuadStick，然后按“备份 QuadStick”。应用会自己读取驱动器 {name}。上面的每个文件都会连同日期保存在这里，这样你就能把驱动器恢复成原来的样子。",
+    "hintChoose": "插上 QuadStick，在提示时选择它的驱动器。上面的每个文件都会连同日期保存在这里，这样你就能把驱动器恢复成原来的样子。",
+    "hintBrowser": "浏览器在发送文件前会先询问你，文件只会发给本应用。",
+    "emptyFolder": "那个文件夹里没有文件。请选择 QuadStick 驱动器本身。",
+    "backingUp": "正在备份…",
+    "backUp": "备份 QuadStick",
+    "restore": "恢复备份…",
+    "chooseDrive": "选择要备份的 QuadStick 驱动器"
+  },
+  "restore": {
+    "title": "恢复备份",
+    "which": "哪一份备份？",
+    "saveTitle": "保存备份。",
+    "saveText": "它是一个文件：{file}。",
+    "openTitle": "打开 .zip 文件。",
+    "openText": "里面是驱动器上的 {n} 个文件。 | 里面是驱动器上的 {n} 个文件。",
+    "copyTitle": "把这些文件复制到 QuadStick 驱动器的最顶层。",
+    "copyText": "询问时选择“替换”。驱动器上不在备份里的文件会保留；如果想让驱动器和原来完全一样，就把它们删掉。",
+    "ejectTitle": "弹出驱动器，然后拔下 QuadStick 再重新插上。",
+    "savedTo": "已保存到 {path}。",
+    "cancelled": "未保存：“保存”对话框被取消了。",
+    "savedAs": "已保存为 {file}。",
+    "confirmDelete": "删除 {when} 的备份？此操作无法撤销。",
+    "keep": "保留",
+    "yesDelete": "是的，删除",
+    "delete": "删除这份备份",
+    "close": "关闭",
+    "saveAgain": "再次保存",
+    "save": "保存备份（.zip）"
+  },
+  "replace": {
+    "open": "把我的配置文件放到 QuadStick 上…",
+    "title": "把我的配置文件放到 QuadStick 上",
+    "chooseFirstTip": "请先选择驱动器",
+    "plugInFirstTip": "请先插上 QuadStick",
+    "chooseFirst": "请先选择驱动器。",
+    "plugInFirst": "请先插上 QuadStick。",
+    "done": "完成。QuadStick 驱动器上现在有 {n} 个配置文件，可以安全拔下了。 | 完成。QuadStick 驱动器上现在有 {n} 个配置文件，可以安全拔下了。",
+    "before": "驱动器原来的样子保存在 **{when}** 的备份中。",
+    "unplug": "拔下 QuadStick，再重新插上。",
+    "steps": {
+      "backingUp": "正在备份驱动器…",
+      "preparing": "正在准备配置文件…",
+      "writing": "正在写入驱动器…"
+    },
+    "notPluggedIn": "QuadStick 没有插上。没有做任何更改。",
+    "intro": "勾选要放到 QuadStick 上的配置文件。它们会取代 QuadStick 上现有的配置文件。应用会先备份驱动器，方便你恢复原样。",
+    "loading": "正在加载…",
+    "none": "“配置文件”页面上还没有任何配置文件。",
+    "legend": "配置文件",
+    "hasErrors": "有 {n} 个错误，所以不能放上去。{fix} | 有 {n} 个错误，所以不能放上去。{fix}",
+    "fixIt": "去修正",
+    "afterTitle": "完成后的 QuadStick",
+    "alreadyThere": "（已在上面）",
+    "keptDefault": "{file} 保持不变：勾选的配置文件中没有同名的。QuadStick 启动时会加载它。",
+    "removed": "已从驱动器上移除：{files}。它们仍保留在备份中。",
+    "othersStay": "{file} 和驱动器上的其他所有文件都保持不变。应用中保存的内容会写入驱动器。",
+    "errorBackup": "**{when}** 的备份保存着驱动器原来的样子。如果 QuadStick 工作不正常，就恢复它。",
+    "cancel": "取消",
+    "close": "关闭",
+    "write": "先备份，再放上 {n} 个配置文件 | 先备份，再放上 {n} 个配置文件",
+    "problems": {
+      "none": "请至少勾选一个配置文件。",
+      "twice": "有两个勾选的配置文件都叫 {file}。请取消勾选其中一个。",
+      "prefsName": "{file} 的名称中含有 prefs.csv，所以 QuadStick 永远不会提供它。",
+      "tooMany": "一共 {n} 个配置文件，但 QuadStick 最多只能选择 {max} 个。请取消勾选一些。",
+      "tooManyWithDefault": "加上 default.csv 一共 {n} 个配置文件，但 QuadStick 最多只能选择 {max} 个。请取消勾选一些。"
+    }
+  }
+}

@@ -5,7 +5,7 @@ import { config } from '@vue/test-utils'
 import { i18n } from '@/i18n'
 
 // Every mounted component gets the translations, in English: the specs read the
-// English words, which en.json holds.
+// English words, which locales/en/ holds.
 config.global.plugins.push(i18n)
 
 beforeEach(() => {

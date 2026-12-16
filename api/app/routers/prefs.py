@@ -13,6 +13,7 @@ from qsprofile import catalog as C
 from qsprofile import read_prefs_csv, validate_preferences, write_prefs_csv
 from .. import models as M, schemas as S
 from ..db import get_session
+from ..errors import fail, firmware_problem, refuse_with
 from ..headers import export_path_header
 from ..uploads import read_capped
 from .profiles import write_atomically, _export_target
@@ -27,7 +28,7 @@ Firmware = Query(C.DEFAULT_FIRMWARE, description="firmware the device runs; deci
 
 
 def _firmware(fw: int) -> int:
-    if problem := C.check_firmware(fw):
+    if problem := firmware_problem(fw):
         raise HTTPException(422, problem)
     return fw
 
@@ -75,8 +76,7 @@ def replace_prefs(body: S.PrefsIn, firmware: int = Firmware, db: Session = Depen
     fw = _firmware(firmware)
     findings = _findings(body.preferences, fw)
     if _has_errors(findings):
-        raise HTTPException(422, detail={"message": "Some settings are outside what the QuadStick accepts",
-                                         "validation": S.ValidationOut.from_findings(findings).model_dump()})
+        raise refuse_with(422, "prefs_out_of_range", S.ValidationOut.from_findings(findings).model_dump())
     for row in _rows(db):
         db.delete(row)
     db.flush()
@@ -92,7 +92,7 @@ async def import_prefs(file: UploadFile = File(...), firmware: int = Firmware,
     """Upload a `prefs.csv` copied off the QuadStick's flash drive."""
     fw = _firmware(firmware)
     if not (file.filename or "").lower().endswith(".csv"):
-        raise HTTPException(415, "Upload the prefs.csv from the QuadStick's flash drive")
+        raise fail(415, "prefs_wrong_type")
     data = await read_capped(file)
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td) / PREFS_FILENAME
@@ -100,16 +100,14 @@ async def import_prefs(file: UploadFile = File(...), firmware: int = Firmware,
         try:
             prefs, raw_problems = read_prefs_csv(str(tmp))
         except Exception as e:
-            raise HTTPException(422, f"Could not read {file.filename}: {e}")
+            raise fail(422, "file_unreadable", file=file.filename, reason=e)
     problems = [S.Finding.from_tuple(t) for t in raw_problems]
     # an empty parse or a profile uploaded by mistake must not wipe the stored set
     mistaken = any(f.code == NOT_A_PREFS_FILE for f in problems)
     if not prefs or mistaken:
-        why = ("that file is a profile, not the device's prefs.csv" if mistaken
-               else f"no settings were found in {file.filename}")
-        raise HTTPException(422, detail={
-            "message": f"Import refused: {why}; the stored settings are unchanged",
-            "validation": S.ValidationOut.from_findings(problems).model_dump()})
+        validation = S.ValidationOut.from_findings(problems).model_dump()
+        raise (refuse_with(422, "prefs_import_is_profile", validation) if mistaken
+               else refuse_with(422, "prefs_import_empty", validation, file=file.filename))
     for row in _rows(db):
         db.delete(row)
     db.flush()
@@ -127,11 +125,10 @@ def export_prefs(firmware: int = Firmware, db: Session = Depends(get_session)):
     fw = _firmware(firmware)
     prefs = _as_dict(db)
     if not prefs:
-        raise HTTPException(409, "There are no device settings to export yet")
+        raise fail(409, "prefs_nothing_to_export")
     findings = _findings(prefs, fw)
     if _has_errors(findings):
-        raise HTTPException(409, detail={"message": "Export refused: fix the settings first",
-                                         "validation": S.ValidationOut.from_findings(findings).model_dump()})
+        raise refuse_with(409, "prefs_export_refused", S.ValidationOut.from_findings(findings).model_dump())
     out = _export_target(PREFS_FILENAME)
     data = write_atomically(out, lambda path: write_prefs_csv(prefs, path))
     return Response(data, media_type="text/csv",

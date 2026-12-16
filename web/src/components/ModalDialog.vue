@@ -2,9 +2,11 @@
 // A dialog that is operable with one pointer and with the keyboard: Escape closes,
 // focus moves in on open and back out on close, and nothing needs a held key.
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{ open: boolean; title: string; describedBy?: string }>()
 const emit = defineEmits<{ close: [] }>()
+const { t } = useI18n()
 
 const panel = ref<HTMLElement | null>(null)
 let returnFocusTo: HTMLElement | null = null
@@ -52,7 +54,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         <header>
           <h2>{{ title }}</h2>
           <button class="btn btn--quiet btn--small" type="button" @click="emit('close')">
-            Close
+            {{ t('common.close') }}
           </button>
         </header>
         <div class="body">

@@ -1,0 +1,10 @@
+{
+  "lit": "LED {n} {colour}",
+  "and": "과 ",
+  "none": "LED 없음",
+  "colour": {
+    "purple": "보라색",
+    "blue": "파란색",
+    "red": "빨간색"
+  }
+}

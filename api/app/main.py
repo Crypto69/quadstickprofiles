@@ -4,6 +4,7 @@ import os
 
 from fastapi import APIRouter, FastAPI
 from .csrf import install_csrf_guard
+from .errors import install_error_handlers
 from .routers import backups, catalog, prefs, profiles, tester
 from .settings import settings
 
@@ -23,6 +24,8 @@ app = FastAPI(title="QuadStick Profile Studio API", version=API_VERSION,
 # There is no login (single-user), so nothing stops a page on the LAN from posting
 # at the API. Refuse cross-origin state changes before anything else sees them.
 install_csrf_guard(app, API_PREFIX)
+# Errors carry a code and params beside their English `detail`, for the page's languages.
+install_error_handlers(app)
 
 api = APIRouter(prefix=API_PREFIX)
 api.include_router(catalog.router)

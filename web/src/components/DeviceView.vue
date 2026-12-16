@@ -6,6 +6,7 @@
  * to edit. Empty slots are visibly free.
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DeviceHotspot from './DeviceHotspot.vue'
 import InputSlot from './InputSlot.vue'
 import frontPhoto from '@/assets/front.webp'
@@ -17,6 +18,7 @@ import {
 import type { PartKey } from '@/device/layout'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
+import RichText from './RichText.vue'
 
 const props = defineProps<{ selectedInput: string | null }>()
 const emit = defineEmits<{
@@ -28,6 +30,7 @@ const emit = defineEmits<{
   hover: [inputs: string[]]
 }>()
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 
@@ -258,7 +261,7 @@ function jackSlots(inputs: number[]) {
            measured off it lands well above the photo. The callouts stay on the figure
            because their percentages were tuned against that padded box. -->
       <div class="shot">
-        <img :src="frontPhoto" alt="The front of the QuadStick: mouthpiece, side tube, lip button and joystick" />
+        <img :src="frontPhoto" :alt="t('device.view.frontAlt')" />
         <span
           v-for="(led, i) in FRONT_LEDS"
           :key="`led-${i}`"
@@ -283,7 +286,7 @@ function jackSlots(inputs: number[]) {
           }"
         >
           <i aria-hidden="true" />
-          <b>Status LEDs</b>
+          <b>{{ t('device.parts.statusLeds') }}</b>
         </span>
         <!-- The parts themselves, clickable. They go last so they sit over the
              callout labels; the labels take no pointer events, so nothing under a
@@ -310,56 +313,71 @@ function jackSlots(inputs: number[]) {
         <b>{{ h.label }}</b>
       </span>
       <span
-        v-for="p in otherParts"
-        :key="p.label"
+        v-for="(p, i) in otherParts"
+        :key="i"
         class="callout callout--part"
         :class="[`side-${p.side}`, p.marker === 'led' && 'callout--led']"
         :style="{ left: `${p.x}%`, top: `${p.y}%` }"
       >
         <i aria-hidden="true" />
-        <b>{{ p.label === 'Lip button' ? docStore.inputName('lip', 'Lip button') : p.label }}</b>
+        <b>{{ p.part === 'lip' ? docStore.inputName('lip', p.label) : p.label }}</b>
       </span>
       <figcaption>
-        <span v-if="selectedModeName" class="led-key">
-          In <b>{{ selectedModeName }}</b> the QuadStick lights {{ ledSentence }}.
-        </span>
-        Click a part of the picture to see only what it does.
-        Sip means draw air in; puff means blow out. A soft one is gentle — the QuadStick
-        beeps. A hard one is firm — it clicks.
+        <i18n-t v-if="selectedModeName" keypath="device.view.ledKey" tag="span" class="led-key" scope="global">
+          <template #mode><b>{{ selectedModeName }}</b></template>
+          <template #leds>{{ ledSentence }}</template>
+        </i18n-t>
+        {{ t('device.view.pickHint') }}
+        {{ t('device.view.sipPuffHint') }}
       </figcaption>
     </figure>
 
     <div class="maps">
     <!-- what the photo is pointed at, and the way back to the whole device ---- -->
     <p v-if="pickedPart" class="picked-bar">
-      <span>Showing only <b>{{ pickedName }}</b>.</span>
-      <button type="button" class="link" @click="pickedPart = null">Show the whole device</button>
+      <i18n-t keypath="device.view.showingOnly" tag="span" scope="global">
+        <template #part><b>{{ pickedName }}</b></template>
+      </i18n-t>
+      <button type="button" class="link" @click="pickedPart = null">{{ t('device.view.showWholeDevice') }}</button>
     </p>
 
     <!-- the four holes at four pressures ------------------------------------- -->
     <section v-if="pickedHoles.length">
       <div class="grid-head">
-        <h3>Mouthpiece and side tube</h3>
+        <h3>{{ t('device.view.mouthpieceHeading') }}</h3>
         <label class="check">
           <input v-model="hideUnused" type="checkbox" :disabled="nothingUnused && !hideUnused" />
-          Hide unused
+          {{ t('device.view.hideUnused') }}
         </label>
       </div>
       <p v-if="hideUnused && shownHoles.length" class="hint" role="status">
-        Showing {{ shownHoles.length }} of {{ pickedHoles.length }}
-        {{ pickedHoles.length === 1 ? 'part' : 'parts' }} and
-        {{ shownStrengths.length }} of {{ STRENGTHS.length }} pressures.
-        Untick to put something on a free one.
+        {{
+          t(
+            'device.view.hiddenSummary',
+            {
+              shown: shownHoles.length,
+              total: pickedHoles.length,
+              shownPressures: shownStrengths.length,
+              totalPressures: STRENGTHS.length,
+            },
+            pickedHoles.length,
+          )
+        }}
+        {{ t('device.view.untickFree') }}
       </p>
       <p v-if="hideUnused && !shownHoles.length" class="hint" role="status">
-        Nothing on {{ pickedPart ? pickedName : 'the mouthpiece or side tube' }} in this mode.
-        Untick to put something there.
+        {{
+          pickedPart
+            ? t('device.view.nothingOnPart', { part: pickedName })
+            : t('device.view.nothingOnMouthpiece')
+        }}
+        {{ t('device.view.untickThere') }}
       </p>
       <div v-if="shownHoles.length" class="grid-scroll">
       <table class="grid" :class="{ narrow: shownHoles.length < FRONT_HOLES.length }">
         <thead>
           <tr>
-            <th class="corner"><span class="sr-only">Pressure</span></th>
+            <th class="corner"><span class="sr-only">{{ t('device.view.pressure') }}</span></th>
             <!-- A hole owns a column, not the whole table, so pointing at one on
                  the photo lights its column and leaves its neighbours alone. -->
             <th v-for="h in shownHoles" :key="h.prefix" :class="{ tube: h.sideTube, lit: lit(h.prefix) }">
@@ -368,7 +386,7 @@ function jackSlots(inputs: number[]) {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="s in shownStrengths" :key="s.title" :class="[s.action, s.strength]">
+          <tr v-for="s in shownStrengths" :key="s.suffix" :class="[s.action, s.strength]">
             <th scope="row">{{ s.title }}</th>
             <td v-for="h in shownHoles" :key="h.prefix" :class="{ lit: lit(h.prefix) }">
               <InputSlot
@@ -386,12 +404,12 @@ function jackSlots(inputs: number[]) {
 
     <!-- holes used together -------------------------------------------------- -->
     <section v-if="usedCombos.length">
-      <h3>Two or three holes together</h3>
+      <h3>{{ t('device.view.combosHeading') }}</h3>
       <div class="grid-scroll">
       <table class="grid">
         <thead>
           <tr>
-            <th class="corner"><span class="sr-only">Pressure</span></th>
+            <th class="corner"><span class="sr-only">{{ t('device.view.pressure') }}</span></th>
             <!-- A combo belongs to every hole in it, so pointing at the left hole
                  lights "Left + Centre" and "All three" as well as its own column. -->
             <th v-for="c in usedCombos" :key="c.prefix" :class="{ lit: litCombo(c.prefix) }">
@@ -400,7 +418,7 @@ function jackSlots(inputs: number[]) {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="s in STRENGTHS" :key="s.title" :class="[s.action, s.strength]">
+          <tr v-for="s in STRENGTHS" :key="s.suffix" :class="[s.action, s.strength]">
             <th scope="row">{{ s.title }}</th>
             <td v-for="c in usedCombos" :key="c.prefix" :class="{ lit: litCombo(c.prefix) }">
               <InputSlot
@@ -422,7 +440,7 @@ function jackSlots(inputs: number[]) {
     <div class="cols" :class="{ single: pickedPart !== null }">
       <!-- lip -------------------------------------------------------------- -->
       <section v-if="showing('lip')" :class="{ lit: lit('lip') }">
-        <h3>{{ docStore.inputName('lip', 'Lip button') }}</h3>
+        <h3>{{ docStore.inputName('lip', t('device.parts.lipButton')) }}</h3>
         <div class="stack-slots">
           <InputSlot
             v-for="i in lipInputs"
@@ -436,7 +454,7 @@ function jackSlots(inputs: number[]) {
 
       <!-- joystick --------------------------------------------------------- -->
       <section v-if="showing('joystick')" :class="{ lit: lit('joystick') }">
-        <h3>Joystick</h3>
+        <h3>{{ t('device.parts.joystick') }}</h3>
         <div class="stack-slots">
           <InputSlot
             v-for="d in usedJoystick.length ? usedJoystick : joystickInputs"
@@ -447,16 +465,19 @@ function jackSlots(inputs: number[]) {
           />
         </div>
         <p v-if="!usedJoystick.length" class="hint">
-          Nothing on the joystick in this mode — it does nothing here.
+          {{ t('device.view.joystickEmpty') }}
         </p>
       </section>
     </div>
 
     <!-- switch jacks, on the back ------------------------------------------- -->
     <section v-if="shownJacks.length">
-      <h3>Switch jacks</h3>
+      <h3>{{ t('device.view.jacksHeading') }}</h3>
       <figure class="photo photo--rear">
-        <img :src="rearPhoto" alt="The back of the QuadStick, showing the In 7-8, Lip 5-6, In 1-2 and In 3-4 jacks" />
+        <img
+          :src="rearPhoto"
+          :alt="t('device.view.rearAlt', { top: 'In 7-8', lip: 'Lip 5-6', bottom: 'In 1-2', usb: 'In 3-4' })"
+        />
         <span
           v-for="j in REAR_JACKS"
           :key="j.printed"
@@ -493,10 +514,7 @@ function jackSlots(inputs: number[]) {
           />
         </div>
       </div>
-      <p class="hint">
-        The numbering follows what is printed on the case: the top jack is
-        <b>7–8</b>, not 3–4.
-      </p>
+      <RichText tag="p" class="hint" :text="t('device.view.jackNumbering')" />
     </section>
   </div>
 </template>

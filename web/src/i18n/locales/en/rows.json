@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "(current) {value}",
+    "then": "{before} then {after}",
+    "outputGroup": {
+      "button": "button",
+      "dpad": "dpad",
+      "stick": "stick",
+      "system": "system",
+      "keyboard": "keyboard",
+      "ir": "ir",
+      "other": "other",
+      "unknown": "unknown"
+    }
+  },
+  "table": {
+    "hideUnused": "Hide the {n} row nothing triggers | Hide the {n} rows nothing triggers",
+    "showing": "Showing {shown} of {total}. The hidden rows are still in the file, and the row numbers below are still the file's own.",
+    "caption": "Every row of this mode, in the order the QuadStick reads them",
+    "colRow": "Row",
+    "colOutput": "Output",
+    "colFunction": "How it behaves",
+    "colInput": "Input",
+    "colNote": "Note",
+    "colActions": "Actions",
+    "preferenceValue": "set to {value} while this mode is active",
+    "outputAria": "Output on row {row}",
+    "choose": "choose…",
+    "functionAria": "How row {row} behaves: {function}",
+    "inputAria": "Input on row {row}",
+    "noInput": "— nothing (unused row) —",
+    "noteAria": "Note on row {row}",
+    "whyPreference": "A setting for this mode only — kept as it is",
+    "whySequence": "A sequence — kept as it is",
+    "deleteAria": "Delete row {row}",
+    "delete": "Delete",
+    "done": "Done",
+    "allUnused": "Every row in this mode is waiting for an input. Untick the box above to see them.",
+    "problemRow": "Row {row}",
+    "addRow": "Add a row",
+    "notesHint": "Notes stay in this app. The QuadStick never sees them, and it stops reading a mode at the first row with no output."
+  },
+  "mappingEditor": {
+    "olderName": "older name",
+    "nothingYet": "Nothing happens when you use this yet.",
+    "sequenceSentence": "Press {output} when you do {inputs} in that order.",
+    "sequenceHint": "This is a sequence — more than one input, performed in order. The app keeps it exactly as it is, because sequences are not verified on a device yet.",
+    "sentence": "Press {output} when you {input}.",
+    "sentenceAs": "Press {output} when you {input} as {function}.",
+    "nothingOutput": "nothing yet",
+    "chooseOutput": "choose an output…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "Output pressed when you use {input}",
+    "details": "Details",
+    "hideDetails": "Hide details",
+    "remove": "Remove",
+    "actionLabel": "What this does in the game",
+    "actionPlaceholder": "Fire, Jump, Aim down sights…",
+    "actionHint": "This is what the printed card shows instead of the button name.",
+    "noteLabel": "Note to yourself",
+    "noteHint": "Kept in this app only — notes are never written to the QuadStick.",
+    "add": "Add something here"
+  },
+  "chip": {
+    "after": "after {inputs}"
+  },
+  "functionPicker": {
+    "label": "How it behaves",
+    "unknown": "The QuadStick does not know {function} and reads this as {normal}. Pick the one you meant.",
+    "notWholeNumber": "{value} is not a whole number; the QuadStick reads it as 0. Type a number to replace it.",
+    "param": {
+      "repeatRate": {
+        "label": "Presses per second",
+        "hint": "How fast it auto-fires while held"
+      },
+      "repeatDelay": {
+        "label": "Hold delay (ms)",
+        "hint": "Wait this long before it starts repeating"
+      },
+      "pulseLength": {
+        "label": "Press length (ms)",
+        "hint": "How long each press lasts"
+      },
+      "pulseCount": {
+        "label": "Count",
+        "hint": "How many presses per trigger. Empty or 0 means one"
+      },
+      "dutyCycle": {
+        "label": "Cycle (ms)",
+        "hint": "Length of one on-and-off cycle. How hard you sip or puff sets how much of it is on"
+      },
+      "greaterThreshold": {
+        "label": "Threshold (%)",
+        "hint": "Fires above this pressure"
+      },
+      "greaterUpper": {
+        "label": "Upper limit (%)",
+        "hint": "Stops firing above this pressure. Empty means no upper limit"
+      },
+      "lessThreshold": {
+        "label": "Threshold (%)",
+        "hint": "Fires below this pressure"
+      },
+      "forceOffDelay": {
+        "label": "Delay (ms)",
+        "hint": "Wait this long before forcing it off. Empty means at once"
+      },
+      "latchHold": {
+        "label": "Hold time (ms)",
+        "hint": "Hold this long to latch it on"
+      },
+      "delayOffExtra": {
+        "label": "Extra time (ms)",
+        "hint": "Stays on this long after you let go"
+      },
+      "delayOnDelay": {
+        "label": "Delay (ms)",
+        "hint": "Waits this long before starting"
+      },
+      "delayOnFor": {
+        "label": "Then for (ms)",
+        "hint": "How long it then stays on. Empty means while held; exactly 1 means latch it on"
+      },
+      "tapLength": {
+        "label": "Tap length (ms)",
+        "hint": "Longer than this counts as a hold"
+      },
+      "tapPress": {
+        "label": "Press length (ms)",
+        "hint": "How long the tap press lasts. Exactly 1 means toggle"
+      },
+      "valueStep": {
+        "label": "Step (%)",
+        "hint": "How much to change it by"
+      },
+      "valueEvery": {
+        "label": "Every (ms)",
+        "hint": "Repeat interval while held"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "free",
+    "freeAria": "{input}: free, nothing mapped",
+    "mappedAria": "{input}: {count} mapped"
+  },
+  "modeMap": {
+    "diagramAria": "How the {count} mode connects | How the {count} modes connect",
+    "trapWarning": "You cannot leave {modes} — nothing in there changes mode, so the only way out is unplugging the QuadStick.",
+    "trappedMode": "mode {n} ({name})",
+    "listSeparator": ", ",
+    "noTraps": "Every mode has a way out."
+  }
+}

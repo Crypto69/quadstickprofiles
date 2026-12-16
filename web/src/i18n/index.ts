@@ -1,10 +1,11 @@
 /**
  * The app's languages (vue-i18n, Composition API mode).
  *
- * English is the source: `locales/en.json` is bundled with the app and is the
- * fallback for any key another language has not translated yet. The others are
- * loaded on first use, from the app's own files (offline: nothing is fetched from
- * a server).
+ * English is the source: `locales/en/` is bundled with the app and is the
+ * fallback for any key another language has not translated yet. Each language is
+ * a folder of JSON files, one per part of the app, named after its top-level key.
+ * The others are loaded on first use, one chunk per language, from the app's own
+ * files (offline: nothing is fetched from a server).
  *
  * Which language shows, first match wins:
  *   1. the one the person picked in the language menu (remembered in this browser,
@@ -20,12 +21,12 @@
  */
 import { createI18n } from 'vue-i18n'
 import { desktopApi } from '@/desktop'
-import en from './locales/en.json'
+import en from './locales/en'
 
 export type MessageSchema = typeof en
 
 declare module 'vue-i18n' {
-  // Typed keys: t('nav.profiles') is checked against en.json at build time.
+  // Typed keys: t('nav.profiles') is checked against the English files at build time.
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   export interface DefineLocaleMessage extends MessageSchema {}
 }
@@ -37,6 +38,9 @@ export const LOCALES = [
   { code: 'fr', name: 'Français' },
   { code: 'de', name: 'Deutsch' },
   { code: 'pt-BR', name: 'Português (Brasil)' },
+  { code: 'ja', name: '日本語' },
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'ko', name: '한국어' },
 ] as const
 
 export type Locale = (typeof LOCALES)[number]['code']
@@ -61,14 +65,19 @@ export const i18n = createI18n({
   fallbackWarn: false,
 })
 
+const TRADITIONAL_CHINESE = /^zh[-_](hant|tw|hk|mo)\b/i
+
 /**
  * The first supported language in `wanted` (BCP 47 tags, most wanted first).
  * An exact match wins, then the same language in another region: "es-MX" → "es",
- * "pt-PT" → "pt-BR", "fr-CA" → "fr". Null when none is supported.
+ * "pt-PT" → "pt-BR", "fr-CA" → "fr", "zh-SG" → "zh-CN". Null when none is supported.
  */
 export function matchLocale(wanted: readonly string[]): Locale | null {
   for (const tag of wanted) {
     if (!tag) continue
+    // Simplified Chinese is not offered to someone who reads Traditional
+    // (zh-TW, zh-HK, zh-MO, zh-Hant): their next language, or English, instead.
+    if (TRADITIONAL_CHINESE.test(tag)) continue
     const exact = CODES.find((c) => c.toLowerCase() === tag.toLowerCase())
     if (exact) return exact as Locale
     const base = tag.toLowerCase().split(/[-_]/)[0]
@@ -78,11 +87,11 @@ export function matchLocale(wanted: readonly string[]): Locale | null {
   return null
 }
 
-const loaders = import.meta.glob<{ default: MessageSchema }>(['./locales/*.json', '!./locales/en.json'])
+const loaders = import.meta.glob<{ default: MessageSchema }>(['./locales/*/index.ts', '!./locales/en/index.ts'])
 
 async function load(locale: Locale): Promise<void> {
   if (i18n.global.availableLocales.includes(locale)) return
-  const loader = loaders[`./locales/${locale}.json`]
+  const loader = loaders[`./locales/${locale}/index.ts`]
   if (!loader) throw new Error(`no messages for ${locale}`)
   i18n.global.setLocaleMessage(locale, (await loader()).default)
 }
@@ -103,6 +112,20 @@ function store(key: string, value: string): void {
   }
 }
 
+/**
+ * Desktop apps: the shell's own words (its message boxes, the Save dialog's title,
+ * the drive refusals) follow the page's language (desktop/words.py).
+ */
+function tellDesktop(locale: Locale): void {
+  try {
+    void Promise.resolve(desktopApi()?.set_language?.(locale)).catch(() => {
+      /* an older build, or the bridge going away: its words stay as they were */
+    })
+  } catch {
+    /* the same */
+  }
+}
+
 /** Load a language and show it. `<html lang>` follows, for screen readers. */
 export async function setLocale(locale: Locale): Promise<void> {
   try {
@@ -112,6 +135,7 @@ export async function setLocale(locale: Locale): Promise<void> {
   }
   i18n.global.locale.value = locale
   if (typeof document !== 'undefined') document.documentElement.lang = locale
+  tellDesktop(locale)
 }
 
 /** The menu: show this language and remember it was chosen. */
@@ -149,5 +173,14 @@ export async function setupLocale(): Promise<void> {
   await setLocale(initialLocale())
   if (typeof window === 'undefined') return
   if (desktopApi()) void followSystemLanguage()
-  else window.addEventListener('pywebviewready', () => void followSystemLanguage(), { once: true })
+  else {
+    window.addEventListener(
+      'pywebviewready',
+      () => {
+        tellDesktop(i18n.global.locale.value)
+        void followSystemLanguage()
+      },
+      { once: true },
+    )
+  }
 }

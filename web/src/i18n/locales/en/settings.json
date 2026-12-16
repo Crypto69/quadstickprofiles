@@ -1,0 +1,79 @@
+{
+  "page": {
+    "title": "The QuadStick",
+    "heading": "The QuadStick's own settings",
+    "lede": "These apply whatever profile is loaded. A profile can set its own value for any of them, and that wins while it is loaded.",
+    "importButton": "Import {file}…",
+    "exportButton": "Export {file}",
+    "exportDisabled": "Nothing to export yet, or there are errors to fix",
+    "chooseFile": "Choose a {file} to import",
+    "notSaved": "Those values were not saved.",
+    "firmwareLabel": "Firmware on the QuadStick",
+    "firmwareHint": "Decides which pretend-controller modes hide the flash drive. The owner's device runs {firmware}.",
+    "driveHidden": "Emulation mode {mode} hides the flash drive on firmware {firmware}. Set device-wide, that applies to every profile at every boot: you could not copy a fixed file across, and getting the drive back needs a hardware reset. Pick a mode that keeps it visible, or set it in one profile instead.",
+    "driveUnknown": "Firmware {firmware} is not one this app knows, so it cannot tell whether emulation mode {mode} keeps the flash drive visible. Set device-wide, a wrong guess hides the drive for every profile.",
+    "loading": "Loading…",
+    "inheritedFrom": "the QuadStick's own built-in value",
+    "checks": "Checks"
+  },
+  "precedence": {
+    "device": "{here} — the device's {file}. {link}",
+    "here": "Here",
+    "howItWorks": "How this works",
+    "profile": "Then **the profile**, while that file is loaded.",
+    "mode": "Then **one mode** inside it, while that mode is active."
+  },
+  "bar": {
+    "notSavedYet": "Not saved yet.",
+    "savedExport": "Saved. Export the file and copy it onto the flash drive.",
+    "undo": "Undo my changes",
+    "saving": "Saving…",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "exported": {
+    "title": "Put these settings on the QuadStick",
+    "wasSaved": "{file} was saved.",
+    "savedTo": "Saved to {path}.",
+    "cancelled": "Not saved: the Save dialog was cancelled.",
+    "serverWrote": "The server also wrote it to {path}.",
+    "stepCopy": "Copy {file} to the top level of the QuadStick's flash drive, replacing the one already there.",
+    "stepReplug": "Eject the drive, then unplug and replug the QuadStick — it only re-reads its drive at power-on. At boot it deletes every non-.csv file (except {file}) and every dot-file, so keep backups off the stick.",
+    "stepDefault": "Leave {file} alone — that one is a profile, not settings, and breaking it hides the drive.",
+    "done": "Done"
+  },
+  "editor": {
+    "findLabel": "Find a setting",
+    "findPlaceholder": "threshold, mouse, volume…",
+    "showAdvanced": "Show the fiddly ones ({count})",
+    "setCount": "{n} setting is set here. | {n} settings are set here.",
+    "blankDecidedBy": "Anything left blank is decided by {from}.",
+    "theQuadStick": "the QuadStick",
+    "noMatch": "Nothing matches “{search}”.",
+    "otherCategory": "Other",
+    "groupCount": "{set} of {total} set"
+  },
+  "field": {
+    "on": "On",
+    "off": "Off",
+    "notSet": "(not set)",
+    "leaveItTo": "Leave it to {from}",
+    "leaveItToValue": "Leave it to {from} ({value})",
+    "range": "{min} to {max}",
+    "rangeUnit": "{min} to {max} {unit}",
+    "atLeast": "{min} or more",
+    "atLeastUnit": "{min} or more {unit}",
+    "upTo": "up to {max}",
+    "upToUnit": "up to {max} {unit}",
+    "rangeNormally": "{range}, normally {default}",
+    "notSetHere": "Not set here — {from} decides.",
+    "notSetHereValue": "Not set here — {from} decides ({value}).",
+    "unsetLabel": "Stop setting {label} here",
+    "unset": "Unset",
+    "units": {
+      "percent": "percent",
+      "milliseconds": "milliseconds",
+      "rawAxisCounts": "raw axis counts"
+    }
+  }
+}

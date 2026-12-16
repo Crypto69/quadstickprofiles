@@ -68,15 +68,16 @@ def open_url(url: str) -> bool:
     return bool(NSWorkspace.sharedWorkspace().openURL_(NSURL.URLWithString_(url)))
 
 
-def alert(title: str, text: str) -> None:
-    """A message box before any window exists. Main thread only."""
+def alert(title: str, text: str, ok: str = "OK") -> None:
+    """A message box before any window exists. Main thread only. `ok` is the button's
+    word in the app's language (desktop/words.py)."""
     from AppKit import NSAlert, NSApplication
     app = NSApplication.sharedApplication()
     app.activateIgnoringOtherApps_(True)
     box = NSAlert.alloc().init()
     box.setMessageText_(title)
     box.setInformativeText_(text)
-    box.addButtonWithTitle_("OK")
+    box.addButtonWithTitle_(ok)
     box.runModal()
 
 

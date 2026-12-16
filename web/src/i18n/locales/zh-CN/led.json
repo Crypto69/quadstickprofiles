@@ -1,0 +1,10 @@
+{
+  "lit": "LED {n}（{colour}）",
+  "and": "和 ",
+  "none": "LED 全部熄灭",
+  "colour": {
+    "purple": "紫色",
+    "blue": "蓝色",
+    "red": "红色"
+  }
+}

@@ -5,6 +5,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import type { DriveState } from '@/desktop'
 import { desktopApi } from '@/desktop'
+import { i18n } from '@/i18n'
 import type { DriveFile } from '@/lib/driveFiles'
 import { filesFromDesktop } from '@/lib/driveFiles'
 
@@ -63,7 +64,7 @@ export const useDriveStore = defineStore('drive', () => {
   /** Put these profiles on the drive in place of the ones there. Throws what the shell refused. */
   async function write(files: { name: string; data: string }[]) {
     const shell = desktopApi()
-    if (!shell?.write_quadstick_drive) throw new Error('Only the desktop app can write to the drive.')
+    if (!shell?.write_quadstick_drive) throw new Error(i18n.global.t('device.drive.desktopOnlyWrite'))
     state.value = await shell.write_quadstick_drive(files)
     error.value = ''
   }

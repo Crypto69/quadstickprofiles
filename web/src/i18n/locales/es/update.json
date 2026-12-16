@@ -1,0 +1,27 @@
+{
+  "button": {
+    "downloading": "Descargando {percent} %",
+    "checking": "Comprobando…",
+    "updateTo": "Actualizar a {version}"
+  },
+  "title": {
+    "check": "Buscar actualizaciones",
+    "available": "Actualización disponible"
+  },
+  "looking": "Buscando una versión nueva…",
+  "newest": "{app} {version} es la versión más reciente.",
+  "available": "{app} {version} ya está disponible.",
+  "youHave": "Tienes la {version}.",
+  "progressLabel": "Descarga",
+  "percent": "{percent} %",
+  "downloadingSize": "Descargando… {received} de {size} MB",
+  "verifying": "Comprobando la descarga…",
+  "download": "Descargar la actualización",
+  "cancel": "Cancelar la descarga",
+  "showZipAgain": "Volver a mostrar el zip",
+  "showDiskImageAgain": "Volver a abrir la imagen de disco",
+  "tryAgain": "Reintentar",
+  "releasePage": "Abrir la página de la versión",
+  "whatsNew": "Novedades",
+  "whatsNewIn": "Novedades de la {version}"
+}

@@ -13,12 +13,13 @@ import re
 import zipfile
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import models as M, schemas as S
 from ..db import get_session
+from ..errors import fail
 from ..headers import export_path_header
 from ..settings import settings
 from ..uploads import read_capped
@@ -39,7 +40,7 @@ def clean_path(raw: str) -> str | None:
     path = raw.replace("\\", "/")
     parts = path.split("/")
     if not path or path.startswith("/") or ":" in path or any(p in ("", ".", "..") for p in parts):
-        raise HTTPException(400, f"'{raw}' is not a path inside the drive")
+        raise fail(400, "backup_path_outside", path=raw)
     if any(p.startswith(".") or p.lower() in SYSTEM_FOLDERS for p in parts):
         return None
     return path
@@ -59,7 +60,7 @@ def _out(b: M.DriveBackup, files: list[tuple[str, int]]) -> S.BackupOut:
 def _get(db: Session, backup_id: int) -> M.DriveBackup:
     b = db.get(M.DriveBackup, backup_id)
     if b is None:
-        raise HTTPException(404, f"There is no backup {backup_id}")
+        raise fail(404, "backup_not_found", id=backup_id)
     return b
 
 
@@ -82,10 +83,9 @@ async def create_backup(files: list[UploadFile] = File(...), paths: list[str] = 
     """Store every file read off the drive. `paths[i]` is where `files[i]` sits on the
     drive, relative to its top level; the upload's own filename is only its basename."""
     if len(paths) != len(files):
-        raise HTTPException(400, "Each file needs its path on the drive")
+        raise fail(400, "backup_paths_missing")
     if len(files) > MAX_FILES:
-        raise HTTPException(413, f"That folder has {len(files)} files; a QuadStick drive has "
-                                 f"far fewer. Pick the QuadStick drive itself")
+        raise fail(413, "backup_too_many_files", count=len(files))
     kept: dict[str, bytes] = {}
     seen: set[str] = set()      # the drive is FAT, so two names that differ only in case clash
     total = 0
@@ -94,18 +94,15 @@ async def create_backup(files: list[UploadFile] = File(...), paths: list[str] = 
         if path is None:
             continue
         if path.lower() in seen:
-            raise HTTPException(400, f"'{raw}' is in the upload twice")
+            raise fail(400, "backup_path_twice", path=raw)
         seen.add(path.lower())
         data = await read_capped(upload)
         total += len(data)
         if total > settings.max_backup_bytes:
-            raise HTTPException(413, f"Those files add up to more than "
-                                     f"{settings.max_backup_bytes // (1024 * 1024)} MB; a QuadStick drive "
-                                     f"holds far less. Pick the QuadStick drive itself")
+            raise fail(413, "backup_too_big", mb=settings.max_backup_bytes // (1024 * 1024))
         kept[path] = data
     if not any(p.lower().endswith(".csv") and "/" not in p for p in kept):
-        raise HTTPException(422, "That folder has no .csv profiles at its top level, so it is not "
-                                 "the QuadStick drive. Nothing was saved")
+        raise fail(422, "backup_not_a_drive")
     backup = M.DriveBackup(created_at=datetime.now(timezone.utc),
                            files=[M.DriveBackupFile(path=p, size=len(d), data=d) for p, d in kept.items()])
     db.add(backup)
@@ -124,7 +121,7 @@ def download_backup(backup_id: int,
     created = _utc(b.created_at)
     name = filename or f"quadstick-backup-{created:%Y-%m-%d-%H%M}.zip"
     if not ZIP_NAME.fullmatch(name):
-        raise HTTPException(400, "The filename must be letters, digits, '.', '-' or '_' and end in .zip")
+        raise fail(400, "backup_zip_name")
     stamp = created.timetuple()[:6]
 
     def write(tmp: str):

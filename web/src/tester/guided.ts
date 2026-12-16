@@ -15,25 +15,32 @@
  * - A pass moves on by itself after 1.3 s. A fail stays on screen, and the next
  *   attempt simply replaces it: no button to press first (the pointer is driven
  *   by mouth or head, so every click saved counts). Skip moves on without one.
+ *
+ * A result's words are worked out each time they are read, in the language
+ * showing then: a language change mid-test renames the results already listed.
  */
+import { i18n } from '@/i18n'
 import { describe, type Stick, type TesterMode, type TesterSpec } from './decode'
 
 export type Direction = 'up' | 'down' | 'left' | 'right'
 
 export type Step =
-  | { kind: 'mode'; mode: number; section: string }
-  | { kind: 'joy'; mode: number; dir: Direction; section: string }
-  | { kind: 'input'; mode: number; input: string; section: string }
+  | { kind: 'mode'; mode: number; section: SectionName }
+  | { kind: 'joy'; mode: number; dir: Direction; section: SectionName }
+  | { kind: 'input'; mode: number; input: string; section: SectionName }
+
+/** A section's name is its id; the page shows it as `tester.guided.section.<key>`. */
+export type SectionName = 'Joystick' | 'Hard' | 'Gentle' | 'Combinations' | 'Everything'
 
 export interface Section {
-  name: string
+  name: SectionName
   mode: number
   steps: Step[]
 }
 
 export interface Result {
-  asked: string
-  got: string
+  readonly asked: string
+  readonly got: string
   /** true passed, false failed, null skipped. */
   ok: boolean | null
 }
@@ -56,7 +63,7 @@ const DIRECTIONS: Direction[] = ['up', 'down', 'left', 'right']
 export function buildSections(spec: TesterSpec): Section[] {
   const has = (n: number, id: string) =>
     spec.modes.find((m) => m.n === n)?.map.some((e) => e.input === id) ?? false
-  const inputs = (name: string, n: number, ids: string[]): Step[] =>
+  const inputs = (name: SectionName, n: number, ids: string[]): Step[] =>
     ids.filter((id) => has(n, id)).map((input) => ({ kind: 'input', mode: n, input, section: name }))
   const singles = (suffix: string) =>
     ['left', 'center', 'right'].flatMap((t) => [`mp_${t}_sip${suffix}`, `mp_${t}_puff${suffix}`])
@@ -134,8 +141,9 @@ export class GuidedTest {
   }
 
   asked(st: Step): string {
-    if (st.kind === 'mode') return `go to mode ${st.mode}`
-    if (st.kind === 'joy') return `joystick all the way ${st.dir}`
+    const { t } = i18n.global
+    if (st.kind === 'mode') return t('tester.step.goToMode', { n: st.mode })
+    if (st.kind === 'joy') return t(`tester.step.joy.${st.dir}`)
     return describe(this.spec, st.input)
   }
 
@@ -166,7 +174,7 @@ export class GuidedTest {
 
   skip() {
     if (!this.running) return
-    this.record(null, 'skipped')
+    this.record(null, () => i18n.global.t('tester.step.skipped'))
     this.go(this.idx + 1)
   }
 
@@ -181,7 +189,10 @@ export class GuidedTest {
     const st = this.step
     if (!st || this.result?.ok === true) return
     if (st.kind === 'mode') {
-      if (s.mode?.n === st.mode) this.record(true, `mode ${st.mode}, ${s.mode.name}`)
+      const name = s.mode?.name ?? ''
+      if (s.mode?.n === st.mode) {
+        this.record(true, () => i18n.global.t('tester.step.modeReached', { n: st.mode, name }))
+      }
       return
     }
     if (s.mode?.n !== st.mode) return
@@ -196,7 +207,10 @@ export class GuidedTest {
         const peak = this.joyPeak
         this.joyPeak = null
         const pct = Math.round(Math.max(0, peak.along) * 100)
-        this.record(peak.along >= JOY_PASS, `reached ${pct}% ${st.dir} (X ${peak.rx}, Y ${peak.ry})`)
+        const dir = st.dir
+        this.record(peak.along >= JOY_PASS, () =>
+          i18n.global.t(`tester.step.reached.${dir}`, { pct, x: peak.rx, y: peak.ry }),
+        )
       }
       return
     }
@@ -222,13 +236,26 @@ export class GuidedTest {
     this.capture = null
     this.quietSince = null
     if (st?.kind !== 'input' || this.result?.ok === true) return
-    this.record(got.includes(st.input), got.map((id) => describe(this.spec, id)).join(' + '))
+    const spec = this.spec
+    this.record(got.includes(st.input), () =>
+      got.map((id) => describe(spec, id)).join(i18n.global.t('tester.step.and')),
+    )
   }
 
-  private record(ok: boolean | null, got: string) {
+  /** `got` is called each time the result is read, so it speaks the language showing. */
+  private record(ok: boolean | null, got: () => string) {
     const st = this.step
     if (!st) return
-    this.results.set(this.idx, { asked: this.asked(st), got, ok })
+    const asked = () => this.asked(st)
+    this.results.set(this.idx, {
+      get asked() {
+        return asked()
+      },
+      get got() {
+        return got()
+      },
+      ok,
+    })
     if (ok === true) this.passedAt = this.now()
   }
 }

@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "(aktuell) {value}",
+    "then": "{before} dann {after}",
+    "outputGroup": {
+      "button": "Taste",
+      "dpad": "Steuerkreuz",
+      "stick": "Stick",
+      "system": "System",
+      "keyboard": "Tastatur",
+      "ir": "Infrarot",
+      "other": "Sonstiges",
+      "unknown": "Unbekannt"
+    }
+  },
+  "table": {
+    "hideUnused": "Die {n} Zeile ohne Eingabe ausblenden | Die {n} Zeilen ohne Eingabe ausblenden",
+    "showing": "{shown} von {total} angezeigt. Die ausgeblendeten Zeilen bleiben in der Datei, und die Zeilennummern unten sind weiterhin die der Datei.",
+    "caption": "Alle Zeilen dieses Modus, in der Reihenfolge, in der der QuadStick sie liest",
+    "colRow": "Zeile",
+    "colOutput": "Ausgabe",
+    "colFunction": "Verhalten",
+    "colInput": "Eingabe",
+    "colNote": "Notiz",
+    "colActions": "Aktionen",
+    "preferenceValue": "auf {value} gesetzt, solange dieser Modus aktiv ist",
+    "outputAria": "Ausgabe in Zeile {row}",
+    "choose": "auswählen …",
+    "functionAria": "Verhalten von Zeile {row}: {function}",
+    "inputAria": "Eingabe in Zeile {row}",
+    "noInput": "— nichts (Zeile ohne Eingabe) —",
+    "noteAria": "Notiz zu Zeile {row}",
+    "whyPreference": "Eine Einstellung nur für diesen Modus – bleibt, wie sie ist",
+    "whySequence": "Eine Abfolge – bleibt, wie sie ist",
+    "deleteAria": "Zeile {row} löschen",
+    "delete": "Löschen",
+    "done": "Fertig",
+    "allUnused": "Jede Zeile in diesem Modus wartet noch auf eine Eingabe. Entferne oben den Haken, um sie zu sehen.",
+    "problemRow": "Zeile {row}",
+    "addRow": "Zeile hinzufügen",
+    "notesHint": "Notizen bleiben in dieser App. Der QuadStick sieht sie nie, und er hört bei der ersten Zeile ohne Ausgabe auf, einen Modus zu lesen."
+  },
+  "mappingEditor": {
+    "olderName": "älterer Name",
+    "nothingYet": "Bisher passiert nichts, wenn du das benutzt.",
+    "sequenceSentence": "Bei {inputs} in dieser Reihenfolge wird {output} gedrückt.",
+    "sequenceHint": "Das ist eine Abfolge – mehrere Eingaben nacheinander. Die App lässt sie genau so, wie sie ist, weil Abfolgen noch nicht an einem Gerät überprüft sind.",
+    "sentence": "Bei {input} wird {output} gedrückt.",
+    "sentenceAs": "Bei {input} wird {output} gedrückt, als {function}.",
+    "nothingOutput": "noch nichts",
+    "chooseOutput": "Ausgabe wählen …",
+    "outputOption": "{shown} – {label}",
+    "outputLabel": "Ausgabe, die bei {input} gedrückt wird",
+    "details": "Details",
+    "hideDetails": "Details ausblenden",
+    "remove": "Entfernen",
+    "actionLabel": "Was das im Spiel tut",
+    "actionPlaceholder": "Feuern, Springen, Zielen …",
+    "actionHint": "Das zeigt die gedruckte Karte statt des Tastennamens.",
+    "noteLabel": "Notiz für dich",
+    "noteHint": "Bleibt nur in dieser App – Notizen werden nie auf den QuadStick geschrieben.",
+    "add": "Hier etwas hinzufügen"
+  },
+  "chip": {
+    "after": "nach {inputs}"
+  },
+  "functionPicker": {
+    "label": "Verhalten",
+    "unknown": "Der QuadStick kennt {function} nicht und liest das als {normal}. Wähle aus, was du gemeint hast.",
+    "notWholeNumber": "{value} ist keine ganze Zahl; der QuadStick liest es als 0. Gib eine Zahl ein, um es zu ersetzen.",
+    "param": {
+      "repeatRate": {
+        "label": "Drücke pro Sekunde",
+        "hint": "Wie schnell es beim Halten automatisch auslöst"
+      },
+      "repeatDelay": {
+        "label": "Halteverzögerung (ms)",
+        "hint": "So lange warten, bevor die Wiederholung beginnt"
+      },
+      "pulseLength": {
+        "label": "Drückdauer (ms)",
+        "hint": "Wie lange jeder Druck dauert"
+      },
+      "pulseCount": {
+        "label": "Anzahl",
+        "hint": "Wie viele Drücke pro Auslösung. Leer oder 0 heißt einer"
+      },
+      "dutyCycle": {
+        "label": "Zyklus (ms)",
+        "hint": "Länge eines Ein-Aus-Zyklus. Wie kräftig du saugst oder pustest, bestimmt, wie viel davon an ist"
+      },
+      "greaterThreshold": {
+        "label": "Schwelle (%)",
+        "hint": "Löst oberhalb dieses Drucks aus"
+      },
+      "greaterUpper": {
+        "label": "Obergrenze (%)",
+        "hint": "Löst oberhalb dieses Drucks nicht mehr aus. Leer heißt keine Obergrenze"
+      },
+      "lessThreshold": {
+        "label": "Schwelle (%)",
+        "hint": "Löst unterhalb dieses Drucks aus"
+      },
+      "forceOffDelay": {
+        "label": "Verzögerung (ms)",
+        "hint": "So lange warten, bevor es zwangsweise ausgeschaltet wird. Leer heißt sofort"
+      },
+      "latchHold": {
+        "label": "Haltezeit (ms)",
+        "hint": "So lange halten, damit es eingeschaltet bleibt"
+      },
+      "delayOffExtra": {
+        "label": "Nachlauf (ms)",
+        "hint": "Bleibt so lange an, nachdem du loslässt"
+      },
+      "delayOnDelay": {
+        "label": "Verzögerung (ms)",
+        "hint": "Wartet so lange, bevor es startet"
+      },
+      "delayOnFor": {
+        "label": "Dann für (ms)",
+        "hint": "Wie lange es danach an bleibt. Leer heißt, solange gehalten; genau 1 heißt, es bleibt eingeschaltet"
+      },
+      "tapLength": {
+        "label": "Tippdauer (ms)",
+        "hint": "Länger als das gilt als Halten"
+      },
+      "tapPress": {
+        "label": "Drückdauer (ms)",
+        "hint": "Wie lange der Druck beim Tippen dauert. Genau 1 heißt umschalten"
+      },
+      "valueStep": {
+        "label": "Schritt (%)",
+        "hint": "Um wie viel es sich ändert"
+      },
+      "valueEvery": {
+        "label": "Alle (ms)",
+        "hint": "Abstand der Wiederholung beim Halten"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "frei",
+    "freeAria": "{input}: frei, nichts zugeordnet",
+    "mappedAria": "{input}: {count} zugeordnet"
+  },
+  "modeMap": {
+    "diagramAria": "Wie {count} Modus verbunden ist | Wie die {count} Modi verbunden sind",
+    "trapWarning": "Aus {modes} kommst du nicht mehr heraus – nichts darin wechselt den Modus, also hilft nur, den QuadStick abzuziehen.",
+    "trappedMode": "Modus {n} ({name})",
+    "listSeparator": ", ",
+    "noTraps": "Jeder Modus hat einen Ausweg."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "page": {
+    "title": "Der QuadStick",
+    "heading": "Die eigenen Einstellungen des QuadStick",
+    "lede": "Sie gelten, egal welches Profil geladen ist. Ein Profil kann für jede davon einen eigenen Wert setzen, und der hat Vorrang, solange das Profil geladen ist.",
+    "importButton": "{file} importieren …",
+    "exportButton": "{file} exportieren",
+    "exportDisabled": "Noch nichts zu exportieren, oder es gibt Fehler zu beheben",
+    "chooseFile": "Wähle eine {file} zum Importieren",
+    "notSaved": "Diese Werte wurden nicht gespeichert.",
+    "firmwareLabel": "Firmware auf dem QuadStick",
+    "firmwareHint": "Bestimmt, welche Emulationsmodi den Flash-Speicher verbergen. Auf dem Gerät des Besitzers läuft {firmware}.",
+    "driveHidden": "Emulationsmodus {mode} verbirgt den Flash-Speicher bei Firmware {firmware}. Geräteweit gesetzt, gilt das für jedes Profil bei jedem Start: Du könntest keine korrigierte Datei hinüberkopieren, und um den Speicher zurückzubekommen, ist ein Hardware-Reset nötig. Wähle einen Modus, bei dem er sichtbar bleibt, oder setz ihn stattdessen in einem einzelnen Profil.",
+    "driveUnknown": "Firmware {firmware} kennt diese App nicht, daher kann sie nicht sagen, ob Emulationsmodus {mode} den Flash-Speicher sichtbar lässt. Geräteweit gesetzt, verbirgt eine falsche Annahme den Speicher für jedes Profil.",
+    "loading": "Wird geladen …",
+    "inheritedFrom": "Werkseinstellung des QuadStick",
+    "checks": "Prüfungen"
+  },
+  "precedence": {
+    "device": "{here} – die Datei {file} des Geräts. {link}",
+    "here": "Hier",
+    "howItWorks": "So funktioniert das",
+    "profile": "Dann **das Profil**, solange diese Datei geladen ist.",
+    "mode": "Dann **ein Modus** darin, solange dieser Modus aktiv ist."
+  },
+  "bar": {
+    "notSavedYet": "Noch nicht gespeichert.",
+    "savedExport": "Gespeichert. Exportiere die Datei und kopiere sie auf den Flash-Speicher.",
+    "undo": "Änderungen verwerfen",
+    "saving": "Wird gespeichert …",
+    "save": "Speichern",
+    "saved": "Gespeichert"
+  },
+  "exported": {
+    "title": "Diese Einstellungen auf den QuadStick bringen",
+    "wasSaved": "{file} wurde gespeichert.",
+    "savedTo": "Gespeichert unter {path}.",
+    "cancelled": "Nicht gespeichert: Der Speichern-Dialog wurde abgebrochen.",
+    "serverWrote": "Der Server hat sie außerdem nach {path} geschrieben.",
+    "stepCopy": "Kopiere {file} in die oberste Ebene des Flash-Speichers des QuadStick und ersetze die Datei, die schon dort liegt.",
+    "stepReplug": "Wirf das Laufwerk aus, dann zieh den QuadStick ab und steck ihn wieder an – er liest sein Laufwerk nur beim Einschalten neu ein. Beim Start löscht er jede Datei, die keine .csv ist (außer {file}), und jede Punktdatei – bewahre Sicherungen also nicht auf dem Stick auf.",
+    "stepDefault": "Lass {file} in Ruhe – das ist ein Profil, keine Einstellungsdatei, und ist sie kaputt, verschwindet der Flash-Speicher.",
+    "done": "Fertig"
+  },
+  "editor": {
+    "findLabel": "Einstellung suchen",
+    "findPlaceholder": "Schwelle, Maus, Lautstärke …",
+    "showAdvanced": "Auch Feineinstellungen zeigen ({count})",
+    "setCount": "{n} Einstellung ist hier gesetzt. | {n} Einstellungen sind hier gesetzt.",
+    "blankDecidedBy": "Leere Felder übernehmen die Vorgabe: {from}.",
+    "theQuadStick": "QuadStick",
+    "noMatch": "Nichts passt zu „{search}“.",
+    "otherCategory": "Sonstiges",
+    "groupCount": "{set} von {total} gesetzt"
+  },
+  "field": {
+    "on": "An",
+    "off": "Aus",
+    "notSet": "(nicht gesetzt)",
+    "leaveItTo": "Vorgabe: {from}",
+    "leaveItToValue": "Vorgabe: {from} ({value})",
+    "range": "{min} bis {max}",
+    "rangeUnit": "{min} bis {max} {unit}",
+    "atLeast": "{min} oder mehr",
+    "atLeastUnit": "{min} {unit} oder mehr",
+    "upTo": "bis {max}",
+    "upToUnit": "bis {max} {unit}",
+    "rangeNormally": "{range}, normalerweise {default}",
+    "notSetHere": "Hier nicht gesetzt – Vorgabe: {from}.",
+    "notSetHereValue": "Hier nicht gesetzt – Vorgabe: {from} ({value}).",
+    "unsetLabel": "{label} hier nicht mehr setzen",
+    "unset": "Entfernen",
+    "units": {
+      "percent": "Prozent",
+      "milliseconds": "Millisekunden",
+      "rawAxisCounts": "Achsen-Rohwerte"
+    }
+  }
+}

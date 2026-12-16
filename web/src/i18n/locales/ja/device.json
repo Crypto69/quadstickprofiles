@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "ファームウェア {firmware} はこのアプリが知らないバージョンのため、エミュレーションモード {mode} でフラッシュドライブが表示されたままになるかどうか判断できません。試す前に、正常に動くプロファイルをドライブに残しておいてください。",
+  "parts": {
+    "left": "左",
+    "centre": "中央",
+    "right": "右",
+    "leftHole": "左の穴",
+    "centreHole": "中央の穴",
+    "rightHole": "右の穴",
+    "sideTube": "サイドチューブ",
+    "lipButton": "リップボタン",
+    "joystick": "ジョイスティック",
+    "statusLeds": "ステータス LED",
+    "topJack": "上のジャック",
+    "lipJack": "リップジャック",
+    "bottomJack": "下のジャック",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "マウスピースの左の穴です。弱く、または強く、吸ったり吹いたりします。",
+    "centreHole": "マウスピースの中央の穴です。弱く、または強く、吸ったり吹いたりします。",
+    "rightHole": "マウスピースの右の穴です。弱く、または強く、吸ったり吹いたりします。",
+    "sideTube": "右側に別に取り付けられたチューブです。ふつうはモードの切り替えに使います。",
+    "lipButton": "マウスピースの下にあるパッドです。唇かあごで押します。",
+    "joystick": "マウスピースの奥にある円盤です。頭を動かして押します。",
+    "jack": "{jack}：スイッチ入力 {first} と {second}。"
+  },
+  "strengths": {
+    "softPuff": "弱く吹く",
+    "puff": "吹く",
+    "sip": "吸う",
+    "softSip": "弱く吸う"
+  },
+  "combos": {
+    "leftCentre": "左 + 中央",
+    "rightCentre": "右 + 中央",
+    "leftRight": "左 + 右",
+    "allThree": "3 つすべて"
+  },
+  "hotspot": {
+    "mapped": "このモードでは、ここに何も割り当てられていません。 | このモードでは、ここに 1 つ割り当てられています。 | このモードでは、ここに {n} 個割り当てられています。",
+    "described": "{name}。{hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "QuadStick の前面：マウスピース、サイドチューブ、リップボタン、ジョイスティック",
+    "rearAlt": "QuadStick の背面：{top}、{lip}、{bottom}、{usb} の各ジャック",
+    "ledKey": "{mode} では、QuadStick は {leds} を点灯します。",
+    "pickHint": "写真の部分をクリックすると、その部分の働きだけを表示します。",
+    "sipPuffHint": "「吸う」は息を吸い込むこと、「吹く」は息を吹き出すことです。「弱く」はそっと行うことで、QuadStick がビープ音を鳴らします。「強く」はしっかり行うことで、カチッと音がします。",
+    "showingOnly": "{part} だけを表示しています。",
+    "showWholeDevice": "デバイス全体を表示",
+    "mouthpieceHeading": "マウスピースとサイドチューブ",
+    "hideUnused": "未使用を隠す",
+    "hiddenSummary": "{total} 個中 {shown} 個の部分と、{totalPressures} 段階中 {shownPressures} 段階の強さを表示しています。 | {total} 個中 {shown} 個の部分と、{totalPressures} 段階中 {shownPressures} 段階の強さを表示しています。",
+    "untickFree": "空いている部分に割り当てるには、チェックを外してください。",
+    "nothingOnPart": "このモードでは、{part} に何も割り当てられていません。",
+    "nothingOnMouthpiece": "このモードでは、マウスピースとサイドチューブに何も割り当てられていません。",
+    "untickThere": "そこに割り当てるには、チェックを外してください。",
+    "pressure": "強さ",
+    "combosHeading": "2 つまたは 3 つの穴を同時に",
+    "joystickEmpty": "このモードでは、ジョイスティックに何も割り当てられていません。ここでは何もしません。",
+    "jacksHeading": "スイッチジャック",
+    "jackNumbering": "番号は本体に印刷されている表記に合わせています。上のジャックは 3–4 ではなく **7–8** です。"
+  },
+  "profiles": {
+    "title": "QuadStick の中身",
+    "reading": "ドライブ {name} を読み込んでいます。",
+    "needsPermission": "ドライブ {name} が接続されています。アプリがドライブを使えるように、一度だけ {choose} を押してから {open} を押してください。",
+    "openButton": "開く",
+    "plugIn": "QuadStick を接続してください。アプリは {name} という名前のドライブを探します。",
+    "chooseDrive": "ドライブを選択…",
+    "useDifferentDrive": "別のドライブを使う…",
+    "loading": "読み込み中…",
+    "emptyLive": "接続すると、中のプロファイルが、それぞれを選ぶときの LED と一緒にここに表示されます。",
+    "emptyBrowser": "上で QuadStick をバックアップすると、中のプロファイルが、それぞれを選ぶときの LED と一緒にここに表示されます。",
+    "untilThen": "それまでは、{when} の最新のバックアップの内容を表示しています。",
+    "fromBackup": "{when} に取ったバックアップの内容です。ドライブを変更したら、もう一度バックアップしてください。",
+    "howToPick": "プロファイルを選ぶには：サイドチューブを強く長く吸い、LED が一致するまでジョイスティックを動かしてから、リップボタンを押します。",
+    "noneOnDrive": "ドライブにプロファイルはありません。",
+    "noneInBackup": "そのバックアップにはプロファイルが入っていません。",
+    "fileHeading": "ファイル",
+    "lightsHeading": "LED",
+    "profileHeading": "プロファイル",
+    "pastMax": "{max} 番目より後：QuadStick では選べません",
+    "skipped": "一覧にないファイル：{files}。QuadStick は名前に {prefs} を含むファイルを対象外にするため、選ぶことはできません。プロファイルとして使うには名前を変更してください。"
+  },
+  "leds": {
+    "cannotPick": "QuadStick ではこのファイルを選べません"
+  },
+  "drive": {
+    "desktopOnlyWrite": "ドライブに書き込めるのはデスクトップアプリだけです。"
+  }
+}

@@ -10,6 +10,7 @@
  * through every button twice.
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { PAD_GROUPS } from '@/device/pad'
 import type { PadGroup, PadLayout, PadPart } from '@/device/pad'
 import { useCatalogStore } from '@/stores/catalog'
@@ -18,6 +19,7 @@ import { useDocumentStore } from '@/stores/document'
 const props = defineProps<{ layout: PadLayout; selected: string | null }>()
 const emit = defineEmits<{ select: [key: string] }>()
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 
@@ -40,7 +42,7 @@ function partsIn(group: PadGroup) {
 }
 
 function inputWords(inputs: string[]) {
-  return inputs.map((i) => docStore.inputName(i, catalog.inputLabel(i))).join(' then ')
+  return inputs.map((i) => docStore.inputName(i, catalog.inputLabel(i))).join(t('findingJoin.then'))
 }
 
 /**
@@ -53,7 +55,7 @@ function pressedBy(p: PadPart): string[] {
     for (const row of docStore.mappingsForOutput(o.name)) {
       if (!row.inputs.length) continue
       const how = inputWords(row.inputs)
-      words.push(p.outputs.length > 1 ? `${o.label}: ${how}` : how)
+      words.push(p.outputs.length > 1 ? t('pad.view.outputPressedBy', { output: o.label, inputs: how }) : how)
     }
   }
   return words
@@ -67,9 +69,9 @@ const summaries = computed(() => {
 
 function summary(p: PadPart) {
   const w = summaries.value[p.key] ?? []
-  if (!w.length) return 'Nothing presses it yet'
+  if (!w.length) return t('pad.view.nothingPresses')
   if (w.length <= 2) return w.join(' · ')
-  return `${w.slice(0, 2).join(' · ')} · +${w.length - 2} more`
+  return t('pad.view.summaryMore', { list: w.slice(0, 2).join(' · '), n: w.length - 2 })
 }
 
 function title(p: PadPart) {
@@ -107,7 +109,7 @@ function title(p: PadPart) {
       </template>
       </div>
       <figcaption>
-        Click a button to choose what on the QuadStick presses it in this mode.
+        {{ t('pad.view.caption') }}
       </figcaption>
     </figure>
 

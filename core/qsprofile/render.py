@@ -4,22 +4,93 @@ Design: the per-mode tube grid is the hero — rows are what you do with your
 mouth (soft puff / puff / sip / soft sip), columns are which hole(s). Sip and
 puff are colour-coded so the card can be read from the sofa. Everything else
 is quiet. A4 portrait, one page per mode, first page = orientation.
+
+Every word the sheets print comes from the language files (i18n.py, `card.*` and the
+catalog's `catalog.*`): each renderer takes `lang` (default English) and threads one
+Translator `t` through the helpers, never module state, so two sheets rendered in
+either language and either order come out the same. `t.html(key, ...)` is for element
+text and takes params that are already HTML; an attribute gets `esc(t(key, ...))`.
 """
 import html
 import json
-from .catalog import (classify_input, PS_BUTTONS, XBOX_GLYPH, output_label, output_group,
-                     TUBES, TUBE_ORDER, JOY_DIRS, JOY_ZONES, MODE_CHANGE_OUTPUTS, FUNCTIONS,
+from .catalog import (classify_input, PS_BUTTONS, XBOX_GLYPH, output_group,
+                     TUBE_ORDER, JOY_DIRS, JOY_ZONES, MODE_CHANGE_OUTPUTS, FUNCTIONS,
                      MAX_MODES)
 from .validate import unused_inputs
+from .i18n import translator
+from . import labels as L
+
+EN = translator("en")
 
 GLYPH = dict(PS_BUTTONS)
 GLYPH.update({"increment_mode": "Mode +", "decrement_mode": "Mode –", "load_file": "File"})
 STRENGTH_ROWS = [("puff", "soft", "Soft puff"), ("puff", "hard", "Puff"),
                  ("sip", "hard", "Sip"), ("sip", "soft", "Soft sip")]
+STRENGTH_KEYS = {("puff", "soft"): "softPuff", ("puff", "hard"): "puff",
+                 ("sip", "hard"): "sip", ("sip", "soft"): "softSip"}
 
 
 def esc(s):
     return html.escape(str(s))
+
+
+def glyph_word(name, t=EN):
+    """GLYPH's entry for `name` in t's language, None when GLYPH has none: a
+    PlayStation button by its catalog label, a mode change by the card's word."""
+    if name not in GLYPH:
+        return None
+    if name in PS_BUTTONS:
+        return L.output_label(name, t)
+    return t(f"card.glyph.{name}")
+
+
+def output_label(name, t=EN):
+    return L.output_label(name, t)
+
+
+def then(labels, t=EN):
+    """Inputs done one after the other: 'Left sip then Center sip'."""
+    out = labels[0]
+    for nxt in labels[1:]:
+        out = t("card.sequence", first=out, next=nxt)
+    return out
+
+
+def legend(t=EN):
+    return (f'<div class="legend"><span class="s">{t.html("card.legend.sip")}</span>'
+            f'<span class="p">{t.html("card.legend.puff")}</span></div>')
+
+
+# System fonts for the scripts Atkinson Hyperlegible does not cover, named per
+# language so a shared character takes the right regional shape. The same stacks as
+# web/src/styles/tokens.css; the card is offline too, so nothing is fetched.
+FONT_STACKS = {
+    "ja": ('"Atkinson Hyperlegible", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", '
+           '"Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", sans-serif'),
+    "zh-CN": ('"Atkinson Hyperlegible", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", '
+              '"Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif'),
+    "ko": ('"Atkinson Hyperlegible", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", '
+           '"Noto Sans KR", sans-serif'),
+}
+
+
+def lang_css(t):
+    """What a language adds to the sheets' CSS: nothing for English (whose output must
+    not change), a font stack for Japanese, Chinese and Korean."""
+    stack = FONT_STACKS.get(t.lang)
+    if not stack:
+        return ""
+    css = f"\nbody {{ font-family:{stack}; }}\n"
+    if t.lang == "ko":                       # Korean wraps between words, as it is written with spaces
+        css += "body { word-break:keep-all; overflow-wrap:anywhere; }\n"
+    return css
+
+
+def page_head(t, title, css):
+    """The document's start, up to the body, in t's language."""
+    return (f'<!doctype html><html lang="{t.lang}"><head><meta charset="utf-8">'
+            f'<title>{title}</title>'
+            f'<style>{css}{lang_css(t)}</style></head><body>')
 
 
 def action_for(actions, mode, output):
@@ -35,40 +106,47 @@ FN_WORDS = {"toggle": "toggle", "repeat": "auto-fire", "pulse": "tap", "delay_on
             "less_than": "below", "increment_value": "step up", "decrement_value": "step down"}
 
 
-def fn_tag(m):
+def fn_word(name, t=EN):
+    """FN_WORDS' word for a function in t's language, the name itself when it has none."""
+    return t(f"card.fnWord.{name}") if name in FN_WORDS else name
+
+
+def fn_tag(m, t=EN):
     if m.function in ("normal", ""):          # an empty cell is normal to the device
         return ""
     # params are free text by design (the parser keeps a bad token so the editor can
     # show the row), and an imported function name need not be a known keyword, so
     # both are escaped here like every other user string on the card.
     p = esc(" ".join(str(x) for x in m.params))
-    word = esc(FN_WORDS.get(m.function, m.function))
+    word = esc(fn_word(m.function, t))
     return f'<span class="fn">{word}{(" " + p) if p else ""}</span>'
 
 
-def glyphs(console):
-    """Button glyph table for a console. Outputs are stored under PlayStation
-    names; `console` is the profile attribute applied here, at display time,
-    and is threaded through every helper rather than kept in module state so
-    two cards rendered in either order come out the same."""
-    return {**GLYPH, **XBOX_GLYPH} if console == "xbox" else GLYPH
+def button_label(name, console, t=EN):
+    """What a chip calls an output: its glyph on this console, else its label, else
+    the keyword. Outputs are stored under PlayStation names; `console` is the profile
+    attribute applied here, at display time, and is threaded through every helper
+    rather than kept in module state so two cards rendered in either order come out
+    the same."""
+    if console == "xbox" and name in XBOX_GLYPH:
+        return XBOX_GLYPH[name]
+    return glyph_word(name, t) or output_label(name, t) or name
 
 
-def seq_tag(m):
+def seq_tag(m, t=EN):
     """Rows with 2+ inputs are a sequence performed in column order; the chip sits under
     the LAST input and says what must come before it."""
     if not m.is_sequence():
         return ""
-    before = " then ".join(input_label(i) for i in m.inputs[:-1])
-    return f'<span class="fn seq">after {esc(before)}</span>'
+    before = then([input_label(i, t) for i in m.inputs[:-1]], t)
+    return f'<span class="fn seq">{t.html("card.chip.after", inputs=esc(before))}</span>'
 
 
-def input_label(name):
-    c = classify_input(name)
-    return c["label"] if c else name
+def input_label(name, t=EN):
+    return L.input_label(name, t) or name
 
 
-def chip(m, actions, mode, console):
+def chip(m, actions, mode, console, t=EN):
     """One button in the tube grid: what it produces, plus what it means.
 
     Two different things can name a row, and a chip shows both. The *action* comes
@@ -78,7 +156,7 @@ def chip(m, actions, mode, console):
     no action ("Resupply from teamate") is the only label that row will ever get, so
     dropping it leaves the chip blank.
     """
-    label = glyphs(console).get(m.output) or output_label(m.output) or m.output
+    label = button_label(m.output, console, t)
     act = action_for(actions, mode, m.output)
     cls = "chip " + output_group(m.output)
     # Each line only appears when it has something to say: an empty .act used to
@@ -90,7 +168,7 @@ def chip(m, actions, mode, console):
     if m.comment and m.comment != act:
         lines += f'<span class="act-note">{esc(m.comment)}</span>'
     return (f'<div class="{cls}"><span class="glyph">{esc(label)}</span>'
-            f'{fn_tag(m)}{seq_tag(m)}{lines}</div>')
+            f'{fn_tag(m, t)}{seq_tag(m, t)}{lines}</div>')
 
 
 def index_by_input(mode):
@@ -121,57 +199,63 @@ def chipped_inputs(mode):
     return keys
 
 
-def overrides_summary(mode):
+def overrides_summary(mode, t=EN):
     rows = [m for m in mode.mappings if m.kind == "preference"]
     if not rows:
         return ""
     items = "".join(f"<li><code>{esc(m.output)}</code> = {esc(m.value)}</li>" for m in rows)
-    return f'<h2>Settings in this mode</h2><ul class="switch">{items}</ul>'
+    return f'<h2>{t.html("card.settingsInMode")}</h2><ul class="switch">{items}</ul>'
 
 
-def tube_grid(mode, actions, console):
+def tube_grid(mode, actions, console, t=EN):
     by = index_by_input(mode)
     cols = TUBE_ORDER + ["side"]
     used_cols = [c for c in cols if any(
         by.get(f"{'right' if c == 'side' else 'mp_' + c}_{a}{s}") for a in ("sip", "puff") for s in ("", "_soft"))]
     h = ['<table class="grid"><thead><tr><th class="corner"></th>']
     for c in used_cols:
-        h.append(f'<th>{esc("Side tube" if c == "side" else TUBES[c])}</th>')
+        h.append(f'<th>{esc(L.tube(c, t))}</th>')
     h.append("</tr></thead><tbody>")
-    for act, strength, title in STRENGTH_ROWS:
+    for act, strength, _ in STRENGTH_ROWS:
+        title = t.html(f"card.strength.{STRENGTH_KEYS[(act, strength)]}")
         h.append(f'<tr class="{act} {strength}"><th>{title}</th>')
         for c in used_cols:
             key = f"{'right' if c == 'side' else 'mp_' + c}_{act}{'_soft' if strength == 'soft' else ''}"
             ms = by.get(key, [])
-            h.append("<td>" + "".join(chip(m, actions, mode, console) for m in ms) + "</td>")
+            h.append("<td>" + "".join(chip(m, actions, mode, console, t) for m in ms) + "</td>")
         h.append("</tr>")
     h.append("</tbody></table>")
     return "".join(h)
 
 
-def joystick_summary(mode, actions, console):
+def joystick_summary(mode, actions, console, t=EN):
     by = index_by_input(mode)
     lines = []
-    dirs = {"up": "forward", "down": "back", "left": "left", "right": "right"}
+    dirs = {d: t(f"card.joystick.dir.{d}") for d in ("up", "down", "left", "right")}
     stick_of = {}
     for d in dirs:
         for m in by.get(d, []):
             if m.output.startswith(("left_joy", "right_joy")):
                 stick_of.setdefault(m.output.split("_joy")[0], []).append(dirs[d])
     for s, ds in stick_of.items():
-        which = "Left" if s == "left" else "Right"
+        which = t("card.joystick.leftStick" if s == "left" else "card.joystick.rightStick")
         what = action_for(actions, mode, f"{s}_joy_up")
-        lines.append(f"<b>{which} stick</b> {esc(what)} ({', '.join(ds)})")
+        lines.append(t.html("card.joystick.stickLine", stick=f"<b>{esc(which)}</b>", action=esc(what),
+                            directions=esc(t.join(ds))))
     zones = [z for z in JOY_ZONES if any(m.output.startswith("dpad") for m in by.get(z, []))]
     if zones:
-        lines.append("<b>D-pad</b> " + ", ".join(
-            f"{z} {esc(action_for(actions, mode, 'dpad_' + z)) or ''}".strip() for z in zones))
+        lines.append(t.html("card.joystick.dpadLine", dpad=f'<b>{t.html("card.joystick.dpad")}</b>',
+                            zones=t.join(
+            t.html("card.joystick.dpadZone", zone=esc(L.direction(z, t)),
+                   action=esc(action_for(actions, mode, 'dpad_' + z)) or '').strip() for z in zones)))
     extras = [(d, m) for d in list(dirs) + JOY_ZONES for m in by.get(d, [])
               if not m.output.startswith(("left_joy", "right_joy", "dpad"))]
     for d, m in extras:
-        lines.append(f"Pushing <b>{dirs.get(d, d)}</b> also holds {chip(m, actions, mode, console)}")
+        lines.append(t.html("card.joystick.alsoHolds",
+                            direction=f"<b>{esc(dirs[d] if d in dirs else L.direction(d, t))}</b>",
+                            button=chip(m, actions, mode, console, t)))
     if not lines:
-        lines.append("Joystick does nothing in this mode")
+        lines.append(t.html("card.joystick.nothing"))
     return "".join(f"<li>{l}</li>" for l in lines)
 
 
@@ -180,48 +264,50 @@ def input_name(actions, key, default):
     return actions.get("inputs", {}).get(key, default)
 
 
-def lip_summary(mode, actions, console):
+def lip_name(actions, t=EN):
+    """What this profile calls the Lip Button: the owner's own name, else the catalog's."""
+    return input_name(actions, "lip", t("catalog.input.lip"))
+
+
+def lip_summary(mode, actions, console, t=EN):
     by = index_by_input(mode)
     out = []
-    lipname = input_name(actions, "lip", "Lip button")
-    for key, title in (("lip", "Press"), ("lip_soft", "Soft press")):
+    for key, title in (("lip", t("card.lip.press")), ("lip_soft", t("card.lip.softPress"))):
         if by.get(key):
             out.append(f'<div class="lip"><span class="lbl">{esc(title)}</span>' +
-                       "".join(chip(m, actions, mode, console) for m in by[key]) + "</div>")
+                       "".join(chip(m, actions, mode, console, t) for m in by[key]) + "</div>")
     return "".join(out)
 
 
-def switches_summary(mode, actions, console):
+def switches_summary(mode, actions, console, t=EN):
     """External ability switches plugged into the back-panel jacks."""
     by = index_by_input(mode)
     out = []
     for n in range(1, 9):
         key = f"digital_in_{n}"
         if by.get(key):
-            c = classify_input(key)
-            title = input_name(actions, key, f"Switch {n}")
+            title = input_name(actions, key, t("card.lip.switchN", n=n))
             out.append(f'<div class="lip"><span class="lbl">{esc(title)}<br><small style="font-weight:400;color:#555">'
-                       f'{esc(c["jack"])}</small></span>' +
-                       "".join(chip(m, actions, mode, console) for m in by[key]) + "</div>")
+                       f'{esc(L.digital_jack(n, t))}</small></span>' +
+                       "".join(chip(m, actions, mode, console, t) for m in by[key]) + "</div>")
     return "".join(out)
 
 
-def switching(cfg):
+def switching(cfg, t=EN):
     """Derive how modes are switched from mode 1's rows; nothing to say without one."""
     lines = []
     if not cfg.modes:
         return lines
     for m in cfg.modes[0].active():
         if m.output in MODE_CHANGE_OUTPUTS:
-            c = classify_input(m.inputs[0])
-            lines.append(f"{esc(c['label'] if c else m.inputs[0])} → {esc(GLYPH.get(m.output, m.output))}")
+            lines.append(t.html("card.switching", input=esc(input_label(m.inputs[0], t)),
+                                result=esc(glyph_word(m.output, t) or m.output)))
     return lines
 
 
 LED_COLOURS = ("off", "purple", "blue", "red")
-# One letter per lit colour, printed inside the dot so a mono printer (or a
-# reader who cannot tell purple from blue) still gets the pattern.
-LED_LETTER = {"purple": "P", "blue": "B", "red": "R"}
+# One letter per lit colour (card.led.letter.*), printed inside the dot so a mono
+# printer (or a reader who cannot tell purple from blue) still gets the pattern.
 
 
 def leds(n):
@@ -253,13 +339,14 @@ def leds(n):
     return lit
 
 
-def led_words(n):
+def led_words(n, t=EN):
     """'LED 5 blue, LED 2 purple' — for a title attribute and screen readers."""
-    parts = [f"LED {i} {c}" for i, c in enumerate(leds(n), 1) if c != "off"]
-    return ", ".join(parts) if parts else "no LEDs lit"
+    parts = [t("card.led.lit", n=i, colour=t(f"card.led.colour.{c}"))
+             for i, c in enumerate(leds(n), 1) if c != "off"]
+    return t.join(parts) if parts else t("card.led.none")
 
 
-def led_html(n):
+def led_html(n, t=EN):
     """The five status LEDs as they look on the device for mode n.
 
     Each lit dot carries its colour as a class (printed in colour) and the
@@ -267,8 +354,8 @@ def led_html(n):
     words are visually hidden but read out and shown on hover.
     """
     dots = "".join(
-        f'<i class="{c}">{LED_LETTER[c]}</i>' if c != "off" else "<i></i>" for c in leds(n))
-    words = led_words(n)
+        f'<i class="{c}">{t.html(f"card.led.letter.{c}")}</i>' if c != "off" else "<i></i>" for c in leds(n))
+    words = led_words(n, t)
     return f'<span class="leds" title="{esc(words)}">{dots}<b>{esc(words)}</b></span>'
 
 
@@ -295,36 +382,37 @@ def front_photo_uri():
 # on-screen device view uses (web/src/device/layout.ts) measured off the same
 # image, so the printed card and the screen point at the same holes. `lift` fans
 # the three hole labels out vertically, in label-heights, so they cannot collide.
+# Each part is (label key, x, y, side, note key): a key into the language files.
 FRONT_HOLES = [
-    ("Left", 33, 75, 6),
-    ("Center", 47, 75, 9),
-    ("Right", 61, 75, 6),
+    ("catalog.tube.left", 33, 75, 6),
+    ("catalog.tube.center", 47, 75, 9),
+    ("catalog.tube.right", 61, 75, 6),
 ]
 FRONT_PARTS = [
-    ("Side tube", 82, 75, "right", "changes mode"),
-    ("__LIP__", 47, 90, "below", "press with lip or chin"),
-    ("Joystick", 33, 45, "left", "move the whole head"),
-    ("Status LEDs", 50, 17, "above", "which mode is on"),
+    # below its dot, not beside it: beside, a label longer than "Side tube" (German
+    # "Seitenschlauch", Japanese "サイドチューブ") ran out of the photo into the mode list
+    ("catalog.tube.side", 82, 75, "below", "card.photo.sideTubeNote"),
+    ("__LIP__", 47, 90, "below", "card.photo.lipNote"),
+    ("card.joystick.name", 33, 45, "left", "card.photo.joystickNote"),
+    ("card.photo.statusLeds", 50, 17, "above", "card.photo.ledsNote"),
 ]
 
 
-def mouthpiece_photo(lip_label):
+def mouthpiece_photo(lip_label, t=EN):
     """The front of the device, with a labelled dot on each part."""
-    h = [f'<figure class="mp"><img src="{front_photo_uri()}" alt="The front of the '
-         f'QuadStick: the three mouthpiece holes, the side tube, the {esc(lip_label)} '
-         f'and the joystick">']
+    h = [f'<figure class="mp"><img src="{front_photo_uri()}" alt="{esc(t("card.photo.alt", lip=lip_label))}">']
     for label, x, y, lift in FRONT_HOLES:
         h.append(f'<span class="co above" style="left:{x}%;top:{y}%;--lift:{lift * 1.5}em">'
-                 f'<i></i><b>{esc(label)}</b></span>')
+                 f'<i></i><b>{esc(t(label))}</b></span>')
     for label, x, y, side, note in FRONT_PARTS:
-        text = lip_label if label == "__LIP__" else label
+        text = lip_label if label == "__LIP__" else t(label)
         # The status LEDs are drawn in their real colours everywhere else on the
         # card (purple for most modes; see leds()). Pointing at them with a
         # green dot would claim they were a colour they are not, so the callout
         # dot is LED purple.
-        cls = " led" if label == "Status LEDs" else ""
+        cls = " led" if label == "card.photo.statusLeds" else ""
         h.append(f'<span class="co {side}{cls}" style="left:{x}%;top:{y}%;--lift:0em">'
-                 f'<i></i><b>{esc(text)}<small>{esc(note)}</small></b></span>')
+                 f'<i></i><b>{esc(text)}<small>{esc(t(note))}</small></b></span>')
     h.append("</figure>")
     return "".join(h)
 
@@ -503,22 +591,22 @@ def console_heading(cfg):
     return "Xbox" if cfg.console == "xbox" else "PS5"
 
 
-def qs_cell(m):
+def qs_cell(m, t=EN):
     """Column 2: what you do on the QuadStick, in plain words."""
-    parts = [input_label(i) for i in m.inputs]
-    txt = esc(" then ".join(parts))
+    parts = [input_label(i, t) for i in m.inputs]
+    txt = esc(then(parts, t))
     cls = "qs"
     first = classify_input(m.inputs[-1]) or {}
     if first.get("action") == "sip":
         cls += " sip"
     elif first.get("action") == "puff":
         cls += " puff"
-    return f'<td class="{cls}">{txt}{fn_tag(m)}</td>'
+    return f'<td class="{cls}">{txt}{fn_tag(m, t)}</td>'
 
 
-def out_cell(m, console):
+def out_cell(m, console, t=EN):
     """Column 3: the console button this produces."""
-    label = glyphs(console).get(m.output) or output_label(m.output) or m.output
+    label = button_label(m.output, console, t)
     return f'<td class="out">{esc(label)}</td>'
 
 
@@ -531,7 +619,12 @@ def note_cell(m):
     return f'<td class="note">{esc(m.comment or "")}</td>'
 
 
-def summary_rows(mode, actions, console):
+def unnamed_output(m, t=EN):
+    """A row with no game action is named by its output, greyed."""
+    return f'<span style="color:#777">{esc(output_label(m.output, t) or m.output)}</span>'
+
+
+def summary_rows(mode, actions, console, t=EN):
     """One row per active mapping, named actions first, then the rest.
 
     Sorting by whether the row has a game action keeps the lines the player actually
@@ -544,12 +637,12 @@ def summary_rows(mode, actions, console):
     rows.sort(key=lambda r: (r[0], r[1]))
     out = []
     for _, _, act, m in rows:
-        label = esc(act) if act else f'<span style="color:#777">{esc(output_label(m.output) or m.output)}</span>'
-        out.append(f"<tr><td>{label}</td>{qs_cell(m)}{out_cell(m, console)}{note_cell(m)}</tr>")
+        label = esc(act) if act else unnamed_output(m, t)
+        out.append(f"<tr><td>{label}</td>{qs_cell(m, t)}{out_cell(m, console, t)}{note_cell(m)}</tr>")
     return "".join(out)
 
 
-def mode_dots(numbers, total, output=""):
+def mode_dots(numbers, total, output="", t=EN):
     """One dot per mode in the profile, lit for each mode in `numbers`.
 
     Not the same thing as `leds()`: that draws the five physical status LEDs on
@@ -565,16 +658,17 @@ def mode_dots(numbers, total, output=""):
         back = output == "decrement_mode"
         arrow = ('<i></i><span class="ar">&larr;</span><i class="on"></i>' if back
                  else '<i class="on"></i><span class="ar">&rarr;</span><i></i>')
-        words = {"increment_mode": "Steps to the next mode",
-                 "decrement_mode": "Steps to the previous mode"}.get(output, "Loads another profile")
+        words = t({"increment_mode": "card.dots.next",
+                   "decrement_mode": "card.dots.previous"}.get(output, "card.dots.loadFile"))
         return f'<span class="modedots step" title="{esc(words)}">{arrow}<b>{esc(words)}</b></span>'
     lit = set(numbers)
     dots = "".join(f'<i class="{"on" if i in lit else ""}"></i>' for i in range(1, total + 1))
-    words = "Modes " + ", ".join(str(n) for n in sorted(lit)) if len(lit) > 1 else f"Mode {min(lit)}"
+    words = (t("card.dots.modes", list=t.join(str(n) for n in sorted(lit))) if len(lit) > 1
+             else t("card.dots.mode", n=min(lit)))
     return f'<span class="modedots" title="{esc(words)}">{dots}<b>{esc(words)}</b></span>'
 
 
-def overview_rows(cfg, actions):
+def overview_rows(cfg, actions, t=EN):
     """Every distinct command in the profile, once, with the modes it belongs to.
 
     Two rows collapse when they fire on the same input(s), drive the same output
@@ -604,72 +698,70 @@ def overview_rows(cfg, actions):
     out = []
     for d in items:
         m, act = d["m"], d["act"]
-        label = esc(act) if act else f'<span style="color:#777">{esc(output_label(m.output) or m.output)}</span>'
-        out.append(f'<tr><td>{label}</td>{qs_cell(m)}'
-                   f'<td class="dots">{mode_dots(d["modes"], total, m.output)}</td>'
-                   f'{out_cell(m, cfg.console)}{note_cell(m)}</tr>')
+        label = esc(act) if act else unnamed_output(m, t)
+        out.append(f'<tr><td>{label}</td>{qs_cell(m, t)}'
+                   f'<td class="dots">{mode_dots(d["modes"], total, m.output, t)}</td>'
+                   f'{out_cell(m, cfg.console, t)}{note_cell(m)}</tr>')
     return "".join(out)
 
 
-def render_overview(cfg, actions):
+def render_overview(cfg, actions, t=EN):
     """Page 1 of the summary: the whole profile on one sheet, nothing repeated."""
     game = actions.get("game", "")
-    body = overview_rows(cfg, actions)
+    body = overview_rows(cfg, actions, t)
     if not body:
         return ""
     head = console_heading(cfg)
     return ('<section class="page summary overview">'
-            f'<h1>{esc(game or cfg.name)} <small>every command, once — {esc(cfg.filename)}</small></h1>'
-            '<p class="lead">Every command once. In the Mode column a filled dot means the command '
-            'works in that mode; an arrow means the command changes mode. '
-            'The per-mode tables follow.</p>'
+            f'<h1>{esc(game or cfg.name)} '
+            f'<small>{t.html("card.summary.overviewSubtitle", file=esc(cfg.filename))}</small></h1>'
+            f'<p class="lead">{t.html("card.summary.overviewLead")}</p>'
             '<table class="sum ov"><colgroup><col class="a"><col class="b"><col class="m"><col class="c">'
             '<col class="d"></colgroup>'
-            f'<thead><tr><th>{esc(game or "Game")}</th><th>QuadStick</th><th>Mode</th>'
-            f'<th>{esc(head)}</th><th>Note</th></tr></thead>'
+            f'<thead><tr><th>{esc(game or t("card.summary.game"))}</th>'
+            f'<th>{t.html("card.summary.quadstick")}</th><th>{t.html("card.summary.mode")}</th>'
+            f'<th>{esc(head)}</th><th>{t.html("card.summary.note")}</th></tr></thead>'
             f'<tbody>{body}</tbody></table>'
-            '<div class="legend"><span class="s">Sip = draw air in</span>'
-            '<span class="p">Puff = blow out</span></div>'
+            + legend(t) +
             '</section>')
 
 
-def render_summary(cfg, actions):
+def render_summary(cfg, actions, lang="en"):
     """A compact cheat-sheet: game action | QuadStick | console button.
 
     Page 1 is the overview — every distinct command once, with mode dots — and
     the per-mode tables follow. Deliberately not the reference card: no diagram,
     no grid, no checks. Meant to be printed once and taped next to the monitor.
     """
+    t = translator(lang)
     game = actions.get("game", "")
     head = console_heading(cfg)
-    p = [render_overview(cfg, actions),
+    p = [render_overview(cfg, actions, t),
          '<section class="page summary">',
-         f'<h1>{esc(game or cfg.name)} <small>QuadStick summary — {esc(cfg.filename)}</small></h1>']
+         f'<h1>{esc(game or cfg.name)} '
+         f'<small>{t.html("card.summary.subtitle", file=esc(cfg.filename))}</small></h1>']
     for mode in cfg.modes:
-        body = summary_rows(mode, actions, cfg.console)
+        body = summary_rows(mode, actions, cfg.console, t)
         if not body:
             continue
         # mode.label often just repeats the name; only show it when it adds something
         sub = (f' <small>{esc(mode.label)}</small>'
                if mode.label and mode.label.strip().lower() != mode.name.strip().lower() else '')
         p.append(f'<div class="modebar"><span class="num">{mode.number}</span>'
-                 f'<h2>{esc(mode.name)}{sub}</h2>{led_html(mode.number)}</div>')
+                 f'<h2>{esc(mode.name)}{sub}</h2>{led_html(mode.number, t)}</div>')
         p.append('<table class="sum"><colgroup><col class="a"><col class="b"><col class="c">'
                  '<col class="d"></colgroup>'
-                 f'<thead><tr><th>{esc(game or "Game")}</th><th>QuadStick</th><th>{esc(head)}</th>'
-                 '<th>Note</th></tr></thead>'
+                 f'<thead><tr><th>{esc(game or t("card.summary.game"))}</th>'
+                 f'<th>{t.html("card.summary.quadstick")}</th><th>{esc(head)}</th>'
+                 f'<th>{t.html("card.summary.note")}</th></tr></thead>'
                  f'<tbody>{body}</tbody></table>')
-    p.append('<div class="legend"><span class="s">Sip = draw air in</span>'
-             '<span class="p">Puff = blow out</span></div>')
+    p.append(legend(t))
     p.append('</section>')
     bar = ('<div class="printbar noprint">'
-           '<button type="button" onclick="window.print()">Print this summary</button>'
-           '<span>Page 1 lists every command once, with dots for the modes it works in; '
-           'then one compact table per mode. For the diagram and the full grid, '
-           'print the detailed sheets instead.</span></div>')
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<title>{esc(game or cfg.name)} QuadStick summary</title>'
-            f'<style>{CSS}</style></head><body>' + bar + "".join(p) + '</body></html>')
+           f'<button type="button" onclick="window.print()">{t.html("card.summary.print")}</button>'
+           f'<span>{t.html("card.summary.printHint")}</span></div>')
+    title = t.html("card.summary.title", game=esc(game or cfg.name))
+    return page_head(t, title, CSS) + bar + "".join(p) + '</body></html>'
 
 
 # ------------------------------------------------------------------ control table
@@ -680,12 +772,14 @@ def render_summary(cfg, actions):
 # page: a big profile takes more paper rather than smaller print.
 CONTROL_TABLE_MODES = 6
 
-# The order the controls are listed in, by where they are on the device.
-CONTROL_ZONES = [("joystick", "Joystick"), ("left", "Left hole"), ("center", "Center hole"),
-                 ("right", "Right hole"), ("combo", "Two or three holes at once"),
-                 ("side", "Side tube"), ("lip", "Lip button"), ("digital", "Switch jacks"),
-                 ("usb", "USB devices"), ("other", "Other inputs"),
-                 ("settings", "Settings in this mode")]
+# The order the controls are listed in, by where they are on the device, and the
+# language-file key of each zone's heading (the lip's is the profile's own name for it).
+CONTROL_ZONES = [("joystick", "card.joystick.name"), ("left", "card.controls.zone.left"),
+                 ("center", "card.controls.zone.center"), ("right", "card.controls.zone.right"),
+                 ("combo", "card.controls.zone.combo"), ("side", "catalog.tube.side"),
+                 ("lip", "catalog.input.lip"), ("digital", "card.controls.zone.digital"),
+                 ("usb", "card.controls.zone.usb"), ("other", "card.controls.zone.other"),
+                 ("settings", "card.settingsInMode")]
 _STRENGTH_RANK = {(a, s): i for i, (a, s, _) in enumerate(STRENGTH_ROWS)}
 _JOY_RANK = {d: i for i, d in enumerate(JOY_DIRS + JOY_ZONES + ["center", "any"])}
 
@@ -729,16 +823,16 @@ table.ct td .fn { white-space:nowrap; display:inline-block; font-size:10px; colo
 """
 
 
-def control_label(name, actions):
+def control_label(name, actions, t=EN):
     """What one input is called on the control table, with the profile's own
     hardware names (the owner's "Chin switch") where it has them."""
     c = classify_input(name) or {}
     if c.get("kind") == "lip":
-        lip = input_name(actions, "lip", "Lip button")
-        return lip + (" (soft)" if c["strength"] == "soft" else "")
+        lip = lip_name(actions, t)
+        return t("card.softVariant", name=lip) if c["strength"] == "soft" else lip
     if c.get("kind") == "digital":
-        return input_name(actions, name, c["label"])
-    return c.get("label") or name
+        return input_name(actions, name, input_label(name, t))
+    return input_label(name, t)
 
 
 def control_place(name):
@@ -760,7 +854,7 @@ def control_place(name):
     return "other", (0, 0)
 
 
-def control_rows(cfg, actions):
+def control_rows(cfg, actions, t=EN):
     """One row per control (or per sequence of controls), with every mode's lines.
 
     A row is keyed by its inputs in order, so `Left sip then Center sip` is its own
@@ -786,17 +880,17 @@ def control_rows(cfg, actions):
                 zone, rank = control_place(m.inputs[-1])
                 act = (classify_input(m.inputs[-1]) or {}).get("action")
                 rows[key] = {"zone": zone, "rank": rank, "seq": len(m.inputs) > 1,
-                             "label": " then ".join(control_label(x, actions) for x in m.inputs),
+                             "label": then([control_label(x, actions, t) for x in m.inputs], t),
                              "cls": act or "", "cells": [[] for _ in range(n)]}
-            rows[key]["cells"][i].append(control_line(m, actions, mode, cfg.console))
+            rows[key]["cells"][i].append(control_line(m, actions, mode, cfg.console, t))
     return list(rows.values())
 
 
-def control_line(m, actions, mode, console):
+def control_line(m, actions, mode, console, t=EN):
     """One mapping inside a cell: the button, how it behaves, and what it is for."""
-    label = glyphs(console).get(m.output) or output_label(m.output) or m.output
+    label = button_label(m.output, console, t)
     act = action_for(actions, mode, m.output)
-    out = f'<div class="ln"><span class="glyph">{esc(label)}</span>{fn_tag(m)}'
+    out = f'<div class="ln"><span class="glyph">{esc(label)}</span>{fn_tag(m, t)}'
     if act:
         out += f'<span class="act">{esc(act)}</span>'
     if m.comment and m.comment != act:
@@ -804,14 +898,14 @@ def control_line(m, actions, mode, console):
     return out + "</div>"
 
 
-def control_mode_heading(mode):
-    past = (f'<small>Past the {MAX_MODES} modes the QuadStick reads</small>'
+def control_mode_heading(mode, t=EN):
+    past = (f'<small>{t.html("card.controls.pastLimit", max=MAX_MODES)}</small>'
             if mode.number > MAX_MODES else "")
     return (f'<th scope="col"><span class="num">{mode.number}</span>{esc(mode.name)}'
-            f'{past}{led_html(mode.number) if mode.number <= MAX_MODES else ""}</th>')
+            f'{past}{led_html(mode.number, t) if mode.number <= MAX_MODES else ""}</th>')
 
 
-def render_controls(cfg, actions):
+def render_controls(cfg, actions, lang="en"):
     """Every control down the side, every mode across the top.
 
     Shaped after QuadStick Config Manager's printed reference sheet: the page for
@@ -819,11 +913,12 @@ def render_controls(cfg, actions):
     turning a page per mode. Modes go CONTROL_TABLE_MODES to a page; past that the
     table continues on the next page with the same rows.
     """
+    t = translator(lang)
     game = actions.get("game", "")
-    rows = control_rows(cfg, actions)
+    rows = control_rows(cfg, actions, t)
     zone_rank = {z: i for i, (z, _) in enumerate(CONTROL_ZONES)}
-    zone_title = dict(CONTROL_ZONES)
-    zone_title["lip"] = input_name(actions, "lip", "Lip button")
+    zone_title = {z: t(key) for z, key in CONTROL_ZONES}
+    zone_title["lip"] = lip_name(actions, t)
     rows.sort(key=lambda r: (zone_rank[r["zone"]], r["seq"], r["rank"], r["label"]))
     modes = cfg.modes
     # Share the modes out evenly: seven modes print as 4 + 3, not 6 + a lonely 1.
@@ -833,20 +928,23 @@ def render_controls(cfg, actions):
     for first in range(0, max(len(modes), 1), per):
         chunk = modes[first:first + per]
         p = ['<section class="page controls">',
-             f'<h1>{esc(game or cfg.name)} <small>every control, every mode — {esc(cfg.filename)}</small></h1>']
+             f'<h1>{esc(game or cfg.name)} '
+             f'<small>{t.html("card.controls.subtitle", file=esc(cfg.filename))}</small></h1>']
         if not modes:
-            p.append('<p>This profile has no modes, so there are no controls to list.</p>')
+            p.append(f'<p>{t.html("card.controls.noModes")}</p>')
         elif not rows:
-            p.append('<p>No control is set in any mode yet.</p>')
+            p.append(f'<p>{t.html("card.controls.noControls")}</p>')
         else:
             p.append('<table class="ct">')
             if sheets > 1:
-                which = (f'Mode {chunk[0].number}' if len(chunk) == 1
-                         else f'Modes {chunk[0].number} to {chunk[-1].number}')
-                p.append(f'<caption>{which} of {len(modes)}</caption>')
+                which = (t.html("card.controls.captionOne", n=chunk[0].number, total=len(modes))
+                         if len(chunk) == 1 else
+                         t.html("card.controls.captionMany", first=chunk[0].number, last=chunk[-1].number,
+                                total=len(modes)))
+                p.append(f'<caption>{which}</caption>')
             p.append('<colgroup><col class="ctl">' + '<col>' * len(chunk) + '</colgroup>')
-            p.append('<thead><tr><th scope="col">Control</th>'
-                     + "".join(control_mode_heading(m) for m in chunk) + '</tr></thead>')
+            p.append(f'<thead><tr><th scope="col">{t.html("card.controls.control")}</th>'
+                     + "".join(control_mode_heading(m, t) for m in chunk) + '</tr></thead>')
             zone = None
             # A control that does nothing in any mode on this page is left off it,
             # so the joystick's eight zones do not take half a page of dashes.
@@ -867,30 +965,29 @@ def render_controls(cfg, actions):
                 p.append(f'<tr{cls}><th scope="row">{esc(r["label"])}</th>{"".join(cells)}</tr>')
             p.append('</tbody></table>')
         if first + per >= len(modes):
-            p.append(control_table_notes(cfg, rows))
+            p.append(control_table_notes(cfg, rows, t))
         p.append('</section>')
         pages.append("".join(p))
     bar = ('<div class="printbar noprint">'
-           '<button type="button" onclick="window.print()">Print this table</button>'
-           f'<span>Every control down the side, every mode across the top, up to '
-           f'{CONTROL_TABLE_MODES} modes to a landscape page.</span></div>')
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<title>{esc(game or cfg.name)} QuadStick control table</title>'
-            f'<style>{CSS}{CONTROLS_CSS}</style></head><body>' + bar + "".join(pages)
-            + '</body></html>')
+           f'<button type="button" onclick="window.print()">{t.html("card.controls.print")}</button>'
+           f'<span>{t.html("card.controls.printHint", n=CONTROL_TABLE_MODES)}</span></div>')
+    title = t.html("card.controls.title", game=esc(game or cfg.name))
+    return page_head(t, title, CSS + CONTROLS_CSS) + bar + "".join(pages) + '</body></html>'
 
 
-def control_table_notes(cfg, rows):
+def sentence_case(s):
+    """First letter up, the rest as written (str.capitalize() would lower a German noun)."""
+    return s[:1].upper() + s[1:]
+
+
+def control_table_notes(cfg, rows, t=EN):
     """What the marks on the table mean, and each behaviour word it uses."""
     if not rows:
         return ""
-    out = ['<div class="after"><div class="legend"><span class="s">Sip = draw air in</span>'
-           '<span class="p">Puff = blow out</span></div>',
-           '<p>A dash means the control does nothing in that mode. A control that does '
-           'nothing in any mode on a page is not listed on that page.</p>']
+    out = ['<div class="after">' + legend(t),
+           f'<p>{t.html("card.controls.dashNote")}</p>']
     if any(r["seq"] for r in rows):
-        out.append('<p>A control with “then” is done in that order, one after the other. '
-                   'Doing only one part does nothing.</p>')
+        out.append(f'<p>{t.html("card.controls.thenNote")}</p>')
     used = []
     for mode in cfg.modes:
         for m in mode.active():
@@ -898,57 +995,61 @@ def control_table_notes(cfg, rows):
                     and m.function not in used:
                 used.append(m.function)
     if used:
-        out.append('<h2>What the words mean</h2><dl>' + "".join(
-            f'<dt>{esc(FN_WORDS.get(f, f))}</dt><dd>{esc(FUNCTIONS[f][1].capitalize())}.</dd>'
+        out.append(f'<h2>{t.html("card.controls.wordsHeading")}</h2><dl>' + "".join(
+            f'<dt>{esc(fn_word(f, t))}</dt>'
+            f'<dd>{t.html("card.controls.fnMeaning", description=esc(sentence_case(L.function_description(f, t))))}</dd>'
             for f in used) + '</dl>')
     out.append('</div>')
     return "".join(out)
 
 
-def render(cfg, actions, findings):
+def render(cfg, actions, findings, lang="en"):
+    t = translator(lang)
     game = actions.get("game", "")
     console = cfg.console
+    lip = lip_name(actions, t)
     pages = []
     # ---------------------------------------------------------- page 1
     p = [f'<section class="page">',
-         f'<h1>{esc(game or cfg.name)} <small>QuadStick profile reference — {esc(cfg.filename)}</small></h1>',
+         f'<h1>{esc(game or cfg.name)} '
+         f'<small>{t.html("card.reference.subtitle", file=esc(cfg.filename))}</small></h1>',
          '<div class="facts">',
-         f'<div><b>Modes</b>{len(cfg.modes)}</div>',
-         f'<div><b>Console names</b>{"Xbox" if cfg.console == "xbox" else "PlayStation"}</div>',
-         f'<div><b>Output</b>{esc(cfg.modes[0].channel.upper() if cfg.modes else "")}</div>',
+         f'<div><b>{t.html("card.reference.modes")}</b>{len(cfg.modes)}</div>',
+         f'<div><b>{t.html("card.reference.consoleNames")}</b>'
+         f'{"Xbox" if cfg.console == "xbox" else "PlayStation"}</div>',
+         f'<div><b>{t.html("card.reference.output")}</b>'
+         f'{esc(cfg.modes[0].channel.upper() if cfg.modes else "")}</div>',
          '</div>',
-         '<div class="cols"><div>', mouthpiece_photo(input_name(actions, "lip", "Lip button")),
-         '<div class="legend"><span class="s">Sip = draw air in</span><span class="p">Puff = blow out</span></div>',
-         '<p class="note">A soft sip or puff is gentle — the QuadStick beeps. A hard one is firm — it clicks. '
-         'Left + Center means sip or puff on both holes at once.</p>',
+         '<div class="cols"><div>', mouthpiece_photo(lip, t),
+         legend(t),
+         f'<p class="note">{t.html("card.reference.softHardNote")}</p>',
          '</div><div>',
-         '<h2>Modes in this profile</h2><ol class="modes">']
+         f'<h2>{t.html("card.reference.modesHeading")}</h2><ol class="modes">']
     for m in cfg.modes:
         p.append(f'<li>{"".join(["<span class=num>", str(m.number), "</span>"])}<span>{esc(m.name)}'
-                 f'<br><small style="color:#555">{esc(m.label)}</small></span>{led_html(m.number)}</li>')
-    p.append('</ol><p class="note">The five lights show which mode is active. Modes 1–5 light one '
-             'purple light; 6–9 keep light 5 purple and add one more. From mode 10 light 5 turns '
-             'blue (alone for 10, with one purple light for 11–14), and red for 15 and 16. '
-             'The letter in each dot is its colour: P purple, B blue, R red.</p>')
-    p.append('<h2>Changing mode</h2><ul class="switch">')
-    p.extend(f"<li>{l}</li>" for l in switching(cfg))
-    p.append('</ul><p class="note">To change to a different profile file: long hard sip on the side tube, '
-             'move the joystick until the lights show the file you want, then press the lip.</p>')
+                 f'<br><small style="color:#555">{esc(m.label)}</small></span>{led_html(m.number, t)}</li>')
+    letters = {k[0]: t.html(f"card.led.letter.{k}") for k in ("purple", "blue", "red")}
+    p.append(f'</ol><p class="note">{t.html("card.reference.ledNote", **letters)}</p>')
+    p.append(f'<h2>{t.html("card.reference.changingMode")}</h2><ul class="switch">')
+    p.extend(f"<li>{l}</li>" for l in switching(cfg, t))
+    p.append(f'</ul><p class="note">{t.html("card.reference.profileFileNote")}</p>')
     p.append('</div></div></section>')
     pages.append("".join(p))
     # ---------------------------------------------------------- mode pages
     for mode in cfg.modes:
-        switches = switches_summary(mode, actions, console)
+        switches = switches_summary(mode, actions, console, t)
         p = ['<section class="page">',
              f'<div class="modehead"><span class="num">{mode.number}</span><h1>{esc(mode.name)}'
-             f'<small>{esc(game)} — {esc(mode.label)}</small></h1>{led_html(mode.number)}</div>',
-             tube_grid(mode, actions, console),
-             '<div class="strip"><div><h2>Joystick</h2><ul>', joystick_summary(mode, actions, console), '</ul></div>',
-             f'<div><h2>{esc(input_name(actions, "lip", "Lip button"))}</h2>',
-             lip_summary(mode, actions, console) or '<p class="note">Not used in this mode</p>',
-             (('<h2>Switches</h2>' + switches) if switches else ''),
+             f'<small>{esc(game)} — {esc(mode.label)}</small></h1>{led_html(mode.number, t)}</div>',
+             tube_grid(mode, actions, console, t),
+             f'<div class="strip"><div><h2>{t.html("card.joystick.name")}</h2><ul>',
+             joystick_summary(mode, actions, console, t), '</ul></div>',
+             f'<div><h2>{esc(lip)}</h2>',
+             lip_summary(mode, actions, console, t)
+             or f'<p class="note">{t.html("card.reference.notUsed")}</p>',
+             ((f'<h2>{t.html("card.reference.switches")}</h2>' + switches) if switches else ''),
              '</div></div>']
-        ov = overrides_summary(mode)
+        ov = overrides_summary(mode, t)
         if ov:
             p.append(ov)
         # Notes now ride on the chip for the row they belong to (tube grid, lip,
@@ -960,34 +1061,42 @@ def render(cfg, actions, findings):
                     if m.comment and m.inputs and m.inputs[-1] not in chipped]
         if leftover:
             p.append('<ul class="note">' + "".join(
-                f'<li><b>{esc(output_label(m.output) or m.output)}</b> — {esc(m.comment)}</li>'
+                f'<li><b>{esc(output_label(m.output, t) or m.output)}</b> — {esc(m.comment)}</li>'
                 for m in leftover) + '</ul>')
         free = unused_inputs(mode)
         if free:
-            p.append('<p class="free">Free inputs in this mode: ' +
-                     " ".join(f"<code>{esc(f)}</code>" for f in free) + '</p>')
+            p.append('<p class="free">' + t.html("card.reference.freeInputs", inputs=" ".join(
+                f"<code>{esc(f)}</code>" for f in free)) + '</p>')
         p.append('</section>')
         pages.append("".join(p))
     # ---------------------------------------------------------- checks (screen only)
-    p = ['<section class="page noprint"><h1>Checks <small>what the profile builder would flag before export</small></h1><ul class="checks">']
+    p = [f'<section class="page noprint"><h1>{t.html("card.checks.title")} '
+         f'<small>{t.html("card.checks.subtitle")}</small></h1><ul class="checks">']
     for sev, mode, row, msg in findings:
-        where = " ".join(x for x in [f"Mode {mode}" if mode else "", f"row {row}" if row else ""] if x)
-        p.append(f'<li class="{sev}"><b>{sev.title()}</b>{(" · " + where) if where else ""}: {esc(msg)}</li>')
+        if mode and row:
+            where = t("card.checks.modeRow", mode=mode, row=row)
+        else:
+            where = (t("card.checks.mode", mode=mode) if mode
+                     else t("card.checks.row", row=row) if row else "")
+        sev_key = f"card.checks.severity.{sev}"
+        severity = f'<b>{esc(t(sev_key)) if t.has(sev_key) else esc(sev.title())}</b>'
+        # The finding's own words stay English here: their translations live in the
+        # page's language files (messages.py), which the card does not carry.
+        line = (t.html("card.checks.line", severity=severity, where=esc(where), message=esc(msg)) if where
+                else t.html("card.checks.lineNoWhere", severity=severity, message=esc(msg)))
+        p.append(f'<li class="{sev}">{line}</li>')
     if not findings:
-        p.append("<li>No problems found.</li>")
+        p.append(f'<li>{t.html("card.checks.none")}</li>')
     p.append('</ul></section>')
     pages.append("".join(p))
     # The print bar is screen-only: it saves hunting through the browser menu, and
     # the browser's own print-to-PDF is why this card needs no PDF service.
     bar = ('<div class="printbar noprint">'
-           '<button type="button" onclick="window.print()">Print this card</button>'
-           f'<span>{len(cfg.modes)} mode pages on A4. '
-           'Your browser\'s print dialog can also save it as a PDF.</span>'
+           f'<button type="button" onclick="window.print()">{t.html("card.reference.print")}</button>'
+           f'<span>{t.html("card.reference.printHint", n=len(cfg.modes))}</span>'
            '</div>')
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<title>{esc(game or cfg.name)} QuadStick reference</title>'
-            f'<style>{CSS}</style></head><body>'
-            + bar + "".join(pages) + "</body></html>")
+    title = t.html("card.reference.title", game=esc(game or cfg.name))
+    return page_head(t, title, CSS) + bar + "".join(pages) + "</body></html>"
 
 
 def main():

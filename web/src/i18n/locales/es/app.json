@@ -1,0 +1,9 @@
+{
+  "skipToMain": "Ir al contenido principal",
+  "nameFirst": "QuadStick",
+  "nameRest": "Profile Studio",
+  "loadingCatalog": "Cargando el catálogo de palabras clave…",
+  "apiUnreachable": "No se pudo conectar con la API: {error}",
+  "tryAgain": "Reintentar",
+  "deployedVersion": "Versión instalada"
+}

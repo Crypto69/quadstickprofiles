@@ -1,0 +1,83 @@
+{
+  "fileCount": "파일 {n}개 | 파일 {n}개",
+  "size": {
+    "bytes": "{n}바이트 | {n}바이트",
+    "kb": "{n} KB",
+    "mb": "{n} MB"
+  },
+  "powersOn": "QuadStick은 전원이 켜질 때만 드라이브를 읽어요.",
+  "backup": {
+    "title": "QuadStick 백업",
+    "justSaved": "{when}에 파일 {n}개를 백업했어요. | {when}에 파일 {n}개를 백업했어요.",
+    "lastBackedUp": "마지막 백업: **{when}** (파일 {n}개) | 마지막 백업: **{when}** (파일 {n}개)",
+    "never": "아직 백업하지 않았어요.",
+    "hintLive": "QuadStick을 연결하고 “QuadStick 백업”을 누르세요. 앱이 {name} 드라이브를 직접 읽어요. 드라이브의 모든 파일이 날짜와 함께 여기에 저장되므로, 드라이브를 원래 상태 그대로 되돌릴 수 있어요.",
+    "hintChoose": "QuadStick을 연결한 다음, 물어보면 QuadStick의 드라이브를 고르세요. 드라이브의 모든 파일이 날짜와 함께 여기에 저장되므로, 드라이브를 원래 상태 그대로 되돌릴 수 있어요.",
+    "hintBrowser": "브라우저가 파일을 보내기 전에 물어봐요 — 파일은 이 앱으로만 보내져요.",
+    "emptyFolder": "그 폴더에는 파일이 없어요. QuadStick 드라이브 자체를 고르세요.",
+    "backingUp": "백업하는 중…",
+    "backUp": "QuadStick 백업",
+    "restore": "백업 복원…",
+    "chooseDrive": "백업할 QuadStick 드라이브 선택"
+  },
+  "restore": {
+    "title": "백업 복원",
+    "which": "어느 백업인가요?",
+    "saveTitle": "백업을 저장하세요.",
+    "saveText": "파일 하나로 저장돼요: {file}",
+    "openTitle": ".zip 파일을 여세요.",
+    "openText": "안에 드라이브에 있던 파일 {n}개가 들어 있어요. | 안에 드라이브에 있던 파일 {n}개가 들어 있어요.",
+    "copyTitle": "그 파일들을 QuadStick 드라이브의 최상위에 복사하세요.",
+    "copyText": "덮어쓸지 물어보면 “덮어쓰기”(Mac에서는 “대치”)를 고르세요. 백업에 없는 드라이브의 파일은 그대로 남아요. 드라이브를 원래 상태 그대로 만들고 싶다면 그 파일들을 지우세요.",
+    "ejectTitle": "드라이브를 꺼낸 뒤 QuadStick을 뽑았다가 다시 꽂으세요.",
+    "savedTo": "저장한 위치: {path}",
+    "cancelled": "저장하지 않았어요: 저장 창을 취소했어요.",
+    "savedAs": "저장한 파일: {file}",
+    "confirmDelete": "{when}에 만든 백업을 삭제할까요? 되돌릴 수 없어요.",
+    "keep": "그대로 두기",
+    "yesDelete": "네, 삭제할게요",
+    "delete": "이 백업 삭제",
+    "close": "닫기",
+    "saveAgain": "다시 저장",
+    "save": "백업 저장(.zip)"
+  },
+  "replace": {
+    "open": "내 프로필을 QuadStick에 넣기…",
+    "title": "내 프로필을 QuadStick에 넣기",
+    "chooseFirstTip": "먼저 드라이브를 고르세요",
+    "plugInFirstTip": "먼저 QuadStick을 연결하세요",
+    "chooseFirst": "먼저 드라이브를 고르세요.",
+    "plugInFirst": "먼저 QuadStick을 연결하세요.",
+    "done": "완료했어요. 이제 QuadStick 드라이브에 프로필이 {n}개 있고, 뽑아도 안전해요. | 완료했어요. 이제 QuadStick 드라이브에 프로필이 {n}개 있고, 뽑아도 안전해요.",
+    "before": "바꾸기 전의 드라이브는 **{when}** 백업에 있어요.",
+    "unplug": "QuadStick을 뽑았다가 다시 꽂으세요.",
+    "steps": {
+      "backingUp": "드라이브를 백업하는 중…",
+      "preparing": "프로필을 준비하는 중…",
+      "writing": "드라이브에 쓰는 중…"
+    },
+    "notPluggedIn": "QuadStick이 연결되어 있지 않아요. 아무것도 바꾸지 않았어요.",
+    "intro": "QuadStick에 넣을 프로필에 체크하세요. 지금 QuadStick에 있는 프로필을 대신하게 돼요. 앱이 먼저 드라이브를 백업하므로 원래대로 되돌릴 수 있어요.",
+    "loading": "불러오는 중…",
+    "none": "프로필 페이지에 아직 프로필이 없어요.",
+    "legend": "프로필",
+    "hasErrors": "오류가 {n}개 있어서 넣을 수 없어요. {fix} | 오류가 {n}개 있어서 넣을 수 없어요. {fix}",
+    "fixIt": "고치기",
+    "afterTitle": "바꾼 뒤의 QuadStick",
+    "alreadyThere": "(이미 있음)",
+    "keptDefault": "{file} 파일은 그대로 남아요: 체크한 프로필 중에 이 이름인 것이 없어요. QuadStick은 이 파일로 시작해요.",
+    "removed": "드라이브에서 빠지는 파일: {files}. 백업에는 남아 있어요.",
+    "othersStay": "{file} 파일과 드라이브의 다른 모든 파일은 그대로 남아요. 앱에 저장된 내용이 드라이브에 들어가요.",
+    "errorBackup": "**{when}** 백업에 원래 상태의 드라이브가 들어 있어요. QuadStick이 이상하게 동작하면 그 백업을 복원하세요.",
+    "cancel": "취소",
+    "close": "닫기",
+    "write": "백업 후 프로필 {n}개 넣기 | 백업 후 프로필 {n}개 넣기",
+    "problems": {
+      "none": "프로필을 하나 이상 체크하세요.",
+      "twice": "체크한 프로필 두 개의 파일 이름이 똑같아요: {file}. 하나는 체크를 해제하세요.",
+      "prefsName": "{file}: 이름에 prefs.csv가 들어 있어서 QuadStick이 이 파일을 고를 수 있게 보여 주지 않아요.",
+      "tooMany": "프로필이 {n}개예요. QuadStick은 {max}개까지만 고를 수 있어요. 몇 개는 체크를 해제하세요.",
+      "tooManyWithDefault": "default.csv를 포함해 프로필이 {n}개예요. QuadStick은 {max}개까지만 고를 수 있어요. 몇 개는 체크를 해제하세요."
+    }
+  }
+}

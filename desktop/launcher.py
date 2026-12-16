@@ -110,17 +110,29 @@ class SingleInstance:
 
 
 def native_message(title: str, text: str):
-    """A message the user can see when there is no window yet."""
+    """A message the user can see when there is no window yet. Windows says its own
+    OK in the system's language; on macOS the button is the app's (desktop/words.py)."""
     try:
         if IS_WINDOWS:
             import ctypes
             ctypes.windll.user32.MessageBoxW(None, text, title, 0x40)   # MB_ICONINFORMATION
         elif IS_MAC:
-            mac_native.alert(title, text)            # osascript is not allowed in the sandbox
+            from words import say
+            mac_native.alert(title, text, say("alert.ok"))   # osascript is not allowed in the sandbox
         else:
             print(f"{title}: {text}")
     except Exception:                                    # never let a dialog crash the launcher
         print(f"{title}: {text}")
+
+
+def start_language(data: Path) -> str:
+    """The language of the desktop's own words until the page says (DesktopApi.
+    set_language): the one it said last time, else the system's, else English."""
+    import words
+    from desktop_api import system_languages
+    code = words.recall(data) or words.match(system_languages()) or "en"
+    log.info("desktop words in %s", code)
+    return words.set_language(code)
 
 
 # ------------------------------------------------------------------------ server
@@ -153,13 +165,40 @@ def wait_for(url: str, timeout: float = 30.0):
 
 
 # ------------------------------------------------------------------------ window
+def _name_in_menu_words() -> None:
+    """pywebview writes the macOS menu's About/Hide/Quit as "<word> <app name>", which
+    is English word order; German says "QuadStick Profile Studio beenden", Japanese
+    "QuadStick Profile Studioを終了". The words carry an `{app}` blank instead
+    (desktop/locales), and this puts the bundle's name there. Without a bundle name
+    (a run from a checkout) the blank is dropped, as pywebview drops the name."""
+    try:
+        from webview.platforms import cocoa
+    except Exception as e:                               # an older or newer pywebview
+        log.warning("menu words keep pywebview's word order: %s", e)
+        return
+
+    def place(_self, val: str) -> str:
+        name = (cocoa.info or {}).get("CFBundleName") or ""
+        if "{app}" in val:
+            return val.replace("{app}", name).strip()
+        return f"{val} {name}" if name else val
+
+    cocoa.BrowserView._append_app_name = place
+
+
 def open_window(url: str, api, storage: Path) -> str:
-    """Returns how the app was shown: 'window' or 'browser' (WebView missing)."""
+    """Returns how the app was shown: 'window' or 'browser' (WebView missing). The
+    window's title is the app's name in every language; pywebview's own words (the
+    macOS app menu, the Save dialog's title) start in the app's language, and the
+    dialog's follow the page when it changes (DesktopApi.set_language)."""
+    from words import say, webview_words
     try:
         import webview
+        if IS_MAC:
+            _name_in_menu_words()
         webview.create_window(APP_NAME, url, js_api=api, width=1280, height=860,
                               min_size=(900, 600), text_select=True)
-        webview.start(private_mode=False, storage_path=str(storage))
+        webview.start(private_mode=False, storage_path=str(storage), localization=webview_words())
         return "window"
     except Exception as e:                               # no WebView2 runtime, or a GUI error
         log.exception("could not open the app window: %s", e)
@@ -168,9 +207,7 @@ def open_window(url: str, api, storage: Path) -> str:
         else:
             import webbrowser
             webbrowser.open(url)
-        native_message(APP_NAME,
-                       "The app window could not be opened, so it was opened in your browser "
-                       "instead. Press OK when you are done with it to stop the app.")
+        native_message(APP_NAME, say("alert.noWindow"))
         return "browser"
 
 
@@ -187,6 +224,7 @@ def main(argv=None) -> int:
     from bundle_paths import resource_path
     data, logs, exports = user_folders()
     setup_logging(logs / "launcher.log")
+    start_language(data)
     log.info("starting; data=%s exports=%s%s", data, exports, " (App Sandbox)" if SANDBOXED else "")
 
     os.environ.setdefault("QS_DATABASE_URL", f"sqlite+pysqlite:///{data / 'studio.sqlite'}")
@@ -233,7 +271,8 @@ def main(argv=None) -> int:
     lock = SingleInstance(data / "launcher.lock")
     if not lock.acquire():
         log.info("another instance holds the lock; exiting")
-        native_message(APP_NAME, f"{APP_NAME} is already running.")
+        from words import say
+        native_message(APP_NAME, say("alert.alreadyRunning", app=APP_NAME))
         return 0
 
     # Only now: settings and the engine are built when app.* is first imported.

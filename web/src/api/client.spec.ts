@@ -185,4 +185,20 @@ describe('api client', () => {
   it('points the summary sheet at the API too', () => {
     expect(api.summaryUrl(7)).toBe('/api/profiles/7/summary.html')
   })
+
+  it('asks for the printed sheets and the catalog in the page language', async () => {
+    const { i18n } = await import('@/i18n')
+    i18n.global.locale.value = 'pt-BR'
+    try {
+      expect(api.cardUrl(7)).toBe('/api/profiles/7/card.html?lang=pt-BR')
+      expect(api.summaryUrl(7)).toBe('/api/profiles/7/summary.html?lang=pt-BR')
+      expect(api.controlsUrl(7)).toBe('/api/profiles/7/controls.html?lang=pt-BR')
+      const fetchMock = stubFetch({ '/api/catalog?lang=pt-BR': catalog() })
+      vi.stubGlobal('fetch', fetchMock)
+      await api.catalog()
+      expect(fetchMock.mock.calls[0]![0]).toBe('/api/catalog?lang=pt-BR')
+    } finally {
+      i18n.global.locale.value = 'en'
+    }
+  })
 })

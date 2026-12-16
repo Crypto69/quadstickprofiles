@@ -1,0 +1,8 @@
+{
+  "close": "Fermer",
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas.",
+    "back": "Retour à la bibliothèque"
+  }
+}

@@ -35,7 +35,10 @@ export type PreferenceEditor = 'integer' | 'toggle' | 'choice' | 'text'
 
 export interface PreferenceEntry {
   label: string
+  /** The category's name, in the language the catalog was asked for. */
   category: string
+  /** The category's stable id (`sipAndPuff`), the same in every language. */
+  category_id?: string
   editor: PreferenceEditor
   default?: string
   minimum?: number
@@ -76,6 +79,8 @@ export interface Catalog {
   output_families: Record<string, string>
   preferences: Record<string, PreferenceEntry>
   preference_categories: string[]
+  /** The same categories by stable id, in the same order. */
+  preference_category_ids?: string[]
   mode_overridable: string[]
   emulation_modes: Record<string, string>
   hidden_drive_modes: Record<string, number[]>

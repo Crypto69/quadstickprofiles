@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "PS5 コントローラー",
+      "alt": "PlayStation 5 のコントローラー。下の一覧からボタンを選んでください。"
+    },
+    "xbox": {
+      "name": "Xbox コントローラー",
+      "alt": "Xbox のコントローラー。下の一覧からボタンを選んでください。"
+    }
+  },
+  "groups": {
+    "left": "左側",
+    "face": "右側",
+    "middle": "中央",
+    "sticks": "スティック"
+  },
+  "buttons": {
+    "dpadUp": "方向キー 上",
+    "dpadDown": "方向キー 下",
+    "dpadLeft": "方向キー 左",
+    "dpadRight": "方向キー 右",
+    "dpadDiagonals": "方向キー 斜め",
+    "triangle": "三角ボタン",
+    "circle": "丸ボタン",
+    "square": "四角ボタン",
+    "cross": "バツボタン",
+    "create": "クリエイトボタン",
+    "touchpad": "タッチパッド",
+    "options": "OPTIONS ボタン",
+    "psButton": "PS ボタン",
+    "leftStick": "左スティック",
+    "rightStick": "右スティック",
+    "view": "ビューボタン",
+    "xboxButton": "Xbox ボタン",
+    "menu": "メニューボタン",
+    "share": "共有ボタン",
+    "leftStickClick": "左スティック押し込み（LS）",
+    "rightStickClick": "右スティック押し込み（RS）"
+  },
+  "outputs": {
+    "press": "押す",
+    "pushUp": "上に倒す",
+    "pushDown": "下に倒す",
+    "pushLeft": "左に倒す",
+    "pushRight": "右に倒す",
+    "upRight": "右上",
+    "upLeft": "左上",
+    "downRight": "右下",
+    "downLeft": "左下",
+    "swipeUp": "上にスワイプ",
+    "swipeDown": "下にスワイプ",
+    "swipeLeft": "左にスワイプ",
+    "swipeRight": "右にスワイプ",
+    "clickLeftStick": "左スティックを押し込む",
+    "clickRightStick": "右スティックを押し込む"
+  },
+  "inputKinds": {
+    "mouthpiece": "マウスピース",
+    "side": "サイドチューブ",
+    "lip": "リップボタン",
+    "joystick": "ジョイスティック",
+    "digital": "スイッチ入力",
+    "usb": "USB 機器",
+    "other": "その他"
+  },
+  "view": {
+    "caption": "ボタンをクリックして、このモードで QuadStick のどの入力でそれを押すかを選んでください。",
+    "nothingPresses": "まだ何も割り当てられていません",
+    "outputPressedBy": "{output}：{inputs}",
+    "summaryMore": "{list} · ほか {n} 件"
+  },
+  "editor": {
+    "otherNames": "このプロファイルは {console} のボタン名を使っています。同じボタンですが、ファイルではグレーで表示した名前で呼んでいます。",
+    "gameAction": "ゲーム内での働き",
+    "gameActionPlaceholder": "ジャンプ、リロード、マップ…",
+    "nothingPresses": "このモードでは、QuadStick の何もこのボタンを押しません。",
+    "sequence": "{inputs} をこの順に行うと押されます。",
+    "sequenceHint": "シーケンスです。シーケンスはまだ実機で確認されていないため、アプリはこれをそのまま残します。",
+    "pressedWhen": "{input} で押されます",
+    "pressedWhenAs": "{input} で押されます（動作：{function}）",
+    "inputPicker": "押す入力",
+    "choose": "選択…",
+    "currentInput": "（現在）{input}",
+    "details": "詳細",
+    "hideDetails": "詳細を隠す",
+    "remove": "削除",
+    "note": "自分用のメモ",
+    "noteHint": "このアプリの中だけに残ります。メモが QuadStick に書き込まれることはありません。",
+    "emptyRows": "ファイルには、このボタン用で入力のない行が {n} 行あります。害はありません。「行」タブで確認できます。 | ファイルには、このボタン用で入力のない行が {n} 行あります。害はありません。「行」タブで確認できます。",
+    "addAnother": "別の押し方を追加",
+    "addFirst": "押す入力を選ぶ",
+    "showMore": "あと {n} 件を表示 | あと {n} 件を表示"
+  }
+}

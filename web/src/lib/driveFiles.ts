@@ -2,6 +2,7 @@
 // for a backup. Two sources: a browser folder picker (<input webkitdirectory>) and
 // the desktop shell's own folder dialog. The API re-checks every path; leaving the
 // junk out here is what keeps a Mac's Spotlight index from being uploaded at all.
+import { i18n } from '@/i18n'
 
 export interface DriveFile {
   /** Relative to the drive's top level, '/'-separated. */
@@ -52,9 +53,20 @@ export function backupZipName(when: Date): string {
   return `quadstick-backup-${day}-${pad(when.getHours())}${pad(when.getMinutes())}.zip`
 }
 
+/**
+ * The locale to format dates and numbers in: the computer's own when it speaks the
+ * app's language (so an English app keeps a British or American date as before),
+ * otherwise the app's language. Read at call time, so it follows the language menu.
+ */
+function formatLocale(): string | undefined {
+  const app = i18n.global.locale.value
+  const own = Intl.DateTimeFormat().resolvedOptions().locale
+  return own.split('-')[0]!.toLowerCase() === app.split('-')[0]!.toLowerCase() ? undefined : app
+}
+
 /** "22 Nov 2026, 9:30 pm" — a backup is told apart from the others by when it was taken. */
 export function backupWhen(iso: string): string {
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString(formatLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -65,9 +77,15 @@ export function backupWhen(iso: string): string {
 
 /** 1536 -> "1.5 KB". The drive holds KB-sized files, so no more precision than that. */
 export function sizeLabel(bytes: number): string {
-  if (bytes < 1024) return `${bytes} bytes`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  const { t } = i18n.global
+  if (bytes < 1024) return t('drive.size.bytes', { n: bytes }, bytes)
+  const one = new Intl.NumberFormat(formatLocale(), {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+    useGrouping: false,
+  })
+  if (bytes < 1024 * 1024) return t('drive.size.kb', { n: one.format(bytes / 1024) })
+  return t('drive.size.mb', { n: one.format(bytes / (1024 * 1024)) })
 }
 
 /** Top-level `.csv` names, lowercased as the device lowercases them. */
@@ -123,7 +141,7 @@ export interface ReplacePlan {
   removed: string[]
   /** No new profile is default.csv, so the drive's own one stays. */
   keptDefault: boolean
-  /** Why it cannot be written as it stands. Empty when it can. */
+  /** Why it cannot be written as it stands, in the app's language. Empty when it can. */
   problems: string[]
 }
 
@@ -138,19 +156,20 @@ export function planReplace(onDrive: Iterable<string>, chosen: string[]): Replac
   const now = profilesOnDrive(onDrive)
   const names = chosen.map((n) => n.toLowerCase())
   const keptDefault = !names.includes('default.csv') && now.includes('default.csv')
+  // Translated here, at call time: the page calls this from a computed, so a change of
+  // language shows at once.
+  const { t } = i18n.global
   const problems: string[] = []
-  if (names.length === 0) problems.push('Tick at least one profile.')
+  if (names.length === 0) problems.push(t('drive.replace.problems.none'))
   const twice = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))]
-  for (const n of twice) problems.push(`Two ticked profiles are called ${n}. Untick one of them.`)
+  for (const n of twice) problems.push(t('drive.replace.problems.twice', { file: n }))
   for (const n of names.filter(isPrefsName)) {
-    problems.push(`${n} has prefs.csv in its name, so the QuadStick would never offer it.`)
+    problems.push(t('drive.replace.problems.prefsName', { file: n }))
   }
   const after = profilesOnDrive(keptDefault ? ['default.csv', ...names] : names)
   if (after.length > MAX_PROFILE_FILES) {
-    problems.push(
-      `That is ${after.length} profiles${keptDefault ? ' with default.csv' : ''}; the ` +
-        `QuadStick can pick only ${MAX_PROFILE_FILES}. Untick some.`,
-    )
+    const key = keptDefault ? 'drive.replace.problems.tooManyWithDefault' : 'drive.replace.problems.tooMany'
+    problems.push(t(key, { n: after.length, max: MAX_PROFILE_FILES }))
   }
   const removed = now.filter((n) => !after.includes(n))
   return { after, removed, keptDefault, problems }

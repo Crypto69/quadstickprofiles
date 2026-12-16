@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { i18n, setLocale } from '@/i18n'
 import { findingText } from '@/i18n/findings'
-import en from './locales/en.json'
+import en from './locales/en'
 
 afterEach(() => setLocale('en'))
 

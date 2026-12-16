@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "PS5 controller",
+      "alt": "A PlayStation 5 controller. Pick a button in the list below it."
+    },
+    "xbox": {
+      "name": "Xbox controller",
+      "alt": "An Xbox controller. Pick a button in the list below it."
+    }
+  },
+  "groups": {
+    "left": "Left side",
+    "face": "Right side",
+    "middle": "Middle",
+    "sticks": "Sticks"
+  },
+  "buttons": {
+    "dpadUp": "D-pad up",
+    "dpadDown": "D-pad down",
+    "dpadLeft": "D-pad left",
+    "dpadRight": "D-pad right",
+    "dpadDiagonals": "D-pad diagonals",
+    "triangle": "Triangle",
+    "circle": "Circle",
+    "square": "Square",
+    "cross": "Cross",
+    "create": "Create",
+    "touchpad": "Touchpad",
+    "options": "Options",
+    "psButton": "PS button",
+    "leftStick": "Left stick",
+    "rightStick": "Right stick",
+    "view": "View",
+    "xboxButton": "Xbox button",
+    "menu": "Menu",
+    "share": "Share",
+    "leftStickClick": "Left stick click (LS)",
+    "rightStickClick": "Right stick click (RS)"
+  },
+  "outputs": {
+    "press": "Press",
+    "pushUp": "Push up",
+    "pushDown": "Push down",
+    "pushLeft": "Push left",
+    "pushRight": "Push right",
+    "upRight": "Up and right",
+    "upLeft": "Up and left",
+    "downRight": "Down and right",
+    "downLeft": "Down and left",
+    "swipeUp": "Swipe up",
+    "swipeDown": "Swipe down",
+    "swipeLeft": "Swipe left",
+    "swipeRight": "Swipe right",
+    "clickLeftStick": "Click the left stick in",
+    "clickRightStick": "Click the right stick in"
+  },
+  "inputKinds": {
+    "mouthpiece": "Mouthpiece",
+    "side": "Side tube",
+    "lip": "Lip button",
+    "joystick": "Joystick",
+    "digital": "Switch inputs",
+    "usb": "USB devices",
+    "other": "Other"
+  },
+  "view": {
+    "caption": "Click a button to choose what on the QuadStick presses it in this mode.",
+    "nothingPresses": "Nothing presses it yet",
+    "outputPressedBy": "{output}: {inputs}",
+    "summaryMore": "{list} · +{n} more"
+  },
+  "editor": {
+    "otherNames": "This profile uses {console} names. It is the same button; the file calls it by the name in grey.",
+    "gameAction": "What it does in the game",
+    "gameActionPlaceholder": "Jump, Reload, Map…",
+    "nothingPresses": "Nothing on the QuadStick presses this in this mode.",
+    "sequence": "Pressed when you do {inputs} in that order.",
+    "sequenceHint": "A sequence. The app keeps it exactly as it is, because sequences are not verified on a device yet.",
+    "pressedWhen": "Pressed when you {input}",
+    "pressedWhenAs": "Pressed when you {input} as {function}",
+    "inputPicker": "Pressed when you",
+    "choose": "choose…",
+    "currentInput": "(current) {input}",
+    "details": "Details",
+    "hideDetails": "Hide details",
+    "remove": "Remove",
+    "note": "Note to yourself",
+    "noteHint": "Kept in this app only — notes are never written to the QuadStick.",
+    "emptyRows": "The file also has a row for this with nothing to press it. Harmless; the Rows tab shows it. | The file also has {n} rows for this with nothing to press it. Harmless; the Rows tab shows them.",
+    "addAnother": "Add another way to press it",
+    "addFirst": "Choose what presses it",
+    "showMore": "Show {n} more | Show {n} more"
+  }
+}

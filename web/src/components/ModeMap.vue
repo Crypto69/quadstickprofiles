@@ -6,9 +6,11 @@
  * way out is unplugging it.
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 
@@ -86,6 +88,13 @@ function edgePath(e: { from: Node; to: Node }) {
   return `M ${x1} ${y1} L ${x2} ${y2}`
 }
 
+/** The modes you cannot leave, named: "mode 2 (Right), mode 3 (Menu)". */
+const trappedList = computed(() =>
+  trapped.value
+    .map((m) => t('rows.modeMap.trappedMode', { n: m.n, name: m.name }))
+    .join(t('rows.modeMap.listSeparator')),
+)
+
 function inputLabel(input: string) {
   return docStore.inputName(input, catalog.inputLabel(input))
 }
@@ -93,7 +102,7 @@ function inputLabel(input: string) {
 
 <template>
   <div class="map">
-    <svg viewBox="0 0 400 300" role="img" :aria-label="`How the ${modes.length} modes connect`">
+    <svg viewBox="0 0 400 300" role="img" :aria-label="t('rows.modeMap.diagramAria', { count: modes.length }, modes.length)">
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
                 orient="auto-start-reverse">
@@ -118,11 +127,9 @@ function inputLabel(input: string) {
 
     <div class="legend">
       <p v-if="trapped.length" class="trap-warning">
-        You cannot leave
-        {{ trapped.map((t) => `mode ${t.n} (${t.name})`).join(', ') }}
-        — nothing in there changes mode, so the only way out is unplugging the QuadStick.
+        {{ t('rows.modeMap.trapWarning', { modes: trappedList }) }}
       </p>
-      <p v-else class="hint">Every mode has a way out.</p>
+      <p v-else class="hint">{{ t('rows.modeMap.noTraps') }}</p>
 
       <ul v-if="edges.length" class="edges">
         <li v-for="(e, i) in edges" :key="i">

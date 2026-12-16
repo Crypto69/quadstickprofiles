@@ -1,0 +1,185 @@
+{
+  "title": "Test your QuadStick",
+  "lede": "See every sip, puff, lip press and joystick move the moment the QuadStick reports it, and check every tube one at a time. Good for practice too. This page only listens: it never changes anything on the device.",
+  "loadError": "Could not load the tester: {error}",
+  "setup": {
+    "profileTitle": "Put the test profile on the QuadStick",
+    "profileText": "The tester needs its own profile, {file}. It tells the page which mode the QuadStick is in and which tube was used. Copy it on as a new file; your other profiles keep their numbers.",
+    "download": "Download {file}",
+    "connectTitle": "Connect",
+    "insecure": "This browser only lets a secure page read USB, and this page came over plain http from another computer. Open the tester on the computer the QuadStick is plugged into: in the desktop app, or at the app's HTTPS address (the Tailscale step in the NAS guide).",
+    "desktopNoUsb": "The app window cannot read USB. Open this page in Chrome or Edge on this computer.",
+    "openInBrowser": "Open the tester in your browser",
+    "copyAddress": "If it opens in Safari or Firefox, copy this address into Chrome or Edge: {address}",
+    "browserNoUsb": "This browser cannot read USB devices. Open this page in Chrome or Edge.",
+    "connected": "Connected: {device}",
+    "plugIn": "Plug the QuadStick in with its data cable, then pick it from the browser's list. The browser remembers it, so next time it connects by itself.",
+    "connect": "Connect the QuadStick",
+    "disconnect": "Disconnect"
+  },
+  "hid": {
+    "openFailed": "The QuadStick was found but could not be opened. Close any other app or tab that is reading it, then try again. ({detail})",
+    "refused": "The browser refused: {detail}"
+  },
+  "legend": {
+    "sip": "sip",
+    "puff": "puff",
+    "gentle": "pale = gentle",
+    "next": "do this next"
+  },
+  "mode": {
+    "heading": "Mode",
+    "waiting": "Waiting for the QuadStick to report…",
+    "notConnected": "Not connected yet.",
+    "leds": "The QuadStick shows {leds}.",
+    "notQstest": "Not the test profile",
+    "notQstestText": "The QuadStick is not in one of qstest's modes. To select it: a long hard sip on the side tube, the joystick until the LEDs show qstest's file number, then the lip button.",
+    "notQstestHat": "The QuadStick is not in one of qstest's modes (the d-pad reads {hat}). To select it: a long hard sip on the side tube, the joystick until the LEDs show qstest's file number, then the lip button."
+  },
+  "guided": {
+    "heading": "Guided test",
+    "progress": "· {section} · step {step} of {total}",
+    "askMode": "Go to {mode}: {name}",
+    "modeN": "mode {n}",
+    "askJoy": "Push the joystick {direction}, then let it centre",
+    "allTheWay": {
+      "up": "all the way up",
+      "down": "all the way down",
+      "left": "all the way left",
+      "right": "all the way right"
+    },
+    "askOne": "{action} on the {tube} tube",
+    "askTwo": "{action} on the {first} + {second} tubes together",
+    "askSide": "{action} on the side tube",
+    "askAction": {
+      "hardSip": "Hard sip",
+      "hardPuff": "Hard puff",
+      "gentleSip": "Gentle sip",
+      "gentlePuff": "Gentle puff"
+    },
+    "askLip": "Press the {lipButton}",
+    "lipButton": "lip button",
+    "wrongMode": "Go back to {mode} for this step.",
+    "hintMode": "Side tube: sip for the next mode, puff for the previous one. The yellow rings show the LEDs for mode {n}.",
+    "hintJoy": "It counts when the joystick reaches at least 85% of its travel.",
+    "hintInput": "Then let go. The result shows what the QuadStick reported.",
+    "registered": "Registered: {got}",
+    "notAsked": "Not what was asked. The QuadStick reported: {got}. Just try again.",
+    "done": "Done: {passed} of {total} registered as asked.",
+    "intro": "Start the test to be walked through every tube, one at a time, or pick one section.",
+    "start": "Start the test",
+    "startAgain": "Start again",
+    "skip": "Skip",
+    "back": "Back",
+    "oneSection": "Or one section:",
+    "section": {
+      "joystick": "Joystick",
+      "hard": "Hard",
+      "gentle": "Gentle",
+      "combinations": "Combinations",
+      "everything": "Everything"
+    }
+  },
+  "step": {
+    "goToMode": "go to mode {n}",
+    "joy": {
+      "up": "joystick all the way up",
+      "down": "joystick all the way down",
+      "left": "joystick all the way left",
+      "right": "joystick all the way right"
+    },
+    "modeReached": "mode {n}, {name}",
+    "reached": {
+      "up": "reached {pct}% up (X {x}, Y {y})",
+      "down": "reached {pct}% down (X {x}, Y {y})",
+      "left": "reached {pct}% left (X {x}, Y {y})",
+      "right": "reached {pct}% right (X {x}, Y {y})"
+    },
+    "skipped": "skipped",
+    "and": " + "
+  },
+  "input": {
+    "lip": "lip button",
+    "hardSip": "hard sip, {where}",
+    "hardPuff": "hard puff, {where}",
+    "gentleSip": "gentle sip, {where}",
+    "gentlePuff": "gentle puff, {where}",
+    "where": {
+      "left": "left tube",
+      "center": "centre tube",
+      "right": "right tube",
+      "side": "side tube",
+      "two": "{first} + {second} tubes"
+    }
+  },
+  "tube": {
+    "left": "left",
+    "center": "centre",
+    "right": "right"
+  },
+  "live": {
+    "heading": "Right now",
+    "buttons": "Buttons: {list}",
+    "buttonSeparator": ", ",
+    "nothing": "Nothing pressed.",
+    "joystick": "Joystick {value}",
+    "stick": "X {x} ({xPct}), Y {y} ({yPct})",
+    "toward": {
+      "up": "{pct} up",
+      "down": "{pct} down",
+      "left": "{pct} left",
+      "right": "{pct} right"
+    }
+  },
+  "button": {
+    "square": "square",
+    "cross": "cross",
+    "circle": "circle",
+    "triangle": "triangle",
+    "touchpad": "touchpad"
+  },
+  "results": {
+    "heading": "Results",
+    "number": "#",
+    "asked": "Asked",
+    "registered": "Registered",
+    "outcome": "Outcome",
+    "skipped": "skipped"
+  },
+  "photo": {
+    "left": "left",
+    "center": "centre",
+    "right": "right",
+    "side": "side tube",
+    "lip": "lip",
+    "pressed": "PRESSED",
+    "press": "PRESS",
+    "sip": "SIP",
+    "puff": "PUFF",
+    "gentleSip": "GENTLE SIP",
+    "gentlePuff": "GENTLE PUFF",
+    "changeMode": "SIP ▸ / PUFF ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "Joystick",
+      "help": "Move the joystick up, down, left and right. The values show live. The lip button works too."
+    },
+    "2": {
+      "name": "Hard sips & puffs",
+      "help": "A firm sip or puff on any of the three mouthpiece tubes."
+    },
+    "3": {
+      "name": "Gentle sips & puffs",
+      "help": "A light sip or puff on any of the three mouthpiece tubes."
+    },
+    "4": {
+      "name": "Combinations",
+      "help": "Two tubes at once: left + centre, or right + centre, hard or gentle. A gentle sip or puff on the side tube shows here too (a hard one changes mode)."
+    },
+    "5": {
+      "name": "Everything",
+      "help": "Every single-tube input, hard and gentle, at once. Practise freely. Shows whether a hard sip also registers as a gentle one on the way."
+    }
+  }
+}

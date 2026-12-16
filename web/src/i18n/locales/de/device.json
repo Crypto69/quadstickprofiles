@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "Firmware {firmware} kennt diese App nicht, daher kann sie nicht sagen, ob der Flash-Speicher im Emulationsmodus {mode} sichtbar bleibt. Leg ein Profil, das sicher funktioniert, auf den Speicher, bevor du es ausprobierst.",
+  "parts": {
+    "left": "Links",
+    "centre": "Mitte",
+    "right": "Rechts",
+    "leftHole": "Linke Öffnung",
+    "centreHole": "Mittlere Öffnung",
+    "rightHole": "Rechte Öffnung",
+    "sideTube": "Seitenschlauch",
+    "lipButton": "Lippentaste",
+    "joystick": "Joystick",
+    "statusLeds": "Status-LEDs",
+    "topJack": "Obere Buchse",
+    "lipJack": "Lippen-Buchse",
+    "bottomJack": "Untere Buchse",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "Die linke Öffnung des Mundstücks. Hier saugst oder pustest du, sanft oder kräftig.",
+    "centreHole": "Die mittlere Öffnung des Mundstücks. Hier saugst oder pustest du, sanft oder kräftig.",
+    "rightHole": "Die rechte Öffnung des Mundstücks. Hier saugst oder pustest du, sanft oder kräftig.",
+    "sideTube": "Der Schlauch mit eigener Halterung rechts. Wechselt meist den Modus.",
+    "lipButton": "Die Fläche unter dem Mundstück. Drück sie mit Lippe oder Kinn.",
+    "joystick": "Die Scheibe hinter dem Mundstück. Beweg den Kopf, um sie zu schieben.",
+    "jack": "{jack}: Schaltereingänge {first} und {second}."
+  },
+  "strengths": {
+    "softPuff": "Sanftes Pusten",
+    "puff": "Pusten",
+    "sip": "Saugen",
+    "softSip": "Sanftes Saugen"
+  },
+  "combos": {
+    "leftCentre": "Links + Mitte",
+    "rightCentre": "Rechts + Mitte",
+    "leftRight": "Links + Rechts",
+    "allThree": "Alle drei"
+  },
+  "hotspot": {
+    "mapped": "In diesem Modus ist hier nichts zugeordnet. | In diesem Modus gibt es hier 1 Zuordnung. | In diesem Modus gibt es hier {n} Zuordnungen.",
+    "described": "{name}. {hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "Die Vorderseite des QuadStick: Mundstück, Seitenschlauch, Lippentaste und Joystick",
+    "rearAlt": "Die Rückseite des QuadStick mit den Buchsen {top}, {lip}, {bottom} und {usb}",
+    "ledKey": "Im Modus {mode} zeigt der QuadStick {leds}.",
+    "pickHint": "Klick auf ein Teil im Bild, um nur zu sehen, was es tut.",
+    "sipPuffHint": "Saugen heißt Luft einziehen, Pusten heißt Luft ausblasen. Sanft heißt mit wenig Druck – der QuadStick piept. Kräftig heißt mit viel Druck – er klickt.",
+    "showingOnly": "Angezeigt wird nur: {part}.",
+    "showWholeDevice": "Ganzes Gerät zeigen",
+    "mouthpieceHeading": "Mundstück und Seitenschlauch",
+    "hideUnused": "Ungenutzte ausblenden",
+    "hiddenSummary": "{shown} von {total} Teil und {shownPressures} von {totalPressures} Druckstufen angezeigt. | {shown} von {total} Teilen und {shownPressures} von {totalPressures} Druckstufen angezeigt.",
+    "untickFree": "Entferne den Haken, um einem freien Teil etwas zuzuordnen.",
+    "nothingOnPart": "{part}: In diesem Modus ist nichts zugeordnet.",
+    "nothingOnMouthpiece": "Am Mundstück und am Seitenschlauch ist in diesem Modus nichts zugeordnet.",
+    "untickThere": "Entferne den Haken, um dort etwas zuzuordnen.",
+    "pressure": "Druck",
+    "combosHeading": "Zwei oder drei Öffnungen zusammen",
+    "joystickEmpty": "Dem Joystick ist in diesem Modus nichts zugeordnet – er tut hier nichts.",
+    "jacksHeading": "Schalterbuchsen",
+    "jackNumbering": "Die Nummerierung folgt dem Aufdruck auf dem Gehäuse: Die obere Buchse ist **7–8**, nicht 3–4."
+  },
+  "profiles": {
+    "title": "Auf dem QuadStick",
+    "reading": "Das Laufwerk {name} wird gerade gelesen.",
+    "needsPermission": "Das Laufwerk {name} ist angeschlossen. Drück einmal auf {choose} und dann auf {open}, damit die App es verwenden darf.",
+    "openButton": "Öffnen",
+    "plugIn": "Schließ den QuadStick an. Die App sucht nach dem Laufwerk {name}.",
+    "chooseDrive": "Laufwerk wählen …",
+    "useDifferentDrive": "Anderes Laufwerk wählen …",
+    "loading": "Wird geladen …",
+    "emptyLive": "Sobald er angeschlossen ist, erscheinen hier die Profile darauf, jeweils mit den LEDs, über die du es auswählst.",
+    "emptyBrowser": "Sichere oben den QuadStick, dann erscheinen hier die Profile darauf, jeweils mit den LEDs, über die du es auswählst.",
+    "untilThen": "Bis dahin siehst du hier, was die neueste Sicherung enthält (Stand: {when}).",
+    "fromBackup": "Aus der Sicherung vom {when}. Sichere erneut, nachdem du etwas auf dem Laufwerk geändert hast.",
+    "howToPick": "So wählst du ein Profil: Saug lang und kräftig am Seitenschlauch, beweg den Joystick, bis die LEDs passen, und drück dann die Lippentaste.",
+    "noneOnDrive": "Auf dem Laufwerk sind keine Profile.",
+    "noneInBackup": "Diese Sicherung enthält keine Profile.",
+    "fileHeading": "Datei",
+    "lightsHeading": "LEDs",
+    "profileHeading": "Profil",
+    "pastMax": "nach Nummer {max}: der QuadStick kann sie nicht auswählen",
+    "skipped": "Nicht in der Liste: {files}. Der QuadStick lässt jede Datei aus, die {prefs} im Namen hat, daher kann sie nie ausgewählt werden. Benenne sie um, um sie als Profil zu verwenden."
+  },
+  "leds": {
+    "cannotPick": "der QuadStick kann diese Datei nicht auswählen"
+  },
+  "drive": {
+    "desktopOnlyWrite": "Nur die Desktop-App kann auf das Laufwerk schreiben."
+  }
+}

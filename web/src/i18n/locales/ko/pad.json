@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "PS5 컨트롤러",
+      "alt": "PlayStation 5 컨트롤러예요. 아래 목록에서 버튼을 고르세요."
+    },
+    "xbox": {
+      "name": "Xbox 컨트롤러",
+      "alt": "Xbox 컨트롤러예요. 아래 목록에서 버튼을 고르세요."
+    }
+  },
+  "groups": {
+    "left": "왼쪽",
+    "face": "오른쪽",
+    "middle": "가운데",
+    "sticks": "스틱"
+  },
+  "buttons": {
+    "dpadUp": "D패드 위",
+    "dpadDown": "D패드 아래",
+    "dpadLeft": "D패드 왼쪽",
+    "dpadRight": "D패드 오른쪽",
+    "dpadDiagonals": "D패드 대각선",
+    "triangle": "세모",
+    "circle": "동그라미",
+    "square": "네모",
+    "cross": "엑스",
+    "create": "만들기 버튼",
+    "touchpad": "터치패드",
+    "options": "옵션 버튼",
+    "psButton": "PS 버튼",
+    "leftStick": "왼쪽 스틱",
+    "rightStick": "오른쪽 스틱",
+    "view": "보기 버튼",
+    "xboxButton": "Xbox 버튼",
+    "menu": "메뉴 버튼",
+    "share": "공유 버튼",
+    "leftStickClick": "왼쪽 스틱 누르기 (LS)",
+    "rightStickClick": "오른쪽 스틱 누르기 (RS)"
+  },
+  "outputs": {
+    "press": "누르기",
+    "pushUp": "위로 밀기",
+    "pushDown": "아래로 밀기",
+    "pushLeft": "왼쪽으로 밀기",
+    "pushRight": "오른쪽으로 밀기",
+    "upRight": "오른쪽 위",
+    "upLeft": "왼쪽 위",
+    "downRight": "오른쪽 아래",
+    "downLeft": "왼쪽 아래",
+    "swipeUp": "위로 스와이프",
+    "swipeDown": "아래로 스와이프",
+    "swipeLeft": "왼쪽으로 스와이프",
+    "swipeRight": "오른쪽으로 스와이프",
+    "clickLeftStick": "왼쪽 스틱 눌러서 클릭",
+    "clickRightStick": "오른쪽 스틱 눌러서 클릭"
+  },
+  "inputKinds": {
+    "mouthpiece": "마우스피스",
+    "side": "측면 튜브",
+    "lip": "입술 버튼",
+    "joystick": "조이스틱",
+    "digital": "스위치 입력",
+    "usb": "USB 기기",
+    "other": "기타"
+  },
+  "view": {
+    "caption": "버튼을 클릭해서 이 모드에서 QuadStick의 어떤 입력으로 누를지 고르세요.",
+    "nothingPresses": "아직 누르는 입력이 없어요",
+    "outputPressedBy": "{output}: {inputs}",
+    "summaryMore": "{list} · 외 {n}개"
+  },
+  "editor": {
+    "otherNames": "이 프로필은 {console} 이름을 써요. 같은 버튼이고, 파일에서는 회색으로 표시된 이름으로 불러요.",
+    "gameAction": "게임에서 하는 일",
+    "gameActionPlaceholder": "점프, 재장전, 지도…",
+    "nothingPresses": "이 모드에서는 QuadStick의 어떤 입력도 이 버튼을 누르지 않아요.",
+    "sequence": "{inputs} 순서로 입력하면 눌려요.",
+    "sequenceHint": "연속 입력이에요. 연속 입력은 아직 실제 기기에서 확인되지 않았기 때문에 앱이 그대로 유지해요.",
+    "pressedWhen": "누르는 입력: {input}",
+    "pressedWhenAs": "누르는 입력: {input}, 방식: {function}",
+    "inputPicker": "누르는 입력",
+    "choose": "선택…",
+    "currentInput": "(현재) {input}",
+    "details": "자세히",
+    "hideDetails": "접기",
+    "remove": "제거",
+    "note": "나만 볼 메모",
+    "noteHint": "이 앱에만 저장돼요 — 메모는 QuadStick에 절대 기록되지 않아요.",
+    "emptyRows": "파일에는 이 버튼을 누르는 입력이 없는 행도 하나 있어요. 문제는 없어요. 행 목록 탭에서 볼 수 있어요. | 파일에는 이 버튼을 누르는 입력이 없는 행도 {n}개 있어요. 문제는 없어요. 행 목록 탭에서 볼 수 있어요.",
+    "addAnother": "누르는 방법 하나 더 추가",
+    "addFirst": "누르는 입력 선택",
+    "showMore": "{n}개 더 보기 | {n}개 더 보기"
+  }
+}

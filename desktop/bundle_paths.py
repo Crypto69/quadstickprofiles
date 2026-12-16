@@ -15,6 +15,7 @@ DEV_MAP = {
     "actions": REPO / "actions",
     "alembic": REPO / "api" / "alembic",
     "version.txt": REPO / "desktop" / "version.txt",
+    "desktop_locales": REPO / "desktop" / "locales",        # words.py: the shell's own words
 }
 
 

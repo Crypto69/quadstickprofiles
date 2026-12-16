@@ -1,0 +1,185 @@
+{
+  "title": "Teste o seu QuadStick",
+  "lede": "Veja cada sucção, sopro, aperto do botão labial e movimento do joystick no instante em que o QuadStick informa, e confira cada tubo, um de cada vez. Também serve para praticar. Esta página só escuta: ela nunca muda nada no dispositivo.",
+  "loadError": "Não foi possível carregar o teste: {error}",
+  "setup": {
+    "profileTitle": "Coloque o perfil de teste no QuadStick",
+    "profileText": "O teste precisa de um perfil próprio, o {file}. Ele informa à página em qual modo o QuadStick está e qual tubo foi usado. Copie-o como um arquivo novo; os seus outros perfis mantêm os números deles.",
+    "download": "Baixar {file}",
+    "connectTitle": "Conectar",
+    "insecure": "Este navegador só deixa uma página segura ler USB, e esta página veio por http simples de outro computador. Abra o teste no computador em que o QuadStick está conectado: no aplicativo para computador ou no endereço HTTPS do aplicativo (a etapa do Tailscale no guia do NAS).",
+    "desktopNoUsb": "A janela do aplicativo não consegue ler USB. Abra esta página no Chrome ou no Edge neste computador.",
+    "openInBrowser": "Abrir o teste no navegador",
+    "copyAddress": "Se ele abrir no Safari ou no Firefox, copie este endereço no Chrome ou no Edge: {address}",
+    "browserNoUsb": "Este navegador não consegue ler dispositivos USB. Abra esta página no Chrome ou no Edge.",
+    "connected": "Conectado: {device}",
+    "plugIn": "Conecte o QuadStick com o cabo de dados e escolha-o na lista do navegador. O navegador se lembra dele, então da próxima vez a conexão é automática.",
+    "connect": "Conectar o QuadStick",
+    "disconnect": "Desconectar"
+  },
+  "hid": {
+    "openFailed": "O QuadStick foi encontrado, mas não pôde ser aberto. Feche qualquer outro aplicativo ou aba que esteja lendo o dispositivo e tente de novo. ({detail})",
+    "refused": "O navegador recusou: {detail}"
+  },
+  "legend": {
+    "sip": "sucção",
+    "puff": "sopro",
+    "gentle": "claro = leve",
+    "next": "faça isto agora"
+  },
+  "mode": {
+    "heading": "Modo",
+    "waiting": "Esperando o QuadStick informar…",
+    "notConnected": "Ainda não conectado.",
+    "leds": "O QuadStick mostra {leds}.",
+    "notQstest": "Não é o perfil de teste",
+    "notQstestText": "O QuadStick não está em um dos modos do qstest. Para selecioná-lo: uma sucção longa e forte no tubo lateral, o joystick até os LEDs mostrarem o número de arquivo do qstest e, então, o botão labial.",
+    "notQstestHat": "O QuadStick não está em um dos modos do qstest (o direcional marca {hat}). Para selecioná-lo: uma sucção longa e forte no tubo lateral, o joystick até os LEDs mostrarem o número de arquivo do qstest e, então, o botão labial."
+  },
+  "guided": {
+    "heading": "Teste guiado",
+    "progress": "· {section} · etapa {step} de {total}",
+    "askMode": "Vá para o {mode}: {name}",
+    "modeN": "modo {n}",
+    "askJoy": "Empurre o joystick {direction} e deixe-o voltar ao centro",
+    "allTheWay": {
+      "up": "todo para cima",
+      "down": "todo para baixo",
+      "left": "todo para a esquerda",
+      "right": "todo para a direita"
+    },
+    "askOne": "{action} no tubo {tube}",
+    "askTwo": "{action} nos tubos {first} + {second} juntos",
+    "askSide": "{action} no tubo lateral",
+    "askAction": {
+      "hardSip": "Sucção forte",
+      "hardPuff": "Sopro forte",
+      "gentleSip": "Sucção leve",
+      "gentlePuff": "Sopro leve"
+    },
+    "askLip": "Pressione o {lipButton}",
+    "lipButton": "botão labial",
+    "wrongMode": "Volte para o {mode} nesta etapa.",
+    "hintMode": "Tubo lateral: sugue para o próximo modo, sopre para o anterior. Os anéis amarelos mostram os LEDs do modo {n}.",
+    "hintJoy": "Conta quando o joystick chega a pelo menos 85% do curso.",
+    "hintInput": "Depois solte. O resultado mostra o que o QuadStick informou.",
+    "registered": "Registrado: {got}",
+    "notAsked": "Não foi o que pedimos. O QuadStick informou: {got}. É só tentar de novo.",
+    "done": "Concluído: {passed} de {total} registrados como pedido.",
+    "intro": "Comece o teste para ser guiado por todos os tubos, um de cada vez, ou escolha uma seção.",
+    "start": "Começar o teste",
+    "startAgain": "Recomeçar",
+    "skip": "Pular",
+    "back": "Voltar",
+    "oneSection": "Ou uma seção:",
+    "section": {
+      "joystick": "Joystick",
+      "hard": "Forte",
+      "gentle": "Leve",
+      "combinations": "Combinações",
+      "everything": "Tudo"
+    }
+  },
+  "step": {
+    "goToMode": "ir para o modo {n}",
+    "joy": {
+      "up": "joystick todo para cima",
+      "down": "joystick todo para baixo",
+      "left": "joystick todo para a esquerda",
+      "right": "joystick todo para a direita"
+    },
+    "modeReached": "modo {n}, {name}",
+    "reached": {
+      "up": "chegou a {pct}% para cima (X {x}, Y {y})",
+      "down": "chegou a {pct}% para baixo (X {x}, Y {y})",
+      "left": "chegou a {pct}% para a esquerda (X {x}, Y {y})",
+      "right": "chegou a {pct}% para a direita (X {x}, Y {y})"
+    },
+    "skipped": "pulado",
+    "and": " + "
+  },
+  "input": {
+    "lip": "botão labial",
+    "hardSip": "sucção forte, {where}",
+    "hardPuff": "sopro forte, {where}",
+    "gentleSip": "sucção leve, {where}",
+    "gentlePuff": "sopro leve, {where}",
+    "where": {
+      "left": "tubo esquerdo",
+      "center": "tubo central",
+      "right": "tubo direito",
+      "side": "tubo lateral",
+      "two": "tubos {first} + {second}"
+    }
+  },
+  "tube": {
+    "left": "esquerdo",
+    "center": "central",
+    "right": "direito"
+  },
+  "live": {
+    "heading": "Agora",
+    "buttons": "Botões: {list}",
+    "buttonSeparator": ", ",
+    "nothing": "Nada pressionado.",
+    "joystick": "Joystick {value}",
+    "stick": "X {x} ({xPct}), Y {y} ({yPct})",
+    "toward": {
+      "up": "{pct} para cima",
+      "down": "{pct} para baixo",
+      "left": "{pct} para a esquerda",
+      "right": "{pct} para a direita"
+    }
+  },
+  "button": {
+    "square": "quadrado",
+    "cross": "X",
+    "circle": "círculo",
+    "triangle": "triângulo",
+    "touchpad": "touch pad"
+  },
+  "results": {
+    "heading": "Resultados",
+    "number": "#",
+    "asked": "Pedido",
+    "registered": "Registrado",
+    "outcome": "Resultado",
+    "skipped": "pulado"
+  },
+  "photo": {
+    "left": "esquerdo",
+    "center": "central",
+    "right": "direito",
+    "side": "tubo lateral",
+    "lip": "lábio",
+    "pressed": "APERTADO",
+    "press": "APERTE",
+    "sip": "SUGUE",
+    "puff": "SOPRE",
+    "gentleSip": "SUGUE LEVE",
+    "gentlePuff": "SOPRE LEVE",
+    "changeMode": "SUGUE ▸ / SOPRE ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "Joystick",
+      "help": "Mova o joystick para cima, para baixo, para a esquerda e para a direita. Os valores aparecem ao vivo. O botão labial também funciona."
+    },
+    "2": {
+      "name": "Sucções e sopros fortes",
+      "help": "Uma sucção ou um sopro firme em qualquer um dos três tubos do bocal."
+    },
+    "3": {
+      "name": "Sucções e sopros leves",
+      "help": "Uma sucção ou um sopro leve em qualquer um dos três tubos do bocal."
+    },
+    "4": {
+      "name": "Combinações",
+      "help": "Dois tubos ao mesmo tempo: esquerdo + central ou direito + central, forte ou leve. Uma sucção ou um sopro leve no tubo lateral também aparece aqui (um forte muda o modo)."
+    },
+    "5": {
+      "name": "Tudo",
+      "help": "Todas as entradas de um tubo só, fortes e leves, ao mesmo tempo. Pratique à vontade. Mostra se uma sucção forte também é registrada como leve no meio do caminho."
+    }
+  }
+}

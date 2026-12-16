@@ -1,0 +1,185 @@
+{
+  "title": "Tester votre QuadStick",
+  "lede": "Voyez chaque aspiration, chaque souffle, chaque appui sur le bouton des lèvres et chaque mouvement du joystick dès que le QuadStick le signale, et vérifiez chaque tube un par un. Pratique aussi pour s’entraîner. Cette page ne fait qu’écouter : elle ne modifie jamais rien sur l’appareil.",
+  "loadError": "Impossible de charger le testeur : {error}",
+  "setup": {
+    "profileTitle": "Mettez le profil de test sur le QuadStick",
+    "profileText": "Le testeur a besoin de son propre profil, {file}. C’est lui qui indique à la page dans quel mode est le QuadStick et quel tube a été utilisé. Copiez-le comme nouveau fichier : vos autres profils gardent leurs numéros.",
+    "download": "Télécharger {file}",
+    "connectTitle": "Connecter",
+    "insecure": "Ce navigateur ne laisse lire l’USB qu’à une page sécurisée, et cette page est arrivée en simple http depuis un autre ordinateur. Ouvrez le testeur sur l’ordinateur où le QuadStick est branché : dans l’application de bureau, ou à l’adresse HTTPS de l’application (l’étape Tailscale du guide NAS).",
+    "desktopNoUsb": "La fenêtre de l’application ne peut pas lire l’USB. Ouvrez cette page dans Chrome ou Edge sur cet ordinateur.",
+    "openInBrowser": "Ouvrir le testeur dans votre navigateur",
+    "copyAddress": "S’il s’ouvre dans Safari ou Firefox, copiez cette adresse dans Chrome ou Edge : {address}",
+    "browserNoUsb": "Ce navigateur ne peut pas lire les périphériques USB. Ouvrez cette page dans Chrome ou Edge.",
+    "connected": "Connecté : {device}",
+    "plugIn": "Branchez le QuadStick avec son câble de données, puis choisissez-le dans la liste du navigateur. Le navigateur s’en souvient : la prochaine fois, la connexion se fait toute seule.",
+    "connect": "Connecter le QuadStick",
+    "disconnect": "Déconnecter"
+  },
+  "hid": {
+    "openFailed": "Le QuadStick a été trouvé, mais il n’a pas pu être ouvert. Fermez toute autre application ou tout autre onglet qui le lit, puis réessayez. ({detail})",
+    "refused": "Le navigateur a refusé : {detail}"
+  },
+  "legend": {
+    "sip": "aspiration",
+    "puff": "souffle",
+    "gentle": "pâle = léger",
+    "next": "à faire ensuite"
+  },
+  "mode": {
+    "heading": "Mode",
+    "waiting": "En attente des données du QuadStick…",
+    "notConnected": "Pas encore connecté.",
+    "leds": "LED du QuadStick : {leds}.",
+    "notQstest": "Pas le profil de test",
+    "notQstestText": "Le QuadStick n’est pas dans l’un des modes de qstest. Pour le choisir : une longue aspiration forte dans le tube latéral, le joystick jusqu’à ce que les LED montrent le numéro de fichier de qstest, puis le bouton des lèvres.",
+    "notQstestHat": "Le QuadStick n’est pas dans l’un des modes de qstest (la croix directionnelle indique {hat}). Pour le choisir : une longue aspiration forte dans le tube latéral, le joystick jusqu’à ce que les LED montrent le numéro de fichier de qstest, puis le bouton des lèvres."
+  },
+  "guided": {
+    "heading": "Test guidé",
+    "progress": "· {section} · étape {step} sur {total}",
+    "askMode": "Passez au {mode} : {name}",
+    "modeN": "mode {n}",
+    "askJoy": "Poussez le joystick {direction}, puis laissez-le revenir au centre",
+    "allTheWay": {
+      "up": "à fond vers le haut",
+      "down": "à fond vers le bas",
+      "left": "à fond vers la gauche",
+      "right": "à fond vers la droite"
+    },
+    "askOne": "{action} dans le tube {tube}",
+    "askTwo": "{action} dans les tubes {first} + {second} ensemble",
+    "askSide": "{action} dans le tube latéral",
+    "askAction": {
+      "hardSip": "Aspiration forte",
+      "hardPuff": "Souffle fort",
+      "gentleSip": "Aspiration légère",
+      "gentlePuff": "Souffle léger"
+    },
+    "askLip": "Appuyez sur le {lipButton}",
+    "lipButton": "bouton des lèvres",
+    "wrongMode": "Revenez au {mode} pour cette étape.",
+    "hintMode": "Tube latéral : aspirez pour le mode suivant, soufflez pour le précédent. Les anneaux jaunes montrent les LED du mode {n}.",
+    "hintJoy": "C’est compté dès que le joystick atteint au moins 85 % de sa course.",
+    "hintInput": "Puis relâchez. Le résultat montre ce que le QuadStick a signalé.",
+    "registered": "Reconnu : {got}",
+    "notAsked": "Ce n’est pas ce qui était demandé. Le QuadStick a signalé : {got}. Réessayez, tout simplement.",
+    "done": "Terminé : {passed} sur {total} reconnus comme demandé.",
+    "intro": "Lancez le test pour être guidé à travers chaque tube, un par un, ou choisissez une seule partie.",
+    "start": "Lancer le test",
+    "startAgain": "Recommencer",
+    "skip": "Passer",
+    "back": "Retour",
+    "oneSection": "Ou une seule partie :",
+    "section": {
+      "joystick": "Joystick",
+      "hard": "Fort",
+      "gentle": "Léger",
+      "combinations": "Combinaisons",
+      "everything": "Tout"
+    }
+  },
+  "step": {
+    "goToMode": "passer au mode {n}",
+    "joy": {
+      "up": "joystick à fond vers le haut",
+      "down": "joystick à fond vers le bas",
+      "left": "joystick à fond vers la gauche",
+      "right": "joystick à fond vers la droite"
+    },
+    "modeReached": "mode {n}, {name}",
+    "reached": {
+      "up": "atteint {pct} % vers le haut (X {x}, Y {y})",
+      "down": "atteint {pct} % vers le bas (X {x}, Y {y})",
+      "left": "atteint {pct} % vers la gauche (X {x}, Y {y})",
+      "right": "atteint {pct} % vers la droite (X {x}, Y {y})"
+    },
+    "skipped": "passée",
+    "and": " + "
+  },
+  "input": {
+    "lip": "bouton des lèvres",
+    "hardSip": "aspiration forte, {where}",
+    "hardPuff": "souffle fort, {where}",
+    "gentleSip": "aspiration légère, {where}",
+    "gentlePuff": "souffle léger, {where}",
+    "where": {
+      "left": "tube gauche",
+      "center": "tube central",
+      "right": "tube droit",
+      "side": "tube latéral",
+      "two": "tubes {first} + {second}"
+    }
+  },
+  "tube": {
+    "left": "gauche",
+    "center": "central",
+    "right": "droit"
+  },
+  "live": {
+    "heading": "En ce moment",
+    "buttons": "Boutons : {list}",
+    "buttonSeparator": ", ",
+    "nothing": "Aucun bouton enfoncé.",
+    "joystick": "Joystick {value}",
+    "stick": "X {x} ({xPct}), Y {y} ({yPct})",
+    "toward": {
+      "up": "{pct} vers le haut",
+      "down": "{pct} vers le bas",
+      "left": "{pct} vers la gauche",
+      "right": "{pct} vers la droite"
+    }
+  },
+  "button": {
+    "square": "carré",
+    "cross": "croix",
+    "circle": "rond",
+    "triangle": "triangle",
+    "touchpad": "pavé tactile"
+  },
+  "results": {
+    "heading": "Résultats",
+    "number": "#",
+    "asked": "Demandé",
+    "registered": "Reconnu",
+    "outcome": "Verdict",
+    "skipped": "passée"
+  },
+  "photo": {
+    "left": "gauche",
+    "center": "centre",
+    "right": "droite",
+    "side": "tube latéral",
+    "lip": "lèvres",
+    "pressed": "APPUYÉ",
+    "press": "APPUYER",
+    "sip": "ASPIRER",
+    "puff": "SOUFFLER",
+    "gentleSip": "ASPIRER LÉGER",
+    "gentlePuff": "SOUFFLER LÉGER",
+    "changeMode": "ASPIRER ▸ / SOUFFLER ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "Joystick",
+      "help": "Bougez le joystick vers le haut, le bas, la gauche et la droite. Les valeurs s’affichent en direct. Le bouton des lèvres fonctionne aussi."
+    },
+    "2": {
+      "name": "Aspirations et souffles forts",
+      "help": "Une aspiration ou un souffle fort dans l’un des trois tubes de l’embout buccal."
+    },
+    "3": {
+      "name": "Aspirations et souffles légers",
+      "help": "Une aspiration ou un souffle léger dans l’un des trois tubes de l’embout buccal."
+    },
+    "4": {
+      "name": "Combinaisons",
+      "help": "Deux tubes à la fois : gauche + central, ou droit + central, fort ou léger. Une aspiration ou un souffle léger dans le tube latéral s’affiche aussi ici (fort, il change de mode)."
+    },
+    "5": {
+      "name": "Tout",
+      "help": "Toutes les entrées d’un seul tube, fortes et légères, en même temps. Entraînez-vous librement. Montre si une aspiration forte est aussi reconnue comme légère au passage."
+    }
+  }
+}

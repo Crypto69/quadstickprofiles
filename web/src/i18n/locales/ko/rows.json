@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "(현재) {value}",
+    "then": "{before} 다음 {after}",
+    "outputGroup": {
+      "button": "버튼",
+      "dpad": "D패드",
+      "stick": "스틱",
+      "system": "시스템",
+      "keyboard": "키보드",
+      "ir": "적외선",
+      "other": "기타",
+      "unknown": "알 수 없음"
+    }
+  },
+  "table": {
+    "hideUnused": "입력이 없는 행 {n}개 숨기기 | 입력이 없는 행 {n}개 숨기기",
+    "showing": "{total}개 중 {shown}개를 표시하고 있어요. 숨긴 행도 파일에 그대로 있고, 아래 행 번호도 파일의 번호 그대로예요.",
+    "caption": "이 모드의 모든 행 (QuadStick이 읽는 순서대로)",
+    "colRow": "행",
+    "colOutput": "출력",
+    "colFunction": "동작 방식",
+    "colInput": "입력",
+    "colNote": "메모",
+    "colActions": "작업",
+    "preferenceValue": "이 모드가 켜져 있는 동안 {value} 값으로 설정",
+    "outputAria": "{row}행의 출력",
+    "choose": "선택…",
+    "functionAria": "{row}행의 동작 방식: {function}",
+    "inputAria": "{row}행의 입력",
+    "noInput": "— 없음 (안 쓰는 행) —",
+    "noteAria": "{row}행의 메모",
+    "whyPreference": "이 모드 전용 설정 — 그대로 유지돼요",
+    "whySequence": "연속 입력 — 그대로 유지돼요",
+    "deleteAria": "{row}행 삭제",
+    "delete": "삭제",
+    "done": "완료",
+    "allUnused": "이 모드의 모든 행이 입력을 기다리고 있어요. 보려면 위의 체크를 해제하세요.",
+    "problemRow": "{row}행",
+    "addRow": "행 추가",
+    "notesHint": "메모는 이 앱에만 남아요. QuadStick은 메모를 보지 못하고, 출력이 없는 첫 행에서 그 모드를 더 읽지 않아요."
+  },
+  "mappingEditor": {
+    "olderName": "옛 이름",
+    "nothingYet": "아직 이 입력을 써도 아무 일도 일어나지 않아요.",
+    "sequenceSentence": "{inputs} 순서로 입력하면 {output} 누르기.",
+    "sequenceHint": "연속 입력이에요 — 둘 이상의 입력을 순서대로 하는 거예요. 연속 입력은 아직 실제 기기에서 확인되지 않았기 때문에 앱이 그대로 유지해요.",
+    "sentence": "{input}: {output} 누르기.",
+    "sentenceAs": "{input}: {function} 방식으로 {output} 누르기.",
+    "nothingOutput": "아직 없음",
+    "chooseOutput": "출력 선택…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "{input} 입력 시 누르는 출력",
+    "details": "자세히",
+    "hideDetails": "접기",
+    "remove": "제거",
+    "actionLabel": "게임에서 하는 일",
+    "actionPlaceholder": "사격, 점프, 조준…",
+    "actionHint": "인쇄된 카드에는 버튼 이름 대신 이 내용이 나와요.",
+    "noteLabel": "나만 볼 메모",
+    "noteHint": "이 앱에만 저장돼요 — 메모는 QuadStick에 절대 기록되지 않아요.",
+    "add": "여기에 추가"
+  },
+  "chip": {
+    "after": "{inputs} 다음"
+  },
+  "functionPicker": {
+    "label": "동작 방식",
+    "unknown": "QuadStick은 {function}을(를) 몰라서 이 행을 {normal}로 읽어요. 원래 뜻한 것을 고르세요.",
+    "notWholeNumber": "{value}: 정수가 아니어서 QuadStick이 0으로 읽어요. 숫자를 입력해 바꾸세요.",
+    "param": {
+      "repeatRate": {
+        "label": "초당 누르는 횟수",
+        "hint": "누르고 있는 동안 자동으로 연사하는 속도"
+      },
+      "repeatDelay": {
+        "label": "반복 전 대기 (ms)",
+        "hint": "반복을 시작하기 전에 이만큼 기다려요"
+      },
+      "pulseLength": {
+        "label": "누르는 길이 (ms)",
+        "hint": "한 번 누를 때 지속되는 시간"
+      },
+      "pulseCount": {
+        "label": "횟수",
+        "hint": "한 번 작동할 때 누르는 횟수. 비우거나 0이면 한 번이에요"
+      },
+      "dutyCycle": {
+        "label": "주기 (ms)",
+        "hint": "켜짐과 꺼짐 한 주기의 길이. 얼마나 세게 빨거나 부는지에 따라 켜져 있는 비율이 정해져요"
+      },
+      "greaterThreshold": {
+        "label": "기준값 (%)",
+        "hint": "이 압력보다 높으면 작동해요"
+      },
+      "greaterUpper": {
+        "label": "상한 (%)",
+        "hint": "이 압력보다 높으면 작동을 멈춰요. 비우면 상한이 없어요"
+      },
+      "lessThreshold": {
+        "label": "기준값 (%)",
+        "hint": "이 압력보다 낮으면 작동해요"
+      },
+      "forceOffDelay": {
+        "label": "지연 (ms)",
+        "hint": "강제로 끄기 전에 이만큼 기다려요. 비우면 바로 꺼요"
+      },
+      "latchHold": {
+        "label": "유지 시간 (ms)",
+        "hint": "이만큼 계속 누르면 켜진 채로 고정돼요"
+      },
+      "delayOffExtra": {
+        "label": "추가 시간 (ms)",
+        "hint": "입력을 멈춘 뒤에도 이만큼 더 켜져 있어요"
+      },
+      "delayOnDelay": {
+        "label": "지연 (ms)",
+        "hint": "시작하기 전에 이만큼 기다려요"
+      },
+      "delayOnFor": {
+        "label": "그다음 유지 (ms)",
+        "hint": "그다음 켜져 있는 시간. 비우면 누르고 있는 동안, 정확히 1이면 켜진 채로 고정돼요"
+      },
+      "tapLength": {
+        "label": "탭 길이 (ms)",
+        "hint": "이보다 길면 길게 누르기로 처리돼요"
+      },
+      "tapPress": {
+        "label": "누르는 길이 (ms)",
+        "hint": "탭으로 누르는 시간. 정확히 1이면 토글이에요"
+      },
+      "valueStep": {
+        "label": "단계 (%)",
+        "hint": "한 번에 바꾸는 양"
+      },
+      "valueEvery": {
+        "label": "간격 (ms)",
+        "hint": "누르고 있는 동안 반복하는 간격"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "빈칸",
+    "freeAria": "{input}: 비어 있음, 매핑 없음",
+    "mappedAria": "{input}: 매핑 {count}개"
+  },
+  "modeMap": {
+    "diagramAria": "모드 {count}개의 연결 방식 | 모드 {count}개의 연결 방식",
+    "trapWarning": "{modes}에서는 빠져나올 수 없어요 — 그 안에 모드를 바꾸는 것이 없어서 QuadStick을 뽑는 수밖에 없어요.",
+    "trappedMode": "모드 {n} ({name})",
+    "listSeparator": ", ",
+    "noTraps": "모든 모드에 빠져나갈 방법이 있어요."
+  }
+}

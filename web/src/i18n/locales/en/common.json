@@ -1,0 +1,8 @@
+{
+  "close": "Close",
+  "notFound": {
+    "title": "Not found",
+    "text": "That page does not exist.",
+    "back": "Back to the library"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "（現在）{value}",
+    "then": "{before} → {after}",
+    "outputGroup": {
+      "button": "ボタン",
+      "dpad": "方向キー",
+      "stick": "スティック",
+      "system": "システム",
+      "keyboard": "キーボード",
+      "ir": "赤外線",
+      "other": "その他",
+      "unknown": "不明"
+    }
+  },
+  "table": {
+    "hideUnused": "入力のない {n} 行を隠す | 入力のない {n} 行を隠す",
+    "showing": "{total} 行中 {shown} 行を表示しています。隠した行もファイルには残っています。下の行番号はファイル上の番号のままです。",
+    "caption": "このモードのすべての行（QuadStick が読み込む順）",
+    "colRow": "行",
+    "colOutput": "出力",
+    "colFunction": "動作",
+    "colInput": "入力",
+    "colNote": "メモ",
+    "colActions": "操作",
+    "preferenceValue": "このモードの間は {value} に設定",
+    "outputAria": "{row} 行目の出力",
+    "choose": "選択…",
+    "functionAria": "{row} 行目の動作：{function}",
+    "inputAria": "{row} 行目の入力",
+    "noInput": "— なし（未使用の行）—",
+    "noteAria": "{row} 行目のメモ",
+    "whyPreference": "このモードだけの設定です。そのまま残します",
+    "whySequence": "シーケンスです。そのまま残します",
+    "deleteAria": "{row} 行目を削除",
+    "delete": "削除",
+    "done": "完了",
+    "allUnused": "このモードの行はすべて入力が割り当てられていません。表示するには上のチェックを外してください。",
+    "problemRow": "{row} 行目",
+    "addRow": "行を追加",
+    "notesHint": "メモはこのアプリの中だけに残ります。QuadStick がメモを見ることはありません。また、QuadStick は出力のない最初の行でそのモードの読み込みをやめます。"
+  },
+  "mappingEditor": {
+    "olderName": "旧名",
+    "nothingYet": "これを使っても、まだ何も起きません。",
+    "sequenceSentence": "{inputs} をこの順に行うと {output} を押します。",
+    "sequenceHint": "これはシーケンスです。複数の入力を順に行います。シーケンスはまだ実機で確認されていないため、アプリはこれをそのまま残します。",
+    "sentence": "{input} で {output} を押します。",
+    "sentenceAs": "{input} で {output} を押します（動作：{function}）。",
+    "nothingOutput": "まだなし",
+    "chooseOutput": "出力を選択…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "{input} で押される出力",
+    "details": "詳細",
+    "hideDetails": "詳細を隠す",
+    "remove": "削除",
+    "actionLabel": "ゲーム内での働き",
+    "actionPlaceholder": "射撃、ジャンプ、覗き込み…",
+    "actionHint": "印刷したカードには、ボタン名の代わりにこれが表示されます。",
+    "noteLabel": "自分用のメモ",
+    "noteHint": "このアプリの中だけに残ります。メモが QuadStick に書き込まれることはありません。",
+    "add": "ここに割り当てを追加"
+  },
+  "chip": {
+    "after": "{inputs} の後"
+  },
+  "functionPicker": {
+    "label": "動作",
+    "unknown": "QuadStick は {function} を知らないため、{normal} として読み込みます。意図した動作を選んでください。",
+    "notWholeNumber": "{value} は整数ではないため、QuadStick は 0 として読み込みます。置き換える数値を入力してください。",
+    "param": {
+      "repeatRate": {
+        "label": "1 秒あたりの回数",
+        "hint": "押している間に連射する速さ"
+      },
+      "repeatDelay": {
+        "label": "長押し待ち（ms）",
+        "hint": "連射が始まるまでの待ち時間"
+      },
+      "pulseLength": {
+        "label": "押す長さ（ms）",
+        "hint": "1 回の押下が続く時間"
+      },
+      "pulseCount": {
+        "label": "回数",
+        "hint": "1 回の操作で押す回数。空欄または 0 は 1 回"
+      },
+      "dutyCycle": {
+        "label": "周期（ms）",
+        "hint": "オンとオフ 1 回分の長さ。吸う・吹く強さで、そのうちオンになる割合が決まります"
+      },
+      "greaterThreshold": {
+        "label": "しきい値（%）",
+        "hint": "この強さを超えると発動します"
+      },
+      "greaterUpper": {
+        "label": "上限（%）",
+        "hint": "この強さを超えると発動をやめます。空欄は上限なし"
+      },
+      "lessThreshold": {
+        "label": "しきい値（%）",
+        "hint": "この強さを下回ると発動します"
+      },
+      "forceOffDelay": {
+        "label": "遅延（ms）",
+        "hint": "強制的にオフにするまでの待ち時間。空欄はすぐに"
+      },
+      "latchHold": {
+        "label": "長押し時間（ms）",
+        "hint": "この時間押し続けるとオンのまま固定されます"
+      },
+      "delayOffExtra": {
+        "label": "延長時間（ms）",
+        "hint": "離した後もこの時間オンのままです"
+      },
+      "delayOnDelay": {
+        "label": "遅延（ms）",
+        "hint": "始まるまでの待ち時間"
+      },
+      "delayOnFor": {
+        "label": "その後の長さ（ms）",
+        "hint": "その後オンのままの時間。空欄は押している間、ちょうど 1 はオンのまま固定"
+      },
+      "tapLength": {
+        "label": "タップの長さ（ms）",
+        "hint": "これより長いと長押しとみなします"
+      },
+      "tapPress": {
+        "label": "押す長さ（ms）",
+        "hint": "タップで押す時間。ちょうど 1 はトグル"
+      },
+      "valueStep": {
+        "label": "変化量（%）",
+        "hint": "1 回に変える量"
+      },
+      "valueEvery": {
+        "label": "間隔（ms）",
+        "hint": "押している間に繰り返す間隔"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "空き",
+    "freeAria": "{input}：空き、割り当てなし",
+    "mappedAria": "{input}：{count} 件の割り当て"
+  },
+  "modeMap": {
+    "diagramAria": "{count} 個のモードのつながり | {count} 個のモードのつながり",
+    "trapWarning": "{modes} から抜け出せません。そのモードにはモードを切り替えるものが何もないため、抜け出すには QuadStick を抜くしかありません。",
+    "trappedMode": "モード {n}（{name}）",
+    "listSeparator": "、",
+    "noTraps": "どのモードにも抜け出す方法があります。"
+  }
+}

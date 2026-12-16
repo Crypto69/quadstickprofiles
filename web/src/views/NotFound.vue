@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section class="card pad">
-    <h1>Not found</h1>
-    <p>That page does not exist.</p>
-    <RouterLink class="btn" to="/">Back to the library</RouterLink>
+    <h1>{{ t('common.notFound.title') }}</h1>
+    <p>{{ t('common.notFound.text') }}</p>
+    <RouterLink class="btn" to="/">{{ t('common.notFound.back') }}</RouterLink>
   </section>
 </template>
 

@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "O firmware {firmware} não é um que este aplicativo conhece, então ele não sabe dizer se a memória flash continua visível no modo de emulação {mode}. Deixe um perfil que você sabe que funciona no drive antes de testar.",
+  "parts": {
+    "left": "Esquerdo",
+    "centre": "Central",
+    "right": "Direito",
+    "leftHole": "Furo esquerdo",
+    "centreHole": "Furo central",
+    "rightHole": "Furo direito",
+    "sideTube": "Tubo lateral",
+    "lipButton": "Botão labial",
+    "joystick": "Joystick",
+    "statusLeds": "LEDs de status",
+    "topJack": "Conector de cima",
+    "lipJack": "Conector labial",
+    "bottomJack": "Conector de baixo",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "O furo esquerdo do bocal. Sugue ou sopre nele, leve ou forte.",
+    "centreHole": "O furo central do bocal. Sugue ou sopre nele, leve ou forte.",
+    "rightHole": "O furo direito do bocal. Sugue ou sopre nele, leve ou forte.",
+    "sideTube": "O tubo no suporte próprio, à direita. Normalmente muda o modo.",
+    "lipButton": "O botão sob o bocal. Pressione com o lábio ou o queixo.",
+    "joystick": "O disco atrás do bocal. Mova a cabeça para empurrá-lo.",
+    "jack": "{jack}: entradas de acionador {first} e {second}."
+  },
+  "strengths": {
+    "softPuff": "Sopro leve",
+    "puff": "Sopro",
+    "sip": "Sucção",
+    "softSip": "Sucção leve"
+  },
+  "combos": {
+    "leftCentre": "Esquerdo + Central",
+    "rightCentre": "Direito + Central",
+    "leftRight": "Esquerdo + Direito",
+    "allThree": "Os três"
+  },
+  "hotspot": {
+    "mapped": "Nada mapeado aqui neste modo. | 1 coisa mapeada aqui neste modo. | {n} coisas mapeadas aqui neste modo.",
+    "described": "{name}. {hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "A frente do QuadStick: bocal, tubo lateral, botão labial e joystick",
+    "rearAlt": "A traseira do QuadStick, com os conectores {top}, {lip}, {bottom} e {usb}",
+    "ledKey": "No modo {mode}, o QuadStick acende {leds}.",
+    "pickHint": "Clique em uma parte da imagem para ver só o que ela faz.",
+    "sipPuffHint": "Sugar é puxar o ar; soprar é soltar o ar. Um leve é feito com pouca força — o QuadStick dá um bipe. Um forte é feito com firmeza — ele dá um clique.",
+    "showingOnly": "Mostrando só: {part}.",
+    "showWholeDevice": "Mostrar o dispositivo inteiro",
+    "mouthpieceHeading": "Bocal e tubo lateral",
+    "hideUnused": "Ocultar sem uso",
+    "hiddenSummary": "Mostrando {shown} de {total} parte e {shownPressures} de {totalPressures} pressões. | Mostrando {shown} de {total} partes e {shownPressures} de {totalPressures} pressões.",
+    "untickFree": "Desmarque para colocar algo em uma parte livre.",
+    "nothingOnPart": "{part}: nada neste modo.",
+    "nothingOnMouthpiece": "Nada no bocal nem no tubo lateral neste modo.",
+    "untickThere": "Desmarque para colocar algo ali.",
+    "pressure": "Pressão",
+    "combosHeading": "Dois ou três furos juntos",
+    "joystickEmpty": "Nada no joystick neste modo — ele não faz nada aqui.",
+    "jacksHeading": "Conectores de acionador",
+    "jackNumbering": "A numeração segue o que está impresso na caixa: o conector de cima é **7–8**, não 3–4."
+  },
+  "profiles": {
+    "title": "No QuadStick",
+    "reading": "Lendo o drive {name} agora.",
+    "needsPermission": "O drive {name} está conectado. Pressione {choose} e depois {open}, uma vez, para o aplicativo ter permissão de usá-lo.",
+    "openButton": "Abrir",
+    "plugIn": "Conecte o QuadStick. O aplicativo procura o drive chamado {name}.",
+    "chooseDrive": "Escolher o drive…",
+    "useDifferentDrive": "Usar outro drive…",
+    "loading": "Carregando…",
+    "emptyLive": "Assim que ele estiver conectado, os perfis dele aparecem aqui, com as luzes que escolhem cada um.",
+    "emptyBrowser": "Faça backup do QuadStick acima, e os perfis dele aparecem aqui, com as luzes que escolhem cada um.",
+    "untilThen": "Até lá, isto é o que o backup mais recente contém, de {when}.",
+    "fromBackup": "Do backup feito em {when}. Faça backup de novo depois de mudar o drive.",
+    "howToPick": "Para escolher um perfil: faça uma sucção longa e forte no tubo lateral, mova o joystick até as luzes baterem e então pressione o botão labial.",
+    "noneOnDrive": "Não há perfis no drive.",
+    "noneInBackup": "Esse backup não tem perfis.",
+    "fileHeading": "Arquivo",
+    "lightsHeading": "Luzes",
+    "profileHeading": "Perfil",
+    "pastMax": "além de {max}: o QuadStick não consegue escolhê-lo",
+    "skipped": "Fora da lista: {files}. O QuadStick deixa de fora qualquer arquivo com {prefs} no nome, então ele nunca pode ser escolhido. Renomeie-o para usá-lo como perfil."
+  },
+  "leds": {
+    "cannotPick": "o QuadStick não consegue escolher este arquivo"
+  },
+  "drive": {
+    "desktopOnlyWrite": "Só o aplicativo para computador pode gravar no drive."
+  }
+}

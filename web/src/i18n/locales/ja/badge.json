@@ -1,0 +1,10 @@
+{
+  "notChecked": "未チェック",
+  "errors": "エラー {n} 件 | エラー {n} 件",
+  "warnings": "警告 {n} 件 | 警告 {n} 件",
+  "clean": "問題なし",
+  "notCheckedTitle": "このプロファイルはまだチェックされていません",
+  "errorTitle": "QuadStick はこのプロファイルを正しく読み込めません",
+  "warningTitle": "読み込みはできますが、一部の行は想定どおりに動きません",
+  "cleanTitle": "問題は見つかりませんでした"
+}

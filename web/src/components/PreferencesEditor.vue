@@ -5,6 +5,7 @@
  * value falls back to.
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import PreferenceField from './PreferenceField.vue'
 import { useCatalogStore } from '@/stores/catalog'
 
@@ -20,6 +21,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ update: [key: string, value: string] }>()
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const showAdvanced = ref(false)
 const search = ref('')
@@ -41,9 +43,12 @@ const matching = computed(() => {
 })
 
 const groups = computed(() => {
+  // Grouped by the category's name as the catalog sends it, so a translated catalog
+  // still groups correctly: every entry of one category carries the same name.
+  const other = t('settings.editor.otherCategory')
   const out = new Map<string, [string, (typeof all.value)[number][1]][]>()
   for (const [name, entry] of matching.value) {
-    const cat = entry.category || 'Other'
+    const cat = entry.category || other
     if (!out.has(cat)) out.set(cat, [])
     out.get(cat)!.push([name, entry])
   }
@@ -63,34 +68,35 @@ const advancedCount = computed(() => all.value.filter(([, e]) => e.advanced).len
   <div class="editor">
     <div class="controls row">
       <div class="field grow">
-        <label for="pref-search">Find a setting</label>
+        <label for="pref-search">{{ t('settings.editor.findLabel') }}</label>
         <input
           id="pref-search"
           v-model="search"
           class="input"
           type="search"
-          placeholder="threshold, mouse, volume…"
+          :placeholder="t('settings.editor.findPlaceholder')"
           autocomplete="off"
         />
       </div>
       <label class="check">
         <input v-model="showAdvanced" type="checkbox" />
-        Show the fiddly ones ({{ advancedCount }})
+        {{ t('settings.editor.showAdvanced', { count: advancedCount }) }}
       </label>
     </div>
 
     <p class="hint">
-      {{ setCount }} {{ setCount === 1 ? 'setting is' : 'settings are' }} set here.
-      Anything left blank is decided by
-      {{ inheritedFrom ?? 'the QuadStick' }}.
+      {{ t('settings.editor.setCount', { n: setCount }, setCount) }}
+      {{ t('settings.editor.blankDecidedBy', { from: inheritedFrom ?? t('settings.editor.theQuadStick') }) }}
     </p>
 
-    <p v-if="!groups.length" class="hint">Nothing matches “{{ search }}”.</p>
+    <p v-if="!groups.length" class="hint">{{ t('settings.editor.noMatch', { search }) }}</p>
 
     <details v-for="[cat, items] in groups" :key="cat" class="group" open>
       <summary>
         {{ cat }}
-        <span class="count">{{ items.filter(([n]) => isSet(n)).length }} of {{ items.length }} set</span>
+        <span class="count">{{
+          t('settings.editor.groupCount', { set: items.filter(([n]) => isSet(n)).length, total: items.length })
+        }}</span>
       </summary>
       <div class="fields">
         <PreferenceField

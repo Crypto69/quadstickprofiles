@@ -1,0 +1,79 @@
+{
+  "page": {
+    "title": "QuadStick",
+    "heading": "QuadStick 本体の設定",
+    "lede": "どのプロファイルを読み込んでいても適用されます。プロファイルはどの項目にも独自の値を設定でき、そのプロファイルを読み込んでいる間はそちらが優先されます。",
+    "importButton": "{file} をインポート…",
+    "exportButton": "{file} をエクスポート",
+    "exportDisabled": "エクスポートするものがまだないか、修正すべきエラーがあります",
+    "chooseFile": "インポートする {file} を選択",
+    "notSaved": "これらの値は保存されませんでした。",
+    "firmwareLabel": "QuadStick のファームウェア",
+    "firmwareHint": "どのエミュレーションモードでフラッシュドライブが表示されなくなるかは、これで決まります。持ち主のデバイスは {firmware} です。",
+    "driveHidden": "ファームウェア {firmware} では、エミュレーションモード {mode} にするとフラッシュドライブが表示されなくなります。本体の設定にすると、すべてのプロファイルで起動のたびに適用されます。修正したファイルをコピーできなくなり、ドライブを戻すにはハードウェアリセットが必要です。ドライブが表示されたままのモードを選ぶか、1 つのプロファイルの中で設定してください。",
+    "driveUnknown": "ファームウェア {firmware} はこのアプリが知らないバージョンのため、エミュレーションモード {mode} でフラッシュドライブが表示されたままになるかどうか判断できません。本体の設定で判断を誤ると、すべてのプロファイルでドライブが表示されなくなります。",
+    "loading": "読み込み中…",
+    "inheritedFrom": "QuadStick に組み込まれた初期値",
+    "checks": "チェック"
+  },
+  "precedence": {
+    "device": "{here}：デバイスの {file}。{link}",
+    "here": "ここ",
+    "howItWorks": "仕組み",
+    "profile": "次に**プロファイル**（そのファイルを読み込んでいる間）。",
+    "mode": "次にその中の**モード**（そのモードが有効な間）。"
+  },
+  "bar": {
+    "notSavedYet": "まだ保存していません。",
+    "savedExport": "保存しました。ファイルをエクスポートして、フラッシュドライブにコピーしてください。",
+    "undo": "変更を元に戻す",
+    "saving": "保存中…",
+    "save": "保存",
+    "saved": "保存済み"
+  },
+  "exported": {
+    "title": "この設定を QuadStick に入れる",
+    "wasSaved": "{file} を保存しました。",
+    "savedTo": "保存先：{path}",
+    "cancelled": "保存されていません：保存ダイアログがキャンセルされました。",
+    "serverWrote": "サーバーも {path} に書き込みました。",
+    "stepCopy": "{file} を QuadStick のフラッシュドライブの一番上の階層にコピーし、すでにあるファイルと置き換えてください。",
+    "stepReplug": "ドライブを取り出してから、QuadStick を抜いて挿し直してください。QuadStick がドライブを読み直すのは電源を入れたときだけです。起動時に .csv 以外のファイル（{file} を除く）と、名前がドットで始まるファイルはすべて削除されるので、バックアップは QuadStick 以外の場所に保管してください。",
+    "stepDefault": "{file} には触れないでください。これは設定ではなくプロファイルで、壊れるとドライブが表示されなくなります。",
+    "done": "完了"
+  },
+  "editor": {
+    "findLabel": "設定を検索",
+    "findPlaceholder": "しきい値、マウス、音量…",
+    "showAdvanced": "細かい設定も表示（{count}）",
+    "setCount": "ここで設定されている項目は {n} 個です。 | ここで設定されている項目は {n} 個です。",
+    "blankDecidedBy": "空欄の項目は {from} で決まります。",
+    "theQuadStick": "QuadStick",
+    "noMatch": "「{search}」に一致する設定はありません。",
+    "otherCategory": "その他",
+    "groupCount": "{total} 個中 {set} 個を設定"
+  },
+  "field": {
+    "on": "オン",
+    "off": "オフ",
+    "notSet": "（未設定）",
+    "leaveItTo": "{from} に任せる",
+    "leaveItToValue": "{from} に任せる（{value}）",
+    "range": "{min}〜{max}",
+    "rangeUnit": "{min}〜{max} {unit}",
+    "atLeast": "{min} 以上",
+    "atLeastUnit": "{min} {unit} 以上",
+    "upTo": "{max} まで",
+    "upToUnit": "{max} {unit} まで",
+    "rangeNormally": "{range}、通常は {default}",
+    "notSetHere": "ここでは未設定：{from} で決まります。",
+    "notSetHereValue": "ここでは未設定：{from} で決まります（{value}）。",
+    "unsetLabel": "ここでの {label} の設定をやめる",
+    "unset": "解除",
+    "units": {
+      "percent": "%",
+      "milliseconds": "ミリ秒",
+      "rawAxisCounts": "軸の生の値"
+    }
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "catalog": {
+    "tube": {
+      "left": "左",
+      "center": "中央",
+      "right": "右",
+      "left_center": "左 + 中央",
+      "right_center": "右 + 中央",
+      "left_right": "左 + 右",
+      "triple": "3 つすべて",
+      "right_mode": "右 + サイドチューブ",
+      "side": "サイドチューブ"
+    },
+    "direction": {
+      "up": "上",
+      "down": "下",
+      "left": "左",
+      "right": "右",
+      "N": "北",
+      "NE": "北東",
+      "E": "東",
+      "SE": "南東",
+      "S": "南",
+      "SW": "南西",
+      "W": "西",
+      "NW": "北西"
+    },
+    "input": {
+      "tubeSip": "吸う（{tube}）",
+      "tubeSoftSip": "弱く吸う（{tube}）",
+      "tubePuff": "吹く（{tube}）",
+      "tubeSoftPuff": "弱く吹く（{tube}）",
+      "lip": "リップボタン",
+      "lip_soft": "リップボタン（弱）",
+      "joystick": "ジョイスティック {direction}",
+      "joystickInner": "ジョイスティック {direction}（内側）",
+      "center": "ジョイスティック 中央",
+      "any_direction": "ジョイスティック 任意の方向",
+      "switchInput": "スイッチ入力 {n}",
+      "constant": "常にオン",
+      "none": "入力なし"
+    },
+    "legacy": {
+      "push": "ジョイスティックを押し込む（旧名）",
+      "right_sip_long": "サイドチューブを長く吸う（旧名）",
+      "right_puff_long": "サイドチューブを長く吹く（旧名）",
+      "bluetooth_status": "Bluetooth 接続中（旧名）"
+    },
+    "jack": {
+      "bottom_in": "下の 'In' ジャック",
+      "usb_a": "USB-A ジャック",
+      "lip": "リップジャック",
+      "top_in": "上の 'In 7-8' ジャック"
+    },
+    "output": {
+      "x": "✕",
+      "circle": "○",
+      "square": "□",
+      "triangle": "△",
+      "left_1": "L1",
+      "left_2": "L2",
+      "left_3": "L3",
+      "right_1": "R1",
+      "right_2": "R2",
+      "right_3": "R3",
+      "select": "SHARE",
+      "start": "OPTIONS",
+      "ps3": "PS",
+      "touch": "タッチパッド",
+      "dpad_N": "方向キー 上",
+      "dpad_NE": "方向キー 右上",
+      "dpad_E": "方向キー 右",
+      "dpad_SE": "方向キー 右下",
+      "dpad_S": "方向キー 下",
+      "dpad_SW": "方向キー 左下",
+      "dpad_W": "方向キー 左",
+      "dpad_NW": "方向キー 左上",
+      "left_joy_up": "左スティック 上",
+      "left_joy_down": "左スティック 下",
+      "left_joy_left": "左スティック 左",
+      "left_joy_right": "左スティック 右",
+      "right_joy_up": "右スティック 上",
+      "right_joy_down": "右スティック 下",
+      "right_joy_left": "右スティック 左",
+      "right_joy_right": "右スティック 右",
+      "increment_mode": "次のモード",
+      "decrement_mode": "前のモード",
+      "load_file": "プロファイルファイルを選ぶ",
+      "reset_quadstick": "QuadStick をリセット",
+      "ps4_authentication": "USB を再認証",
+      "brightness_up": "LED を明るく",
+      "brightness_down": "LED を暗く",
+      "volume_up": "音量を上げる",
+      "volume_down": "音量を下げる",
+      "mouse_left": "マウス 左",
+      "mouse_right": "マウス 右",
+      "mouse_up": "マウス 上",
+      "mouse_down": "マウス 下",
+      "mouse_wheel_up": "ホイール 上",
+      "mouse_wheel_down": "ホイール 下",
+      "mouse_pan_left": "横スクロール 左",
+      "mouse_pan_right": "横スクロール 右",
+      "mouse_left_button": "左クリック",
+      "mouse_right_button": "右クリック",
+      "mouse_middle_button": "中クリック",
+      "mouse_back": "マウス 戻る",
+      "mouse_forward": "マウス 進む",
+      "acceleration_x_right": "加速度 x_right",
+      "acceleration_x_left": "加速度 x_left",
+      "acceleration_y_fore": "加速度 y_fore",
+      "acceleration_y_aft": "加速度 y_aft",
+      "acceleration_z_up": "加速度 z_up",
+      "acceleration_z_down": "加速度 z_down",
+      "gyroscope_x_cw": "ジャイロ x 時計回り",
+      "gyroscope_x_ccw": "ジャイロ x 反時計回り",
+      "gyroscope_y_cw": "ジャイロ y 時計回り",
+      "gyroscope_y_ccw": "ジャイロ y 反時計回り",
+      "gyroscope_z_cw": "ジャイロ z 時計回り",
+      "gyroscope_z_ccw": "ジャイロ z 反時計回り",
+      "gyroscope_cw": "ジャイロ 時計回り",
+      "gyroscope_ccw": "ジャイロ 反時計回り",
+      "touch_up": "タッチパッド 上にスワイプ",
+      "touch_down": "タッチパッド 下にスワイプ",
+      "touch_left": "タッチパッド 左にスワイプ",
+      "touch_right": "タッチパッド 右にスワイプ",
+      "xac_left_A": "XAC 左 A",
+      "xac_left_B": "XAC 左 B",
+      "xac_left_LB": "XAC 左 LB",
+      "xac_left_LS": "XAC 左 LS",
+      "xac_left_menu": "XAC 左 メニュー",
+      "xac_left_view": "XAC 左 ビュー",
+      "xac_left_up": "XAC 左 上",
+      "xac_left_down": "XAC 左 下",
+      "xac_right_X": "XAC 右 X",
+      "xac_right_Y": "XAC 右 Y",
+      "xac_right_RB": "XAC 右 RB",
+      "xac_right_RS": "XAC 右 RS",
+      "xac_right_menu": "XAC 右 メニュー",
+      "xac_right_view": "XAC 右 ビュー",
+      "xac_right_up": "XAC 右 上",
+      "xac_right_down": "XAC 右 下",
+      "digital_out_1": "リレー 1",
+      "digital_out_2": "リレー 2",
+      "digital_out_3": "リレー 3",
+      "digital_out_4": "リレー 4",
+      "digital_out1_on": "リレー 1 オン",
+      "digital_out1_off": "リレー 1 オフ",
+      "digital_out1_toggle": "リレー 1 トグル",
+      "digital_out2_on": "リレー 2 オン",
+      "digital_out2_off": "リレー 2 オフ",
+      "digital_out2_toggle": "リレー 2 トグル",
+      "digital_out3_on": "リレー 3 オン",
+      "digital_out3_off": "リレー 3 オフ",
+      "digital_out3_toggle": "リレー 3 トグル",
+      "digital_out4_on": "リレー 4 オン",
+      "digital_out4_off": "リレー 4 オフ",
+      "digital_out4_toggle": "リレー 4 トグル",
+      "none": "出力なし"
+    },
+    "outputPattern": {
+      "keyboard": "キー {key}",
+      "ir": "赤外線 {code}"
+    },
+    "function": {
+      "normal": "入力している間だけオン",
+      "toggle": "1 回目でオン、次でオフ",
+      "repeat": "続けている間、連射する",
+      "pulse": "1 回の操作で短く 1 回押す",
+      "duty": "吸う・吹く強さに応じてオンの時間が変わる",
+      "greater_than": "強さがしきい値を超えるとオン",
+      "less_than": "強さがしきい値を下回るとオン",
+      "force_off": "出力を強制的にオフにする",
+      "delayed_latch": "長押しでオンのまま固定、短く押すと一瞬だけ",
+      "delay_off": "離した後も少しの間オンのまま",
+      "delay_on": "少し待ってから始まる",
+      "tap": "短くタップすると押す、長押しでは何もしない",
+      "increment_value": "値を 1 段階上げる",
+      "decrement_value": "値を 1 段階下げる"
+    },
+    "emulation": {
+      "0": "QuadStick ネイティブ（複合 HID：PC、Mac、PS3、Brook アダプター）",
+      "1": "DualShock 3",
+      "2": "x360ce",
+      "3": "Xbox 360",
+      "4": "DualShock 4（アダプター経由で PS4 / PS5）",
+      "5": "Nintendo Switch",
+      "6": "DualShock 4、USB ドライブなし",
+      "7": "DualShock 4 ワイヤレスパススルー"
+    },
+    "pref": {
+      "joystick_deflection_maximum": {
+        "label": "ジョイスティックの感度",
+        "description": "フル入力になるまでにスティックをどれだけ動かす必要があるかです（フル振れ幅とも呼びます）。小さくするほど、少し押すだけで同じ効果が出るため、感度が高くなります。"
+      },
+      "joystick_deflection_minimum": {
+        "label": "ジョイスティック中央のデッドゾーン",
+        "description": "スティックを動かしたと認識されるまでの距離です。大きくするほど中央付近の感度が下がり、止めているスティックが勝手に動く（ドリフトする）のを防げます。"
+      },
+      "deflection_multiplier_up": {
+        "label": "上方向の倍率",
+        "description": "上方向の効きを他の方向にそろえます。大きくするほど、上方向の感度が高くなります。"
+      },
+      "deflection_multiplier_down": {
+        "label": "下方向の倍率",
+        "description": "下方向の効きを他の方向にそろえます。大きくするほど、下方向の感度が高くなります。"
+      },
+      "deflection_multiplier_left": {
+        "label": "左方向の倍率",
+        "description": "左方向の効きを他の方向にそろえます。大きくするほど、左方向の感度が高くなります。"
+      },
+      "deflection_multiplier_right": {
+        "label": "右方向の倍率",
+        "description": "右方向の効きを他の方向にそろえます。大きくするほど、右方向の感度が高くなります。"
+      },
+      "joystick_D_Pad_inner": {
+        "label": "方向キーの内側リング",
+        "description": "内側の方向キーリングが始まる位置（中央からの距離）です。少し待ってから反応するので、通り過ぎることができます。"
+      },
+      "joystick_D_Pad_outer": {
+        "label": "方向キーの外側リング",
+        "description": "外側の方向キーリングが始まる位置（中央からの距離）です。この線を越えると、その方向がすぐに発動します。"
+      },
+      "joystick_dead_zone_shape": {
+        "label": "円形のデッドゾーン",
+        "description": "中央のデッドゾーンを四角ではなく円形にして、どの方向でも同じ感覚にします。"
+      },
+      "anti_dead_zone": {
+        "label": "アンチデッドゾーン",
+        "description": "スティックの値すべてに、スティックが向いている方向へ一定の押し込みを加えて、ゲーム側にあるデッドゾーンを越えられるようにします。0 でオフです。"
+      },
+      "joystick_warning": {
+        "label": "ジョイスティックの警告位置",
+        "description": "お使いの QuadStick はこの設定を無視します。古い機種では、スティックを押しすぎたときにこの位置で警告していました。"
+      },
+      "joystick_alarm": {
+        "label": "ジョイスティックのアラーム位置",
+        "description": "お使いの QuadStick はこの設定を無視します。古い機種では、スティックを押しすぎたときにこの位置でアラームを鳴らしていました。"
+      },
+      "enable_auto_zero": {
+        "label": "センサーの自動ゼロ調整",
+        "description": "お使いの QuadStick はこの設定を無視し、オフに戻します。"
+      },
+      "sip_puff_threshold_soft": {
+        "label": "弱く吸う・吹くのしきい値",
+        "description": "弱く吸う・弱く吹くが認識され始める強さです。弱く吸うのに息を使いすぎる場合は下げてください。"
+      },
+      "sip_puff_threshold": {
+        "label": "通常の吸う・吹くのしきい値",
+        "description": "通常の吸う・吹くが認識される強さです。QMP では「強」のしきい値と呼ばれていますが、ふつうの吸う・吹くの操作はこれを使います。弱く吸ったつもりで通常のほうが発動してしまう場合は上げてください。"
+      },
+      "sip_puff_delay_soft": {
+        "label": "弱く吸う・吹くの遅延",
+        "description": "弱く吸う・弱く吹くが認識されるまでの待ち時間です。長くすると、意図しない息を無視します。"
+      },
+      "sip_puff_delay_hard": {
+        "label": "強く吸う・吹くの遅延",
+        "description": "吸う・吹くを長いものとみなすまでに続ける時間です。サイドチューブでは、ゲームファイルを切り替えるために吸い続ける時間になります。計測は通常のしきい値から始まり、0 ではすぐに発動します。"
+      },
+      "sip_puff_maximum": {
+        "label": "吸う・吹くの最大圧力",
+        "description": "フル入力になる強さです。最大の強さまで届かない場合は下げてください。"
+      },
+      "sip_threshold_soft": {
+        "label": "吸うときの弱いしきい値",
+        "description": "吸う場合だけに使う弱いしきい値です。0 のままにすると、共通の弱いしきい値を使います。"
+      },
+      "sip_threshold": {
+        "label": "吸うときの通常のしきい値",
+        "description": "吸う場合だけに使う通常のしきい値です。0 のままにすると、共通の通常のしきい値を使います。"
+      },
+      "sip_maximum": {
+        "label": "吸うときの最大負圧",
+        "description": "吸う場合だけに使う、フル入力になる点です。0 のままにすると、共通の最大値を使います。"
+      },
+      "puff_threshold_soft": {
+        "label": "吹くときの弱いしきい値",
+        "description": "吹く場合だけに使う弱いしきい値です。0 のままにすると、共通の弱いしきい値を使います。"
+      },
+      "puff_threshold": {
+        "label": "吹くときの通常のしきい値",
+        "description": "吹く場合だけに使う通常のしきい値です。0 のままにすると、共通の通常のしきい値を使います。"
+      },
+      "puff_maximum": {
+        "label": "吹くときの最大圧力",
+        "description": "吹く場合だけに使う、フル入力になる点です。0 のままにすると、共通の最大値を使います。"
+      },
+      "enable_left_side_tube": {
+        "label": "左のサイドチューブを使う",
+        "description": "サイドチューブを入れ替えて、左側のチューブでモードを操作します。左側のほうが届きやすい人向けです。"
+      },
+      "lip_position_minimum": {
+        "label": "リップセンサーの最小値",
+        "description": "リッププレートがどれだけ動くと認識されるかです。唇を乗せただけで発動する場合は上げてください。"
+      },
+      "lip_position_maximum": {
+        "label": "リップセンサーの最大値",
+        "description": "フル入力になるまでにリッププレートが動く距離です。最大の強さまで届かない場合は下げてください。"
+      },
+      "mouse_speed": {
+        "label": "マウスの速さ",
+        "description": "スティックを同じだけ押したときに、ポインターが動く速さです。"
+      },
+      "mouse_response_curve": {
+        "label": "マウスの応答カーブ",
+        "description": "押し具合をポインターの速さにどう変えるかです。放物線にすると、中央付近では細かく操作でき、端では速く動きます。",
+        "options": {
+          "0": "直線",
+          "1": "放物線",
+          "2": "急な放物線"
+        }
+      },
+      "volume": {
+        "label": "スピーカーの音量",
+        "description": "QuadStick 本体のビープ音の大きさです。"
+      },
+      "brightness": {
+        "label": "LED の明るさ",
+        "description": "本体にあるモード表示 LED の明るさです。"
+      },
+      "enable_rumble": {
+        "label": "振動",
+        "description": "DualShock 3 モードの場合だけ、ゲームの振動を QuadStick 本体のスピーカーから音として鳴らします。"
+      },
+      "bluetooth_device_mode": {
+        "label": "Bluetooth デバイスモード",
+        "description": "Bluetooth で QuadStick がどの機器として動くかです。"
+      },
+      "bluetooth_authentication_mode": {
+        "label": "Bluetooth 認証モード",
+        "description": "ペアリングで QuadStick がどこまで認証を求めるかです。無線モジュールの SA 設定として送られるため、Bluetooth がオンのときだけ意味があります。"
+      },
+      "bluetooth_connection_mode": {
+        "label": "Bluetooth 接続モード",
+        "description": "QuadStick が接続されるのを待つか、自分から接続しにいくかです。無線モジュールの SM 設定として送られます。"
+      },
+      "bluetooth_remote_address": {
+        "label": "Bluetooth 接続先アドレス",
+        "description": "QuadStick が自分から接続しにいく Bluetooth アドレスです。QuadStick のサポートから指定された場合以外は、空欄のままにしてください。最大 16 文字です。"
+      },
+      "bluetooth_remote_adapter": {
+        "label": "Bluetooth リモートアダプター",
+        "description": "QuadStick をほかの機器用の Bluetooth アダプターにします。これがオンで、Bluetooth デバイスモードが ssp のときは、本体のマウスピースとスティックを読み取らなくなります。"
+      },
+      "bluetooth_throttle": {
+        "label": "Bluetooth の送信間隔",
+        "description": "QuadStick が Bluetooth で送信するときに空ける、最小の間隔です。"
+      },
+      "digital_out_1": {
+        "label": "デジタル出力 1",
+        "description": "出力ジャック 1 をオンまたはオフにします。モードからは変更できません。"
+      },
+      "digital_out_2": {
+        "label": "デジタル出力 2",
+        "description": "出力ジャック 2 をオンまたはオフにします。モードからは変更できません。"
+      },
+      "digital_out_3": {
+        "label": "デジタル出力 3",
+        "description": "出力ジャック 3 をオンまたはオフにします。モードからは変更できません。"
+      },
+      "digital_out_4": {
+        "label": "デジタル出力 4",
+        "description": "出力ジャック 4 をオンまたはオフにします。モードからは変更できません。"
+      },
+      "enable_swap_inputs": {
+        "label": "サイドチューブで入力を入れ替える",
+        "description": "サイドチューブで入力を入れ替えられるようにします。"
+      },
+      "enable_select_files": {
+        "label": "サイドチューブでファイルを選ぶ",
+        "description": "サイドチューブで、QuadStick が読み込むプロファイルファイルを選べるようにします。"
+      },
+      "enable_usb_a_host": {
+        "label": "USB-A ホストモード",
+        "description": "新しい QuadStick のみ。USB-A ポートに接続したコントローラーから USB 1 と USB 2 の入力を受け取れるようにします。ただし、USB-A デバイスモードがオンのときは働きません。"
+      },
+      "enable_DS3_emulation": {
+        "label": "USB エミュレーションモード",
+        "description": "QuadStick がどのコントローラーとして動くかです。選んだものにゲーム機が対応している必要があります。モード 2 と 3 はどちらも PC 上の Xbox ですが、できることが違います。モード 2 では QuadStick はふつうのゲームパッドで、コンピューター上のプログラムが Xbox コントローラーに変換する必要があります。QuadStick Manager は開いている間これを行い、x360ce はゲームごとに行います。どちらも動いていないと、A ボタンを押すよう求めるゲームからはコントローラーがまったく見えません。モード 3 では何も動かす必要はありません。QuadStick が本物の Xbox 360 コントローラーとして認識されるからです。ただし、このモードで使えるのはそれだけで、キーボードも、マウスも、ドライブも使えません。"
+      },
+      "titan_two": {
+        "label": "Titan Two アダプター",
+        "description": "新しい QuadStick のみ。QuadStick が Titan Two を経由して PS4 につながっていることを伝えます。Titan Two を使う場合だけオンにしてください。"
+      },
+      "enable_usb_a_device": {
+        "label": "USB-A デバイスモード",
+        "description": "QuadStick がどの USB 端子に現れるかです。0 は本体のポート、0 より大きい値は USB-A 端子で、その場合は USB-A ホストモードもオフになります。"
+      },
+      "enable_usb_comm": {
+        "label": "USB 経由の音声コマンド",
+        "description": "USB ケーブル経由で音声コマンドを受け取れるようにします。"
+      },
+      "usb_1_multiplier_up": {
+        "label": "USB 1 上方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの左スティックで、上方向を強めます。"
+      },
+      "usb_1_multiplier_down": {
+        "label": "USB 1 下方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの左スティックで、下方向を強めます。"
+      },
+      "usb_1_multiplier_left": {
+        "label": "USB 1 左方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの左スティックで、左方向を強めます。"
+      },
+      "usb_1_multiplier_right": {
+        "label": "USB 1 右方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの左スティックで、右方向を強めます。"
+      },
+      "usb_2_multiplier_up": {
+        "label": "USB 2 上方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの右スティックで、上方向を強めます。"
+      },
+      "usb_2_multiplier_down": {
+        "label": "USB 2 下方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの右スティックで、下方向を強めます。"
+      },
+      "usb_2_multiplier_left": {
+        "label": "USB 2 左方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの右スティックで、左方向を強めます。"
+      },
+      "usb_2_multiplier_right": {
+        "label": "USB 2 右方向の倍率",
+        "description": "USB-A ポートに接続したコントローラーの右スティックで、右方向を強めます。"
+      },
+      "usb_1_dead_zone": {
+        "label": "USB 1 デッドゾーン",
+        "description": "新しい QuadStick のみ。USB-A ポートのコントローラー用のデッドゾーンで、パーセントではなく軸の生の値で数えます。128 以上にすると、その軸は効かなくなります。"
+      },
+      "usb_2_dead_zone": {
+        "label": "USB 2 デッドゾーン",
+        "description": "新しい QuadStick のみで、しかもお使いの QuadStick はこの設定を無視します。USB-A ポートの両方のスティックが USB 1 のデッドゾーンを使います。"
+      },
+      "watchdog_disable": {
+        "label": "ウォッチドッグを無効にする",
+        "description": "QuadStick が固まったときに自動で再起動するのを止めるための設定でした。お使いの QuadStick はこの設定を無視します。"
+      },
+      "debug": {
+        "label": "デバッグ出力レベル",
+        "description": "0 より大きい値にすると、QuadStick のコンソール出力がオンになります。"
+      }
+    },
+    "prefCategory": {
+      "joystick": "ジョイスティック",
+      "sipAndPuff": "吸う・吹く",
+      "lipSensor": "リップセンサー",
+      "mouse": "マウス",
+      "soundAndLights": "音と LED",
+      "bluetooth": "Bluetooth",
+      "inputsAndOutputs": "入力と出力",
+      "usbAndCompatibility": "USB と互換性",
+      "advanced": "詳細"
+    }
+  },
+  "card": {
+    "listSeparator": "、",
+    "sequence": "{first} → {next}",
+    "softVariant": "{name}（弱）",
+    "legend": {
+      "sip": "吸う = 息を吸い込む",
+      "puff": "吹く = 息を吹き出す"
+    },
+    "strength": {
+      "softPuff": "弱く吹く",
+      "puff": "吹く",
+      "sip": "吸う",
+      "softSip": "弱く吸う"
+    },
+    "glyph": {
+      "increment_mode": "モード +",
+      "decrement_mode": "モード –",
+      "load_file": "ファイル"
+    },
+    "fnWord": {
+      "toggle": "トグル",
+      "repeat": "連射",
+      "pulse": "タップ",
+      "delay_on": "遅れて",
+      "delay_off": "離しても続く",
+      "tap": "タップ",
+      "delayed_latch": "長押しで固定",
+      "force_off": "解除",
+      "duty": "強さ",
+      "greater_than": "超えると",
+      "less_than": "下回ると",
+      "increment_value": "値を上げる",
+      "decrement_value": "値を下げる"
+    },
+    "chip": {
+      "after": "{inputs} の後"
+    },
+    "joystick": {
+      "name": "ジョイスティック",
+      "dir": {
+        "up": "前",
+        "down": "後ろ",
+        "left": "左",
+        "right": "右"
+      },
+      "leftStick": "左スティック",
+      "rightStick": "右スティック",
+      "stickLine": "{stick} {action}（{directions}）",
+      "dpad": "方向キー",
+      "dpadLine": "{dpad} {zones}",
+      "dpadZone": "{zone} {action}",
+      "alsoHolds": "{direction}に倒すと {button} も押したまま",
+      "nothing": "このモードではジョイスティックは何もしません"
+    },
+    "lip": {
+      "press": "押す",
+      "softPress": "弱く押す",
+      "switchN": "スイッチ {n}"
+    },
+    "switching": "{input} → {result}",
+    "led": {
+      "lit": "{colour}の LED {n}",
+      "none": "点灯している LED なし",
+      "colour": {
+        "purple": "紫",
+        "blue": "青",
+        "red": "赤"
+      },
+      "letter": {
+        "purple": "紫",
+        "blue": "青",
+        "red": "赤"
+      }
+    },
+    "photo": {
+      "alt": "QuadStick の前面：マウスピースの 3 つの穴、サイドチューブ、{lip}、ジョイスティック",
+      "statusLeds": "ステータス LED",
+      "sideTubeNote": "モード切り替え",
+      "lipNote": "唇かあごで押す",
+      "joystickNote": "頭全体で動かす",
+      "ledsNote": "今のモード"
+    },
+    "settingsInMode": "このモードの設定",
+    "reference": {
+      "title": "{game} QuadStick リファレンス",
+      "subtitle": "QuadStick プロファイル リファレンス — {file}",
+      "modes": "モード",
+      "consoleNames": "ボタン名",
+      "output": "出力",
+      "softHardNote": "弱く吸う・吹くはそっと行います。QuadStick がビープ音を鳴らします。強く吸う・吹くはしっかり行います。カチッと音がします。「左 + 中央」は、両方の穴で同時に吸う・吹くことです。",
+      "modesHeading": "このプロファイルのモード",
+      "ledNote": "5 つの LED で、どのモードが有効かがわかります。モード 1〜5 では紫の LED が 1 つ点灯します。6〜9 では LED 5 が紫のまま、もう 1 つ点灯します。モード 10 からは LED 5 が青になり（10 では単独、11〜14 では紫の LED 1 つと一緒）、15 と 16 では赤になります。丸の中の文字が色を表します：{p}、{b}、{r}。",
+      "changingMode": "モードの切り替え",
+      "profileFileNote": "別のプロファイルファイルに切り替えるには：サイドチューブを強く長く吸い、LED が目的のファイルを示すまでジョイスティックを動かしてから、リップボタンを押します。",
+      "notUsed": "このモードでは未使用",
+      "switches": "スイッチ",
+      "freeInputs": "このモードで空いている入力：{inputs}",
+      "print": "このカードを印刷",
+      "printHint": "モードのページは A4 で {n} ページです。ブラウザーの印刷ダイアログから PDF として保存することもできます。"
+    },
+    "checks": {
+      "title": "チェック",
+      "subtitle": "エクスポート前にプロファイルビルダーが指摘する内容",
+      "severity": {
+        "error": "エラー",
+        "warning": "警告",
+        "info": "情報"
+      },
+      "mode": "モード {mode}",
+      "row": "{row} 行目",
+      "modeRow": "モード {mode} の {row} 行目",
+      "line": "{severity} · {where}：{message}",
+      "lineNoWhere": "{severity}：{message}",
+      "none": "問題は見つかりませんでした。"
+    },
+    "summary": {
+      "title": "{game} QuadStick 早見表",
+      "subtitle": "QuadStick 早見表 — {file}",
+      "overviewSubtitle": "すべてのコマンドを 1 回ずつ — {file}",
+      "overviewLead": "すべてのコマンドを 1 回ずつ載せています。「モード」列の黒丸は、そのモードでそのコマンドが使えることを表します。矢印は、そのコマンドでモードが切り替わることを表します。その後にモードごとの表が続きます。",
+      "game": "ゲーム",
+      "quadstick": "QuadStick",
+      "mode": "モード",
+      "note": "備考",
+      "print": "この早見表を印刷",
+      "printHint": "1 ページ目には、すべてのコマンドを 1 回ずつ、使えるモードを示す丸と一緒に載せています。その後にモードごとのコンパクトな表が続きます。図と全体の表が必要な場合は、詳細なシートを印刷してください。"
+    },
+    "dots": {
+      "next": "次のモードに進む",
+      "previous": "前のモードに戻る",
+      "loadFile": "別のプロファイルを読み込む",
+      "modes": "モード {list}",
+      "mode": "モード {n}"
+    },
+    "controls": {
+      "title": "{game} QuadStick 操作表",
+      "subtitle": "すべての操作、すべてのモード — {file}",
+      "zone": {
+        "left": "左の穴",
+        "center": "中央の穴",
+        "right": "右の穴",
+        "combo": "2 つまたは 3 つの穴を同時に",
+        "digital": "スイッチジャック",
+        "usb": "USB 機器",
+        "other": "その他の入力"
+      },
+      "noModes": "このプロファイルにはモードがないため、載せる操作はありません。",
+      "noControls": "まだどのモードにも操作が設定されていません。",
+      "captionOne": "モード {n}（全 {total}）",
+      "captionMany": "モード {first}〜{last}（全 {total}）",
+      "control": "操作",
+      "pastLimit": "QuadStick が読み込む {max} モードを超えています",
+      "print": "この表を印刷",
+      "printHint": "操作を縦に、モードを横に並べ、横向きの 1 ページに最大 {n} モードまで載せます。",
+      "dashNote": "「–」は、そのモードではその操作が何もしないことを表します。ページ内のどのモードでも何もしない操作は、そのページには載せていません。",
+      "thenNote": "「→」でつないだ操作は、その順に 1 つずつ行います。一部だけでは何も起きません。",
+      "wordsHeading": "用語の意味",
+      "fnMeaning": "{description}。"
+    }
+  }
+}

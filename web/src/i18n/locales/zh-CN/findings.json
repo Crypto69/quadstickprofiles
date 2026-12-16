@@ -1,0 +1,16 @@
+{
+  "severity": {
+    "error": "错误",
+    "warning": "警告",
+    "info": "提示"
+  },
+  "mode": "模式 {n}",
+  "row": "第 {n} 行",
+  "moreNotShown": "还有 {n} 条未显示。 | 还有 {n} 条未显示。",
+  "none": "未发现问题。",
+  "consequence": {
+    "error": "QuadStick 无法正确读取这个配置文件。修正这些问题之前无法导出。",
+    "warning": "QuadStick 仍会加载这个配置文件，但这些行的表现会与你的预期不同。",
+    "info": "无需修正。这些提示说明了这个配置文件的作用。"
+  }
+}

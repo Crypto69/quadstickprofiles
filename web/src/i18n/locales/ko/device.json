@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "이 앱이 모르는 펌웨어({firmware})라서 에뮬레이션 모드 {mode}에서 플래시 드라이브가 계속 보이는지 알 수 없어요. 시도하기 전에 잘 작동하는 것이 확인된 프로필을 드라이브에 넣어 두세요.",
+  "parts": {
+    "left": "왼쪽",
+    "centre": "가운데",
+    "right": "오른쪽",
+    "leftHole": "왼쪽 구멍",
+    "centreHole": "가운데 구멍",
+    "rightHole": "오른쪽 구멍",
+    "sideTube": "측면 튜브",
+    "lipButton": "입술 버튼",
+    "joystick": "조이스틱",
+    "statusLeds": "상태 LED",
+    "topJack": "위쪽 잭",
+    "lipJack": "입술 잭",
+    "bottomJack": "아래쪽 잭",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "마우스피스의 왼쪽 구멍이에요. 약하게 또는 세게 빨거나 불어요.",
+    "centreHole": "마우스피스의 가운데 구멍이에요. 약하게 또는 세게 빨거나 불어요.",
+    "rightHole": "마우스피스의 오른쪽 구멍이에요. 약하게 또는 세게 빨거나 불어요.",
+    "sideTube": "오른쪽에 따로 달린 튜브예요. 보통 모드를 바꿔요.",
+    "lipButton": "마우스피스 아래의 패드예요. 입술이나 턱으로 눌러요.",
+    "joystick": "마우스피스 뒤의 원판이에요. 머리를 움직여 밀어요.",
+    "jack": "{jack}: 스위치 입력 {first}번과 {second}번."
+  },
+  "strengths": {
+    "softPuff": "약하게 불기",
+    "puff": "불기",
+    "sip": "빨기",
+    "softSip": "약하게 빨기"
+  },
+  "combos": {
+    "leftCentre": "왼쪽 + 가운데",
+    "rightCentre": "오른쪽 + 가운데",
+    "leftRight": "왼쪽 + 오른쪽",
+    "allThree": "세 구멍 모두"
+  },
+  "hotspot": {
+    "mapped": "이 모드에서는 여기에 매핑된 것이 없어요. | 이 모드에서 여기에 매핑된 것이 1개 있어요. | 이 모드에서 여기에 매핑된 것이 {n}개 있어요.",
+    "described": "{name}. {hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "QuadStick 앞면: 마우스피스, 측면 튜브, 입술 버튼, 조이스틱",
+    "rearAlt": "QuadStick 뒷면: {top}, {lip}, {bottom}, {usb} 잭",
+    "ledKey": "{mode}의 LED 표시: {leds}.",
+    "pickHint": "사진에서 부분을 클릭하면 그 부분이 하는 일만 볼 수 있어요.",
+    "sipPuffHint": "빨기는 숨을 들이마시는 것, 불기는 내쉬는 것이에요. 약하게 하면 QuadStick에서 삑 소리가 나고, 세게 하면 딸깍 소리가 나요.",
+    "showingOnly": "{part}만 표시하고 있어요.",
+    "showWholeDevice": "기기 전체 보기",
+    "mouthpieceHeading": "마우스피스와 측면 튜브",
+    "hideUnused": "안 쓰는 것 숨기기",
+    "hiddenSummary": "부분 {total}개 중 {shown}개, 압력 {totalPressures}개 중 {shownPressures}개를 표시하고 있어요. | 부분 {total}개 중 {shown}개, 압력 {totalPressures}개 중 {shownPressures}개를 표시하고 있어요.",
+    "untickFree": "빈 곳에 무언가를 넣으려면 체크를 해제하세요.",
+    "nothingOnPart": "이 모드에서는 {part}에 아무것도 없어요.",
+    "nothingOnMouthpiece": "이 모드에서는 마우스피스와 측면 튜브에 아무것도 없어요.",
+    "untickThere": "여기에 무언가를 넣으려면 체크를 해제하세요.",
+    "pressure": "압력",
+    "combosHeading": "두세 구멍 함께 쓰기",
+    "joystickEmpty": "이 모드에서는 조이스틱에 아무것도 없어요 — 여기서는 아무 일도 하지 않아요.",
+    "jacksHeading": "스위치 잭",
+    "jackNumbering": "번호는 케이스에 인쇄된 대로예요. 위쪽 잭은 3–4가 아니라 **7–8**이에요."
+  },
+  "profiles": {
+    "title": "QuadStick에 있는 프로필",
+    "reading": "지금 {name} 드라이브를 읽고 있어요.",
+    "needsPermission": "{name} 드라이브가 연결되어 있어요. 앱이 드라이브를 쓸 수 있도록 {choose}을 누른 다음 {open}를 한 번 누르세요.",
+    "openButton": "열기",
+    "plugIn": "QuadStick을 연결하세요. 앱이 {name} 드라이브를 찾아요.",
+    "chooseDrive": "드라이브 선택…",
+    "useDifferentDrive": "다른 드라이브 사용…",
+    "loading": "불러오는 중…",
+    "emptyLive": "연결하면 드라이브에 있는 프로필과 각 프로필을 고르는 LED 표시가 여기에 나타나요.",
+    "emptyBrowser": "위에서 QuadStick을 백업하면 드라이브에 있는 프로필과 각 프로필을 고르는 LED 표시가 여기에 나타나요.",
+    "untilThen": "그 전까지는 가장 최근 백업({when})의 내용을 보여 줘요.",
+    "fromBackup": "{when}에 만든 백업의 내용이에요. 드라이브를 바꾼 뒤에는 다시 백업하세요.",
+    "howToPick": "프로필을 고르려면 측면 튜브를 길고 세게 빨아들이고, LED가 맞을 때까지 조이스틱을 움직인 다음, 입술 버튼을 누르세요.",
+    "noneOnDrive": "드라이브에 프로필이 없어요.",
+    "noneInBackup": "그 백업에는 프로필이 없어요.",
+    "fileHeading": "파일",
+    "lightsHeading": "LED",
+    "profileHeading": "프로필",
+    "pastMax": "{max}번 초과: QuadStick에서 고를 수 없어요",
+    "skipped": "목록에 없음: {files}. QuadStick은 이름에 {prefs}가 들어간 파일을 제외하므로 이 파일은 고를 수 없어요. 프로필로 쓰려면 이름을 바꾸세요."
+  },
+  "leds": {
+    "cannotPick": "QuadStick에서 고를 수 없는 파일"
+  },
+  "drive": {
+    "desktopOnlyWrite": "드라이브에 쓰기는 데스크톱 앱에서만 할 수 있어요."
+  }
+}

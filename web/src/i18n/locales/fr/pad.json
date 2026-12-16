@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "Manette PS5",
+      "alt": "Une manette PlayStation 5. Choisissez un bouton dans la liste en dessous."
+    },
+    "xbox": {
+      "name": "Manette Xbox",
+      "alt": "Une manette Xbox. Choisissez un bouton dans la liste en dessous."
+    }
+  },
+  "groups": {
+    "left": "Côté gauche",
+    "face": "Côté droit",
+    "middle": "Milieu",
+    "sticks": "Sticks"
+  },
+  "buttons": {
+    "dpadUp": "Croix directionnelle : haut",
+    "dpadDown": "Croix directionnelle : bas",
+    "dpadLeft": "Croix directionnelle : gauche",
+    "dpadRight": "Croix directionnelle : droite",
+    "dpadDiagonals": "Croix directionnelle : diagonales",
+    "triangle": "Triangle",
+    "circle": "Rond",
+    "square": "Carré",
+    "cross": "Croix",
+    "create": "Créer",
+    "touchpad": "Pavé tactile",
+    "options": "Options",
+    "psButton": "Touche PS",
+    "leftStick": "Stick gauche",
+    "rightStick": "Stick droit",
+    "view": "Affichage",
+    "xboxButton": "Bouton Xbox",
+    "menu": "Menu",
+    "share": "Partager",
+    "leftStickClick": "Clic du stick gauche (LS)",
+    "rightStickClick": "Clic du stick droit (RS)"
+  },
+  "outputs": {
+    "press": "Appuyer",
+    "pushUp": "Pousser vers le haut",
+    "pushDown": "Pousser vers le bas",
+    "pushLeft": "Pousser à gauche",
+    "pushRight": "Pousser à droite",
+    "upRight": "Haut et droite",
+    "upLeft": "Haut et gauche",
+    "downRight": "Bas et droite",
+    "downLeft": "Bas et gauche",
+    "swipeUp": "Balayer vers le haut",
+    "swipeDown": "Balayer vers le bas",
+    "swipeLeft": "Balayer à gauche",
+    "swipeRight": "Balayer à droite",
+    "clickLeftStick": "Enfoncer le stick gauche",
+    "clickRightStick": "Enfoncer le stick droit"
+  },
+  "inputKinds": {
+    "mouthpiece": "Embout buccal",
+    "side": "Tube latéral",
+    "lip": "Bouton des lèvres",
+    "joystick": "Joystick",
+    "digital": "Entrées pour contacteurs",
+    "usb": "Appareils USB",
+    "other": "Autre"
+  },
+  "view": {
+    "caption": "Cliquez sur un bouton pour choisir ce qui l’actionne sur le QuadStick dans ce mode.",
+    "nothingPresses": "Rien ne l’actionne encore",
+    "outputPressedBy": "{output} : {inputs}",
+    "summaryMore": "{list} · +{n} autres"
+  },
+  "editor": {
+    "otherNames": "Ce profil utilise les noms {console}. C’est le même bouton ; le fichier l’appelle par le nom en gris.",
+    "gameAction": "Ce que ça fait dans le jeu",
+    "gameActionPlaceholder": "Sauter, Recharger, Carte…",
+    "nothingPresses": "Rien sur le QuadStick ne l’actionne dans ce mode.",
+    "sequence": "Actionné quand vous faites {inputs}, dans cet ordre.",
+    "sequenceHint": "Une séquence. L’application la garde exactement telle quelle, car les séquences ne sont pas encore vérifiées sur un appareil.",
+    "pressedWhen": "Actionné par {input}",
+    "pressedWhenAs": "Actionné par {input}, avec {function}",
+    "inputPicker": "Actionné par",
+    "choose": "choisir…",
+    "currentInput": "(actuel) {input}",
+    "details": "Détails",
+    "hideDetails": "Masquer les détails",
+    "remove": "Retirer",
+    "note": "Note pour vous-même",
+    "noteHint": "Gardée dans cette application seulement : les notes ne sont jamais écrites sur le QuadStick.",
+    "emptyRows": "Le fichier a aussi une ligne pour ce bouton, que rien n’actionne. Sans danger ; l’onglet Lignes la montre. | Le fichier a aussi {n} lignes pour ce bouton, que rien n’actionne. Sans danger ; l’onglet Lignes les montre.",
+    "addAnother": "Ajouter une autre façon de l’actionner",
+    "addFirst": "Choisir ce qui l’actionne",
+    "showMore": "Afficher {n} de plus | Afficher {n} de plus"
+  }
+}

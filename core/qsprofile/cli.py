@@ -1,5 +1,5 @@
 """Command line front door.
-  qsprofile card    <profile.xlsx|.csv> <actions.json> out.html
+  qsprofile card    <profile.xlsx|.csv> <actions.json> out.html [--lang fr]
   qsprofile convert <profile.xlsx|.csv> playstation|xbox out.csv|out.xlsx [newname.csv]
   qsprofile check   <profile.xlsx|.csv>
 
@@ -13,6 +13,7 @@ from .parser import load
 from .validate import validate
 from .convert import convert, write_csv, write_xlsx
 from .render import render
+from .i18n import LANGS
 
 
 def _build_parser():
@@ -27,6 +28,7 @@ def _build_parser():
     c.add_argument("profile", help="profile .xlsx or .csv")
     c.add_argument("actions", help="actions .json (game-specific labels)")
     c.add_argument("out", help="output .html")
+    c.add_argument("--lang", choices=LANGS, default="en", help="language the card is written in (default en)")
 
     c = sub.add_parser("convert", help="rename outputs for the other console and export")
     c.add_argument("profile", help="profile .xlsx or .csv")
@@ -76,7 +78,7 @@ def main(argv=None):
             print(f"could not read {args.actions}: {e}", file=sys.stderr)
             return 1
         with open(args.out, "w", encoding="utf-8") as f:     # the card uses → and –
-            f.write(render(cfg, actions, findings))
+            f.write(render(cfg, actions, findings, lang=args.lang))
         print(f"wrote {args.out}")
         return 0
 

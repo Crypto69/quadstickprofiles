@@ -1,0 +1,83 @@
+{
+  "fileCount": "{n} arquivo | {n} arquivos",
+  "size": {
+    "bytes": "{n} byte | {n} bytes",
+    "kb": "{n} KB",
+    "mb": "{n} MB"
+  },
+  "powersOn": "Ele só lê o drive quando é ligado.",
+  "backup": {
+    "title": "Backup do QuadStick",
+    "justSaved": "Backup de {n} arquivo feito em {when}. | Backup de {n} arquivos feito em {when}.",
+    "lastBackedUp": "Último backup: **{when}** ({n} arquivo). | Último backup: **{when}** ({n} arquivos).",
+    "never": "Nenhum backup feito ainda.",
+    "hintLive": "Conecte o QuadStick e pressione “Fazer backup do QuadStick”. O aplicativo lê o drive {name} sozinho. Cada arquivo dele é salvo aqui com a data, para você poder deixar o drive exatamente como estava.",
+    "hintChoose": "Conecte o QuadStick e escolha o drive dele quando for pedido. Cada arquivo dele é salvo aqui com a data, para você poder deixar o drive exatamente como estava.",
+    "hintBrowser": "O navegador pergunta antes de enviar os arquivos — e só para este aplicativo.",
+    "emptyFolder": "Essa pasta não tem nenhum arquivo. Escolha o próprio drive do QuadStick.",
+    "backingUp": "Fazendo backup…",
+    "backUp": "Fazer backup do QuadStick",
+    "restore": "Restaurar um backup…",
+    "chooseDrive": "Escolha o drive do QuadStick para fazer backup"
+  },
+  "restore": {
+    "title": "Restaurar um backup",
+    "which": "Qual backup?",
+    "saveTitle": "Salve o backup.",
+    "saveText": "Ele vem em um único arquivo, {file}.",
+    "openTitle": "Abra o .zip.",
+    "openText": "Dentro está o {n} arquivo do drive. | Dentro estão os {n} arquivos do drive.",
+    "copyTitle": "Copie esses arquivos para a raiz do drive do QuadStick.",
+    "copyText": "Escolha “Substituir” quando for perguntado. Os arquivos do drive que não estão no backup continuam lá; apague-os se quiser o drive exatamente como estava.",
+    "ejectTitle": "Ejete o drive, depois desconecte e reconecte o QuadStick.",
+    "savedTo": "Salvo em {path}.",
+    "cancelled": "Não foi salvo: a janela Salvar foi cancelada.",
+    "savedAs": "Salvo como {file}.",
+    "confirmDelete": "Excluir o backup de {when}? Isto não pode ser desfeito.",
+    "keep": "Manter",
+    "yesDelete": "Sim, excluir",
+    "delete": "Excluir este backup",
+    "close": "Fechar",
+    "saveAgain": "Salvar de novo",
+    "save": "Salvar o backup (.zip)"
+  },
+  "replace": {
+    "open": "Colocar meus perfis no QuadStick…",
+    "title": "Colocar meus perfis no QuadStick",
+    "chooseFirstTip": "Escolha o drive primeiro",
+    "plugInFirstTip": "Conecte o QuadStick primeiro",
+    "chooseFirst": "Escolha o drive primeiro.",
+    "plugInFirst": "Conecte o QuadStick primeiro.",
+    "done": "Pronto. O drive do QuadStick agora tem {n} perfil, e você já pode desconectá-lo com segurança. | Pronto. O drive do QuadStick agora tem {n} perfis, e você já pode desconectá-lo com segurança.",
+    "before": "O drive como estava antes está no backup de **{when}**.",
+    "unplug": "Desconecte e reconecte o QuadStick.",
+    "steps": {
+      "backingUp": "Fazendo backup do drive…",
+      "preparing": "Preparando os perfis…",
+      "writing": "Gravando no drive…"
+    },
+    "notPluggedIn": "O QuadStick não está conectado. Nada foi alterado.",
+    "intro": "Marque os perfis que vão para o QuadStick. Eles substituem os perfis que estão nele agora. O aplicativo faz backup do drive antes, para você poder voltar atrás.",
+    "loading": "Carregando…",
+    "none": "Ainda não há perfis na página Perfis.",
+    "legend": "Perfis",
+    "hasErrors": "Tem {n} erro, então não pode ir para o drive. {fix} | Tem {n} erros, então não pode ir para o drive. {fix}",
+    "fixIt": "Corrigir",
+    "afterTitle": "O QuadStick depois",
+    "alreadyThere": "(já está lá)",
+    "keptDefault": "{file} continua como está: nenhum dos perfis marcados tem esse nome. O QuadStick começa com ele.",
+    "removed": "Retirados do drive: {files}. Eles continuam no backup.",
+    "othersStay": "{file} e todos os outros arquivos do drive continuam como estão. O que está salvo no aplicativo vai para o drive.",
+    "errorBackup": "O backup de **{when}** tem o drive como estava. Restaure-o se o QuadStick se comportar mal.",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "write": "Fazer backup e gravar {n} perfil | Fazer backup e gravar {n} perfis",
+    "problems": {
+      "none": "Marque pelo menos um perfil.",
+      "twice": "Dois perfis marcados se chamam {file}. Desmarque um deles.",
+      "prefsName": "{file} tem prefs.csv no nome, então o QuadStick nunca o ofereceria.",
+      "tooMany": "São {n} perfis; o QuadStick só consegue escolher entre {max}. Desmarque alguns.",
+      "tooManyWithDefault": "São {n} perfis com o default.csv; o QuadStick só consegue escolher entre {max}. Desmarque alguns."
+    }
+  }
+}

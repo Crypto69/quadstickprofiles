@@ -9,6 +9,7 @@
  * there are errors.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import BottomBar from '@/components/BottomBar.vue'
 import DeviceView from '@/components/DeviceView.vue'
@@ -22,6 +23,7 @@ import PadButtonEditor from '@/components/PadButtonEditor.vue'
 import PadView from '@/components/PadView.vue'
 import PreferencesEditor from '@/components/PreferencesEditor.vue'
 import TableView from '@/components/TableView.vue'
+import RichText from '@/components/RichText.vue'
 import ValidationBadge from '@/components/ValidationBadge.vue'
 import type { Download } from '@/api/client'
 import { ApiError, api } from '@/api/client'
@@ -40,17 +42,17 @@ import { findingText } from '@/i18n/findings'
 
 const props = defineProps<{ id: string }>()
 
+const { t, locale } = useI18n()
+
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 const prefs = usePrefsStore()
 
 type Tab = 'device' | 'pad' | 'table' | 'map' | 'settings'
 const TABS: Tab[] = ['device', 'pad', 'table', 'map', 'settings']
-const TAB_NAMES: Record<Exclude<Tab, 'pad'>, string> = {
-  device: 'The device',
-  table: 'Rows',
-  map: 'Mode map',
-  settings: 'Settings',
+/** The tab names, in the language shown. The controller tab is named after the controller. */
+function tabName(id: Exclude<Tab, 'pad'>) {
+  return t(`editor.tabs.${id}`)
 }
 const tab = ref<Tab>('device')
 const selectedInput = ref<string | null>(null)
@@ -89,8 +91,8 @@ function pickController(kind: PadKind) {
 /** The menu closes on a click anywhere else, as a menu is expected to. */
 function onDocClick(e: MouseEvent) {
   if (!controllerMenu.value) return
-  const t = e.target as Node | null
-  if (t && (e.target as HTMLElement).closest?.('.tab-split')) return
+  const target = e.target as Node | null
+  if (target && (e.target as HTMLElement).closest?.('.tab-split')) return
   closeControllerMenu()
 }
 onMounted(() => document.addEventListener('click', onDocClick))
@@ -150,7 +152,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnIfDirty))
 
 function okToLeave() {
   if (!docStore.dirty) return true
-  return window.confirm('You have unsaved changes. Leave without saving?')
+  return window.confirm(t('editor.leaveUnsaved'))
 }
 onBeforeRouteLeave(okToLeave)
 // Opening another profile is a params-only change on the same route, which
@@ -168,8 +170,11 @@ const consequence = computed(() => {
   const v = docStore.validation
   if (!v) return null
   const worst = docStore.worst
-  if (!worst) return 'No problems found. This will load and behave as written.'
-  return v.consequence[worst] ?? null
+  if (!worst) return t('editor.bottomBar.noProblems')
+  const line = v.consequence[worst]
+  if (!line) return null
+  // The API says this in English; another language has its own copy of the lines.
+  return locale.value === 'en' ? line : t(`findings.consequence.${worst}`)
 })
 
 /**
@@ -191,8 +196,8 @@ const notes = computed(() => findings.value.filter((f) => f.severity === 'info')
  * so a profile with warnings alone, which still loads, says "Warnings".
  */
 const panelTitle = computed(() => {
-  if (toFix.value.some((f) => f.severity === 'error')) return 'Problems'
-  return toFix.value.length ? 'Warnings' : 'Nothing to fix'
+  if (toFix.value.some((f) => f.severity === 'error')) return t('editor.problems.titleErrors')
+  return toFix.value.length ? t('editor.problems.titleWarnings') : t('editor.problems.titleNone')
 })
 
 /**
@@ -252,12 +257,8 @@ const channel = computed<ChannelPick>({
   },
 })
 
-const CHANNEL_OPTIONS: { value: Channel; label: string }[] = [
-  { value: 'usb', label: 'USB cable' },
-  { value: 'bluetooth', label: 'Bluetooth' },
-  { value: 'both', label: 'USB cable and Bluetooth' },
-  { value: 'none', label: 'Neither' },
-]
+/** The choices, in order; each is named in the template, in the language shown. */
+const CHANNEL_OPTIONS: Channel[] = ['usb', 'bluetooth', 'both', 'none']
 
 const firmwares = computed(() => catalog.catalog?.firmware_versions ?? [])
 
@@ -281,6 +282,13 @@ function selectInput(input: string) {
   if (tab.value !== 'device') tab.value = 'device'
 }
 
+/** "Mode 2" or "Mode 2 · row 5": where a finding sits, above its text. */
+function findingWhere(f: { mode: number | null; row: number | null }) {
+  return f.row
+    ? t('editor.problems.whereModeRow', { mode: f.mode!, row: f.row })
+    : t('editor.problems.whereMode', { mode: f.mode! })
+}
+
 /** Clicking a finding takes you to where it lives. */
 function goToFinding(f: { mode: number | null; row: number | null }) {
   if (f.mode !== null) {
@@ -296,7 +304,7 @@ async function doExport() {
   // save() re-checks; trust that answer before asking the API for a file.
   if (!docStore.canExport) {
     blocked.value = {
-      message: 'Fix the errors first — the QuadStick would not read this.',
+      message: t('editor.export.fixErrorsFirst'),
       validation: docStore.validation,
     }
     return
@@ -310,7 +318,9 @@ async function doExport() {
   } catch (e) {
     if (e instanceof ApiError && e.isValidationBlock) {
       // the API's own re-check said no: show its findings, not just the sentence
-      blocked.value = { message: e.message, validation: e.validation ?? null }
+      // (its sentence is English; another language shows its own copy)
+      const message = locale.value === 'en' ? e.message : t('editor.export.refusedByApi')
+      blocked.value = { message, validation: e.validation ?? null }
     } else {
       docStore.error = describe(e)
     }
@@ -331,21 +341,21 @@ function printControls() {
 </script>
 
 <template>
-  <p v-if="docStore.loading" role="status">Loading the profile…</p>
+  <p v-if="docStore.loading" role="status">{{ t('editor.loading') }}</p>
 
   <p v-else-if="!doc" class="banner--error">
-    {{ docStore.error ?? 'Could not load that profile.' }}
-    <RouterLink to="/">Back to the library</RouterLink>
+    {{ docStore.error ?? t('editor.loadFailed') }}
+    <RouterLink to="/">{{ t('editor.backToLibrary') }}</RouterLink>
   </p>
 
   <div v-else class="editor-shell">
     <header class="head">
       <div>
-        <p class="crumb"><RouterLink to="/">← All profiles</RouterLink></p>
+        <p class="crumb"><RouterLink to="/">{{ t('editor.allProfiles') }}</RouterLink></p>
         <h1>{{ doc.name }}</h1>
         <p class="facts">
           <span v-if="doc.game">{{ doc.game }}</span>
-          <span>{{ doc.console === 'xbox' ? 'Xbox' : 'PlayStation' }} names</span>
+          <span>{{ t('editor.consoleNames', { console: doc.console === 'xbox' ? 'Xbox' : 'PlayStation' }) }}</span>
           <span class="mono">{{ doc.csv_filename }}</span>
         </p>
       </div>
@@ -356,9 +366,7 @@ function printControls() {
     <p v-if="docStore.error" class="banner--error" role="alert">{{ docStore.error }}</p>
 
     <p v-if="driveWarning" class="warn">
-      Emulation mode {{ emulationMode }} hides the flash drive on firmware
-      {{ doc.firmware }}. If this profile turns out to be wrong you cannot simply copy a
-      new file over — keep a known-good profile on the drive.
+      {{ t('editor.driveBanner', { mode: emulationMode, firmware: doc.firmware }) }}
     </p>
 
     <div class="layout">
@@ -367,14 +375,14 @@ function printControls() {
       </aside>
 
       <main class="work">
-        <div class="tabs" role="tablist" aria-label="Editor views">
-          <template v-for="t in TABS" :key="t">
+        <div class="tabs" role="tablist" :aria-label="t('editor.tabs.label')">
+          <template v-for="tabId in TABS" :key="tabId">
             <!-- The controller tab carries its own arrow: the tab shows the drawing,
                  the arrow opens a menu to change which controller it draws. Two
                  buttons side by side rather than one with a hidden gesture, so each
                  is one plain click. -->
             <div
-              v-if="t === 'pad'"
+              v-if="tabId === 'pad'"
               class="tab-split"
               :class="{ on: tab === 'pad' }"
               @keydown.esc="closeControllerMenu(true)"
@@ -395,13 +403,13 @@ function printControls() {
                 type="button"
                 aria-haspopup="menu"
                 :aria-expanded="controllerMenu"
-                aria-label="Choose the controller"
+                :aria-label="t('editor.tabs.chooseController')"
                 :class="{ on: tab === 'pad' }"
                 @click="controllerMenu = !controllerMenu"
               >
                 <span aria-hidden="true">▾</span>
               </button>
-              <div v-if="controllerMenu" class="tab-menu" role="menu" aria-label="Controller">
+              <div v-if="controllerMenu" class="tab-menu" role="menu" :aria-label="t('editor.tabs.controllerMenu')">
                 <button
                   v-for="c in CONTROLLERS"
                   :key="c.kind"
@@ -421,11 +429,11 @@ function printControls() {
               class="tab"
               type="button"
               role="tab"
-              :aria-selected="tab === t"
-              :class="{ on: tab === t }"
-              @click="tab = t"
+              :aria-selected="tab === tabId"
+              :class="{ on: tab === tabId }"
+              @click="tab = tabId"
             >
-              {{ TAB_NAMES[t] }}
+              {{ tabName(tabId) }}
             </button>
           </template>
         </div>
@@ -433,8 +441,14 @@ function printControls() {
         <div v-if="mode" class="mode-head">
           <h2>{{ docStore.selectedModeNumber }}. {{ mode.name }}</h2>
           <p v-if="budgetForMode" class="hint">
-            {{ budgetForMode.rows_free }} of {{ docStore.budget!.rows_max }} rows still free
-            ({{ budgetForMode.rows_active }} do something, {{ budgetForMode.rows_used }} used)
+            {{
+              t('editor.budget', {
+                free: budgetForMode.rows_free,
+                max: docStore.budget!.rows_max,
+                active: budgetForMode.rows_active,
+                used: budgetForMode.rows_used,
+              })
+            }}
           </p>
         </div>
 
@@ -452,7 +466,7 @@ function printControls() {
             <div class="side card" :class="{ lit: sideLit }">
               <MappingEditor v-if="selectedInput" :input="selectedInput" />
               <p v-else class="hint">
-                Click anything on the device to see what it does and change it.
+                {{ t('editor.deviceHint') }}
               </p>
             </div>
           </div>
@@ -465,7 +479,7 @@ function printControls() {
             <div ref="padSide" class="side card">
               <PadButtonEditor v-if="selectedPad" :part="selectedPad" :kind="padLayout.kind" />
               <p v-else class="hint">
-                Click a button on the controller to choose what on the QuadStick presses it.
+                {{ t('editor.padHint') }}
               </p>
             </div>
           </div>
@@ -484,89 +498,84 @@ function printControls() {
         <!-- profile settings ------------------------------------------------- -->
         <section v-show="tab === 'settings'" class="pane stack">
           <div class="card pad">
-            <h3>This profile</h3>
+            <h3>{{ t('editor.settings.thisProfile') }}</h3>
             <div class="grid-fields">
               <div class="field">
-                <label for="p-name">Name</label>
+                <label for="p-name">{{ t('editor.settings.name') }}</label>
                 <input id="p-name" v-model="doc.name" class="input" type="text" />
               </div>
               <div class="field">
-                <label for="p-game">Game</label>
+                <label for="p-game">{{ t('editor.settings.game') }}</label>
                 <input id="p-game" v-model="doc.game" class="input" type="text" />
               </div>
               <div class="field">
-                <label for="p-file">Filename on the QuadStick</label>
+                <label for="p-file">{{ t('editor.settings.filename') }}</label>
                 <input id="p-file" v-model="doc.csv_filename" class="input" type="text" />
-                <p class="hint">Ends in .csv, no spaces or commas.</p>
+                <p class="hint">{{ t('editor.settings.filenameHint') }}</p>
               </div>
               <div class="field">
-                <label for="p-console">Button names</label>
+                <label for="p-console">{{ t('editor.settings.buttonNames') }}</label>
                 <select id="p-console" v-model="doc.console" class="input">
                   <option value="playstation">PlayStation</option>
                   <option value="xbox">Xbox</option>
                 </select>
               </div>
               <div class="field">
-                <label for="p-fw">Firmware on the QuadStick</label>
+                <label for="p-fw">{{ t('editor.settings.firmware') }}</label>
                 <select id="p-fw" v-model.number="doc.firmware" class="input">
                   <option v-for="f in firmwares" :key="f" :value="f">{{ f }}</option>
                 </select>
                 <p class="hint">
-                  Decides which pretend-controller modes hide the flash drive. The owner's
-                  device runs {{ catalog.catalog?.default_firmware ?? 2373 }}.
+                  {{ t('editor.settings.firmwareHint', { firmware: catalog.catalog?.default_firmware ?? 2373 }) }}
                 </p>
               </div>
               <div class="field wide-field">
-                <label for="p-emu">How it pretends to be a controller</label>
+                <label for="p-emu">{{ t('editor.settings.emulation') }}</label>
                 <select id="p-emu" v-model="emulationMode" class="input">
-                  <option value="">not set</option>
+                  <option value="">{{ t('editor.settings.emulationNotSet') }}</option>
                   <option v-if="emulationUnlisted" :value="emulationMode">
-                    (current) {{ emulationMode }}
+                    {{ t('editor.settings.emulationCurrent', { value: emulationMode }) }}
                   </option>
                   <option v-for="e in emulationModes" :key="e.value" :value="e.value">
                     {{ e.label }}
                   </option>
                 </select>
-                <p v-if="driveWarning" class="hint drive">
-                  This one <b>hides the flash drive</b> on firmware {{ doc.firmware }}. You
-                  would not be able to copy a fixed profile across — keep one you know
-                  works on the drive first.
-                </p>
+                <RichText
+                  v-if="driveWarning"
+                  tag="p"
+                  class="hint drive"
+                  :text="t('editor.settings.emulationHidesDrive', { firmware: doc.firmware })"
+                />
                 <p v-else-if="driveWarning === null" class="hint drive">
                   {{ unknownFirmwareWarning(doc.firmware, emulationMode) }}
                 </p>
                 <p v-else-if="emulationMode !== ''" class="hint">
-                  The flash drive stays visible on firmware {{ doc.firmware }}. Good.
+                  {{ t('editor.settings.emulationDriveVisible', { firmware: doc.firmware }) }}
                 </p>
-                <p v-else class="hint">
-                  Not set, so the device uses its own (prefs.csv). The owner's PlayStation
-                  profiles use <b>4</b>.
-                </p>
-                <p class="hint">
-                  Written to the file as its
-                  <span class="mono">enable_DS3_emulation</span> preference row.
-                </p>
+                <RichText v-else tag="p" class="hint" :text="t('editor.settings.emulationUnset')" />
+                <i18n-t keypath="editor.settings.emulationRow" tag="p" class="hint" scope="global">
+                  <template #keyword><span class="mono">enable_DS3_emulation</span></template>
+                </i18n-t>
               </div>
               <div class="field">
-                <label for="p-channel">Connected by</label>
+                <label for="p-channel">{{ t('editor.settings.channel.label') }}</label>
                 <select id="p-channel" v-model="channel" class="input" :disabled="!doc.modes.length">
                   <option v-if="channel === 'mixed'" value="mixed" disabled>
-                    mixed — differs between modes
+                    {{ t('editor.settings.channel.mixed') }}
                   </option>
-                  <option v-for="c in CHANNEL_OPTIONS" :key="c.value" :value="c.value">
-                    {{ c.label }}
+                  <option v-for="c in CHANNEL_OPTIONS" :key="c" :value="c">
+                    {{ t(`editor.settings.channel.${c}`) }}
                   </option>
                 </select>
-                <p class="hint">Every mode carries its own; picking one here sets them all.</p>
+                <p class="hint">{{ t('editor.settings.channel.hint') }}</p>
               </div>
             </div>
           </div>
 
           <div class="card pad">
-            <h3>What you call each input</h3>
+            <h3>{{ t('editor.settings.inputNamesTitle') }}</h3>
             <p class="hint">
-              Only changes what this app and the printed card call it. The QuadStick still
-              reads the real keyword.
+              {{ t('editor.settings.inputNamesHint') }}
             </p>
             <div class="grid-fields">
               <div v-for="i in renameableInputs" :key="i" class="field">
@@ -584,15 +593,15 @@ function printControls() {
           </div>
 
           <div class="card pad">
-            <h3>Settings for this profile</h3>
-            <p class="hint">
-              These win over the QuadStick's own settings while this profile is loaded.
-              Leave one blank and the device decides —
-              <RouterLink to="/device">its settings are here</RouterLink>.
-            </p>
+            <h3>{{ t('editor.settings.prefsTitle') }}</h3>
+            <i18n-t keypath="editor.settings.prefsHint" tag="p" class="hint" scope="global">
+              <template #link>
+                <RouterLink to="/device">{{ t('editor.settings.prefsLink') }}</RouterLink>
+              </template>
+            </i18n-t>
             <PreferencesEditor
               :values="doc.preferences"
-              inherited-from="the QuadStick's own settings"
+              :inherited-from="t('editor.settings.inheritedFrom')"
               :inherited="prefs.values"
               @update="docStore.setPreference"
             />
@@ -605,13 +614,13 @@ function printControls() {
          as a right-hand rail they stole width the device pane needed. -->
     <section class="problems-strip card">
       <h2>{{ panelTitle }}</h2>
-      <p v-if="docStore.checking" class="hint" role="status">Checking…</p>
+      <p v-if="docStore.checking" class="hint" role="status">{{ t('editor.problems.checking') }}</p>
 
       <!-- Things to fix: errors block the export, warnings are worth a look. -->
       <ul v-if="toFix.length" class="problems">
         <li v-for="(f, i) in toFix" :key="`fix-${i}`" :class="f.severity">
           <button type="button" class="jump" @click="goToFinding(f)">
-            <b v-if="f.mode !== null">Mode {{ f.mode }}<template v-if="f.row"> · row {{ f.row }}</template></b>
+            <b v-if="f.mode !== null">{{ findingWhere(f) }}</b>
             <span>{{ findingText(f) }}</span>
           </button>
         </li>
@@ -622,13 +631,13 @@ function printControls() {
            mixed in, a deliberate design read as a fault the owner had to defend. -->
       <details v-if="notes.length" class="notes" :open="!toFix.length">
         <summary>
-          What this profile does
-          <small>{{ notes.length }} {{ notes.length === 1 ? 'note' : 'notes' }} — nothing to fix</small>
+          {{ t('editor.problems.notesSummary') }}
+          <small>{{ t('editor.problems.notesCount', { n: notes.length }, notes.length) }}</small>
         </summary>
         <ul class="problems">
           <li v-for="(f, i) in notes" :key="`note-${i}`" class="info">
             <button type="button" class="jump" @click="goToFinding(f)">
-              <b v-if="f.mode !== null">Mode {{ f.mode }}<template v-if="f.row"> · row {{ f.row }}</template></b>
+              <b v-if="f.mode !== null">{{ findingWhere(f) }}</b>
               <span>{{ findingText(f) }}</span>
             </button>
           </li>
@@ -636,7 +645,7 @@ function printControls() {
       </details>
 
       <p v-if="!toFix.length && !notes.length" class="hint">
-        This profile will load and behave as written.
+        {{ t('editor.problems.allGood') }}
       </p>
     </section>
 
@@ -645,7 +654,7 @@ function printControls() {
       <p class="consequence">{{ consequence }}</p>
       <div class="spacer" />
       <p v-if="docStore.budget" class="hint counts">
-        {{ docStore.budget.modes_used }}/{{ docStore.budget.modes_max }} modes
+        {{ t('editor.bottomBar.modesCount', { used: docStore.budget.modes_used, max: docStore.budget.modes_max }) }}
       </p>
       <button
         class="btn btn--small"
@@ -653,7 +662,7 @@ function printControls() {
         :disabled="!docStore.dirty || docStore.saving"
         @click="docStore.revert()"
       >
-        Undo my changes
+        {{ t('editor.bottomBar.undo') }}
       </button>
       <button
         class="btn btn--small btn--primary"
@@ -661,23 +670,31 @@ function printControls() {
         :disabled="!docStore.dirty || docStore.saving"
         @click="docStore.save()"
       >
-        {{ docStore.saving ? 'Saving…' : docStore.dirty ? 'Save' : 'Saved' }}
+        {{
+          docStore.saving
+            ? t('editor.bottomBar.saving')
+            : docStore.dirty
+              ? t('editor.bottomBar.save')
+              : t('editor.bottomBar.saved')
+        }}
       </button>
       <button class="btn btn--small" type="button" @click="printCard">
-        Print detailed sheets
+        {{ t('editor.bottomBar.printCard') }}
       </button>
-      <button class="btn btn--small" type="button" @click="printSummary">Print summary</button>
+      <button class="btn btn--small" type="button" @click="printSummary">
+        {{ t('editor.bottomBar.printSummary') }}
+      </button>
       <button class="btn btn--small" type="button" @click="printControls">
-        Print control table
+        {{ t('editor.bottomBar.printControls') }}
       </button>
       <button
         class="btn btn--small"
         type="button"
         :disabled="!docStore.canExport"
-        :title="docStore.canExport ? '' : 'Fix the errors first — the QuadStick would not read this'"
+        :title="docStore.canExport ? '' : t('editor.bottomBar.exportBlockedTitle')"
         @click="doExport"
       >
-        Export CSV
+        {{ t('editor.bottomBar.exportCsv') }}
       </button>
     </BottomBar>
   </div>
@@ -690,13 +707,15 @@ function printControls() {
   />
 
   <!-- export refused ------------------------------------------------------- -->
-  <ModalDialog :open="blocked !== null" title="Export refused" @close="blocked = null">
+  <ModalDialog :open="blocked !== null" :title="t('editor.export.refusedTitle')" @close="blocked = null">
     <template v-if="blocked">
       <p>{{ blocked.message }}</p>
       <FindingsList :validation="blocked.validation" />
     </template>
     <template #actions>
-      <button class="btn btn--primary" type="button" @click="blocked = null">Close</button>
+      <button class="btn btn--primary" type="button" @click="blocked = null">
+        {{ t('editor.export.close') }}
+      </button>
     </template>
   </ModalDialog>
 </template>

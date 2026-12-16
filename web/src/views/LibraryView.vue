@@ -66,16 +66,17 @@ const filteredOut = computed(
  * hardware ("DualShock 4 (PS4 / PS5 via adapter)") because a validation message has to
  * be unambiguous; a row of chips has no room for that, so these are the short forms.
  * Anything the catalog gains beyond this list still gets a chip, under its own name.
+ * Functions, so the two with words in them follow the language.
  */
-const SHORT_MODE_LABELS: Record<number, string> = {
-  0: 'PC / Mac / PS3',
-  1: 'PS3 (DualShock 3)',
-  2: 'x360ce',
-  3: 'Xbox 360',
-  4: 'PS4 / PS5',
-  5: 'Switch',
-  6: 'PS4 / PS5, no drive',
-  7: 'PS4 wireless',
+const SHORT_MODE_LABELS: Record<number, () => string> = {
+  0: () => 'PC / Mac / PS3',
+  1: () => 'PS3 (DualShock 3)',
+  2: () => 'x360ce',
+  3: () => 'Xbox 360',
+  4: () => 'PS4 / PS5',
+  5: () => 'Switch',
+  6: () => t('library.emulationChip.noDrive'),
+  7: () => t('library.emulationChip.wireless'),
 }
 
 /**
@@ -85,7 +86,7 @@ const SHORT_MODE_LABELS: Record<number, string> = {
  */
 const emulationChips = computed(() =>
   Object.entries(catalog.catalog?.emulation_modes ?? {})
-    .map(([k, full]) => ({ mode: Number(k), label: SHORT_MODE_LABELS[Number(k)] ?? full, full }))
+    .map(([k, full]) => ({ mode: Number(k), label: SHORT_MODE_LABELS[Number(k)]?.() ?? full, full }))
     .filter((e) => store.presentEmulations.has(e.mode) || store.emulationFilter.has(e.mode))
     .sort((a, b) => a.mode - b.mode),
 )

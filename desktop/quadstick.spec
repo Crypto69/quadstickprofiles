@@ -18,12 +18,13 @@ for path in SRC:
     if path not in sys.path:
         sys.path.insert(0, path)
 
-datas = collect_data_files("qsprofile")                      # keywords/*.txt, assets/*.webp
+datas = collect_data_files("qsprofile")      # keywords/*.txt, assets/*.webp, locales/*.json
 datas += [
     (str(ROOT / "web" / "dist"), "web_dist"),
     (str(ROOT / "fixtures"), "fixtures"),
     (str(ROOT / "actions"), "actions"),
     (str(ROOT / "api" / "alembic"), "alembic"),               # env.py + versions/, loaded by path
+    (str(HERE / "locales"), "desktop_locales"),               # words.py: message boxes, drive refusals
 ]
 
 # version.txt is written by build.sh / build.ps1 and is gitignored, so running
@@ -98,5 +99,11 @@ if sys.platform == "darwin":
             # none: the app talks only to itself over plain http on 127.0.0.1).
             "LSApplicationCategoryType": "public.app-category.utilities",
             "ITSAppUsesNonExemptEncryption": False,
+            # The languages the app speaks (web/src/i18n, desktop/locales), so macOS says
+            # its own words in them too: the Save and Open panels' buttons, and the
+            # web view's navigator.languages. Without this an English-only bundle gets
+            # English panels on a Spanish Mac. Apple's names: zh-Hans is zh-CN.
+            "CFBundleLocalizations": ["en", "es", "fr", "de", "pt-BR", "ja", "zh-Hans", "ko"],
+            "CFBundleDevelopmentRegion": "en",
         },
     )

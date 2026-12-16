@@ -5,6 +5,7 @@
  * which is exactly what this app must never require.
  */
 import { computed, nextTick, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { ComponentPublicInstance } from 'vue'
 import ModalDialog from './ModalDialog.vue'
 import { ledPatternClashes, ledsFor } from '@/device/layout'
@@ -12,6 +13,7 @@ import type { EditMode } from '@/stores/document'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 
+const { t, locale } = useI18n()
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 
@@ -57,6 +59,11 @@ function clashes(position: number) {
   return ledPatternClashes(position, modes.value.length)
 }
 
+/** "3", "3 and 8": the clashing mode numbers, listed the way the language lists things. */
+function clashList(numbers: number[]) {
+  return new Intl.ListFormat(locale.value, { type: 'conjunction' }).format(numbers.map(String))
+}
+
 async function startRename(key: string, name: string) {
   renaming.value = key
   draftName.value = name
@@ -90,6 +97,8 @@ function deleteConfirmed() {
 }
 
 function addMode() {
+  // The default name stays English: it is written to the device file (C1), and the
+  // QuadStick's file reader is not known to cope with non-ASCII text.
   const name = newName.value.trim() || `Mode ${modes.value.length + 1}`
   docStore.addMode(name, maxModes.value)
   newName.value = ''
@@ -97,8 +106,8 @@ function addMode() {
 </script>
 
 <template>
-  <nav class="rail" aria-label="Modes">
-    <h2>Modes</h2>
+  <nav class="rail" :aria-label="t('editor.modeRail.title')">
+    <h2>{{ t('editor.modeRail.title') }}</h2>
 
     <ol>
       <li
@@ -116,7 +125,7 @@ function addMode() {
             v-model="draftName"
             class="input rename"
             type="text"
-            :aria-label="`Rename mode ${i + 1}`"
+            :aria-label="t('editor.modeRail.renameBox', { n: i + 1 })"
             @keydown.enter.prevent="commitRename"
             @keydown.esc.prevent="closeRename"
             @blur="commitRename"
@@ -136,7 +145,7 @@ function addMode() {
           <span class="names">
             <b>{{ m.name }}</b>
             <span class="under">
-              <small v-if="rows(i + 1)">{{ rows(i + 1)!.rows_used }} rows</small>
+              <small v-if="rows(i + 1)">{{ t('editor.modeRail.rows', { n: rows(i + 1)!.rows_used }, rows(i + 1)!.rows_used) }}</small>
               <span class="leds" aria-hidden="true">
                 <i v-for="(c, li) in ledsFor(i + 1)" :key="li" :class="[c, { on: c !== 'off' }]" />
               </span>
@@ -155,7 +164,7 @@ function addMode() {
             class="btn btn--small btn--quiet"
             type="button"
             :disabled="i === 0"
-            :aria-label="`Move ${m.name} up, to mode ${i}`"
+            :aria-label="t('editor.modeRail.moveUp', { name: m.name, n: i })"
             @click="docStore.moveMode(m.key, -1)"
           >
             ↑
@@ -164,7 +173,7 @@ function addMode() {
             class="btn btn--small btn--quiet"
             type="button"
             :disabled="i === modes.length - 1"
-            :aria-label="`Move ${m.name} down, to mode ${i + 2}`"
+            :aria-label="t('editor.modeRail.moveDown', { name: m.name, n: i + 2 })"
             @click="docStore.moveMode(m.key, 1)"
           >
             ↓
@@ -173,64 +182,73 @@ function addMode() {
             :ref="(el) => trackRenameButton(m.key, el)"
             class="btn btn--small btn--quiet"
             type="button"
-            :aria-label="`Rename ${m.name}`"
+            :aria-label="t('editor.modeRail.renameLabel', { name: m.name })"
             @click="startRename(m.key, m.name)"
           >
-            Rename
+            {{ t('editor.modeRail.rename') }}
           </button>
           <button
             class="btn btn--small btn--quiet btn--danger"
             type="button"
-            :aria-label="`Delete ${m.name}`"
+            :aria-label="t('editor.modeRail.deleteLabel', { name: m.name })"
             @click="confirmDelete = m"
           >
-            Delete
+            {{ t('editor.modeRail.delete') }}
           </button>
         </div>
 
         <p v-if="clashes(i + 1).length" class="clash">
-          The lights for this mode look the same as mode
-          {{ clashes(i + 1).join(' and ') }} — you cannot tell them apart on the device.
+          {{ t('editor.modeRail.clash', { modes: clashList(clashes(i + 1)) }) }}
         </p>
       </li>
     </ol>
 
     <div class="add">
       <div class="field">
-        <label for="new-mode">Add a mode</label>
+        <label for="new-mode">{{ t('editor.modeRail.addLabel') }}</label>
         <input
           id="new-mode"
           v-model="newName"
           class="input"
           type="text"
-          placeholder="Driving"
+          :placeholder="t('editor.modeRail.addPlaceholder')"
           :disabled="full"
           @keydown.enter="addMode"
         />
       </div>
-      <button class="btn btn--small" type="button" :disabled="full" @click="addMode">Add</button>
+      <button class="btn btn--small" type="button" :disabled="full" @click="addMode">{{ t('editor.modeRail.add') }}</button>
       <p class="hint">
-        {{ modes.length }} of {{ maxModes }} modes.
-        <span v-if="full">That is the most the QuadStick reads.</span>
+        {{ t('editor.modeRail.count', { count: modes.length, max: maxModes }) }}
+        <span v-if="full">{{ t('editor.modeRail.full') }}</span>
         <span v-else>
-          A new mode starts with a way out: side tube sip for the next mode, puff for the one
-          before.
+          {{ t('editor.modeRail.wayOut') }}
         </span>
       </p>
     </div>
 
     <!-- delete asks first: a mode takes every one of its rows with it ---------- -->
-    <ModalDialog :open="confirmDelete !== null" title="Delete this mode?" @close="confirmDelete = null">
-      <p v-if="confirmDelete">
-        <b>{{ confirmDelete.name }}</b> and its
-        {{ confirmDelete.mappings.length }}
-        {{ confirmDelete.mappings.length === 1 ? 'row' : 'rows' }} will be removed from this
-        profile, and the modes after it move up a number. Nothing changes on the QuadStick
-        until you export.
-      </p>
+    <ModalDialog
+      :open="confirmDelete !== null"
+      :title="t('editor.modeRail.deleteTitle')"
+      @close="confirmDelete = null"
+    >
+      <i18n-t
+        v-if="confirmDelete"
+        keypath="editor.modeRail.deleteText"
+        tag="p"
+        scope="global"
+        :plural="confirmDelete.mappings.length"
+      >
+        <template #name><b>{{ confirmDelete.name }}</b></template>
+        <template #n>{{ confirmDelete.mappings.length }}</template>
+      </i18n-t>
       <template #actions>
-        <button class="btn" type="button" @click="confirmDelete = null">Keep it</button>
-        <button class="btn btn--danger" type="button" @click="deleteConfirmed">Delete</button>
+        <button class="btn" type="button" @click="confirmDelete = null">
+          {{ t('editor.modeRail.keepIt') }}
+        </button>
+        <button class="btn btn--danger" type="button" @click="deleteConfirmed">
+          {{ t('editor.modeRail.delete') }}
+        </button>
       </template>
     </ModalDialog>
   </nav>

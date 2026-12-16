@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "(actuel) {value}",
+    "then": "{before} puis {after}",
+    "outputGroup": {
+      "button": "bouton",
+      "dpad": "croix directionnelle",
+      "stick": "stick",
+      "system": "système",
+      "keyboard": "clavier",
+      "ir": "infrarouge",
+      "other": "autre",
+      "unknown": "inconnu"
+    }
+  },
+  "table": {
+    "hideUnused": "Masquer la {n} ligne que rien ne déclenche | Masquer les {n} lignes que rien ne déclenche",
+    "showing": "{shown} affichées sur {total}. Les lignes masquées restent dans le fichier, et les numéros de ligne ci-dessous sont toujours ceux du fichier.",
+    "caption": "Toutes les lignes de ce mode, dans l’ordre où le QuadStick les lit",
+    "colRow": "Ligne",
+    "colOutput": "Sortie",
+    "colFunction": "Comportement",
+    "colInput": "Entrée",
+    "colNote": "Note",
+    "colActions": "Actions",
+    "preferenceValue": "réglé sur {value} tant que ce mode est actif",
+    "outputAria": "Sortie de la ligne {row}",
+    "choose": "choisir…",
+    "functionAria": "Comportement de la ligne {row} : {function}",
+    "inputAria": "Entrée de la ligne {row}",
+    "noInput": "— rien (ligne inutilisée) —",
+    "noteAria": "Note de la ligne {row}",
+    "whyPreference": "Un réglage pour ce mode seulement, gardé tel quel",
+    "whySequence": "Une séquence, gardée telle quelle",
+    "deleteAria": "Supprimer la ligne {row}",
+    "delete": "Supprimer",
+    "done": "Terminé",
+    "allUnused": "Toutes les lignes de ce mode attendent une entrée. Décochez la case ci-dessus pour les voir.",
+    "problemRow": "Ligne {row}",
+    "addRow": "Ajouter une ligne",
+    "notesHint": "Les notes restent dans cette application. Le QuadStick ne les voit jamais, et il arrête de lire un mode à la première ligne sans sortie."
+  },
+  "mappingEditor": {
+    "olderName": "ancien nom",
+    "nothingYet": "Rien ne se passe encore quand vous l’utilisez.",
+    "sequenceSentence": "Le QuadStick appuie sur {output} quand vous faites {inputs}, dans cet ordre.",
+    "sequenceHint": "C’est une séquence : plusieurs entrées, faites dans l’ordre. L’application la garde exactement telle quelle, car les séquences ne sont pas encore vérifiées sur un appareil.",
+    "sentence": "{input} appuie sur {output}.",
+    "sentenceAs": "{input} appuie sur {output}, avec {function}.",
+    "nothingOutput": "rien pour l’instant",
+    "chooseOutput": "choisir une sortie…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "Sortie actionnée par {input}",
+    "details": "Détails",
+    "hideDetails": "Masquer les détails",
+    "remove": "Retirer",
+    "actionLabel": "Ce que ça fait dans le jeu",
+    "actionPlaceholder": "Tirer, Sauter, Viser…",
+    "actionHint": "C’est ce que la carte imprimée affiche à la place du nom du bouton.",
+    "noteLabel": "Note pour vous-même",
+    "noteHint": "Gardée dans cette application seulement : les notes ne sont jamais écrites sur le QuadStick.",
+    "add": "Ajouter quelque chose ici"
+  },
+  "chip": {
+    "after": "après {inputs}"
+  },
+  "functionPicker": {
+    "label": "Comportement",
+    "unknown": "Le QuadStick ne connaît pas {function} et le lit comme {normal}. Choisissez celle que vous vouliez.",
+    "notWholeNumber": "{value} n’est pas un nombre entier ; le QuadStick le lit comme 0. Tapez un nombre pour le remplacer.",
+    "param": {
+      "repeatRate": {
+        "label": "Appuis par seconde",
+        "hint": "La vitesse du tir automatique tant que c’est maintenu"
+      },
+      "repeatDelay": {
+        "label": "Délai de maintien (ms)",
+        "hint": "Attendre ce temps avant de commencer à répéter"
+      },
+      "pulseLength": {
+        "label": "Durée d’appui (ms)",
+        "hint": "Combien de temps dure chaque appui"
+      },
+      "pulseCount": {
+        "label": "Nombre",
+        "hint": "Combien d’appuis par déclenchement. Vide ou 0 veut dire un seul"
+      },
+      "dutyCycle": {
+        "label": "Cycle (ms)",
+        "hint": "Durée d’un cycle marche-arrêt. La force de votre aspiration ou de votre souffle règle la part du cycle en marche"
+      },
+      "greaterThreshold": {
+        "label": "Seuil (%)",
+        "hint": "Se déclenche au-dessus de cette pression"
+      },
+      "greaterUpper": {
+        "label": "Limite haute (%)",
+        "hint": "Ne se déclenche plus au-dessus de cette pression. Vide veut dire sans limite haute"
+      },
+      "lessThreshold": {
+        "label": "Seuil (%)",
+        "hint": "Se déclenche en dessous de cette pression"
+      },
+      "forceOffDelay": {
+        "label": "Délai (ms)",
+        "hint": "Attendre ce temps avant de forcer l’arrêt. Vide veut dire tout de suite"
+      },
+      "latchHold": {
+        "label": "Durée de maintien (ms)",
+        "hint": "Maintenir ce temps pour le verrouiller en marche"
+      },
+      "delayOffExtra": {
+        "label": "Temps en plus (ms)",
+        "hint": "Reste actif ce temps après que vous relâchez"
+      },
+      "delayOnDelay": {
+        "label": "Délai (ms)",
+        "hint": "Attend ce temps avant de démarrer"
+      },
+      "delayOnFor": {
+        "label": "Puis pendant (ms)",
+        "hint": "Combien de temps il reste ensuite actif. Vide veut dire tant que c’est maintenu ; exactement 1 veut dire le verrouiller en marche"
+      },
+      "tapLength": {
+        "label": "Durée d’un appui bref (ms)",
+        "hint": "Au-delà, cela compte comme un maintien"
+      },
+      "tapPress": {
+        "label": "Durée d’appui (ms)",
+        "hint": "Combien de temps dure l’appui envoyé. Exactement 1 veut dire bascule"
+      },
+      "valueStep": {
+        "label": "Pas (%)",
+        "hint": "De combien le changer"
+      },
+      "valueEvery": {
+        "label": "Toutes les (ms)",
+        "hint": "Intervalle de répétition tant que c’est maintenu"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "libre",
+    "freeAria": "{input} : libre, rien d’assigné",
+    "mappedAria": "{input} : {count} assigné(s)"
+  },
+  "modeMap": {
+    "diagramAria": "Comment le {count} mode est relié | Comment les {count} modes sont reliés",
+    "trapWarning": "Impossible de quitter {modes} : rien n’y change de mode, donc le seul moyen d’en sortir est de débrancher le QuadStick.",
+    "trappedMode": "le mode {n} ({name})",
+    "listSeparator": ", ",
+    "noTraps": "Chaque mode a une sortie."
+  }
+}

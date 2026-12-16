@@ -1,0 +1,10 @@
+{
+  "lit": "{colour}の LED {n}",
+  "and": " と ",
+  "none": "LED なし",
+  "colour": {
+    "purple": "紫",
+    "blue": "青",
+    "red": "赤"
+  }
+}

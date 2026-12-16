@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "Cette application ne connaît pas le firmware {firmware} ; elle ne peut donc pas savoir si la mémoire flash reste visible en mode d’émulation {mode}. Gardez sur le lecteur un profil qui fonctionne avant de l’essayer.",
+  "parts": {
+    "left": "Gauche",
+    "centre": "Centre",
+    "right": "Droite",
+    "leftHole": "Trou gauche",
+    "centreHole": "Trou central",
+    "rightHole": "Trou droit",
+    "sideTube": "Tube latéral",
+    "lipButton": "Bouton des lèvres",
+    "joystick": "Joystick",
+    "statusLeds": "LED d’état",
+    "topJack": "Prise du haut",
+    "lipJack": "Prise lèvres",
+    "bottomJack": "Prise du bas",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "Le trou gauche de l’embout buccal. Aspirez ou soufflez dedans, légèrement ou fort.",
+    "centreHole": "Le trou central de l’embout buccal. Aspirez ou soufflez dedans, légèrement ou fort.",
+    "rightHole": "Le trou droit de l’embout buccal. Aspirez ou soufflez dedans, légèrement ou fort.",
+    "sideTube": "Le tube sur son propre support, à droite. Sert en général à changer de mode.",
+    "lipButton": "Le bouton sous l’embout buccal. Appuyez dessus avec la lèvre ou le menton.",
+    "joystick": "Le disque derrière l’embout buccal. Bougez la tête pour le pousser.",
+    "jack": "{jack} : entrées pour contacteurs {first} et {second}."
+  },
+  "strengths": {
+    "softPuff": "Souffle léger",
+    "puff": "Souffle",
+    "sip": "Aspiration",
+    "softSip": "Aspiration légère"
+  },
+  "combos": {
+    "leftCentre": "Gauche + Centre",
+    "rightCentre": "Droite + Centre",
+    "leftRight": "Gauche + Droite",
+    "allThree": "Les trois"
+  },
+  "hotspot": {
+    "mapped": "Rien d’assigné ici dans ce mode. | 1 assignation ici dans ce mode. | {n} assignations ici dans ce mode.",
+    "described": "{name}. {hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "L’avant du QuadStick : embout buccal, tube latéral, bouton des lèvres et joystick",
+    "rearAlt": "L’arrière du QuadStick, avec les prises {top}, {lip}, {bottom} et {usb}",
+    "ledKey": "Dans {mode}, les LED du QuadStick affichent : {leds}.",
+    "pickHint": "Cliquez sur une partie de l’image pour ne voir que ce qu’elle fait.",
+    "sipPuffHint": "Aspirer, c’est tirer de l’air ; souffler, c’est en pousser. Léger, c’est en douceur : le QuadStick fait un bip. Fort, c’est franchement : il fait un clic.",
+    "showingOnly": "Affichage limité à {part}.",
+    "showWholeDevice": "Afficher tout l’appareil",
+    "mouthpieceHeading": "Embout buccal et tube latéral",
+    "hideUnused": "Masquer les inutilisés",
+    "hiddenSummary": "{shown} partie sur {total} et {shownPressures} pressions sur {totalPressures} affichées. | {shown} parties sur {total} et {shownPressures} pressions sur {totalPressures} affichées.",
+    "untickFree": "Décochez pour assigner quelque chose à une partie libre.",
+    "nothingOnPart": "{part} : rien dans ce mode.",
+    "nothingOnMouthpiece": "Rien sur l’embout buccal ni sur le tube latéral dans ce mode.",
+    "untickThere": "Décochez pour y assigner quelque chose.",
+    "pressure": "Pression",
+    "combosHeading": "Deux ou trois trous ensemble",
+    "joystickEmpty": "Rien sur le joystick dans ce mode : il n’y fait rien.",
+    "jacksHeading": "Prises pour contacteurs",
+    "jackNumbering": "La numérotation suit ce qui est imprimé sur le boîtier : la prise du haut est **7–8**, pas 3–4."
+  },
+  "profiles": {
+    "title": "Sur le QuadStick",
+    "reading": "Lecture du lecteur {name} en cours.",
+    "needsPermission": "Le lecteur {name} est branché. Appuyez sur {choose} puis sur {open}, une seule fois, pour autoriser l’application à l’utiliser.",
+    "openButton": "Ouvrir",
+    "plugIn": "Branchez le QuadStick. L’application cherche le lecteur nommé {name}.",
+    "chooseDrive": "Choisir le lecteur…",
+    "useDifferentDrive": "Utiliser un autre lecteur…",
+    "loading": "Chargement…",
+    "emptyLive": "Une fois le QuadStick branché, ses profils s’affichent ici, avec les LED qui permettent de choisir chacun.",
+    "emptyBrowser": "Sauvegardez le QuadStick ci-dessus, et ses profils s’affichent ici, avec les LED qui permettent de choisir chacun.",
+    "untilThen": "En attendant, voici le contenu de la sauvegarde la plus récente, du {when}.",
+    "fromBackup": "D’après la sauvegarde du {when}. Sauvegardez à nouveau après avoir modifié le lecteur.",
+    "howToPick": "Pour choisir un profil : aspirez fort et longuement dans le tube latéral, bougez le joystick jusqu’à ce que les LED correspondent, puis appuyez sur le bouton des lèvres.",
+    "noneOnDrive": "Il n’y a aucun profil sur le lecteur.",
+    "noneInBackup": "Cette sauvegarde ne contient aucun profil.",
+    "fileHeading": "Fichier",
+    "lightsHeading": "LED",
+    "profileHeading": "Profil",
+    "pastMax": "au-delà de {max} : le QuadStick ne peut pas le choisir",
+    "skipped": "Absents de la liste : {files}. Le QuadStick écarte tout fichier dont le nom contient {prefs}, si bien qu’il ne peut jamais être choisi. Renommez-le pour l’utiliser comme profil."
+  },
+  "leds": {
+    "cannotPick": "le QuadStick ne peut pas choisir ce fichier"
+  },
+  "drive": {
+    "desktopOnlyWrite": "Seule l’application de bureau peut écrire sur le lecteur."
+  }
+}

@@ -568,6 +568,12 @@ PREFERENCES = {'joystick_deflection_maximum': {'label': 'Joystick sensitivity',
            'modeOverride': True}}
 
 CATEGORIES = list(dict.fromkeys(p["category"] for p in PREFERENCES.values()))
+# A stable id per category, for the language files (catalog.prefCategory.<id>) and for
+# a page that must tell the categories apart whatever language their names are in.
+CATEGORY_IDS = {"Joystick": "joystick", "Sip and puff": "sipAndPuff", "Lip sensor": "lipSensor",
+                "Mouse": "mouse", "Sound and lights": "soundAndLights", "Bluetooth": "bluetooth",
+                "Inputs and outputs": "inputsAndOutputs", "USB and compatibility": "usbAndCompatibility",
+                "Advanced": "advanced"}
 MODE_OVERRIDABLE = {k for k, p in PREFERENCES.items() if p.get("modeOverride")}
 
 # Pairs the firmware needs in order: (lower key, minimum gap, higher key, zero_means_unset).

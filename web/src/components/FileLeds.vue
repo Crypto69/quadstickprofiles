@@ -3,12 +3,14 @@
 // firmware's colours, with the same pattern in words for a screen reader. Used by
 // the drive list and by the replace dialog's "after" list.
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { MAX_SELECTABLE_FILES, fileLedsFor, ledSentence } from '@/device/layout'
 
 const props = defineProps<{ n: number }>()
+const { t } = useI18n()
 const leds = computed(() => fileLedsFor(props.n))
 const words = computed(() =>
-  props.n <= MAX_SELECTABLE_FILES ? ledSentence(leds.value) : 'the QuadStick cannot pick this file',
+  props.n <= MAX_SELECTABLE_FILES ? ledSentence(leds.value) : t('device.leds.cannotPick'),
 )
 </script>
 

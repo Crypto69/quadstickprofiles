@@ -5,6 +5,7 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { api } from '@/api/client'
 import { describe } from '@/api/errors'
+import { i18n } from '@/i18n'
 import type {
   Budget, Channel, Console, Finding, FunctionParam, MappingIn, ModeIn, Profile, ProfileCreate,
   ProfileMeta,
@@ -467,7 +468,7 @@ export const useDocumentStore = defineStore('document', () => {
     if (names[input]) return names[input]
     if (input.endsWith('_soft')) {
       const hard = names[input.slice(0, -'_soft'.length)]
-      if (hard) return `${hard} (soft)`
+      if (hard) return i18n.global.t('editor.document.softVariant', { name: hard })
     }
     return fallback
   }

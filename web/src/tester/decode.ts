@@ -13,6 +13,7 @@
  *   byte 6      L1 R1 L2 R2 share options L3 R3 (bit 0 … 7)
  *   byte 7      0x01 PS, 0x02 touchpad
  */
+import { i18n } from '@/i18n'
 
 /** The first ten bytes of a report, byte 0 the report id. */
 export type Report = readonly number[]
@@ -101,23 +102,36 @@ export function rawButtons(b: Report): string[] {
   return RAW.filter(([byte, mask]) => ((b[byte] ?? 0) & mask) !== 0).map(([, , name]) => name)
 }
 
-export const TUBE_NAME: Record<Tube, string> = {
-  left: 'left',
-  center: 'centre',
-  right: 'right',
-  side: 'side tube',
-  lip: 'lip button',
+export type MouthTube = 'left' | 'center' | 'right'
+
+export function isMouthTube(t: Tube | undefined): t is MouthTube {
+  return t === 'left' || t === 'center' || t === 'right'
 }
 
-/** "hard sip, left tube", "gentle puff, left + centre tubes", "lip button". */
+/** The asked level and action as one message key: hardSip, gentlePuff… */
+export function actionKey(i: Pick<TesterInput, 'action' | 'level'>): 'hardSip' | 'hardPuff' | 'gentleSip' | 'gentlePuff' {
+  return `${i.level === 'gentle' ? 'gentle' : 'hard'}${i.action === 'puff' ? 'Puff' : 'Sip'}`
+}
+
+/** "left tube", "right + centre tubes", "side tube". */
+function whereWords(tubes: Tube[]): string {
+  const { t } = i18n.global
+  const [a, b] = tubes
+  if (a === 'side') return t('tester.input.where.side')
+  if (tubes.length === 2 && isMouthTube(a) && isMouthTube(b)) {
+    return t('tester.input.where.two', { first: t(`tester.tube.${a}`), second: t(`tester.tube.${b}`) })
+  }
+  return isMouthTube(a) ? t(`tester.input.where.${a}`) : tubes.join(' + ')
+}
+
+/** "hard sip, left tube", "gentle puff, right + centre tubes", "lip button".
+ *  In the language showing now: call it where the text is shown. */
 export function describe(spec: TesterSpec, id: string): string {
   const i = spec.inputs[id]
   if (!i) return id
-  if (i.action === 'press') return 'lip button'
-  const where = i.tubes.map((t) => TUBE_NAME[t]).join(' + ')
-  const what = `${i.level === 'gentle' ? 'gentle' : 'hard'} ${i.action}`
-  if (i.tubes[0] === 'side') return `${what}, side tube`
-  return `${what}, ${where} tube${i.tubes.length > 1 ? 's' : ''}`
+  const { t } = i18n.global
+  if (i.action === 'press') return t('tester.input.lip')
+  return t(`tester.input.${actionKey(i)}`, { where: whereWords(i.tubes) })
 }
 
 /**

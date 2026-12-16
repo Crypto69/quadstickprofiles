@@ -6,6 +6,7 @@
  * so nothing is lost.
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { FunctionDemo } from '@/learn/topics'
 
 const props = withDefaults(
@@ -16,6 +17,8 @@ const props = withDefaults(
   }>(),
   { play: null },
 )
+
+const { t } = useI18n()
 
 const TICK_MS = 320
 const tick = ref(0)
@@ -79,9 +82,9 @@ function cells(series: boolean[]) {
       <span>{{ demo.plain }}</span>
     </figcaption>
 
-    <div class="tracks" :aria-label="`${demo.name}: ${demo.plain}`" role="img">
+    <div class="tracks" :aria-label="t('learn.demoChart.label', { name: demo.name, plain: demo.plain })" role="img">
       <div class="track">
-        <span class="tname">You</span>
+        <span class="tname">{{ t('learn.demoChart.you') }}</span>
         <span class="bars">
           <i
             v-for="c in cells(demo.input)"
@@ -92,7 +95,7 @@ function cells(series: boolean[]) {
         </span>
       </div>
       <div class="track">
-        <span class="tname">Console</span>
+        <span class="tname">{{ t('learn.demoChart.console') }}</span>
         <span class="bars">
           <i
             v-for="c in cells(demo.output)"
@@ -105,8 +108,8 @@ function cells(series: boolean[]) {
     </div>
 
     <p v-if="!reduceMotion" class="live" aria-hidden="true">
-      <span :class="{ lit: inputNow }">sipping</span>
-      <span :class="{ lit: outputNow }">button pressed</span>
+      <span :class="{ lit: inputNow }">{{ t('learn.demoChart.sipping') }}</span>
+      <span :class="{ lit: outputNow }">{{ t('learn.demoChart.pressed') }}</span>
     </p>
 
     <p v-if="demo.note" class="hint">{{ demo.note }}</p>

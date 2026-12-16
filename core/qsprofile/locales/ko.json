@@ -1,0 +1,613 @@
+{
+  "catalog": {
+    "tube": {
+      "left": "왼쪽",
+      "center": "가운데",
+      "right": "오른쪽",
+      "left_center": "왼쪽 + 가운데",
+      "right_center": "오른쪽 + 가운데",
+      "left_right": "왼쪽 + 오른쪽",
+      "triple": "세 구멍 모두",
+      "right_mode": "오른쪽 + 측면 튜브",
+      "side": "측면 튜브"
+    },
+    "direction": {
+      "up": "위",
+      "down": "아래",
+      "left": "왼쪽",
+      "right": "오른쪽",
+      "N": "북",
+      "NE": "북동",
+      "E": "동",
+      "SE": "남동",
+      "S": "남",
+      "SW": "남서",
+      "W": "서",
+      "NW": "북서"
+    },
+    "input": {
+      "tubeSip": "{tube} 빨기",
+      "tubeSoftSip": "{tube} 약하게 빨기",
+      "tubePuff": "{tube} 불기",
+      "tubeSoftPuff": "{tube} 약하게 불기",
+      "lip": "입술 버튼",
+      "lip_soft": "입술 버튼 (약하게)",
+      "joystick": "조이스틱 {direction}",
+      "joystickInner": "조이스틱 {direction} (안쪽)",
+      "center": "조이스틱 중앙",
+      "any_direction": "조이스틱 아무 방향",
+      "switchInput": "스위치 입력 {n}",
+      "constant": "항상 켜짐",
+      "none": "입력 없음"
+    },
+    "legacy": {
+      "push": "조이스틱 누르기 (옛 이름)",
+      "right_sip_long": "측면 튜브 길게 빨기 (옛 이름)",
+      "right_puff_long": "측면 튜브 길게 불기 (옛 이름)",
+      "bluetooth_status": "블루투스 연결됨 (옛 이름)"
+    },
+    "jack": {
+      "bottom_in": "아래쪽 'In' 잭",
+      "usb_a": "USB-A 잭",
+      "lip": "입술 잭",
+      "top_in": "위쪽 'In 7-8' 잭"
+    },
+    "output": {
+      "x": "✕",
+      "circle": "○",
+      "square": "□",
+      "triangle": "△",
+      "left_1": "L1",
+      "left_2": "L2",
+      "left_3": "L3",
+      "right_1": "R1",
+      "right_2": "R2",
+      "right_3": "R3",
+      "select": "공유 버튼",
+      "start": "옵션 버튼",
+      "ps3": "PS",
+      "touch": "터치패드",
+      "dpad_N": "D패드 위",
+      "dpad_NE": "D패드 오른쪽 위",
+      "dpad_E": "D패드 오른쪽",
+      "dpad_SE": "D패드 오른쪽 아래",
+      "dpad_S": "D패드 아래",
+      "dpad_SW": "D패드 왼쪽 아래",
+      "dpad_W": "D패드 왼쪽",
+      "dpad_NW": "D패드 왼쪽 위",
+      "left_joy_up": "왼쪽 스틱 위",
+      "left_joy_down": "왼쪽 스틱 아래",
+      "left_joy_left": "왼쪽 스틱 왼쪽",
+      "left_joy_right": "왼쪽 스틱 오른쪽",
+      "right_joy_up": "오른쪽 스틱 위",
+      "right_joy_down": "오른쪽 스틱 아래",
+      "right_joy_left": "오른쪽 스틱 왼쪽",
+      "right_joy_right": "오른쪽 스틱 오른쪽",
+      "increment_mode": "다음 모드",
+      "decrement_mode": "이전 모드",
+      "load_file": "프로필 파일 선택",
+      "reset_quadstick": "QuadStick 리셋",
+      "ps4_authentication": "USB 다시 인증",
+      "brightness_up": "LED 더 밝게",
+      "brightness_down": "LED 더 어둡게",
+      "volume_up": "볼륨 크게",
+      "volume_down": "볼륨 작게",
+      "mouse_left": "마우스 왼쪽",
+      "mouse_right": "마우스 오른쪽",
+      "mouse_up": "마우스 위",
+      "mouse_down": "마우스 아래",
+      "mouse_wheel_up": "휠 위로",
+      "mouse_wheel_down": "휠 아래로",
+      "mouse_pan_left": "가로 스크롤 왼쪽",
+      "mouse_pan_right": "가로 스크롤 오른쪽",
+      "mouse_left_button": "왼쪽 클릭",
+      "mouse_right_button": "오른쪽 클릭",
+      "mouse_middle_button": "가운데 클릭",
+      "mouse_back": "마우스 뒤로",
+      "mouse_forward": "마우스 앞으로",
+      "acceleration_x_right": "가속도 x 오른쪽",
+      "acceleration_x_left": "가속도 x 왼쪽",
+      "acceleration_y_fore": "가속도 y 앞",
+      "acceleration_y_aft": "가속도 y 뒤",
+      "acceleration_z_up": "가속도 z 위",
+      "acceleration_z_down": "가속도 z 아래",
+      "gyroscope_x_cw": "자이로 x 시계 방향",
+      "gyroscope_x_ccw": "자이로 x 반시계 방향",
+      "gyroscope_y_cw": "자이로 y 시계 방향",
+      "gyroscope_y_ccw": "자이로 y 반시계 방향",
+      "gyroscope_z_cw": "자이로 z 시계 방향",
+      "gyroscope_z_ccw": "자이로 z 반시계 방향",
+      "gyroscope_cw": "자이로 시계 방향",
+      "gyroscope_ccw": "자이로 반시계 방향",
+      "touch_up": "터치패드 위로 스와이프",
+      "touch_down": "터치패드 아래로 스와이프",
+      "touch_left": "터치패드 왼쪽으로 스와이프",
+      "touch_right": "터치패드 오른쪽으로 스와이프",
+      "xac_left_A": "XAC 왼쪽 A",
+      "xac_left_B": "XAC 왼쪽 B",
+      "xac_left_LB": "XAC 왼쪽 LB",
+      "xac_left_LS": "XAC 왼쪽 LS",
+      "xac_left_menu": "XAC 왼쪽 메뉴",
+      "xac_left_view": "XAC 왼쪽 보기",
+      "xac_left_up": "XAC 왼쪽 위",
+      "xac_left_down": "XAC 왼쪽 아래",
+      "xac_right_X": "XAC 오른쪽 X",
+      "xac_right_Y": "XAC 오른쪽 Y",
+      "xac_right_RB": "XAC 오른쪽 RB",
+      "xac_right_RS": "XAC 오른쪽 RS",
+      "xac_right_menu": "XAC 오른쪽 메뉴",
+      "xac_right_view": "XAC 오른쪽 보기",
+      "xac_right_up": "XAC 오른쪽 위",
+      "xac_right_down": "XAC 오른쪽 아래",
+      "digital_out_1": "릴레이 1",
+      "digital_out_2": "릴레이 2",
+      "digital_out_3": "릴레이 3",
+      "digital_out_4": "릴레이 4",
+      "digital_out1_on": "릴레이 1 켜기",
+      "digital_out1_off": "릴레이 1 끄기",
+      "digital_out1_toggle": "릴레이 1 토글",
+      "digital_out2_on": "릴레이 2 켜기",
+      "digital_out2_off": "릴레이 2 끄기",
+      "digital_out2_toggle": "릴레이 2 토글",
+      "digital_out3_on": "릴레이 3 켜기",
+      "digital_out3_off": "릴레이 3 끄기",
+      "digital_out3_toggle": "릴레이 3 토글",
+      "digital_out4_on": "릴레이 4 켜기",
+      "digital_out4_off": "릴레이 4 끄기",
+      "digital_out4_toggle": "릴레이 4 토글",
+      "none": "출력 없음"
+    },
+    "outputPattern": {
+      "keyboard": "{key} 키",
+      "ir": "적외선 {code}"
+    },
+    "function": {
+      "normal": "입력하는 동안 켜져요",
+      "toggle": "한 번 하면 켜지고, 다음에 하면 꺼져요",
+      "repeat": "누르고 있는 동안 자동으로 연사해요",
+      "pulse": "입력할 때마다 짧게 한 번 눌러요",
+      "duty": "세게 빨거나 불수록 켜져 있는 시간이 길어져요",
+      "greater_than": "압력이 기준값보다 높으면 켜져요",
+      "less_than": "압력이 기준값보다 낮으면 켜져요",
+      "force_off": "출력을 강제로 꺼요",
+      "delayed_latch": "길게 누르면 켜진 채로 고정, 짧게 누르면 그 순간만 켜져요",
+      "delay_off": "입력을 멈춘 뒤에도 잠시 켜져 있어요",
+      "delay_on": "잠깐 기다린 뒤에 시작해요",
+      "tap": "짧게 탭하면 눌리고, 길게 누르면 아무 일도 없어요",
+      "increment_value": "값을 한 단계 올려요",
+      "decrement_value": "값을 한 단계 내려요"
+    },
+    "emulation": {
+      "0": "QuadStick 기본 (복합 HID: PC, Mac, PS3, Brook 어댑터)",
+      "1": "DualShock 3",
+      "2": "x360ce",
+      "3": "Xbox 360",
+      "4": "DualShock 4 (어댑터를 통해 PS4 / PS5)",
+      "5": "Nintendo Switch",
+      "6": "DualShock 4, USB 드라이브 없음",
+      "7": "DualShock 4 무선 패스스루"
+    },
+    "pref": {
+      "joystick_deflection_maximum": {
+        "label": "조이스틱 감도",
+        "description": "최대 신호를 내려면 스틱을 얼마나 움직여야 하는지예요(최대 기울기라고도 해요). 낮을수록 조금만 밀어도 같은 효과가 나서 더 민감해요."
+      },
+      "joystick_deflection_minimum": {
+        "label": "조이스틱 중앙 데드존",
+        "description": "스틱을 얼마나 움직여야 입력으로 인정되는지예요. 클수록 중앙 근처에서 덜 민감해져서, 가만히 둔 스틱이 저절로 움직이는 것을 막아요."
+      },
+      "deflection_multiplier_up": {
+        "label": "위쪽 기울기 배율",
+        "description": "위쪽을 다른 방향과 같은 수준으로 맞춰요. 클수록 위로 밀 때 더 민감해요."
+      },
+      "deflection_multiplier_down": {
+        "label": "아래쪽 기울기 배율",
+        "description": "아래쪽을 다른 방향과 같은 수준으로 맞춰요. 클수록 아래로 밀 때 더 민감해요."
+      },
+      "deflection_multiplier_left": {
+        "label": "왼쪽 기울기 배율",
+        "description": "왼쪽을 다른 방향과 같은 수준으로 맞춰요. 클수록 왼쪽으로 밀 때 더 민감해요."
+      },
+      "deflection_multiplier_right": {
+        "label": "오른쪽 기울기 배율",
+        "description": "오른쪽을 다른 방향과 같은 수준으로 맞춰요. 클수록 오른쪽으로 밀 때 더 민감해요."
+      },
+      "joystick_D_Pad_inner": {
+        "label": "안쪽 D패드 링",
+        "description": "안쪽 D패드 링이 중앙에서 얼마나 떨어진 곳에서 시작하는지예요. 먼저 잠깐 기다리기 때문에 그냥 지나쳐 갈 수 있어요."
+      },
+      "joystick_D_Pad_outer": {
+        "label": "바깥쪽 D패드 링",
+        "description": "바깥쪽 D패드 링이 중앙에서 얼마나 떨어진 곳에서 시작하는지예요. 이 선을 넘으면 그 방향이 바로 작동해요."
+      },
+      "joystick_dead_zone_shape": {
+        "label": "원형 데드존",
+        "description": "중앙 데드존을 사각형 대신 원형으로 만들어서, 모든 방향에서 똑같이 느껴지게 해요."
+      },
+      "anti_dead_zone": {
+        "label": "안티 데드존",
+        "description": "게임 자체의 데드존을 넘을 수 있도록, 스틱이 가리키는 방향으로 모든 스틱 값에 일정한 양을 더해요. 0이면 꺼져요."
+      },
+      "joystick_warning": {
+        "label": "조이스틱 경고 기울기",
+        "description": "내 QuadStick은 이 설정을 무시해요. 예전 기기는 스틱을 너무 많이 밀면 이 지점에서 경고했어요."
+      },
+      "joystick_alarm": {
+        "label": "조이스틱 알람 기울기",
+        "description": "내 QuadStick은 이 설정을 무시해요. 예전 기기는 스틱을 너무 많이 밀면 이 지점에서 알람을 울렸어요."
+      },
+      "enable_auto_zero": {
+        "label": "센서 자동 영점 조정",
+        "description": "내 QuadStick은 이 설정을 무시하고 다시 꺼짐으로 돌려놓아요."
+      },
+      "sip_puff_threshold_soft": {
+        "label": "약하게 빨기/불기 기준값",
+        "description": "약하게 빨기나 불기가 인정되기 시작하는 압력이에요. 약하게 빠는 데 숨이 너무 많이 들면 낮추세요."
+      },
+      "sip_puff_threshold": {
+        "label": "보통 빨기/불기 기준값",
+        "description": "보통 빨기나 불기가 인정되는 압력이에요. QMP에서는 '세게' 기준값이라고 부르지만, 일반 빨기와 불기 입력이 쓰는 값이에요. 약하게 빨았는데 자꾸 보통 빨기가 작동하면 올리세요."
+      },
+      "sip_puff_delay_soft": {
+        "label": "약하게 빨기/불기 지연",
+        "description": "약하게 빨기나 불기가 인정되기 전에 기다리는 시간이에요. 길수록 의도하지 않은 숨을 더 잘 무시해요."
+      },
+      "sip_puff_delay_hard": {
+        "label": "세게 빨기/불기 지연",
+        "description": "빨기나 불기를 얼마나 오래 유지해야 길게 한 것으로 인정되는지예요. 측면 튜브에서는 게임 파일을 바꾸려고 빨아야 하는 시간이에요. 보통 기준값에 닿는 순간부터 시간을 재고, 0이면 바로 작동해요."
+      },
+      "sip_puff_maximum": {
+        "label": "빨기/불기 최대 압력",
+        "description": "최대 신호를 내는 압력이에요. 최대 세기까지 닿지 못하면 낮추세요."
+      },
+      "sip_threshold_soft": {
+        "label": "약하게 빨기 기준값",
+        "description": "빨기에만 쓰는 약한 입력 기준값이에요. 0으로 두면 공통 약하게 빨기/불기 기준값을 써요."
+      },
+      "sip_threshold": {
+        "label": "보통 빨기 기준값",
+        "description": "빨기에만 쓰는 보통 기준값이에요. 0으로 두면 공통 보통 빨기/불기 기준값을 써요."
+      },
+      "sip_maximum": {
+        "label": "빨기 최대 진공",
+        "description": "빨기에만 쓰는 최대 신호 지점이에요. 0으로 두면 공통 최대 압력을 써요."
+      },
+      "puff_threshold_soft": {
+        "label": "약하게 불기 기준값",
+        "description": "불기에만 쓰는 약한 입력 기준값이에요. 0으로 두면 공통 약하게 빨기/불기 기준값을 써요."
+      },
+      "puff_threshold": {
+        "label": "보통 불기 기준값",
+        "description": "불기에만 쓰는 보통 기준값이에요. 0으로 두면 공통 보통 빨기/불기 기준값을 써요."
+      },
+      "puff_maximum": {
+        "label": "불기 최대 압력",
+        "description": "불기에만 쓰는 최대 신호 지점이에요. 0으로 두면 공통 최대 압력을 써요."
+      },
+      "enable_left_side_tube": {
+        "label": "왼쪽 측면 튜브 사용",
+        "description": "측면 튜브를 바꿔서 왼쪽 튜브로 모드를 조작해요. 왼쪽에 더 쉽게 닿는 분을 위한 설정이에요."
+      },
+      "lip_position_minimum": {
+        "label": "입술 센서 최소값",
+        "description": "입술 판을 얼마나 움직여야 입력으로 인정되는지예요. 입술을 대고만 있어도 작동하면 올리세요."
+      },
+      "lip_position_maximum": {
+        "label": "입술 센서 최대값",
+        "description": "최대 신호를 내려면 입술 판을 얼마나 움직여야 하는지예요. 최대 세기까지 닿지 못하면 낮추세요."
+      },
+      "mouse_speed": {
+        "label": "마우스 속도",
+        "description": "스틱을 같은 만큼 밀었을 때 포인터가 움직이는 빠르기예요."
+      },
+      "mouse_response_curve": {
+        "label": "마우스 반응 곡선",
+        "description": "스틱을 민 정도가 포인터 속도로 바뀌는 방식이에요. 포물선은 중앙 근처에서는 세밀하게, 가장자리에서는 빠르게 움직여요.",
+        "options": {
+          "0": "선형",
+          "1": "포물선",
+          "2": "더 가파른 포물선"
+        }
+      },
+      "volume": {
+        "label": "스피커 볼륨",
+        "description": "QuadStick 자체 삑 소리의 크기예요."
+      },
+      "brightness": {
+        "label": "LED 밝기",
+        "description": "케이스에 있는 모드 LED의 밝기예요."
+      },
+      "enable_rumble": {
+        "label": "진동",
+        "description": "DualShock 3 모드에서만, 게임의 진동을 QuadStick 자체 스피커에서 소리로 내요."
+      },
+      "bluetooth_device_mode": {
+        "label": "블루투스 기기 모드",
+        "description": "블루투스로 연결할 때 QuadStick이 어떤 기기인 척할지예요."
+      },
+      "bluetooth_authentication_mode": {
+        "label": "블루투스 인증 모드",
+        "description": "QuadStick이 페어링을 얼마나 엄격하게 요구할지예요. 무선 모듈에 SA 설정으로 보내므로, 블루투스가 켜져 있을 때만 의미가 있어요."
+      },
+      "bluetooth_connection_mode": {
+        "label": "블루투스 연결 모드",
+        "description": "QuadStick이 연결되기를 기다릴지, 직접 연결할지예요. 무선 모듈에 SM 설정으로 보내요."
+      },
+      "bluetooth_remote_address": {
+        "label": "블루투스 원격 주소",
+        "description": "QuadStick이 직접 연결할 블루투스 주소예요. QuadStick 지원팀이 알려 준 주소가 없으면 비워 두세요. 최대 16자예요."
+      },
+      "bluetooth_remote_adapter": {
+        "label": "블루투스 원격 어댑터",
+        "description": "QuadStick을 다른 기기의 블루투스 어댑터로 만들어요. 이 설정이 켜져 있고 블루투스 기기 모드가 ssp이면, 자체 마우스피스와 스틱을 읽지 않아요."
+      },
+      "bluetooth_throttle": {
+        "label": "블루투스 전송 간격",
+        "description": "QuadStick이 블루투스로 보낼 때 두는 최소 간격이에요."
+      },
+      "digital_out_1": {
+        "label": "디지털 출력 1",
+        "description": "출력 잭 1을 켜거나 꺼요. 모드에서는 바꿀 수 없어요."
+      },
+      "digital_out_2": {
+        "label": "디지털 출력 2",
+        "description": "출력 잭 2를 켜거나 꺼요. 모드에서는 바꿀 수 없어요."
+      },
+      "digital_out_3": {
+        "label": "디지털 출력 3",
+        "description": "출력 잭 3을 켜거나 꺼요. 모드에서는 바꿀 수 없어요."
+      },
+      "digital_out_4": {
+        "label": "디지털 출력 4",
+        "description": "출력 잭 4를 켜거나 꺼요. 모드에서는 바꿀 수 없어요."
+      },
+      "enable_swap_inputs": {
+        "label": "측면 튜브로 입력 바꾸기",
+        "description": "측면 튜브로 입력을 서로 바꿀 수 있게 해요."
+      },
+      "enable_select_files": {
+        "label": "측면 튜브로 파일 선택",
+        "description": "측면 튜브로 QuadStick이 불러올 프로필 파일을 고를 수 있게 해요."
+      },
+      "enable_usb_a_host": {
+        "label": "USB-A 호스트 모드",
+        "description": "새 QuadStick 전용이에요. USB-A 포트에 꽂은 컨트롤러로 USB 1과 USB 2 입력을 넣을 수 있게 해요. 단, USB-A 기기 모드가 켜져 있으면 작동하지 않아요."
+      },
+      "enable_DS3_emulation": {
+        "label": "USB 에뮬레이션 모드",
+        "description": "QuadStick이 어떤 컨트롤러인 척할지예요. 고른 컨트롤러를 콘솔이 알아야 해요. 에뮬레이션 모드 2와 3은 둘 다 PC에서 Xbox로 쓰는 모드지만, 장단점이 달라요. 에뮬레이션 모드 2에서는 QuadStick이 일반 게임패드이고, 컴퓨터의 프로그램이 이를 Xbox 컨트롤러로 바꿔 줘야 해요. QuadStick Manager는 열려 있는 동안 이 일을 하고, x360ce는 게임별로 해요. 둘 다 실행 중이 아니면, A를 누르라고 하는 게임은 컨트롤러를 전혀 찾지 못해요. 에뮬레이션 모드 3은 아무것도 실행할 필요가 없어요. QuadStick이 스스로 진짜 Xbox 360 컨트롤러라고 알리기 때문이에요. 하지만 이 모드에서는 그것밖에 할 수 없어요: 키보드, 마우스, 드라이브가 모두 없어요."
+      },
+      "titan_two": {
+        "label": "Titan Two 어댑터",
+        "description": "새 QuadStick 전용이에요. QuadStick이 Titan Two를 거쳐 PS4에 연결된다고 알려 줘요. Titan Two를 쓸 때만 켜세요."
+      },
+      "enable_usb_a_device": {
+        "label": "USB-A 기기 모드",
+        "description": "QuadStick이 어느 USB 소켓에 나타날지예요. 0은 자체 포트이고, 0보다 크면 USB-A 소켓이에요. 이때는 USB-A 호스트 모드도 꺼져요."
+      },
+      "enable_usb_comm": {
+        "label": "USB로 음성 명령 받기",
+        "description": "음성 명령을 USB 케이블로 받을 수 있게 해요."
+      },
+      "usb_1_multiplier_up": {
+        "label": "USB 1 위쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 왼쪽 스틱에서 위쪽 입력을 키워요."
+      },
+      "usb_1_multiplier_down": {
+        "label": "USB 1 아래쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 왼쪽 스틱에서 아래쪽 입력을 키워요."
+      },
+      "usb_1_multiplier_left": {
+        "label": "USB 1 왼쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 왼쪽 스틱에서 왼쪽 입력을 키워요."
+      },
+      "usb_1_multiplier_right": {
+        "label": "USB 1 오른쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 왼쪽 스틱에서 오른쪽 입력을 키워요."
+      },
+      "usb_2_multiplier_up": {
+        "label": "USB 2 위쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 오른쪽 스틱에서 위쪽 입력을 키워요."
+      },
+      "usb_2_multiplier_down": {
+        "label": "USB 2 아래쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 오른쪽 스틱에서 아래쪽 입력을 키워요."
+      },
+      "usb_2_multiplier_left": {
+        "label": "USB 2 왼쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 오른쪽 스틱에서 왼쪽 입력을 키워요."
+      },
+      "usb_2_multiplier_right": {
+        "label": "USB 2 오른쪽 배율",
+        "description": "USB-A 포트에 꽂은 컨트롤러의 오른쪽 스틱에서 오른쪽 입력을 키워요."
+      },
+      "usb_1_dead_zone": {
+        "label": "USB 1 데드존",
+        "description": "새 QuadStick 전용이에요. USB-A 포트에 꽂은 컨트롤러의 데드존으로, 퍼센트가 아니라 원시 축 값으로 세요. 128 이상이면 그 축이 아예 작동하지 않아요."
+      },
+      "usb_2_dead_zone": {
+        "label": "USB 2 데드존",
+        "description": "새 QuadStick 전용이고, 어차피 내 QuadStick은 이 설정을 무시해요. USB-A 포트의 두 스틱 모두 USB 1 데드존을 써요."
+      },
+      "watchdog_disable": {
+        "label": "워치독 끄기",
+        "description": "QuadStick이 멈췄을 때 스스로 다시 시작하지 않게 하려던 설정이에요. 내 QuadStick은 이 설정을 무시해요."
+      },
+      "debug": {
+        "label": "디버그 출력 수준",
+        "description": "0보다 큰 값이면 QuadStick의 콘솔 출력이 켜져요."
+      }
+    },
+    "prefCategory": {
+      "joystick": "조이스틱",
+      "sipAndPuff": "빨기와 불기",
+      "lipSensor": "입술 센서",
+      "mouse": "마우스",
+      "soundAndLights": "소리와 LED",
+      "bluetooth": "블루투스",
+      "inputsAndOutputs": "입력과 출력",
+      "usbAndCompatibility": "USB와 호환성",
+      "advanced": "고급"
+    }
+  },
+  "card": {
+    "listSeparator": ", ",
+    "sequence": "{first} 다음 {next}",
+    "softVariant": "{name} (약하게)",
+    "legend": {
+      "sip": "빨기 = 숨 들이마시기",
+      "puff": "불기 = 숨 내쉬기"
+    },
+    "strength": {
+      "softPuff": "약하게 불기",
+      "puff": "불기",
+      "sip": "빨기",
+      "softSip": "약하게 빨기"
+    },
+    "glyph": {
+      "increment_mode": "모드 +",
+      "decrement_mode": "모드 –",
+      "load_file": "파일"
+    },
+    "fnWord": {
+      "toggle": "토글",
+      "repeat": "연사",
+      "pulse": "탭",
+      "delay_on": "지연 후",
+      "delay_off": "놓은 뒤 유지",
+      "tap": "탭",
+      "delayed_latch": "길게 눌러 고정",
+      "force_off": "해제",
+      "duty": "압력",
+      "greater_than": "초과",
+      "less_than": "미만",
+      "increment_value": "올리기",
+      "decrement_value": "내리기"
+    },
+    "chip": {
+      "after": "{inputs} 다음"
+    },
+    "joystick": {
+      "name": "조이스틱",
+      "dir": {
+        "up": "앞",
+        "down": "뒤",
+        "left": "왼쪽",
+        "right": "오른쪽"
+      },
+      "leftStick": "왼쪽 스틱",
+      "rightStick": "오른쪽 스틱",
+      "stickLine": "{stick} {action} ({directions})",
+      "dpad": "D패드",
+      "dpadLine": "{dpad} {zones}",
+      "dpadZone": "{zone} {action}",
+      "alsoHolds": "{direction} 방향으로 밀면 {button}도 눌려요",
+      "nothing": "이 모드에서는 조이스틱이 아무 일도 하지 않아요"
+    },
+    "lip": {
+      "press": "누르기",
+      "softPress": "약하게 누르기",
+      "switchN": "스위치 {n}"
+    },
+    "switching": "{input} → {result}",
+    "led": {
+      "lit": "LED {n} {colour}",
+      "none": "켜진 LED 없음",
+      "colour": {
+        "purple": "보라색",
+        "blue": "파란색",
+        "red": "빨간색"
+      },
+      "letter": {
+        "purple": "보",
+        "blue": "파",
+        "red": "빨"
+      }
+    },
+    "photo": {
+      "alt": "QuadStick 앞면: 마우스피스의 세 구멍, 측면 튜브, {lip}, 조이스틱",
+      "statusLeds": "상태 LED",
+      "sideTubeNote": "모드 바꾸기",
+      "lipNote": "입술이나 턱으로 누르기",
+      "joystickNote": "머리 전체로 움직이기",
+      "ledsNote": "지금 켜진 모드"
+    },
+    "settingsInMode": "이 모드의 설정",
+    "reference": {
+      "title": "{game} QuadStick 참조 카드",
+      "subtitle": "QuadStick 프로필 참조 카드 — {file}",
+      "modes": "모드",
+      "consoleNames": "콘솔 이름",
+      "output": "출력",
+      "softHardNote": "약하게 빨거나 불면 QuadStick에서 삑 소리가 나요. 세게 하면 딸깍 소리가 나요. 왼쪽 + 가운데는 두 구멍을 동시에 빨거나 분다는 뜻이에요.",
+      "modesHeading": "이 프로필의 모드",
+      "ledNote": "LED 다섯 개가 지금 켜진 모드를 알려 줘요. 모드 1~5는 보라색 LED 하나가 켜져요. 6~9는 LED 5를 보라색으로 둔 채 하나가 더 켜져요. 모드 10부터는 LED 5가 파란색이 되고(10은 그것만, 11~14는 보라색 LED 하나와 함께), 15와 16은 빨간색이에요. 점 안의 글자가 색을 나타내요: {p} 보라색, {b} 파란색, {r} 빨간색.",
+      "changingMode": "모드 바꾸기",
+      "profileFileNote": "다른 프로필 파일로 바꾸려면: 측면 튜브를 길고 세게 빨아들이고, 원하는 파일이 LED에 표시될 때까지 조이스틱을 움직인 다음, 입술 버튼을 누르세요.",
+      "notUsed": "이 모드에서 안 쓰는 입력",
+      "switches": "스위치",
+      "freeInputs": "이 모드에서 비어 있는 입력: {inputs}",
+      "print": "이 카드 인쇄",
+      "printHint": "A4 모드 페이지 {n}장이에요. 브라우저의 인쇄 창에서 PDF로 저장할 수도 있어요."
+    },
+    "checks": {
+      "title": "검사",
+      "subtitle": "내보내기 전에 앱이 알려 줄 문제",
+      "severity": {
+        "error": "오류",
+        "warning": "경고",
+        "info": "참고"
+      },
+      "mode": "모드 {mode}",
+      "row": "{row}행",
+      "modeRow": "모드 {mode} {row}행",
+      "line": "{severity} · {where}: {message}",
+      "lineNoWhere": "{severity}: {message}",
+      "none": "문제가 없어요."
+    },
+    "summary": {
+      "title": "{game} QuadStick 요약",
+      "subtitle": "QuadStick 요약 — {file}",
+      "overviewSubtitle": "모든 명령을 한 번씩 — {file}",
+      "overviewLead": "모든 명령을 한 번씩 보여 줘요. 모드 열에서 채워진 점은 그 모드에서 명령이 작동한다는 뜻이고, 화살표는 명령이 모드를 바꾼다는 뜻이에요. 그 뒤에 모드별 표가 이어져요.",
+      "game": "게임",
+      "quadstick": "QuadStick",
+      "mode": "모드",
+      "note": "메모",
+      "print": "이 요약 인쇄",
+      "printHint": "1쪽에는 모든 명령이 한 번씩 나오고, 작동하는 모드가 점으로 표시돼요. 그다음에는 모드마다 간단한 표가 하나씩 있어요. 그림과 전체 격자가 필요하면 자세한 시트를 대신 인쇄하세요."
+    },
+    "dots": {
+      "next": "다음 모드로 넘어가요",
+      "previous": "이전 모드로 돌아가요",
+      "loadFile": "다른 프로필을 불러와요",
+      "modes": "모드 {list}",
+      "mode": "모드 {n}"
+    },
+    "controls": {
+      "title": "{game} QuadStick 조작표",
+      "subtitle": "모든 조작, 모든 모드 — {file}",
+      "zone": {
+        "left": "왼쪽 구멍",
+        "center": "가운데 구멍",
+        "right": "오른쪽 구멍",
+        "combo": "두세 구멍 동시에",
+        "digital": "스위치 잭",
+        "usb": "USB 기기",
+        "other": "기타 입력"
+      },
+      "noModes": "이 프로필에는 모드가 없어서 나열할 조작이 없어요.",
+      "noControls": "아직 어느 모드에도 설정된 조작이 없어요.",
+      "captionOne": "모드 {n} (전체 {total}개)",
+      "captionMany": "모드 {first}~{last} (전체 {total}개)",
+      "control": "조작",
+      "pastLimit": "QuadStick이 읽는 {max}개 모드를 넘음",
+      "print": "이 표 인쇄",
+      "printHint": "왼쪽에 모든 조작, 위쪽에 모든 모드를 놓고, 가로 페이지 한 장에 최대 {n}개 모드를 넣어요.",
+      "dashNote": "대시(–)는 그 모드에서 그 조작이 아무 일도 하지 않는다는 뜻이에요. 한 페이지의 어느 모드에서도 아무 일도 하지 않는 조작은 그 페이지에 나오지 않아요.",
+      "thenNote": "“다음”이 들어간 조작은 적힌 순서대로 하나씩 차례로 해요. 한 부분만 하면 아무 일도 일어나지 않아요.",
+      "wordsHeading": "용어 설명",
+      "fnMeaning": "{description}."
+    }
+  }
+}

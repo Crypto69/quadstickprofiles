@@ -1,4 +1,12 @@
 import { i18n } from '@/i18n'
+
+/**
+ * The words on the photos are read from the message files each time they are shown,
+ * never stored: each `label`, `full`, `title` and `hint` below is a getter, so a
+ * template that reads it follows a change of language like any other `t()` call.
+ */
+const { t } = i18n.global
+
 /**
  * Where the callouts sit on the device photos, as data rather than hard-coded CSS,
  * so the positions can be tested and adjusted in one place.
@@ -13,6 +21,8 @@ export interface Callout {
   /** Which side of the anchor the label sits on, so labels don't cover the device. */
   side: 'left' | 'right' | 'above' | 'below'
   label: string
+  /** The part this callout names, when it is one (the lip button's label follows a rename). */
+  part?: PartKey
   /**
    * 'led' draws the dot in the mode blue instead of the default callout green,
    * so the pointer reads as part of the mode display (the mode rail, the mode
@@ -63,10 +73,10 @@ export const FRONT_HOLES: HoleCallout[] = [
   // Centre stops at 4, not 5: a fifth step carried it into the status LED row and
   // it covered LED 3, which the mode overlay needs readable. None of the three
   // labels overlap each other horizontally, so dropping one costs nothing.
-  { prefix: 'mp_left', label: 'Left', full: 'Left hole', x: 38, y: 57, side: 'above', sideTube: false, lift: 1 },
-  { prefix: 'mp_center', label: 'Centre', full: 'Centre hole', x: 48.5, y: 57, side: 'above', sideTube: false, lift: 4 },
-  { prefix: 'mp_right', label: 'Right', full: 'Right hole', x: 59, y: 57, side: 'above', sideTube: false, lift: 3 },
-  { prefix: 'right', label: 'Side tube', full: 'Side tube', x: 74.5, y: 57, side: 'right', sideTube: true, lift: 0 },
+  { prefix: 'mp_left', get label() { return t('device.parts.left') }, get full() { return t('device.parts.leftHole') }, x: 38, y: 57, side: 'above', sideTube: false, lift: 1 },
+  { prefix: 'mp_center', get label() { return t('device.parts.centre') }, get full() { return t('device.parts.centreHole') }, x: 48.5, y: 57, side: 'above', sideTube: false, lift: 4 },
+  { prefix: 'mp_right', get label() { return t('device.parts.right') }, get full() { return t('device.parts.rightHole') }, x: 59, y: 57, side: 'above', sideTube: false, lift: 3 },
+  { prefix: 'right', get label() { return t('device.parts.sideTube') }, get full() { return t('device.parts.sideTube') }, x: 74.5, y: 57, side: 'right', sideTube: true, lift: 0 },
 ]
 
 /**
@@ -75,13 +85,13 @@ export const FRONT_HOLES: HoleCallout[] = [
  * going out to the left rather than straight up.
  */
 export const FRONT_PARTS: Callout[] = [
-  { label: 'Lip button', x: 49, y: 72, side: 'below' },
-  { label: 'Joystick', x: 34, y: 38, side: 'left' },
+  { part: 'lip', get label() { return t('device.parts.lipButton') }, x: 49, y: 72, side: 'below' },
+  { part: 'joystick', get label() { return t('device.parts.joystick') }, x: 34, y: 38, side: 'left' },
   // Kept for the `marker: 'led'` contract and the layout tests, but DeviceView
   // filters this one out and draws it inside the image box instead, anchored to
   // FRONT_LEDS[0]. These x/y are figure-space and do not apply there — the whole
   // reason it moved is that figure-space percentages miss the photo entirely.
-  { label: 'Status LEDs', x: 66.6, y: 15.7, side: 'below', marker: 'led' },
+  { get label() { return t('device.parts.statusLeds') }, x: 66.6, y: 15.7, side: 'below', marker: 'led' },
 ]
 
 /**
@@ -118,10 +128,10 @@ export interface JackCallout extends Callout {
 }
 
 export const REAR_JACKS: JackCallout[] = [
-  { printed: 'In 7-8', inputs: [7, 8], label: 'Top jack', x: 14, y: 30, side: 'left' },
-  { printed: 'Lip 5-6', inputs: [5, 6], label: 'Lip jack', x: 14, y: 50, side: 'left' },
-  { printed: 'In 1-2', inputs: [1, 2], label: 'Bottom jack', x: 14, y: 70, side: 'left' },
-  { printed: 'In 3-4', inputs: [3, 4], label: 'USB-A', x: 87, y: 62, side: 'right' },
+  { printed: 'In 7-8', inputs: [7, 8], get label() { return t('device.parts.topJack') }, x: 14, y: 30, side: 'left' },
+  { printed: 'Lip 5-6', inputs: [5, 6], get label() { return t('device.parts.lipJack') }, x: 14, y: 50, side: 'left' },
+  { printed: 'In 1-2', inputs: [1, 2], get label() { return t('device.parts.bottomJack') }, x: 14, y: 70, side: 'left' },
+  { printed: 'In 3-4', inputs: [3, 4], get label() { return t('device.parts.usbA') }, x: 87, y: 62, side: 'right' },
 ]
 
 /**
@@ -135,7 +145,10 @@ export const REAR_HOTSPOTS: Hotspot[] = REAR_JACKS.map((j) => ({
   y: j.y,
   r: 5,
   title: j.printed,
-  hint: `${j.label}: switch inputs ${j.inputs.join(' and ')}.`,
+  // Every jack carries two inputs, the lower and the upper.
+  get hint() {
+    return t('device.hints.jack', { jack: j.label, first: j.inputs[0] ?? 0, second: j.inputs[1] ?? 0 })
+  },
 }))
 
 /**
@@ -194,42 +207,42 @@ export type PartKey =
 export const FRONT_HOTSPOTS: Hotspot[] = [
   {
     part: 'mp_left', x: 38, y: 57, r: 4.2,
-    title: 'Left hole',
-    hint: 'The left hole of the mouthpiece. Sip or puff on it, softly or hard.',
+    get title() { return t('device.parts.leftHole') },
+    get hint() { return t('device.hints.leftHole') },
   },
   {
     part: 'mp_center', x: 48.5, y: 57, r: 4.2,
-    title: 'Centre hole',
-    hint: 'The centre hole of the mouthpiece. Sip or puff on it, softly or hard.',
+    get title() { return t('device.parts.centreHole') },
+    get hint() { return t('device.hints.centreHole') },
   },
   {
     part: 'mp_right', x: 59, y: 57, r: 4.2,
-    title: 'Right hole',
-    hint: 'The right hole of the mouthpiece. Sip or puff on it, softly or hard.',
+    get title() { return t('device.parts.rightHole') },
+    get hint() { return t('device.hints.rightHole') },
   },
   {
     part: 'right', x: 74.5, y: 57, r: 4.6,
-    title: 'Side tube',
-    hint: 'The tube on its own mount to the right. Usually changes mode.',
+    get title() { return t('device.parts.sideTube') },
+    get hint() { return t('device.hints.sideTube') },
   },
   {
     part: 'lip', x: 49, y: 72, r: 9,
-    title: 'Lip button',
-    hint: 'The pad under the mouthpiece. Press it with your lip or chin.',
+    get title() { return t('device.parts.lipButton') },
+    get hint() { return t('device.hints.lipButton') },
   },
   {
     part: 'joystick', x: 47, y: 37, r: 13,
-    title: 'Joystick',
-    hint: 'The disc behind the mouthpiece. Move your head to push it.',
+    get title() { return t('device.parts.joystick') },
+    get hint() { return t('device.hints.joystick') },
   },
 ]
 
 /** The four pressure levels, in the order the printed card shows them. */
 export const STRENGTHS = [
-  { action: 'puff', strength: 'soft', title: 'Soft puff', suffix: '_puff_soft' },
-  { action: 'puff', strength: 'hard', title: 'Puff', suffix: '_puff' },
-  { action: 'sip', strength: 'hard', title: 'Sip', suffix: '_sip' },
-  { action: 'sip', strength: 'soft', title: 'Soft sip', suffix: '_sip_soft' },
+  { action: 'puff', strength: 'soft', get title() { return t('device.strengths.softPuff') }, suffix: '_puff_soft' },
+  { action: 'puff', strength: 'hard', get title() { return t('device.strengths.puff') }, suffix: '_puff' },
+  { action: 'sip', strength: 'hard', get title() { return t('device.strengths.sip') }, suffix: '_sip' },
+  { action: 'sip', strength: 'soft', get title() { return t('device.strengths.softSip') }, suffix: '_sip_soft' },
 ] as const
 
 /** The input keyword for a hole at a given pressure, e.g. mp_left + sip -> mp_left_sip. */
@@ -243,10 +256,10 @@ export function inputFor(prefix: string, suffix: string) {
  * panel rather than a cell in the four-hole grid.
  */
 export const HOLE_COMBOS = [
-  { prefix: 'mp_left_center', label: 'Left + Centre' },
-  { prefix: 'mp_right_center', label: 'Right + Centre' },
-  { prefix: 'mp_left_right', label: 'Left + Right' },
-  { prefix: 'mp_triple', label: 'All three' },
+  { prefix: 'mp_left_center', get label() { return t('device.combos.leftCentre') } },
+  { prefix: 'mp_right_center', get label() { return t('device.combos.rightCentre') } },
+  { prefix: 'mp_left_right', get label() { return t('device.combos.leftRight') } },
+  { prefix: 'mp_triple', get label() { return t('device.combos.allThree') } },
 ] as const
 
 /**
@@ -330,7 +343,6 @@ export function fileLedsFor(fileNumber: number): LedPattern {
  */
 /** "LED 5 blue and LED 2 purple", in the page's language. */
 export function ledSentence(leds: LedPattern): string {
-  const { t } = i18n.global
   const lit = leds.flatMap((c, i) =>
     c === 'off' ? [] : [t('led.lit', { n: i + 1, colour: t(`led.colour.${c}`) })],
   )

@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "Controle de PS5",
+      "alt": "Um controle de PlayStation 5. Escolha um botão na lista abaixo dele."
+    },
+    "xbox": {
+      "name": "Controle de Xbox",
+      "alt": "Um controle de Xbox. Escolha um botão na lista abaixo dele."
+    }
+  },
+  "groups": {
+    "left": "Lado esquerdo",
+    "face": "Lado direito",
+    "middle": "Centro",
+    "sticks": "Analógicos"
+  },
+  "buttons": {
+    "dpadUp": "Direcional para cima",
+    "dpadDown": "Direcional para baixo",
+    "dpadLeft": "Direcional para a esquerda",
+    "dpadRight": "Direcional para a direita",
+    "dpadDiagonals": "Diagonais do direcional",
+    "triangle": "Triângulo",
+    "circle": "Círculo",
+    "square": "Quadrado",
+    "cross": "X",
+    "create": "Create",
+    "touchpad": "Touch pad",
+    "options": "Options",
+    "psButton": "Botão PS",
+    "leftStick": "Analógico esquerdo",
+    "rightStick": "Analógico direito",
+    "view": "Exibir",
+    "xboxButton": "Botão Xbox",
+    "menu": "Menu",
+    "share": "Compartilhar",
+    "leftStickClick": "Clique do analógico esquerdo (LS)",
+    "rightStickClick": "Clique do analógico direito (RS)"
+  },
+  "outputs": {
+    "press": "Pressionar",
+    "pushUp": "Empurrar para cima",
+    "pushDown": "Empurrar para baixo",
+    "pushLeft": "Empurrar para a esquerda",
+    "pushRight": "Empurrar para a direita",
+    "upRight": "Para cima e para a direita",
+    "upLeft": "Para cima e para a esquerda",
+    "downRight": "Para baixo e para a direita",
+    "downLeft": "Para baixo e para a esquerda",
+    "swipeUp": "Deslizar para cima",
+    "swipeDown": "Deslizar para baixo",
+    "swipeLeft": "Deslizar para a esquerda",
+    "swipeRight": "Deslizar para a direita",
+    "clickLeftStick": "Afundar o analógico esquerdo",
+    "clickRightStick": "Afundar o analógico direito"
+  },
+  "inputKinds": {
+    "mouthpiece": "Bocal",
+    "side": "Tubo lateral",
+    "lip": "Botão labial",
+    "joystick": "Joystick",
+    "digital": "Entradas de acionador",
+    "usb": "Dispositivos USB",
+    "other": "Outros"
+  },
+  "view": {
+    "caption": "Clique em um botão para escolher o que no QuadStick o pressiona neste modo.",
+    "nothingPresses": "Nada o pressiona ainda",
+    "outputPressedBy": "{output}: {inputs}",
+    "summaryMore": "{list} · e mais {n}"
+  },
+  "editor": {
+    "otherNames": "Este perfil usa os nomes do {console}. É o mesmo botão; o arquivo o chama pelo nome em cinza.",
+    "gameAction": "O que ele faz no jogo",
+    "gameActionPlaceholder": "Pular, Recarregar, Mapa…",
+    "nothingPresses": "Nada no QuadStick pressiona isto neste modo.",
+    "sequence": "Pressionado quando você faz {inputs}, nessa ordem.",
+    "sequenceHint": "Uma sequência. O aplicativo a mantém exatamente como está, porque as sequências ainda não foram verificadas em um dispositivo.",
+    "pressedWhen": "Pressionado com {input}",
+    "pressedWhenAs": "Pressionado com {input}, como {function}",
+    "inputPicker": "Pressionado com",
+    "choose": "escolher…",
+    "currentInput": "(atual) {input}",
+    "details": "Detalhes",
+    "hideDetails": "Ocultar detalhes",
+    "remove": "Remover",
+    "note": "Nota para você",
+    "noteHint": "Fica só neste aplicativo — as notas nunca são gravadas no QuadStick.",
+    "emptyRows": "O arquivo também tem uma linha para isto sem nada que a pressione. É inofensivo; a aba Linhas a mostra. | O arquivo também tem {n} linhas para isto sem nada que as pressione. É inofensivo; a aba Linhas as mostra.",
+    "addAnother": "Adicionar outro jeito de pressioná-lo",
+    "addFirst": "Escolher o que o pressiona",
+    "showMore": "Mostrar mais {n} | Mostrar mais {n}"
+  }
+}

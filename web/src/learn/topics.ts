@@ -3,203 +3,229 @@
  * Every fact here is from docs/ or the fixtures — nothing is invented. Where a
  * claim comes from a specific file, the source is named in the text.
  */
+import { i18n } from '@/i18n'
+
+/**
+ * The words live in `locales/<lang>/learn.json`; the getters below look them up
+ * each time they are read, so a page re-renders in the new language when the
+ * language changes (never translate at module load: the text would freeze).
+ */
+const { t } = i18n.global
+
+type TopicKey =
+  | 'threeParts'
+  | 'filesAndModes'
+  | 'changingMode'
+  | 'lights'
+  | 'softAndHard'
+  | 'functions'
+  | 'patterns'
+  | 'settings'
+  | 'safety'
+
 export interface Topic {
   slug: string
-  title: string
+  /** Where its words are: `learn.topics.<key>` and `learn.pages.<key>`. */
+  key: TopicKey
+  readonly title: string
   /** One line for the index. */
-  blurb: string
+  readonly blurb: string
+}
+
+function topic(slug: string, key: TopicKey): Topic {
+  return {
+    slug,
+    key,
+    get title() {
+      return t(`learn.topics.${key}.title`)
+    },
+    get blurb() {
+      return t(`learn.topics.${key}.blurb`)
+    },
+  }
 }
 
 export const TOPICS: Topic[] = [
-  {
-    slug: 'three-parts',
-    title: 'The three parts of every row',
-    blurb: 'What you do, how it behaves, what the console sees.',
-  },
-  {
-    slug: 'files-and-modes',
-    title: 'Files, modes and rows',
-    blurb: 'Why modes exist: there are only so many sips and puffs.',
-  },
-  {
-    slug: 'changing-mode',
-    title: 'Changing mode, and changing file',
-    blurb: 'One is instant. The other needs the joystick and the lights.',
-  },
-  {
-    slug: 'lights',
-    title: 'Reading the lights',
-    blurb: 'One to five, one purple light each. Past five, LED 5 says which round: purple, blue or red.',
-  },
-  {
-    slug: 'soft-and-hard',
-    title: 'Soft and hard',
-    blurb: 'Two thresholds double your inputs. A beep or a click tells you which.',
-  },
-  {
-    slug: 'functions',
-    title: 'How an output can behave',
-    blurb: 'Hold, toggle, repeat, pulse, tap, delay — with a picture of each.',
-  },
-  {
-    slug: 'patterns',
-    title: 'Tricks from your own profiles',
-    blurb: 'Real rows from the Fortnite and Call of Duty files.',
-  },
-  {
-    slug: 'settings',
-    title: 'Which setting wins',
-    blurb: 'The device, then the profile, then the mode.',
-  },
-  {
-    slug: 'safety',
-    title: 'Staying out of trouble',
-    blurb: 'default.csv, and the modes that hide the flash drive.',
-  },
+  topic('three-parts', 'threeParts'),
+  topic('files-and-modes', 'filesAndModes'),
+  topic('changing-mode', 'changingMode'),
+  topic('lights', 'lights'),
+  topic('soft-and-hard', 'softAndHard'),
+  topic('functions', 'functions'),
+  topic('patterns', 'patterns'),
+  topic('settings', 'settings'),
+  topic('safety', 'safety'),
 ]
 
 export const topicBySlug = (slug: string) => TOPICS.find((t) => t.slug === slug) ?? null
 
+type DemoKey =
+  | 'normal'
+  | 'toggle'
+  | 'repeat'
+  | 'pulse'
+  | 'tap'
+  | 'delayOn'
+  | 'delayOff'
+  | 'delayedLatch'
+  | 'greaterThan'
+
+/** The demos that carry a second line (`learn.demos.<key>.note`). */
+type NoteKey = 'toggle' | 'repeat' | 'delayOn' | 'greaterThan'
+
 /**
- * The output functions worth animating, in teaching order. `description` is the
- * catalog's own wording; `plain` is the same idea without jargon. `phases` drive
- * the animation: each is [inputHeld, outputOn] over equal slices of the loop.
+ * The output functions worth animating, in teaching order. `name` is the
+ * firmware keyword (never translated); `plain` is the same idea without jargon.
+ * `input`/`output` drive the animation over equal slices of the loop.
  */
 export interface FunctionDemo {
   name: string
-  plain: string
+  readonly plain: string
   /** True where the input is held, over 12 equal ticks. */
   input: boolean[]
   /** True where the output is pressed, over the same 12 ticks. */
   output: boolean[]
-  note?: string
+  readonly note?: string
 }
 
 const T = true
 const F = false
 
+function demo(
+  name: string,
+  key: DemoKey,
+  input: boolean[],
+  output: boolean[],
+  noteKey?: NoteKey,
+): FunctionDemo {
+  return {
+    name,
+    input,
+    output,
+    get plain() {
+      return t(`learn.demos.${key}.plain`)
+    },
+    get note() {
+      return noteKey ? t(`learn.demos.${noteKey}.note`) : undefined
+    },
+  }
+}
+
 export const FUNCTION_DEMOS: FunctionDemo[] = [
-  {
-    name: 'normal',
-    plain: 'On while you hold it. Let go and it stops.',
-    input: [F, F, T, T, T, T, T, F, F, F, F, F],
-    output: [F, F, T, T, T, T, T, F, F, F, F, F],
-  },
-  {
-    name: 'toggle',
-    plain: 'One sip turns it on and it stays on. The next sip turns it off.',
-    input: [F, T, F, F, F, F, T, F, F, F, F, F],
-    output: [F, T, T, T, T, T, F, F, F, F, F, F],
-    note: 'Handy for aiming down sights, so you do not have to keep sipping.',
-  },
-  {
-    name: 'repeat',
-    plain: 'Presses again and again while you hold it.',
-    input: [F, T, T, T, T, T, T, T, F, F, F, F],
-    output: [F, T, F, T, F, T, F, T, F, F, F, F],
-    note: 'Takes two numbers: how fast, and how long to wait before it starts.',
-  },
-  {
-    name: 'pulse',
-    plain: 'One short press, however long you hold it.',
-    input: [F, T, T, T, T, T, T, F, F, F, F, F],
-    output: [F, T, F, F, F, F, F, F, F, F, F, F],
-  },
-  {
-    name: 'tap',
-    plain: 'A quick tap presses it. Holding on does nothing.',
-    input: [F, T, F, F, T, T, T, T, T, F, F, F],
-    output: [F, T, F, F, F, F, F, F, F, F, F, F],
-  },
-  {
-    name: 'delay_on',
-    plain: 'Waits a moment before it starts, so a quick sip does nothing.',
-    input: [F, T, T, T, T, T, T, F, F, F, F, F],
-    output: [F, F, F, T, T, T, T, F, F, F, F, F],
-    note: 'Your Fortnite profile uses this on a soft left puff for the right stick click.',
-  },
-  {
-    name: 'delay_off',
-    plain: 'Stays on a little after you let go.',
-    input: [F, T, T, T, F, F, F, F, F, F, F, F],
-    output: [F, T, T, T, T, T, F, F, F, F, F, F],
-  },
-  {
-    name: 'delayed_latch',
-    plain: 'A quick press is a quick press. Hold it and it latches on.',
-    input: [F, T, F, F, T, T, T, T, F, F, F, F],
-    output: [F, T, F, F, T, T, T, T, T, T, T, T],
-  },
-  {
-    name: 'greater_than',
-    plain: 'Only comes on once you sip or puff harder than a set amount.',
-    input: [F, F, T, T, T, T, T, F, F, F, F, F],
-    output: [F, F, F, F, T, T, F, F, F, F, F, F],
-    note: 'The picture shows pressure rising and falling past the line.',
-  },
+  demo(
+    'normal',
+    'normal',
+    [F, F, T, T, T, T, T, F, F, F, F, F],
+    [F, F, T, T, T, T, T, F, F, F, F, F],
+  ),
+  demo(
+    'toggle',
+    'toggle',
+    [F, T, F, F, F, F, T, F, F, F, F, F],
+    [F, T, T, T, T, T, F, F, F, F, F, F],
+    'toggle',
+  ),
+  demo(
+    'repeat',
+    'repeat',
+    [F, T, T, T, T, T, T, T, F, F, F, F],
+    [F, T, F, T, F, T, F, T, F, F, F, F],
+    'repeat',
+  ),
+  demo(
+    'pulse',
+    'pulse',
+    [F, T, T, T, T, T, T, F, F, F, F, F],
+    [F, T, F, F, F, F, F, F, F, F, F, F],
+  ),
+  demo(
+    'tap',
+    'tap',
+    [F, T, F, F, T, T, T, T, T, F, F, F],
+    [F, T, F, F, F, F, F, F, F, F, F, F],
+  ),
+  demo(
+    'delay_on',
+    'delayOn',
+    [F, T, T, T, T, T, T, F, F, F, F, F],
+    [F, F, F, T, T, T, T, F, F, F, F, F],
+    'delayOn',
+  ),
+  demo(
+    'delay_off',
+    'delayOff',
+    [F, T, T, T, F, F, F, F, F, F, F, F],
+    [F, T, T, T, T, T, F, F, F, F, F, F],
+  ),
+  demo(
+    'delayed_latch',
+    'delayedLatch',
+    [F, T, F, F, T, T, T, T, F, F, F, F],
+    [F, T, F, F, T, T, T, T, T, T, T, T],
+  ),
+  demo(
+    'greater_than',
+    'greaterThan',
+    [F, F, T, T, T, T, T, F, F, F, F, F],
+    [F, F, F, F, T, T, F, F, F, F, F, F],
+    'greaterThan',
+  ),
 ]
+
+type PatternKey =
+  | 'threeAimModes'
+  | 'aimDownSights'
+  | 'stickySprint'
+  | 'autoSprint'
+  | 'bothStickClicks'
+  | 'gentlePuff'
 
 /**
  * Real rows from the fixtures, used as worked examples. Each one was read out of
  * the file named in `source` — see the Stage 3 tests, which check they are still
- * there.
+ * there. The rows are keywords and stay as they are; the words are translated.
  */
 export interface Pattern {
-  title: string
-  what: string
+  key: PatternKey
+  readonly title: string
+  readonly what: string
   rows: { output: string; fn: string; input: string }[]
-  source: string
+  /** The file (`file`, never translated) and the modes it came from. */
+  file: string
+  readonly source: string
+}
+
+function pattern(key: PatternKey, file: string, rows: Pattern['rows']): Pattern {
+  return {
+    key,
+    rows,
+    file,
+    get title() {
+      return t(`learn.patterns.${key}.title`)
+    },
+    get what() {
+      return t(`learn.patterns.${key}.what`)
+    },
+    get source() {
+      return t(`learn.patterns.${key}.source`, { file })
+    },
+  }
 }
 
 export const PATTERNS: Pattern[] = [
-  {
-    title: 'Three modes for three ways of aiming',
-    what:
-      'Your Fortnite file has a Left joy mode, a Right joy mode and a D-Pad mode. ' +
-      'The same sips do different jobs in each, which is how seven modes cover a ' +
-      'whole game.',
-    rows: [],
-    source: 'ddfortnite.csv, modes 1, 3 and 5',
-  },
-  {
-    title: 'Aim down sights, hands-free',
-    what:
-      'A puff on the left hole turns aiming on and leaves it on. Another puff turns ' +
-      'it off. You are not holding anything while you aim.',
-    rows: [{ output: 'left_2', fn: 'toggle', input: 'mp_left_puff' }],
-    source: 'ddfortnite.csv, modes 4 to 7',
-  },
-  {
-    title: 'Sprint that stays on',
-    what: 'Same trick in Call of Duty: sip on the left and centre holes together to latch sprint.',
-    rows: [{ output: 'left_3', fn: 'toggle', input: 'mp_left_center_sip' }],
-    source: 'cod.csv, modes 1 to 5',
-  },
-  {
-    title: 'Auto-sprint by pushing the stick',
-    what:
-      'Pushing the joystick up also clicks the left stick, which is what sprint is ' +
-      'on a controller. So moving forward sprints, with no sip at all.',
-    rows: [{ output: 'left_3', fn: 'normal', input: 'up' }],
-    source: 'ddfortnite.csv, modes 6 and 7',
-  },
-  {
-    title: 'Both stick clicks from one sip',
-    what:
-      'One sip on the left and centre holes presses both stick clicks at once. Two ' +
-      'rows, the same input — the QuadStick does both.',
-    rows: [
-      { output: 'left_3', fn: 'normal', input: 'mp_left_center_sip' },
-      { output: 'right_3', fn: 'normal', input: 'mp_left_center_sip' },
-    ],
-    source: 'ddfortnite.csv, mode 1',
-  },
-  {
-    title: 'A gentle puff that waits',
-    what:
-      'A soft left puff clicks the right stick, but only after a moment. A quick ' +
-      'puff by accident does nothing.',
-    rows: [{ output: 'right_3', fn: 'delay_on', input: 'mp_left_puff_soft' }],
-    source: 'ddfortnite.csv, modes 4 to 7',
-  },
+  pattern('threeAimModes', 'ddfortnite.csv', []),
+  pattern('aimDownSights', 'ddfortnite.csv', [
+    { output: 'left_2', fn: 'toggle', input: 'mp_left_puff' },
+  ]),
+  pattern('stickySprint', 'cod.csv', [
+    { output: 'left_3', fn: 'toggle', input: 'mp_left_center_sip' },
+  ]),
+  pattern('autoSprint', 'ddfortnite.csv', [{ output: 'left_3', fn: 'normal', input: 'up' }]),
+  pattern('bothStickClicks', 'ddfortnite.csv', [
+    { output: 'left_3', fn: 'normal', input: 'mp_left_center_sip' },
+    { output: 'right_3', fn: 'normal', input: 'mp_left_center_sip' },
+  ]),
+  pattern('gentlePuff', 'ddfortnite.csv', [
+    { output: 'right_3', fn: 'delay_on', input: 'mp_left_puff_soft' },
+  ]),
 ]

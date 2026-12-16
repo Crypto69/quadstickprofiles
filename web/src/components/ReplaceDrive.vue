@@ -9,15 +9,18 @@
 // files to the shell, which writes them and flushes (desktop/desktop_api.py
 // `replace_profiles`). Only the profile files swap; prefs.csv and the rest stay.
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import FileLeds from './FileLeds.vue'
 import ModalDialog from './ModalDialog.vue'
+import RichText from './RichText.vue'
 import { api } from '@/api/client'
 import type { Backup, ProfileSummary } from '@/api/types'
 import { backupWhen, blobToBase64, planReplace } from '@/lib/driveFiles'
 import { useBackupsStore } from '@/stores/backups'
 import { shellMessage as say, useDriveStore } from '@/stores/drive'
 
+const { t } = useI18n()
 const drive = useDriveStore()
 const backups = useBackupsStore()
 
@@ -26,7 +29,10 @@ const loading = ref(false)
 const profiles = ref<ProfileSummary[]>([])
 const ticked = ref<Set<number>>(new Set())
 const phase = ref<'choose' | 'working' | 'done'>('choose')
-const step = ref('')
+/** What it is doing now: a message key, so the words follow the language menu. */
+const step = ref<
+  'drive.replace.steps.backingUp' | 'drive.replace.steps.preparing' | 'drive.replace.steps.writing'
+>('drive.replace.steps.backingUp')
 const error = ref('')
 /** The backup taken just before writing: the drive as it was. */
 const before = ref<Backup | null>(null)
@@ -76,7 +82,6 @@ const plan = computed(() =>
 const canWrite = computed(
   () => drive.found && !loading.value && phase.value === 'choose' && plan.value.problems.length === 0,
 )
-const count = (n: number) => `${n} ${n === 1 ? 'profile' : 'profiles'}`
 
 async function write() {
   if (!canWrite.value) return
@@ -84,20 +89,20 @@ async function write() {
   error.value = ''
   before.value = null
   try {
-    step.value = 'Backing up the drive…'
+    step.value = 'drive.replace.steps.backingUp'
     const files = await drive.read()
-    if (!files) throw new Error('The QuadStick is not plugged in. Nothing was changed.')
+    if (!files) throw new Error(t('drive.replace.notPluggedIn'))
     before.value = await api.createBackup(files)
     backups.added(before.value)
 
-    step.value = 'Getting the profiles ready…'
+    step.value = 'drive.replace.steps.preparing'
     const out: { name: string; data: string }[] = []
     for (const p of chosen.value) {
       const dl = await api.exportCsv(p.id) // refuses a profile with errors
       out.push({ name: p.csv_filename, data: await blobToBase64(dl.blob) })
     }
 
-    step.value = 'Writing to the drive…'
+    step.value = 'drive.replace.steps.writing'
     await drive.write(out)
     phase.value = 'done'
   } catch (e) {
@@ -112,51 +117,64 @@ async function write() {
     class="btn btn--small btn--primary"
     type="button"
     :disabled="!drive.found"
-    :title="drive.found ? '' : drive.needsPermission ? 'Choose the drive first' : 'Plug in the QuadStick first'"
+    :title="
+      drive.found
+        ? ''
+        : drive.needsPermission
+          ? t('drive.replace.chooseFirstTip')
+          : t('drive.replace.plugInFirstTip')
+    "
     @click="start"
   >
-    Put my profiles on the QuadStick…
+    {{ t('drive.replace.open') }}
   </button>
 
-  <ModalDialog :open="open" title="Put my profiles on the QuadStick" @close="open = false">
+  <ModalDialog :open="open" :title="t('drive.replace.title')" @close="open = false">
     <div v-if="phase === 'done'" class="stack" role="status">
       <p class="saved">
-        Done. The QuadStick drive has {{ count(plan.after.length) }} on it now, and it is safe
-        to unplug.
+        {{ t('drive.replace.done', { n: plan.after.length }, plan.after.length) }}
       </p>
-      <p v-if="before">
-        The drive as it was is in the backup from <b>{{ backupWhen(before.created_at) }}</b>.
-      </p>
+      <RichText
+        v-if="before"
+        tag="p"
+        :text="t('drive.replace.before', { when: backupWhen(before.created_at) })"
+      />
       <p>
-        <b>Unplug the QuadStick and plug it back in.</b> It only reads its drive when it powers
-        on.
+        <b>{{ t('drive.replace.unplug') }}</b>
+        {{ t('drive.powersOn') }}
       </p>
     </div>
 
-    <p v-else-if="phase === 'working'" class="working" role="status">{{ step }}</p>
+    <p v-else-if="phase === 'working'" class="working" role="status">{{ t(step) }}</p>
 
     <div v-else class="stack">
-      <p>
-        Tick the profiles to put on the QuadStick. They take the place of the profiles on it now.
-        The app backs up the drive first, so you can put it back.
-      </p>
-      <p v-if="loading" role="status">Loading…</p>
+      <p>{{ t('drive.replace.intro') }}</p>
+      <p v-if="loading" role="status">{{ t('drive.replace.loading') }}</p>
       <p v-else-if="profiles.length === 0 && !error">
-        There are no profiles on the Profiles page yet.
+        {{ t('drive.replace.none') }}
       </p>
 
       <fieldset v-else-if="profiles.length" class="choices">
-        <legend>Profiles</legend>
+        <legend>{{ t('drive.replace.legend') }}</legend>
         <template v-for="p in profiles" :key="p.id">
           <div v-if="errorsIn(p)" class="choice blocked">
             <span>
               <b>{{ p.name }}</b>
               <small class="mono">{{ p.csv_filename }}</small>
-              <small class="why">
-                Has {{ errorsIn(p) }} {{ errorsIn(p) === 1 ? 'error' : 'errors' }}, so it cannot go
-                on.
-                <RouterLink :to="{ name: 'profile', params: { id: p.id } }">Fix it</RouterLink>
-              </small>
+              <i18n-t
+                keypath="drive.replace.hasErrors"
+                tag="small"
+                class="why"
+                scope="global"
+                :plural="errorsIn(p)"
+              >
+                <template #n>{{ errorsIn(p) }}</template>
+                <template #fix>
+                  <RouterLink :to="{ name: 'profile', params: { id: p.id } }">
+                    {{ t('drive.replace.fixIt') }}
+                  </RouterLink>
+                </template>
+              </i18n-t>
             </span>
           </div>
           <label v-else class="choice" :class="{ on: ticked.has(p.id) }">
@@ -171,48 +189,48 @@ async function write() {
       </fieldset>
 
       <div v-if="!loading && profiles.length" class="after">
-        <h3>The QuadStick after</h3>
+        <h3>{{ t('drive.replace.afterTitle') }}</h3>
         <ol v-if="plan.after.length" class="after-list">
           <li v-for="(name, i) in plan.after" :key="name">
             <span class="num">{{ i + 1 }}</span>
             <FileLeds :n="i + 1" />
             <span class="mono">{{ name }}</span>
-            <small v-if="name === 'default.csv' && plan.keptDefault">(already there)</small>
+            <small v-if="name === 'default.csv' && plan.keptDefault">
+              {{ t('drive.replace.alreadyThere') }}
+            </small>
           </li>
         </ol>
-        <p v-if="plan.keptDefault" class="hint">
-          <span class="mono">default.csv</span> stays as it is: none of the ticked profiles is
-          called that. The QuadStick starts with it.
-        </p>
-        <p v-if="plan.removed.length" class="hint">
-          Taken off the drive: <span class="mono">{{ plan.removed.join(', ') }}</span>. They stay in
-          the backup.
-        </p>
-        <p class="hint">
-          <span class="mono">prefs.csv</span> and every other file on the drive stay as they are.
-          What is saved in the app goes on the drive.
-        </p>
+        <i18n-t v-if="plan.keptDefault" keypath="drive.replace.keptDefault" tag="p" class="hint" scope="global">
+          <template #file><span class="mono">default.csv</span></template>
+        </i18n-t>
+        <i18n-t v-if="plan.removed.length" keypath="drive.replace.removed" tag="p" class="hint" scope="global">
+          <template #files><span class="mono">{{ plan.removed.join(', ') }}</span></template>
+        </i18n-t>
+        <i18n-t keypath="drive.replace.othersStay" tag="p" class="hint" scope="global">
+          <template #file><span class="mono">prefs.csv</span></template>
+        </i18n-t>
       </div>
 
       <ul v-if="plan.problems.length && !loading && profiles.length" class="banner banner--warn">
         <li v-for="m in plan.problems" :key="m">{{ m }}</li>
       </ul>
       <p v-if="!drive.found" class="banner banner--warn">
-        {{ drive.needsPermission ? 'Choose the drive first.' : 'Plug in the QuadStick first.' }}
+        {{ drive.needsPermission ? t('drive.replace.chooseFirst') : t('drive.replace.plugInFirst') }}
       </p>
     </div>
 
     <div v-if="error" class="banner banner--error" role="alert">
       <p>{{ error }}</p>
-      <p v-if="before">
-        The backup from <b>{{ backupWhen(before.created_at) }}</b> has the drive as it was. Restore
-        it if the QuadStick misbehaves.
-      </p>
+      <RichText
+        v-if="before"
+        tag="p"
+        :text="t('drive.replace.errorBackup', { when: backupWhen(before.created_at) })"
+      />
     </div>
 
     <template #actions>
       <button class="btn" type="button" :disabled="phase === 'working'" @click="open = false">
-        {{ phase === 'done' ? 'Close' : 'Cancel' }}
+        {{ phase === 'done' ? t('drive.replace.close') : t('drive.replace.cancel') }}
       </button>
       <button
         v-if="phase !== 'done'"
@@ -221,7 +239,7 @@ async function write() {
         :disabled="!canWrite"
         @click="write"
       >
-        Back up, then put {{ count(chosen.length) }} on
+        {{ t('drive.replace.write', { n: chosen.length }, chosen.length) }}
       </button>
     </template>
   </ModalDialog>

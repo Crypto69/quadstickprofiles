@@ -1,0 +1,9 @@
+{
+  "skipToMain": "본문으로 건너뛰기",
+  "nameFirst": "QuadStick",
+  "nameRest": "Profile Studio",
+  "loadingCatalog": "키워드 카탈로그를 불러오는 중…",
+  "apiUnreachable": "API에 연결할 수 없어요: {error}",
+  "tryAgain": "다시 시도",
+  "deployedVersion": "배포된 버전"
+}

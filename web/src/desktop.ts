@@ -21,6 +21,12 @@ export interface DesktopApi {
    * builds before multilingual support do not have it.
    */
   system_languages?(): Promise<string[]>
+  /**
+   * The page's language, at start-up and on every change, so the desktop's own words
+   * (message boxes, the Save dialog, the drive refusals) follow it. Answers the
+   * language it uses ("en" for one it has no words for). Optional: older builds.
+   */
+  set_language?(code: string): Promise<string>
   /** Open a URL of this app in the system browser (printing lives there). */
   open_external(url: string): Promise<void>
   // The QuadStick's drive. A web page cannot see what is plugged in; the desktop app

@@ -40,7 +40,9 @@ from pathlib import Path
 
 from qsprofile.catalog import check_csv_filename
 
+import words
 from host_os import IS_MAC, IS_WINDOWS
+from words import say
 
 if IS_MAC:
     import mac_native
@@ -77,11 +79,8 @@ def _drive_files(folder: Path):
                 continue
             count += 1
             if count > MAX_FILES:
-                raise FolderTooBig(TOO_BIG)
+                raise FolderTooBig(say("drive.tooBig"))
             yield p.relative_to(folder).as_posix(), p
-
-
-TOO_BIG = "That folder holds far more than a QuadStick drive does. Pick the QuadStick drive itself."
 
 
 def read_drive(folder: Path) -> list[dict]:
@@ -92,7 +91,7 @@ def read_drive(folder: Path) -> list[dict]:
         data = p.read_bytes()
         total += len(data)
         if total > MAX_BYTES:
-            raise FolderTooBig(TOO_BIG)
+            raise FolderTooBig(say("drive.tooBig"))
         files.append({"path": rel, "data": base64.b64encode(data).decode("ascii")})
     return files
 
@@ -126,22 +125,21 @@ def check_profiles(files: dict[str, bytes]) -> None:
     """Raise NotWritten unless every file is a profile the QuadStick will load under
     that name, and the set is one it can switch between."""
     if not files:
-        raise NotWritten("Pick at least one profile to put on the QuadStick.")
+        raise NotWritten(say("drive.pickOne"))
     seen: set[str] = set()
     for name, data in files.items():
         if problem := check_csv_filename(name):     # also refuses / \ and a leading dot
-            raise NotWritten(f"Not written: {problem}.")
+            # the rule's own words are core's, in English (the page checks names first)
+            raise NotWritten(say("drive.badName", problem=problem))
         if not is_profile_name(name):
-            raise NotWritten(f"'{name}' has prefs.csv in its name, so the QuadStick would never "
-                             "offer it. Rename the profile.")
+            raise NotWritten(say("drive.prefsInName", name=name))
         if name.lower() in seen:     # FAT: two names that differ only in case are one file
-            raise NotWritten(f"Two profiles are called {name.lower()}. Leave one of them out.")
+            raise NotWritten(say("drive.sameName", name=name.lower()))
         seen.add(name.lower())
         if len(data) > MAX_PROFILE_BYTES or not data.startswith(b"QuadStick"):
-            raise NotWritten(f"{name} is not a QuadStick profile.")
+            raise NotWritten(say("drive.notAProfile", name=name))
     if len(files) > MAX_PROFILE_FILES:
-        raise NotWritten(f"That is {len(files)} profiles; the QuadStick can pick only "
-                         f"{MAX_PROFILE_FILES}. Leave some out.")
+        raise NotWritten(say("drive.tooMany", count=len(files), max=MAX_PROFILE_FILES))
 
 
 def _write_synced(path: Path, data: bytes) -> None:
@@ -191,8 +189,7 @@ def replace_profiles(root: Path, files: dict[str, bytes]) -> dict:
                  and not (keep_default and p.name.lower() == "default.csv"))
     kept_default = keep_default and (root / "default.csv").is_file()
     if kept_default and len(files) + 1 > MAX_PROFILE_FILES:
-        raise NotWritten(f"With default.csv that is {len(files) + 1} profiles; the QuadStick "
-                         f"can pick only {MAX_PROFILE_FILES}. Leave some out.")
+        raise NotWritten(say("drive.tooManyWithDefault", count=len(files) + 1, max=MAX_PROFILE_FILES))
 
     temps: dict[str, Path] = {}
     try:
@@ -204,10 +201,8 @@ def replace_profiles(root: Path, files: dict[str, bytes]) -> dict:
         for tmp in temps.values():
             tmp.unlink(missing_ok=True)
         if e.errno == errno.ENOSPC:
-            raise NotWritten("There is not enough room on the QuadStick drive. Nothing was "
-                             "changed.") from e
-        raise NotWritten(f"Could not write to the drive ({e.strerror or e}). Nothing was "
-                         "changed. Unplug the QuadStick, plug it back in, and try again.") from e
+            raise NotWritten(say("drive.noRoom")) from e
+        raise NotWritten(say("drive.writeFailed", reason=e.strerror or e)) from e
 
     # From here on the drive is changing. Removing every old profile first also clears
     # a name that differs only in case (FAT keeps the old spelling on a replace).
@@ -288,6 +283,19 @@ def _windows_languages() -> list[str]:
     buf = ctypes.create_unicode_buffer(85)                  # LOCALE_NAME_MAX_LENGTH
     if ctypes.windll.kernel32.GetUserDefaultLocaleName(buf, len(buf)):
         return [buf.value]
+    return []
+
+
+def system_languages() -> list[str]:
+    """The operating system's languages, most wanted first ("es-MX"); [] when it will
+    not say."""
+    try:
+        if IS_MAC:
+            return mac_native.preferred_languages()
+        if IS_WINDOWS:
+            return _windows_languages()
+    except Exception as e:  # noqa: BLE001 - a language guess must never break the app
+        log.warning("system languages unavailable: %s", e)
     return []
 
 
@@ -457,8 +465,7 @@ class DesktopApi:
                 raise
             except OSError as e:             # unplugged mid-read, or a drive that will not read
                 log.warning("reading %s failed: %s", root, e)
-                raise ValueError(f"Could not read the drive {name}. Unplug the QuadStick, plug "
-                                 "it back in, and try again.") from e
+                raise ValueError(say("drive.readFailed", name=name)) from e
 
     def write_quadstick_drive(self, files: list[dict]) -> dict:
         """Put these profiles ([{name, data}], data base64) on the drive in place of the
@@ -469,19 +476,18 @@ class DesktopApi:
             for f in files:
                 name = str(f["name"])
                 if name in decoded:
-                    raise NotWritten(f"{name} is in the list twice.")
+                    raise NotWritten(say("drive.listedTwice", name=name))
                 decoded[name] = base64.b64decode(f["data"], validate=True)
         except (KeyError, TypeError, ValueError) as e:
             if isinstance(e, NotWritten):
                 raise
-            raise NotWritten("The profiles did not arrive whole. Nothing was changed.") from e
+            raise NotWritten(say("drive.notWhole")) from e
         with self._drive() as hit:
             if not hit:
-                raise NotWritten("The QuadStick is not plugged in. Nothing was changed.")
+                raise NotWritten(say("drive.notPluggedIn"))
             name, root, allowed = hit
             if not allowed:
-                raise NotWritten(f"Press Choose the drive… and pick {name} once, so the app may "
-                                 "use it. Nothing was changed.")
+                raise NotWritten(say("drive.pickOnce", button=say("drive.pickOnceButton"), name=name))
             log.info("replacing the profiles on %r at %s with %s", name, root, sorted(decoded))
             try:
                 done = replace_profiles(root, decoded)
@@ -489,9 +495,7 @@ class DesktopApi:
                 raise
             except OSError as e:
                 log.warning("writing %s failed part way: %s", root, e)
-                raise ValueError(f"Writing to {name} stopped part way ({e.strerror or e}). "
-                                 "Restore the backup the app just took if the QuadStick "
-                                 "misbehaves.") from e
+                raise ValueError(say("drive.stoppedPartWay", name=name, reason=e.strerror or e)) from e
         log.info("wrote %s, removed %s", done["written"], done["removed"])
         return self.quadstick_drive()
 
@@ -511,16 +515,15 @@ class DesktopApi:
         folder = Path(picked[0] if isinstance(picked, (list, tuple)) else picked)
         name = volume_name(folder, mounted_volumes())
         if name is None:
-            raise ValueError("Pick the QuadStick drive itself, not a folder inside it.")
+            raise ValueError(say("drive.notTheTop"))
         if not any(p.suffix.lower() == ".csv" for p in folder.iterdir() if p.is_file()):
-            raise ValueError(f"{name} has no profiles on it. Pick the QuadStick drive.")
+            raise ValueError(say("drive.noProfiles", name=name))
         if self._bookmarks is not None:
             try:
                 self._remember(name, self._bookmarks.create(folder))
             except OSError as e:
                 log.warning("no bookmark for %s: %s", folder, e)
-                raise ValueError(f"macOS would not let the app keep using {name}. Choose it "
-                                 "again.") from e
+                raise ValueError(say("drive.noBookmark", name=name)) from e
         else:
             self._remember(name)
         return self.quadstick_drive()
@@ -529,14 +532,24 @@ class DesktopApi:
         """The operating system's languages, most wanted first, as BCP 47 tags. The
         page picks its own language from these until the person chooses one. Empty
         when the system will not say: the page then falls back to the web view's."""
+        return system_languages()
+
+    def set_language(self, code: str) -> str:
+        """The page's language, at start-up and on every change: the desktop's own
+        words (desktop/words.py) follow it, the Save dialog's title included, and the
+        next launch's first message box starts in it. Answers the language in use
+        ("en" for one the desktop has no words for)."""
+        used = words.set_language(code)
+        if self._memory is not None:
+            words.remember(self._memory.parent, used)
         try:
-            if IS_MAC:
-                return mac_native.preferred_languages()
-            if IS_WINDOWS:
-                return _windows_languages()
-        except Exception as e:  # noqa: BLE001 - a language guess must never break the app
-            log.warning("system languages unavailable: %s", e)
-        return []
+            import webview
+            for window in webview.windows:
+                if isinstance(getattr(window, "localization", None), dict):
+                    window.localization.update(words.webview_words())
+        except Exception as e:  # noqa: BLE001 - no window (a test) or no pywebview
+            log.debug("no window to tell the language: %s", e)
+        return used
 
     def open_external(self, url: str) -> None:
         if not url.startswith(self._origin + "/"):

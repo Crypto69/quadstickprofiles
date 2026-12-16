@@ -1,0 +1,83 @@
+{
+  "fileCount": "{n} file | {n} files",
+  "size": {
+    "bytes": "{n} byte | {n} bytes",
+    "kb": "{n} KB",
+    "mb": "{n} MB"
+  },
+  "powersOn": "It only reads its drive when it powers on.",
+  "backup": {
+    "title": "QuadStick backup",
+    "justSaved": "Backed up {n} file on {when}. | Backed up {n} files on {when}.",
+    "lastBackedUp": "Last backed up **{when}** ({n} file). | Last backed up **{when}** ({n} files).",
+    "never": "Not backed up yet.",
+    "hintLive": "Plug in the QuadStick and press “Back up the QuadStick”. The app reads the drive {name} itself. Every file on it is saved here with the date, so you can put the drive back exactly as it was.",
+    "hintChoose": "Plug in the QuadStick, then choose its drive when asked. Every file on it is saved here with the date, so you can put the drive back exactly as it was.",
+    "hintBrowser": "Your browser asks before it sends the files — only to this app.",
+    "emptyFolder": "That folder has no files in it. Pick the QuadStick drive itself.",
+    "backingUp": "Backing up…",
+    "backUp": "Back up the QuadStick",
+    "restore": "Restore a backup…",
+    "chooseDrive": "Choose the QuadStick drive to back up"
+  },
+  "restore": {
+    "title": "Restore a backup",
+    "which": "Which backup?",
+    "saveTitle": "Save the backup.",
+    "saveText": "It comes as one file, {file}.",
+    "openTitle": "Open the .zip.",
+    "openText": "Inside are the {n} file from the drive. | Inside are the {n} files from the drive.",
+    "copyTitle": "Copy those files to the top level of the QuadStick drive.",
+    "copyText": "Say “Replace” when asked. Files on the drive that are not in the backup stay there; delete them if you want the drive exactly as it was.",
+    "ejectTitle": "Eject the drive, then unplug the QuadStick and plug it back in.",
+    "savedTo": "Saved to {path}.",
+    "cancelled": "Not saved: the Save dialog was cancelled.",
+    "savedAs": "Saved as {file}.",
+    "confirmDelete": "Delete the backup from {when}? This cannot be undone.",
+    "keep": "Keep it",
+    "yesDelete": "Yes, delete it",
+    "delete": "Delete this backup",
+    "close": "Close",
+    "saveAgain": "Save it again",
+    "save": "Save the backup (.zip)"
+  },
+  "replace": {
+    "open": "Put my profiles on the QuadStick…",
+    "title": "Put my profiles on the QuadStick",
+    "chooseFirstTip": "Choose the drive first",
+    "plugInFirstTip": "Plug in the QuadStick first",
+    "chooseFirst": "Choose the drive first.",
+    "plugInFirst": "Plug in the QuadStick first.",
+    "done": "Done. The QuadStick drive has {n} profile on it now, and it is safe to unplug. | Done. The QuadStick drive has {n} profiles on it now, and it is safe to unplug.",
+    "before": "The drive as it was is in the backup from **{when}**.",
+    "unplug": "Unplug the QuadStick and plug it back in.",
+    "steps": {
+      "backingUp": "Backing up the drive…",
+      "preparing": "Getting the profiles ready…",
+      "writing": "Writing to the drive…"
+    },
+    "notPluggedIn": "The QuadStick is not plugged in. Nothing was changed.",
+    "intro": "Tick the profiles to put on the QuadStick. They take the place of the profiles on it now. The app backs up the drive first, so you can put it back.",
+    "loading": "Loading…",
+    "none": "There are no profiles on the Profiles page yet.",
+    "legend": "Profiles",
+    "hasErrors": "Has {n} error, so it cannot go on. {fix} | Has {n} errors, so it cannot go on. {fix}",
+    "fixIt": "Fix it",
+    "afterTitle": "The QuadStick after",
+    "alreadyThere": "(already there)",
+    "keptDefault": "{file} stays as it is: none of the ticked profiles is called that. The QuadStick starts with it.",
+    "removed": "Taken off the drive: {files}. They stay in the backup.",
+    "othersStay": "{file} and every other file on the drive stay as they are. What is saved in the app goes on the drive.",
+    "errorBackup": "The backup from **{when}** has the drive as it was. Restore it if the QuadStick misbehaves.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "write": "Back up, then put {n} profile on | Back up, then put {n} profiles on",
+    "problems": {
+      "none": "Tick at least one profile.",
+      "twice": "Two ticked profiles are called {file}. Untick one of them.",
+      "prefsName": "{file} has prefs.csv in its name, so the QuadStick would never offer it.",
+      "tooMany": "That is {n} profiles; the QuadStick can pick only {max}. Untick some.",
+      "tooManyWithDefault": "That is {n} profiles with default.csv; the QuadStick can pick only {max}. Untick some."
+    }
+  }
+}

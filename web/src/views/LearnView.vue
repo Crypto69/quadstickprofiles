@@ -1,26 +1,26 @@
 <script setup lang="ts">
 // The Learn index: nine short topics, each its own page so a link can point at one.
+import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { TOPICS } from '@/learn/topics'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <div class="stack">
     <header>
-      <h1>How the QuadStick works</h1>
-      <p class="lede">
-        Nine short pages. No setting up, nothing to plug in — just what the parts do and
-        why profiles are built the way they are.
-      </p>
+      <h1>{{ t('learn.index.title') }}</h1>
+      <p class="lede">{{ t('learn.index.lede') }}</p>
     </header>
 
     <ol class="topics">
-      <li v-for="(t, i) in TOPICS" :key="t.slug">
-        <RouterLink :to="`/learn/${t.slug}`">
+      <li v-for="(topic, i) in TOPICS" :key="topic.slug">
+        <RouterLink :to="`/learn/${topic.slug}`">
           <span class="num">{{ i + 1 }}</span>
           <span>
-            <b>{{ t.title }}</b>
-            <small>{{ t.blurb }}</small>
+            <b>{{ topic.title }}</b>
+            <small>{{ topic.blurb }}</small>
           </span>
         </RouterLink>
       </li>

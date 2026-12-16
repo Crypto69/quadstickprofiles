@@ -1,0 +1,83 @@
+{
+  "fileCount": "{n} fichier | {n} fichiers",
+  "size": {
+    "bytes": "{n} octet | {n} octets",
+    "kb": "{n} Ko",
+    "mb": "{n} Mo"
+  },
+  "powersOn": "Il ne lit son lecteur qu’à la mise sous tension.",
+  "backup": {
+    "title": "Sauvegarde du QuadStick",
+    "justSaved": "{n} fichier sauvegardé le {when}. | {n} fichiers sauvegardés le {when}.",
+    "lastBackedUp": "Dernière sauvegarde : **{when}** ({n} fichier). | Dernière sauvegarde : **{when}** ({n} fichiers).",
+    "never": "Pas encore sauvegardé.",
+    "hintLive": "Branchez le QuadStick et appuyez sur « Sauvegarder le QuadStick ». L’application lit elle-même le lecteur {name}. Chaque fichier qu’il contient est enregistré ici avec la date, pour que vous puissiez remettre le lecteur exactement comme il était.",
+    "hintChoose": "Branchez le QuadStick, puis choisissez son lecteur quand on vous le demande. Chaque fichier qu’il contient est enregistré ici avec la date, pour que vous puissiez remettre le lecteur exactement comme il était.",
+    "hintBrowser": "Votre navigateur demande votre accord avant d’envoyer les fichiers, et uniquement à cette application.",
+    "emptyFolder": "Ce dossier ne contient aucun fichier. Choisissez le lecteur du QuadStick lui-même.",
+    "backingUp": "Sauvegarde en cours…",
+    "backUp": "Sauvegarder le QuadStick",
+    "restore": "Restaurer une sauvegarde…",
+    "chooseDrive": "Choisir le lecteur du QuadStick à sauvegarder"
+  },
+  "restore": {
+    "title": "Restaurer une sauvegarde",
+    "which": "Quelle sauvegarde ?",
+    "saveTitle": "Enregistrez la sauvegarde.",
+    "saveText": "Elle se présente sous la forme d’un seul fichier, {file}.",
+    "openTitle": "Ouvrez le .zip.",
+    "openText": "Il contient le {n} fichier du lecteur. | Il contient les {n} fichiers du lecteur.",
+    "copyTitle": "Copiez ces fichiers à la racine du lecteur du QuadStick.",
+    "copyText": "Choisissez « Remplacer » quand on vous le demande. Les fichiers du lecteur qui ne sont pas dans la sauvegarde y restent ; supprimez-les si vous voulez retrouver le lecteur exactement comme il était.",
+    "ejectTitle": "Éjectez le lecteur, puis débranchez le QuadStick et rebranchez-le.",
+    "savedTo": "Enregistrée dans {path}.",
+    "cancelled": "Pas enregistrée : la fenêtre d’enregistrement a été annulée.",
+    "savedAs": "Enregistrée sous {file}.",
+    "confirmDelete": "Supprimer la sauvegarde du {when} ? C’est irréversible.",
+    "keep": "La garder",
+    "yesDelete": "Oui, la supprimer",
+    "delete": "Supprimer cette sauvegarde",
+    "close": "Fermer",
+    "saveAgain": "L’enregistrer à nouveau",
+    "save": "Enregistrer la sauvegarde (.zip)"
+  },
+  "replace": {
+    "open": "Mettre mes profils sur le QuadStick…",
+    "title": "Mettre mes profils sur le QuadStick",
+    "chooseFirstTip": "Choisissez d’abord le lecteur",
+    "plugInFirstTip": "Branchez d’abord le QuadStick",
+    "chooseFirst": "Choisissez d’abord le lecteur.",
+    "plugInFirst": "Branchez d’abord le QuadStick.",
+    "done": "Terminé. Le lecteur du QuadStick contient maintenant {n} profil, et vous pouvez le débrancher sans risque. | Terminé. Le lecteur du QuadStick contient maintenant {n} profils, et vous pouvez le débrancher sans risque.",
+    "before": "Le lecteur tel qu’il était se trouve dans la sauvegarde du **{when}**.",
+    "unplug": "Débranchez le QuadStick et rebranchez-le.",
+    "steps": {
+      "backingUp": "Sauvegarde du lecteur…",
+      "preparing": "Préparation des profils…",
+      "writing": "Écriture sur le lecteur…"
+    },
+    "notPluggedIn": "Le QuadStick n’est pas branché. Rien n’a été modifié.",
+    "intro": "Cochez les profils à mettre sur le QuadStick. Ils remplacent les profils qui s’y trouvent maintenant. L’application sauvegarde d’abord le lecteur, pour que vous puissiez le remettre comme avant.",
+    "loading": "Chargement…",
+    "none": "La page Profils ne contient encore aucun profil.",
+    "legend": "Profils",
+    "hasErrors": "{n} erreur : ce profil ne peut pas y aller. {fix} | {n} erreurs : ce profil ne peut pas y aller. {fix}",
+    "fixIt": "Corriger",
+    "afterTitle": "Le QuadStick ensuite",
+    "alreadyThere": "(déjà présent)",
+    "keptDefault": "{file} reste tel quel : aucun des profils cochés ne porte ce nom. C’est avec lui que le QuadStick démarre.",
+    "removed": "Retirés du lecteur : {files}. Ils restent dans la sauvegarde.",
+    "othersStay": "{file} et tous les autres fichiers du lecteur restent tels quels. C’est la version enregistrée dans l’application qui va sur le lecteur.",
+    "errorBackup": "La sauvegarde du **{when}** contient le lecteur tel qu’il était. Restaurez-la si le QuadStick se comporte mal.",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "write": "Sauvegarder, puis copier {n} profil | Sauvegarder, puis copier {n} profils",
+    "problems": {
+      "none": "Cochez au moins un profil.",
+      "twice": "Deux profils cochés s’appellent {file}. Décochez l’un des deux.",
+      "prefsName": "{file} contient prefs.csv dans son nom : le QuadStick ne le proposerait jamais.",
+      "tooMany": "Cela fait {n} profils ; le QuadStick ne peut en choisir que {max}. Décochez-en quelques-uns.",
+      "tooManyWithDefault": "Cela fait {n} profils avec default.csv ; le QuadStick ne peut en choisir que {max}. Décochez-en quelques-uns."
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "common": {
+    "crumb": "← Como funciona",
+    "prev": "← {title}",
+    "next": "{title} →",
+    "notFound": "Esta página não existe.",
+    "backToList": "Voltar à lista"
+  },
+  "index": {
+    "title": "Como o QuadStick funciona",
+    "lede": "Nove páginas curtas. Nada para configurar, nada para conectar — só o que cada parte faz e por que os perfis são montados do jeito que são."
+  },
+  "topics": {
+    "threeParts": {
+      "title": "As três partes de cada linha",
+      "blurb": "O que você faz, como se comporta, o que o console vê."
+    },
+    "filesAndModes": {
+      "title": "Arquivos, modos e linhas",
+      "blurb": "Por que existem modos: as sucções e os sopros têm limite."
+    },
+    "changingMode": {
+      "title": "Mudar de modo e mudar de arquivo",
+      "blurb": "Um é instantâneo. O outro precisa do joystick e das luzes."
+    },
+    "lights": {
+      "title": "Como ler as luzes",
+      "blurb": "De um a cinco, uma luz roxa para cada. Depois do cinco, o LED 5 diz qual é a rodada: roxo, azul ou vermelho."
+    },
+    "softAndHard": {
+      "title": "Leve e forte",
+      "blurb": "Dois limiares dobram suas entradas. Um bipe ou um clique diz qual foi."
+    },
+    "functions": {
+      "title": "Como uma saída pode se comportar",
+      "blurb": "Segurar, alternar, repetir, pulso, toque, atraso — com uma ilustração de cada."
+    },
+    "patterns": {
+      "title": "Truques dos seus próprios perfis",
+      "blurb": "Linhas reais dos arquivos de Fortnite e Call of Duty."
+    },
+    "settings": {
+      "title": "Qual configuração vale",
+      "blurb": "O dispositivo, depois o perfil, depois o modo."
+    },
+    "safety": {
+      "title": "Como evitar problemas",
+      "blurb": "O default.csv e os modos que escondem a memória flash."
+    }
+  },
+  "pages": {
+    "threeParts": {
+      "intro": "Um perfil é uma lista de linhas. Toda linha diz as mesmas três coisas, nesta ordem:",
+      "output": "**O que o console vê** — um botão, um movimento do analógico, uma tecla. A “saída”.",
+      "function": "**Como se comporta** — mantido pressionado, travado ligado, repetindo. A “função”.",
+      "input": "**O que você faz** — uma sucção, um sopro, o joystick, o botão labial. A “entrada”.",
+      "example": "Então uma linha diz: **pressionar R2**, **enquanto eu segurar**, **quando eu sugar no furo central**. A ideia é só essa. Todo o resto são variações dela.",
+      "aside": "Lida em voz alta, a ordem parece invertida, e é mesmo — o arquivo lista a saída primeiro porque a planilha foi organizada assim. O editor escreve cada linha como uma frase, para você nunca precisar pensar na ordem das colunas."
+    },
+    "filesAndModes": {
+      "file": "Um **arquivo** é um jogo. Ele fica na memória flash do próprio QuadStick como um `.csv`, e o dispositivo comporta bem mais de cem deles.",
+      "modes": "Dentro de um arquivo cabem até **{modes} modos**. Um modo é um conjunto completo de mapeamentos, e só um fica ativo por vez. Cada modo tem até **{rows} linhas**.",
+      "whyHeading": "Para que servem os modos?",
+      "why": "Porque as sucções e os sopros têm limite. Três furos mais o tubo lateral, cada um com sucção e sopro, cada um leve ou forte — são dezesseis, mais as combinações de furos, o botão labial, o joystick e os acionadores que houver. Um jogo moderno pede mais botões do que isso.",
+      "multiply": "Os modos multiplicam o que você tem. Seu arquivo de Fortnite usa sete: um em torno do analógico esquerdo, um em torno do analógico direito, um em torno do direcional e outros para construir e para correr. A mesma sucção faz uma coisa diferente em cada um.",
+      "photoAlt": "Um controle de PlayStation 5, para comparar com os mapeamentos",
+      "photoHint": "Cada um desses botões precisa vir de algum lugar do QuadStick."
+    },
+    "changingMode": {
+      "instantHeading": "Mudar de modo: instantâneo",
+      "instant": "Mudar de modo é só mais uma saída. Uma linha pode dizer “próximo modo” ou “modo anterior”, e você a liga ao que quiser — normalmente a uma sucção ou a um sopro no tubo lateral, porque esse tubo fica longe dos controles do jogo.",
+      "wraps": "A mudança é imediata e dá a volta: depois do último modo, você volta ao primeiro. Se um modo **não** tem nenhuma linha que muda de modo, você não consegue sair dele — o único jeito é desconectar o QuadStick. O editor avisa sobre isso, e o mapa de modos desenha um anel tracejado em volta de qualquer modo em que você fique preso.",
+      "fileHeading": "Mudar de arquivo: mais devagar, de propósito",
+      "fileIntro": "Trocar para outro jogo é um movimento deliberado, em três partes:",
+      "step1": "Uma **sucção longa e forte** no tubo lateral.",
+      "step2": "Mova o **joystick** até as luzes de status mostrarem o arquivo que você quer.",
+      "step3": "Pressione o **botão labial**.",
+      "order": "Os arquivos ficam em ordem alfabética, e o `default.csv` é sempre o número um. A próxima página explica como ler as luzes."
+    },
+    "lights": {
+      "intro": "Cinco pequenas luzes na parte de cima mostram em qual modo — ou em qual arquivo — você está.",
+      "rule1to5": "Modos {range}: só a luz de mesmo número acende, em {purple}.",
+      "rule6to9": "{range}: a luz 5 continua roxa, e mais uma luz roxa acende junto. Some as duas — luz 5 mais luz 2 é o modo 7.",
+      "rule10to14": "{range}: a luz 5 muda para {blue}, e a contagem recomeça ao lado dela. O 5 azul sozinho é o modo 10; o 5 azul mais o 2 roxo é o modo 12.",
+      "rule15and16": "{range}: a luz 5 muda para {red}. O 5 vermelho sozinho é o 15; o 5 vermelho mais o 1 roxo é o 16.",
+      "range1to5": "1 a 5",
+      "range6to9": "6 a 9",
+      "range10to14": "10 a 14",
+      "range15and16": "15 e 16",
+      "purple": "roxo",
+      "blue": "azul",
+      "red": "vermelho",
+      "tableCaption": "O padrão de cada modo",
+      "colMode": "Modo",
+      "colLights": "Luzes",
+      "colWords": "Por extenso",
+      "aside": "A cor da luz 5 faz diferença de verdade. O modo 5 e o modo 10 mostram a luz 5 sozinha — roxa para o 5, azul para o 10 —, então olhe a cor, não só qual luz está acesa. Cada um dos dezesseis modos tem o seu próprio padrão."
+    },
+    "softAndHard": {
+      "intro": "Cada furo percebe **duas** intensidades, não uma. Uma sucção leve e uma sucção firme são entradas diferentes, então o número de coisas que você pode fazer dobra.",
+      "softTerm": "Sucção leve / sopro leve",
+      "softDesc": "Suave. O QuadStick **emite um bipe** para avisar que registrou.",
+      "hardTerm": "Sucção forte / sopro forte",
+      "hardDesc": "Firme. Em vez do bipe, ele **dá um clique**.",
+      "feedback": "O bipe e o clique importam: é por eles que você sabe qual das duas o dispositivo entendeu, sem tirar os olhos do jogo.",
+      "photoAlt": "A frente do QuadStick, mostrando os quatro furos",
+      "threshold": "O ponto que separa o leve do forte é uma configuração (`sip_puff_threshold`). Se sucções leves continuam acionando a ação forte, aumente esse valor. Ela fica na página “{page}”.",
+      "aside": "Dois ou três furos ao mesmo tempo também contam como entradas próprias — esquerdo e central juntos não é o mesmo que esquerdo e depois central. Seu perfil de Fortnite usa isso para os cliques dos analógicos."
+    },
+    "functions": {
+      "intro": "A parte do meio de uma linha decide **como** o botão se comporta. Em cada ilustração, a faixa de cima é o que você está fazendo e a de baixo é o que o console vê.",
+      "reducedMotion": "As ilustrações estão paradas porque o seu sistema pede menos movimento. Em vez da animação, o padrão inteiro aparece de uma vez, o que talvez seja até mais fácil de ler.",
+      "stop": "Parar a animação das ilustrações",
+      "start": "Animar as ilustrações",
+      "aside": "A lista do editor tem mais algumas — `duty`, `less_than`, `force_off` e as que aumentam ou diminuem valores. Cada uma se explica no lugar onde você a escolhe."
+    },
+    "patterns": {
+      "intro": "Estas são linhas reais dos seus dois perfis. Nada aqui é inventado — o arquivo e o modo aparecem embaixo de cada uma.",
+      "colOutput": "Saída",
+      "colHow": "Como",
+      "colWhen": "Quando você",
+      "from": "De {source}"
+    },
+    "settings": {
+      "intro": "Configurações como o limiar de sucção ou a velocidade do mouse podem ser definidas em três lugares. Quando duas discordam, vale a mais específica:",
+      "device": "**O dispositivo** — o `prefs.csv` na memória flash. Vale para tudo.",
+      "profile": "**O perfil** — as configurações dele, enquanto esse arquivo estiver carregado.",
+      "mode": "**Um modo** — uma linha dentro de um modo, enquanto esse modo estiver ativo.",
+      "example": "Assim, um perfil pode usar um limiar mais alto do que o dispositivo usa normalmente, e um único modo dentro dele pode ir ainda mais alto.",
+      "aside": "O tipo por modo existe de verdade no formato do arquivo, mas **ainda não** foi testado no seu dispositivo. Este aplicativo mantém exatamente como estão as que encontrar e as mostra só para leitura, em vez de adivinhar."
+    },
+    "safety": {
+      "defaultHeading": "Não mexa no {file}",
+      "defaultWhy": "O `default.csv` é sempre o arquivo número um, e o QuadStick depende dele. Se ele estiver com defeito ou faltando, **a memória flash deixa de aparecer** quando você conecta o dispositivo a um computador — e recuperá-la exige um reset de hardware.",
+      "defaultAdvice": "Dê aos perfis novos um nome de arquivo próprio. O aplicativo não exporta por cima do `default.csv` sem avisar você.",
+      "hidingHeading": "Os modos que escondem o drive",
+      "hidingIntro": "O QuadStick pode se passar por vários controles diferentes. Alguns se disfarçam tão bem que a memória flash também some — e aí você não consegue copiar um perfil corrigido para ele se algo der errado.",
+      "dependsOnFirmware": "Quais são depende do firmware:",
+      "firmwareModes": "Firmware **{firmware}**: os modos **{modes}** escondem o drive.",
+      "firmwareModesYours": "Firmware **{firmware}**: os modos **{modes}** escondem o drive — é o firmware que o seu dispositivo usa.",
+      "psMode": "Seus perfis de PlayStation usam o modo {mode} ({name}), que mantém o drive visível. Ótimo.",
+      "aside": "Se você precisar mesmo de um desses modos, deixe antes no drive um perfil que você sabe que funciona. Senão, a única saída é a recuperação pelo tubo lateral: sucção longa e forte, joystick até outro arquivo, botão labial.",
+      "photoAlt": "A traseira do QuadStick, mostrando os conectores e as portas USB"
+    }
+  },
+  "demos": {
+    "normal": {
+      "plain": "Fica ligado enquanto você segura. Soltou, desliga."
+    },
+    "toggle": {
+      "plain": "Uma sucção liga e deixa ligado. A próxima sucção desliga.",
+      "note": "Prático para mirar (ADS), assim você não precisa ficar sugando."
+    },
+    "repeat": {
+      "plain": "Pressiona repetidas vezes enquanto você segura.",
+      "note": "Usa dois números: a velocidade e quanto esperar antes de começar."
+    },
+    "pulse": {
+      "plain": "Um único aperto curto, por mais tempo que você segure."
+    },
+    "tap": {
+      "plain": "Um toque rápido pressiona. Continuar segurando não faz nada."
+    },
+    "delayOn": {
+      "plain": "Espera um instante antes de começar, então uma sucção rápida não faz nada.",
+      "note": "Seu perfil de Fortnite usa isso num sopro leve no furo esquerdo para o clique do analógico direito."
+    },
+    "delayOff": {
+      "plain": "Continua ligado um pouco depois que você solta."
+    },
+    "delayedLatch": {
+      "plain": "Um aperto rápido é um aperto rápido. Se você segurar, ele trava ligado."
+    },
+    "greaterThan": {
+      "plain": "Só liga quando você suga ou sopra mais forte do que um valor definido.",
+      "note": "A ilustração mostra a pressão subindo e descendo e cruzando a linha."
+    }
+  },
+  "demoChart": {
+    "label": "{name}: {plain}",
+    "you": "Você",
+    "console": "Console",
+    "sipping": "sugando",
+    "pressed": "botão pressionado"
+  },
+  "patterns": {
+    "threeAimModes": {
+      "title": "Três modos para três jeitos de mirar",
+      "what": "Seu arquivo de Fortnite tem um modo Left joy, um modo Right joy e um modo D-Pad. As mesmas sucções fazem coisas diferentes em cada um, e é assim que sete modos dão conta de um jogo inteiro.",
+      "source": "{file}, modos 1, 3 e 5"
+    },
+    "aimDownSights": {
+      "title": "Mirar (ADS) sem as mãos",
+      "what": "Um sopro no furo esquerdo liga a mira e a deixa ligada. Outro sopro desliga. Você não fica segurando nada enquanto mira.",
+      "source": "{file}, modos 4 a 7"
+    },
+    "stickySprint": {
+      "title": "Corrida que fica ligada",
+      "what": "O mesmo truque no Call of Duty: sugue nos furos esquerdo e central juntos para travar a corrida ligada.",
+      "source": "{file}, modos 1 a 5"
+    },
+    "autoSprint": {
+      "title": "Corrida automática ao empurrar o joystick",
+      "what": "Empurrar o joystick para cima também clica o analógico esquerdo, que é o botão de correr no controle. Então andar para a frente já faz correr, sem nenhuma sucção.",
+      "source": "{file}, modos 6 e 7"
+    },
+    "bothStickClicks": {
+      "title": "Os dois cliques de analógico com uma sucção",
+      "what": "Uma sucção nos furos esquerdo e central clica os dois analógicos ao mesmo tempo. Duas linhas, a mesma entrada — o QuadStick faz as duas coisas.",
+      "source": "{file}, modo 1"
+    },
+    "gentlePuff": {
+      "title": "Um sopro leve que espera",
+      "what": "Um sopro leve no furo esquerdo clica o analógico direito, mas só depois de um instante. Um sopro rápido sem querer não faz nada.",
+      "source": "{file}, modos 4 a 7"
+    }
+  }
+}

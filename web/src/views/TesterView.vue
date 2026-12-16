@@ -9,6 +9,7 @@
  * (tester/guided.ts). Nothing is stored and nothing is sent to the device.
  */
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { api, type Download } from '@/api/client'
 import { describe as errorText } from '@/api/errors'
 import ExportChecklist from '@/components/ExportChecklist.vue'
@@ -18,11 +19,13 @@ import { openExternal } from '@/composables/useExternalLink'
 import { isDesktop } from '@/desktop'
 import { ledSentence, ledsFor } from '@/device/layout'
 import {
-  activeInputs, describe, hat, HAT_RELEASED, litTubes, modeOf, rawButtons, sideTubeFor,
-  stickOf, TUBE_NAME, type Report, type TesterInput, type TesterSpec, type Tube,
+  actionKey, activeInputs, describe, hat, HAT_RELEASED, isMouthTube, litTubes, modeOf, rawButtons,
+  sideTubeFor, stickOf, type Report, type TesterInput, type TesterSpec, type Tube,
 } from '@/tester/decode'
-import { GuidedTest, type Step } from '@/tester/guided'
+import { GuidedTest, type SectionName, type Step } from '@/tester/guided'
 import { unsupportedReason, useQuadStickHid } from '@/tester/hid'
+
+const { t, te, locale } = useI18n()
 
 const spec = shallowRef<TesterSpec | null>(null)
 const loadError = ref('')
@@ -67,13 +70,28 @@ const lit = computed(() => {
 })
 
 const pct = (v: number) => `${v >= 0 ? '+' : ''}${Math.round(v * 100)}%`
+/** "+50% right", or just "+2%" near the centre. */
+function toward(v: number, plus: 'right' | 'up', minus: 'left' | 'down') {
+  const dir = v > 0.05 ? plus : v < -0.05 ? minus : null
+  return dir ? t(`tester.live.toward.${dir}`, { pct: pct(v) }) : pct(v)
+}
 const stickWords = computed(() => {
   const s = stick.value
   if (!s) return '—'
-  const h = s.x > 0.05 ? ' right' : s.x < -0.05 ? ' left' : ''
-  const v = s.y > 0.05 ? ' up' : s.y < -0.05 ? ' down' : ''
-  return `X ${s.rx} (${pct(s.x)}${h}), Y ${s.ry} (${pct(s.y)}${v})`
+  return t('tester.live.stick', {
+    x: s.rx,
+    xPct: toward(s.x, 'right', 'left'),
+    y: s.ry,
+    yPct: toward(s.y, 'up', 'down'),
+  })
 })
+
+/** The buttons a profile that is not qstest pressed: PlayStation names, the symbols in words. */
+const WORDED = ['square', 'cross', 'circle', 'triangle', 'touchpad'] as const
+function buttonName(id: string) {
+  const worded = WORDED.find((w) => w === id)
+  return worded ? t(`tester.button.${worded}`) : id
+}
 
 // ---- the guided test ---------------------------------------------------------
 const step = computed<Step | null>(() => test.value?.step ?? null)
@@ -94,8 +112,24 @@ const target = computed(() => {
   return null
 })
 
+/**
+ * A test mode's name or help. The API sends them in English (core/qsprofile/tester.py,
+ * where the names are also the mode names written to qstest.csv, so they stay English
+ * there); the page says them in its own language by mode number. English, or a mode
+ * the language has no words for, shows the API's text.
+ */
+function specText(m: { n: number; name: string; help: string }, part: 'name' | 'help') {
+  const key = `tester.testMode.${m.n}.${part}`
+  return locale.value === 'en' || !te(key) ? m[part] : t(key)
+}
+
 function modeName(n: number) {
-  return spec.value?.modes.find((m) => m.n === n)?.name ?? ''
+  const m = spec.value?.modes.find((x) => x.n === n)
+  return m ? specText(m, 'name') : ''
+}
+
+function sectionName(name: SectionName) {
+  return t(`tester.guided.section.${name.toLowerCase() as Lowercase<SectionName>}`)
 }
 
 /** The asked input, split so the page can colour the sip / puff part. */
@@ -103,11 +137,20 @@ function instruction(st: Step) {
   if (st.kind !== 'input' || !spec.value) return null
   const i = spec.value.inputs[st.input]
   if (!i || i.action === 'press') return null
-  const where = i.tubes.map((t) => TUBE_NAME[t]).join(' + ')
+  const [first, second] = i.tubes
+  const tube = (x: Tube | undefined) => (isMouthTube(x) ? t(`tester.tube.${x}`) : (x ?? ''))
   return {
     action: i.action,
-    what: `${i.level === 'gentle' ? 'Gentle' : 'Hard'} ${i.action}`,
-    where: i.tubes[0] === 'side' ? 'the side tube' : `the ${where} tube${i.tubes.length > 1 ? 's together' : ''}`,
+    what: t(`tester.guided.askAction.${actionKey(i)}`),
+    keypath:
+      first === 'side'
+        ? 'tester.guided.askSide'
+        : i.tubes.length > 1
+          ? 'tester.guided.askTwo'
+          : 'tester.guided.askOne',
+    tube: tube(first),
+    first: tube(first),
+    second: tube(second),
   }
 }
 
@@ -154,61 +197,47 @@ const here = typeof window !== 'undefined' ? `${window.location.origin}/tester` 
 <template>
   <div class="stack">
     <header>
-      <h1>Test your QuadStick</h1>
-      <p class="lede">
-        See every sip, puff, lip press and joystick move the moment the QuadStick reports it,
-        and check every tube one at a time. Good for practice too. This page only listens:
-        it never changes anything on the device.
-      </p>
+      <h1>{{ t('tester.title') }}</h1>
+      <p class="lede">{{ t('tester.lede') }}</p>
     </header>
 
     <p v-if="loadError" class="banner--error" role="alert">
-      Could not load the tester: {{ loadError }}
+      {{ t('tester.loadError', { error: loadError }) }}
     </p>
 
     <ol class="setup">
       <li class="card">
-        <h2>Put the test profile on the QuadStick</h2>
-        <p>
-          The tester needs its own profile, <span class="mono">qstest.csv</span>. It tells the
-          page which mode the QuadStick is in and which tube was used. Copy it on as a new
-          file; your other profiles keep their numbers.
-        </p>
-        <button class="btn" type="button" @click="downloadProfile">Download qstest.csv</button>
+        <h2>{{ t('tester.setup.profileTitle') }}</h2>
+        <i18n-t keypath="tester.setup.profileText" tag="p" scope="global">
+          <template #file><span class="mono">qstest.csv</span></template>
+        </i18n-t>
+        <button class="btn" type="button" @click="downloadProfile">
+          {{ t('tester.setup.download', { file: 'qstest.csv' }) }}
+        </button>
         <p v-if="exportError" class="banner--error" role="alert">{{ exportError }}</p>
       </li>
       <li class="card">
-        <h2>Connect</h2>
+        <h2>{{ t('tester.setup.connectTitle') }}</h2>
         <template v-if="why === 'insecure'">
-          <p class="warn">
-            This browser only lets a secure page read USB, and this page came over plain http from
-            another computer. Open the tester on the computer the QuadStick is plugged into: in the
-            desktop app, or at the app's HTTPS address (the Tailscale step in the NAS guide).
-          </p>
+          <p class="warn">{{ t('tester.setup.insecure') }}</p>
         </template>
         <template v-else-if="why === 'browser' && desktop">
-          <p>
-            The app window cannot read USB. Open this page in Chrome or Edge on this computer.
-          </p>
+          <p>{{ t('tester.setup.desktopNoUsb') }}</p>
           <button class="btn btn--primary" type="button" @click="openInBrowser">
-            Open the tester in your browser
+            {{ t('tester.setup.openInBrowser') }}
           </button>
-          <p class="hint">
-            If it opens in Safari or Firefox, copy this address into Chrome or Edge:
-            <span class="mono">{{ here }}</span>
-          </p>
+          <i18n-t keypath="tester.setup.copyAddress" tag="p" class="hint" scope="global">
+            <template #address><span class="mono">{{ here }}</span></template>
+          </i18n-t>
         </template>
         <template v-else-if="why === 'browser'">
-          <p class="warn">This browser cannot read USB devices. Open this page in Chrome or Edge.</p>
+          <p class="warn">{{ t('tester.setup.browserNoUsb') }}</p>
         </template>
         <template v-else>
           <p v-if="hid.connected.value" class="ok" role="status">
-            Connected: {{ hid.device.value?.productName || 'QuadStick' }}
+            {{ t('tester.setup.connected', { device: hid.device.value?.productName || 'QuadStick' }) }}
           </p>
-          <p v-else>
-            Plug the QuadStick in with its data cable, then pick it from the browser's list. The
-            browser remembers it, so next time it connects by itself.
-          </p>
+          <p v-else>{{ t('tester.setup.plugIn') }}</p>
           <div class="row">
             <button
               v-if="!hid.connected.value"
@@ -216,10 +245,10 @@ const here = typeof window !== 'undefined' ? `${window.location.origin}/tester` 
               type="button"
               @click="hid.connect"
             >
-              Connect the QuadStick
+              {{ t('tester.setup.connect') }}
             </button>
             <button v-else class="btn btn--quiet" type="button" @click="hid.disconnect">
-              Disconnect
+              {{ t('tester.setup.disconnect') }}
             </button>
           </div>
           <p v-if="hid.error.value" class="banner--error" role="alert">{{ hid.error.value }}</p>
@@ -231,98 +260,111 @@ const here = typeof window !== 'undefined' ? `${window.location.origin}/tester` 
       <figure class="device">
         <TesterPhoto :mode="mode?.n ?? null" :lit="lit" :stick="stick" :target="target" />
         <figcaption>
-          <span class="key"><i class="sw sw--sip" /> sip</span>
-          <span class="key"><i class="sw sw--puff" /> puff</span>
-          <span class="key"><i class="sw sw--soft" /> pale = gentle</span>
-          <span class="key"><i class="sw sw--aim" /> do this next</span>
+          <span class="key"><i class="sw sw--sip" /> {{ t('tester.legend.sip') }}</span>
+          <span class="key"><i class="sw sw--puff" /> {{ t('tester.legend.puff') }}</span>
+          <span class="key"><i class="sw sw--soft" /> {{ t('tester.legend.gentle') }}</span>
+          <span class="key"><i class="sw sw--aim" /> {{ t('tester.legend.next') }}</span>
         </figcaption>
       </figure>
 
       <div class="panel">
         <section class="card" aria-labelledby="mode-h">
-          <h2 id="mode-h" class="label">Mode</h2>
+          <h2 id="mode-h" class="label">{{ t('tester.mode.heading') }}</h2>
           <template v-if="!report">
             <p class="big">—</p>
             <p class="hint">
-              {{ hid.connected.value ? 'Waiting for the QuadStick to report…' : 'Not connected yet.' }}
+              {{ hid.connected.value ? t('tester.mode.waiting') : t('tester.mode.notConnected') }}
             </p>
           </template>
           <template v-else-if="mode">
             <p class="big">
-              <b>{{ mode.n }}</b> {{ mode.name }}
+              <b>{{ mode.n }}</b> {{ specText(mode, 'name') }}
             </p>
-            <p>{{ mode.help }}</p>
-            <p class="hint">The QuadStick shows {{ ledSentence(ledsFor(mode.n)) }}.</p>
+            <p>{{ specText(mode, 'help') }}</p>
+            <p class="hint">{{ t('tester.mode.leds', { leds: ledSentence(ledsFor(mode.n)) }) }}</p>
           </template>
           <template v-else>
-            <p class="big"><b>?</b> Not the test profile</p>
-            <p>
-              The QuadStick is not in one of qstest's modes
-              <template v-if="hat(report) !== HAT_RELEASED">(the d-pad reads {{ hat(report) }})</template>.
-              To select it: a long hard sip on the side tube, the joystick until the LEDs show
-              qstest's file number, then the lip button.
+            <p class="big"><b>?</b> {{ t('tester.mode.notQstest') }}</p>
+            <p v-if="hat(report) !== HAT_RELEASED">
+              {{ t('tester.mode.notQstestHat', { hat: hat(report) }) }}
             </p>
+            <p v-else>{{ t('tester.mode.notQstestText') }}</p>
           </template>
         </section>
 
         <section class="card guided" aria-labelledby="guided-h">
           <h2 id="guided-h" class="label">
-            Guided test
-            <span v-if="test && step"> · {{ step.section }} · step {{ test.idx + 1 }} of {{ test.plan.length }}</span>
+            {{ t('tester.guided.heading') }}
+            <span v-if="test && step">
+              {{
+                t('tester.guided.progress', {
+                  section: sectionName(step.section),
+                  step: test.idx + 1,
+                  total: test.plan.length,
+                })
+              }}</span>
           </h2>
 
           <div aria-live="polite">
             <template v-if="test && step">
-              <p v-if="step.kind === 'mode'" class="ask">
-                Go to <b>mode {{ step.mode }}</b>: {{ modeName(step.mode) }}
-              </p>
-              <p v-else-if="step.kind === 'joy'" class="ask">
-                Push the joystick <b>all the way {{ step.dir }}</b>, then let it centre
-              </p>
-              <p v-else-if="instruction(step)" class="ask">
-                <span :class="instruction(step)?.action">{{ instruction(step)?.what }}</span>
-                on {{ instruction(step)?.where }}
-              </p>
-              <p v-else class="ask">Press the <b>lip button</b></p>
+              <i18n-t v-if="step.kind === 'mode'" keypath="tester.guided.askMode" tag="p" class="ask" scope="global">
+                <template #mode><b>{{ t('tester.guided.modeN', { n: step.mode }) }}</b></template>
+                <template #name>{{ modeName(step.mode) }}</template>
+              </i18n-t>
+              <i18n-t v-else-if="step.kind === 'joy'" keypath="tester.guided.askJoy" tag="p" class="ask" scope="global">
+                <template #direction><b>{{ t(`tester.guided.allTheWay.${step.dir}`) }}</b></template>
+              </i18n-t>
+              <i18n-t
+                v-else-if="instruction(step)"
+                :keypath="instruction(step)!.keypath"
+                tag="p"
+                class="ask"
+                scope="global"
+              >
+                <template #action><span :class="instruction(step)?.action">{{ instruction(step)?.what }}</span></template>
+                <template #tube>{{ instruction(step)?.tube }}</template>
+                <template #first>{{ instruction(step)?.first }}</template>
+                <template #second>{{ instruction(step)?.second }}</template>
+              </i18n-t>
+              <i18n-t v-else keypath="tester.guided.askLip" tag="p" class="ask" scope="global">
+                <template #lipButton><b>{{ t('tester.guided.lipButton') }}</b></template>
+              </i18n-t>
 
-              <p v-if="wrongMode" class="warn">
-                Go back to <b>mode {{ step.mode }}</b> for this step.
-              </p>
+              <i18n-t v-if="wrongMode" keypath="tester.guided.wrongMode" tag="p" class="warn" scope="global">
+                <template #mode><b>{{ t('tester.guided.modeN', { n: step.mode }) }}</b></template>
+              </i18n-t>
               <p v-else-if="step.kind === 'mode'" class="hint">
-                Side tube: sip for the next mode, puff for the previous one. The yellow rings
-                show the LEDs for mode {{ step.mode }}.
+                {{ t('tester.guided.hintMode', { n: step.mode }) }}
               </p>
-              <p v-else-if="step.kind === 'joy'" class="hint">
-                It counts when the joystick reaches at least 85% of its travel.
-              </p>
-              <p v-else class="hint">Then let go. The result shows what the QuadStick reported.</p>
+              <p v-else-if="step.kind === 'joy'" class="hint">{{ t('tester.guided.hintJoy') }}</p>
+              <p v-else class="hint">{{ t('tester.guided.hintInput') }}</p>
 
-              <p v-if="result?.ok === true" class="verdict ok">✓ Registered: {{ result.got }}</p>
+              <p v-if="result?.ok === true" class="verdict ok">
+                ✓ {{ t('tester.guided.registered', { got: result.got }) }}
+              </p>
               <p v-else-if="result?.ok === false" class="verdict bad">
-                ✗ Not what was asked. The QuadStick reported: {{ result.got }}. Just try again.
+                ✗ {{ t('tester.guided.notAsked', { got: result.got }) }}
               </p>
             </template>
             <p v-else-if="test?.finished" class="ask">
-              Done: {{ test.passed }} of {{ test.results.size }} registered as asked.
+              {{ t('tester.guided.done', { passed: test.passed, total: test.results.size }) }}
             </p>
-            <p v-else class="hint">
-              Start the test to be walked through every tube, one at a time, or pick one section.
-            </p>
+            <p v-else class="hint">{{ t('tester.guided.intro') }}</p>
           </div>
 
           <div v-if="test" class="row buttons">
             <button class="btn btn--primary" type="button" @click="test.start()">
-              {{ test.running ? 'Start again' : 'Start the test' }}
+              {{ test.running ? t('tester.guided.startAgain') : t('tester.guided.start') }}
             </button>
             <template v-if="test.running">
-              <button class="btn" type="button" @click="test.skip()">Skip</button>
+              <button class="btn" type="button" @click="test.skip()">{{ t('tester.guided.skip') }}</button>
               <button class="btn" type="button" :disabled="test.idx === 0" @click="test.back()">
-                Back
+                {{ t('tester.guided.back') }}
               </button>
             </template>
           </div>
           <div v-if="test && !test.running" class="row buttons">
-            <span class="hint">Or one section:</span>
+            <span class="hint">{{ t('tester.guided.oneSection') }}</span>
             <button
               v-for="s in test.sections"
               :key="s.name"
@@ -330,30 +372,41 @@ const here = typeof window !== 'undefined' ? `${window.location.origin}/tester` 
               type="button"
               @click="test.start(s.name)"
             >
-              {{ s.mode }} · {{ s.name }}
+              {{ s.mode }} · {{ sectionName(s.name) }}
             </button>
           </div>
         </section>
 
         <section class="card" aria-labelledby="live-h">
-          <h2 id="live-h" class="label">Right now</h2>
+          <h2 id="live-h" class="label">{{ t('tester.live.heading') }}</h2>
           <ul v-if="report && mode && active.length && spec" class="live">
             <li v-for="id in active" :key="id" :class="spec.inputs[id]?.action">
               {{ describe(spec, id) }}
             </li>
           </ul>
           <p v-else-if="report && !mode && buttons.length" class="live">
-            Buttons: {{ buttons.join(', ') }}
+            {{
+              t('tester.live.buttons', {
+                list: buttons.map(buttonName).join(t('tester.live.buttonSeparator')),
+              })
+            }}
           </p>
-          <p v-else class="hint">{{ report ? 'Nothing pressed.' : '—' }}</p>
-          <p class="stick">Joystick <b class="mono">{{ stickWords }}</b></p>
+          <p v-else class="hint">{{ report ? t('tester.live.nothing') : '—' }}</p>
+          <i18n-t keypath="tester.live.joystick" tag="p" class="stick" scope="global">
+            <template #value><b class="mono">{{ stickWords }}</b></template>
+          </i18n-t>
         </section>
 
         <section v-if="results.length" class="card" aria-labelledby="results-h">
-          <h2 id="results-h" class="label">Results</h2>
+          <h2 id="results-h" class="label">{{ t('tester.results.heading') }}</h2>
           <table class="results">
             <thead>
-              <tr><th>#</th><th>Asked</th><th>Registered</th><th><span class="sr-only">Outcome</span></th></tr>
+              <tr>
+                <th>{{ t('tester.results.number') }}</th>
+                <th>{{ t('tester.results.asked') }}</th>
+                <th>{{ t('tester.results.registered') }}</th>
+                <th><span class="sr-only">{{ t('tester.results.outcome') }}</span></th>
+              </tr>
             </thead>
             <tbody>
               <tr v-for="[i, r] in results" :key="i">
@@ -361,7 +414,7 @@ const here = typeof window !== 'undefined' ? `${window.location.origin}/tester` 
                 <td>{{ r.asked }}</td>
                 <td>{{ r.got }}</td>
                 <td :class="r.ok === true ? 'ok' : r.ok === false ? 'bad' : 'skip'">
-                  {{ r.ok === true ? '✓' : r.ok === false ? '✗' : 'skipped' }}
+                  {{ r.ok === true ? '✓' : r.ok === false ? '✗' : t('tester.results.skipped') }}
                 </td>
               </tr>
             </tbody>

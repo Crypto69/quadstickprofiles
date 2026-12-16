@@ -9,15 +9,17 @@
  * shown read-only, as in the device view.
  */
 import { computed, nextTick, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import FunctionPicker from './FunctionPicker.vue'
 import type { PadKind, PadPart } from '@/device/pad'
-import { INPUT_KIND_TITLES } from '@/device/pad'
+import { inputKindTitle } from '@/device/pad'
 import type { EditMapping } from '@/stores/document'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 
 const props = defineProps<{ part: PadPart; kind: PadKind }>()
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 
@@ -81,7 +83,7 @@ const hiddenCount = computed(() => props.part.outputs.length - shownOutputs.valu
 const inputGroups = computed(() => {
   const groups = new Map<string, { name: string; label: string }[]>()
   for (const i of catalog.currentInputs) {
-    const title = INPUT_KIND_TITLES[i.kind ?? ''] ?? 'Other'
+    const title = inputKindTitle(i.kind)
     if (!groups.has(title)) groups.set(title, [])
     groups.get(title)!.push({ name: i.name, label: docStore.inputName(i.name, i.label ?? i.name) })
   }
@@ -96,7 +98,7 @@ function unknownInput(row: EditMapping) {
 }
 
 function inputWords(inputs: string[]) {
-  return inputs.map((i) => docStore.inputName(i, catalog.inputLabel(i))).join(' then ')
+  return inputs.map((i) => docStore.inputName(i, catalog.inputLabel(i))).join(t('findingJoin.then'))
 }
 
 function fnText(row: EditMapping) {
@@ -153,8 +155,7 @@ const several = computed(() => props.part.outputs.length > 1)
       <h3>{{ heading }}</h3>
     </header>
     <p v-if="namesDiffer" class="hint">
-      This profile uses {{ fileNames }} names. It is the same button; the file calls it
-      by the name in grey.
+      {{ t('pad.editor.otherNames', { console: fileNames }) }}
     </p>
 
     <section v-for="o in shownOutputs" :key="o.name" class="output">
@@ -166,52 +167,61 @@ const several = computed(() => props.part.outputs.length > 1)
       </p>
 
       <div class="field">
-        <label :for="`pad-act-${o.name}`">What it does in the game</label>
+        <label :for="`pad-act-${o.name}`">{{ t('pad.editor.gameAction') }}</label>
         <input
           :id="`pad-act-${o.name}`"
           class="input"
           type="text"
           :value="actionFor(o.name)"
-          placeholder="Jump, Reload, Map…"
+          :placeholder="t('pad.editor.gameActionPlaceholder')"
           @input="setAction(o.name, ($event.target as HTMLInputElement).value)"
         />
       </div>
 
       <p v-if="!rowsFor(o.name).length" class="hint">
-        Nothing on the QuadStick presses this in this mode.
+        {{ t('pad.editor.nothingPresses') }}
       </p>
 
       <ul class="rows">
         <li v-for="row in rowsFor(o.name)" :key="row.key" class="row-card">
           <template v-if="row.inputs.length > 1">
-            <p class="sentence">
-              Pressed when you do <b>{{ inputWords(row.inputs) }}</b> in that order.
-            </p>
+            <i18n-t keypath="pad.editor.sequence" tag="p" class="sentence" scope="global">
+              <template #inputs><b>{{ inputWords(row.inputs) }}</b></template>
+            </i18n-t>
             <p class="hint">
-              A sequence. The app keeps it exactly as it is, because sequences are not
-              verified on a device yet.
+              {{ t('pad.editor.sequenceHint') }}
             </p>
           </template>
 
           <template v-else>
-            <p class="sentence">
-              <label :for="`pad-in-${row.key}`">Pressed when you</label>
-              <select
-                :id="`pad-in-${row.key}`"
-                class="inline"
-                :value="row.inputs[0] ?? ''"
-                @change="setInput(row, ($event.target as HTMLSelectElement).value)"
-              >
-                <option value="" disabled>choose…</option>
-                <option v-if="unknownInput(row)" :value="unknownInput(row)!">
-                  (current) {{ unknownInput(row) }}
-                </option>
-                <optgroup v-for="g in inputGroups" :key="g.title" :label="g.title">
-                  <option v-for="i in g.items" :key="i.name" :value="i.name">{{ i.label }}</option>
-                </optgroup>
-              </select>
-              <span v-if="fnText(row)"> as <b>{{ fnText(row) }}</b></span>
-            </p>
+            <!-- One sentence with the picker inside it, so a language can put the
+                 picker where its word order wants it. The picker's name is the
+                 words before it in English. -->
+            <i18n-t
+              :keypath="fnText(row) ? 'pad.editor.pressedWhenAs' : 'pad.editor.pressedWhen'"
+              tag="p"
+              class="sentence"
+              scope="global"
+            >
+              <template #input>
+                <select
+                  :id="`pad-in-${row.key}`"
+                  class="inline"
+                  :aria-label="t('pad.editor.inputPicker')"
+                  :value="row.inputs[0] ?? ''"
+                  @change="setInput(row, ($event.target as HTMLSelectElement).value)"
+                >
+                  <option value="" disabled>{{ t('pad.editor.choose') }}</option>
+                  <option v-if="unknownInput(row)" :value="unknownInput(row)!">
+                    {{ t('pad.editor.currentInput', { input: unknownInput(row) }) }}
+                  </option>
+                  <optgroup v-for="g in inputGroups" :key="g.title" :label="g.title">
+                    <option v-for="i in g.items" :key="i.name" :value="i.name">{{ i.label }}</option>
+                  </optgroup>
+                </select>
+              </template>
+              <template #function><b>{{ fnText(row) }}</b></template>
+            </i18n-t>
 
             <div class="row-actions">
               <button
@@ -220,10 +230,10 @@ const several = computed(() => props.part.outputs.length > 1)
                 :aria-expanded="expandedKey === row.key"
                 @click="expandedKey = expandedKey === row.key ? null : row.key"
               >
-                {{ expandedKey === row.key ? 'Hide details' : 'Details' }}
+                {{ expandedKey === row.key ? t('pad.editor.hideDetails') : t('pad.editor.details') }}
               </button>
               <button class="btn btn--small btn--danger" type="button" @click="remove(row)">
-                Remove
+                {{ t('pad.editor.remove') }}
               </button>
             </div>
 
@@ -234,7 +244,7 @@ const several = computed(() => props.part.outputs.length > 1)
                 @update="(fn, params) => update(row, { function: fn, params })"
               />
               <div class="field">
-                <label :for="`pad-c-${row.key}`">Note to yourself</label>
+                <label :for="`pad-c-${row.key}`">{{ t('pad.editor.note') }}</label>
                 <input
                   :id="`pad-c-${row.key}`"
                   class="input"
@@ -242,7 +252,7 @@ const several = computed(() => props.part.outputs.length > 1)
                   :value="row.comment ?? ''"
                   @input="update(row, { comment: ($event.target as HTMLInputElement).value || null })"
                 />
-                <p class="hint">Kept in this app only — notes are never written to the QuadStick.</p>
+                <p class="hint">{{ t('pad.editor.noteHint') }}</p>
               </div>
             </div>
           </template>
@@ -250,13 +260,11 @@ const several = computed(() => props.part.outputs.length > 1)
       </ul>
 
       <p v-if="emptyCount(o.name)" class="hint">
-        The file also has {{ emptyCount(o.name) === 1 ? 'a row' : `${emptyCount(o.name)} rows` }}
-        for this with nothing to press it. Harmless; the Rows tab shows
-        {{ emptyCount(o.name) === 1 ? 'it' : 'them' }}.
+        {{ t('pad.editor.emptyRows', { n: emptyCount(o.name) }, emptyCount(o.name)) }}
       </p>
 
       <button class="btn btn--small add" type="button" @click="add(o.name)">
-        {{ rowsFor(o.name).length ? 'Add another way to press it' : 'Choose what presses it' }}
+        {{ rowsFor(o.name).length ? t('pad.editor.addAnother') : t('pad.editor.addFirst') }}
       </button>
     </section>
 
@@ -266,7 +274,7 @@ const several = computed(() => props.part.outputs.length > 1)
       type="button"
       @click="showExtra = true"
     >
-      Show {{ hiddenCount }} more
+      {{ t('pad.editor.showMore', { n: hiddenCount }, hiddenCount) }}
     </button>
   </div>
 </template>
@@ -323,9 +331,6 @@ header h3 {
 .sentence {
   margin: 0;
   line-height: 1.8;
-}
-.sentence label {
-  margin-right: var(--sp-1);
 }
 select.inline {
   min-height: var(--target);

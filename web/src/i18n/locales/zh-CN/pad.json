@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "PS5 手柄",
+      "alt": "PlayStation 5 手柄。请在下方列表中选择一个按键。"
+    },
+    "xbox": {
+      "name": "Xbox 手柄",
+      "alt": "Xbox 手柄。请在下方列表中选择一个按键。"
+    }
+  },
+  "groups": {
+    "left": "左侧",
+    "face": "右侧",
+    "middle": "中间",
+    "sticks": "摇杆"
+  },
+  "buttons": {
+    "dpadUp": "方向键上",
+    "dpadDown": "方向键下",
+    "dpadLeft": "方向键左",
+    "dpadRight": "方向键右",
+    "dpadDiagonals": "方向键斜向",
+    "triangle": "三角",
+    "circle": "圆圈",
+    "square": "方块",
+    "cross": "叉",
+    "create": "创建按钮",
+    "touchpad": "触摸板",
+    "options": "Options 按钮",
+    "psButton": "PS 按钮",
+    "leftStick": "左摇杆",
+    "rightStick": "右摇杆",
+    "view": "视图按钮",
+    "xboxButton": "Xbox 按钮",
+    "menu": "菜单按钮",
+    "share": "共享按钮",
+    "leftStickClick": "按下左摇杆（LS）",
+    "rightStickClick": "按下右摇杆（RS）"
+  },
+  "outputs": {
+    "press": "按下",
+    "pushUp": "向上推",
+    "pushDown": "向下推",
+    "pushLeft": "向左推",
+    "pushRight": "向右推",
+    "upRight": "右上",
+    "upLeft": "左上",
+    "downRight": "右下",
+    "downLeft": "左下",
+    "swipeUp": "向上滑动",
+    "swipeDown": "向下滑动",
+    "swipeLeft": "向左滑动",
+    "swipeRight": "向右滑动",
+    "clickLeftStick": "按下左摇杆",
+    "clickRightStick": "按下右摇杆"
+  },
+  "inputKinds": {
+    "mouthpiece": "吹嘴",
+    "side": "侧管",
+    "lip": "唇键",
+    "joystick": "摇杆",
+    "digital": "开关输入",
+    "usb": "USB 设备",
+    "other": "其他"
+  },
+  "view": {
+    "caption": "点击一个按键，选择在此模式下由 QuadStick 上的什么来按下它。",
+    "nothingPresses": "还没有任何输入按下它",
+    "outputPressedBy": "{output}：{inputs}",
+    "summaryMore": "{list} · 另有 {n} 项"
+  },
+  "editor": {
+    "otherNames": "这个配置文件使用 {console} 名称。这是同一个按键，文件中用灰色的名称称呼它。",
+    "gameAction": "在游戏中的作用",
+    "gameActionPlaceholder": "跳跃、换弹、地图…",
+    "nothingPresses": "此模式下 QuadStick 上没有任何输入按下它。",
+    "sequence": "当你依次 {inputs} 时按下。",
+    "sequenceHint": "这是一个序列。本应用会原样保留它，因为序列尚未在设备上验证过。",
+    "pressedWhen": "当你 {input} 时按下",
+    "pressedWhenAs": "当你 {input} 时按下，方式为 {function}",
+    "inputPicker": "由什么按下",
+    "choose": "请选择…",
+    "currentInput": "（当前）{input}",
+    "details": "详细信息",
+    "hideDetails": "隐藏详细信息",
+    "remove": "移除",
+    "note": "给自己的备注",
+    "noteHint": "只保存在本应用中——备注永远不会写入 QuadStick。",
+    "emptyRows": "文件中还有 1 行属于它，但没有任何输入按下它。这无害；“行”标签页会显示它。 | 文件中还有 {n} 行属于它，但没有任何输入按下它们。这无害；“行”标签页会显示它们。",
+    "addAnother": "添加另一种按法",
+    "addFirst": "选择由什么按下它",
+    "showMore": "再显示 {n} 项 | 再显示 {n} 项"
+  }
+}

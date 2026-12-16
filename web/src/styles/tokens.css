@@ -75,6 +75,26 @@
   --focus-offset: 2px;
 }
 
+/* Japanese, Chinese and Korean: Atkinson Hyperlegible draws the Latin letters
+   (keywords, numbers); the rest comes from the system's own font for that
+   language, never fetched. Named per language so a shared character takes the
+   right regional shape. */
+:root:lang(ja) {
+  --font: 'Atkinson Hyperlegible', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI',
+    'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif;
+}
+:root:lang(zh-CN) {
+  --font: 'Atkinson Hyperlegible', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+}
+:root:lang(ko) {
+  --font: 'Atkinson Hyperlegible', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR',
+    'Noto Sans KR', sans-serif;
+  /* Korean wraps between words, as it is written with spaces */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* The card and the app are both designed for paper-like light backgrounds.
    A dark mode would need its own sip/puff pair to stay legible, so until that
    is designed we keep one committed palette rather than a half-working invert. */

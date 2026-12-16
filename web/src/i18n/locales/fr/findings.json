@@ -1,0 +1,16 @@
+{
+  "severity": {
+    "error": "erreur",
+    "warning": "avertissement",
+    "info": "info"
+  },
+  "mode": "Mode {n}",
+  "row": "ligne {n}",
+  "moreNotShown": "{n} autre note non affichée. | {n} autres notes non affichées.",
+  "none": "Aucun problème trouvé.",
+  "consequence": {
+    "error": "Le QuadStick ne lira pas ce profil correctement. L’export est bloqué tant que ces erreurs ne sont pas corrigées.",
+    "warning": "Le QuadStick charge quand même ce profil, mais ces lignes ne se comporteront pas comme vous l’attendez.",
+    "info": "Rien à corriger. Ces notes décrivent ce que fait ce profil."
+  }
+}

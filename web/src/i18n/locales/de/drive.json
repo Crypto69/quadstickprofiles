@@ -1,0 +1,83 @@
+{
+  "fileCount": "{n} Datei | {n} Dateien",
+  "size": {
+    "bytes": "{n} Byte | {n} Bytes",
+    "kb": "{n} KB",
+    "mb": "{n} MB"
+  },
+  "powersOn": "Der QuadStick liest sein Laufwerk nur beim Einschalten.",
+  "backup": {
+    "title": "QuadStick-Sicherung",
+    "justSaved": "{n} Datei am {when} gesichert. | {n} Dateien am {when} gesichert.",
+    "lastBackedUp": "Zuletzt gesichert: **{when}** ({n} Datei). | Zuletzt gesichert: **{when}** ({n} Dateien).",
+    "never": "Noch nicht gesichert.",
+    "hintLive": "Schließ den QuadStick an und drück auf „QuadStick sichern“. Die App liest das Laufwerk {name} selbst aus. Jede Datei darauf wird hier mit Datum gespeichert, sodass du das Laufwerk genau so wiederherstellen kannst, wie es war.",
+    "hintChoose": "Schließ den QuadStick an und wähle sein Laufwerk aus, wenn du gefragt wirst. Jede Datei darauf wird hier mit Datum gespeichert, sodass du das Laufwerk genau so wiederherstellen kannst, wie es war.",
+    "hintBrowser": "Dein Browser fragt nach, bevor er die Dateien sendet – und zwar nur an diese App.",
+    "emptyFolder": "In diesem Ordner sind keine Dateien. Wähle das QuadStick-Laufwerk selbst aus.",
+    "backingUp": "Wird gesichert …",
+    "backUp": "QuadStick sichern",
+    "restore": "Sicherung wiederherstellen …",
+    "chooseDrive": "Das QuadStick-Laufwerk zum Sichern auswählen"
+  },
+  "restore": {
+    "title": "Sicherung wiederherstellen",
+    "which": "Welche Sicherung?",
+    "saveTitle": "Speichere die Sicherung.",
+    "saveText": "Sie kommt als eine einzige Datei, {file}.",
+    "openTitle": "Öffne die .zip-Datei.",
+    "openText": "Darin ist die {n} Datei vom Laufwerk. | Darin sind die {n} Dateien vom Laufwerk.",
+    "copyTitle": "Kopiere diese Dateien in die oberste Ebene des QuadStick-Laufwerks.",
+    "copyText": "Wähle „Ersetzen“, wenn du gefragt wirst. Dateien auf dem Laufwerk, die nicht in der Sicherung sind, bleiben dort; lösche sie, wenn das Laufwerk genau so sein soll wie vorher.",
+    "ejectTitle": "Wirf das Laufwerk aus, dann zieh den QuadStick ab und steck ihn wieder an.",
+    "savedTo": "Gespeichert unter {path}.",
+    "cancelled": "Nicht gespeichert: Der Speichern-Dialog wurde abgebrochen.",
+    "savedAs": "Gespeichert als {file}.",
+    "confirmDelete": "Die Sicherung vom {when} löschen? Das lässt sich nicht rückgängig machen.",
+    "keep": "Behalten",
+    "yesDelete": "Ja, löschen",
+    "delete": "Diese Sicherung löschen",
+    "close": "Schließen",
+    "saveAgain": "Erneut speichern",
+    "save": "Sicherung speichern (.zip)"
+  },
+  "replace": {
+    "open": "Meine Profile auf den QuadStick bringen …",
+    "title": "Meine Profile auf den QuadStick bringen",
+    "chooseFirstTip": "Wähle zuerst das Laufwerk aus",
+    "plugInFirstTip": "Schließ zuerst den QuadStick an",
+    "chooseFirst": "Wähle zuerst das Laufwerk aus.",
+    "plugInFirst": "Schließ zuerst den QuadStick an.",
+    "done": "Fertig. Auf dem QuadStick-Laufwerk ist jetzt {n} Profil, und du kannst den QuadStick gefahrlos abziehen. | Fertig. Auf dem QuadStick-Laufwerk sind jetzt {n} Profile, und du kannst den QuadStick gefahrlos abziehen.",
+    "before": "Das Laufwerk, wie es vorher war, steckt in der Sicherung vom **{when}**.",
+    "unplug": "Zieh den QuadStick ab und steck ihn wieder an.",
+    "steps": {
+      "backingUp": "Laufwerk wird gesichert …",
+      "preparing": "Profile werden vorbereitet …",
+      "writing": "Wird auf das Laufwerk geschrieben …"
+    },
+    "notPluggedIn": "Der QuadStick ist nicht angeschlossen. Es wurde nichts geändert.",
+    "intro": "Hake die Profile an, die auf den QuadStick sollen. Sie ersetzen die Profile, die jetzt darauf sind. Die App sichert das Laufwerk vorher, sodass du es wiederherstellen kannst.",
+    "loading": "Wird geladen …",
+    "none": "Auf der Seite „Profile“ gibt es noch keine Profile.",
+    "legend": "Profile",
+    "hasErrors": "Hat {n} Fehler und kann deshalb nicht drauf. {fix} | Hat {n} Fehler und kann deshalb nicht drauf. {fix}",
+    "fixIt": "Beheben",
+    "afterTitle": "Der QuadStick danach",
+    "alreadyThere": "(schon vorhanden)",
+    "keptDefault": "{file} bleibt, wie sie ist: Keines der angehakten Profile heißt so. Der QuadStick startet mit ihr.",
+    "removed": "Vom Laufwerk genommen: {files}. Sie bleiben in der Sicherung.",
+    "othersStay": "{file} und alle anderen Dateien auf dem Laufwerk bleiben, wie sie sind. Was in der App gespeichert ist, kommt aufs Laufwerk.",
+    "errorBackup": "Die Sicherung vom **{when}** enthält das Laufwerk, wie es vorher war. Stell sie wieder her, wenn sich der QuadStick seltsam verhält.",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "write": "Sichern, dann {n} Profil aufspielen | Sichern, dann {n} Profile aufspielen",
+    "problems": {
+      "none": "Hake mindestens ein Profil an.",
+      "twice": "Zwei angehakte Profile heißen {file}. Entferne bei einem davon den Haken.",
+      "prefsName": "{file} hat prefs.csv im Namen, daher würde der QuadStick es nie anbieten.",
+      "tooMany": "Das sind {n} Profile; der QuadStick kann nur {max} auswählen. Entferne bei einigen den Haken.",
+      "tooManyWithDefault": "Das sind {n} Profile mit default.csv; der QuadStick kann nur {max} auswählen. Entferne bei einigen den Haken."
+    }
+  }
+}

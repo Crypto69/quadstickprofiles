@@ -1,0 +1,13 @@
+{
+  "title": "Sobre o QuadStick Profile Studio",
+  "version": "Versão {version}",
+  "checkForUpdates": "Procurar atualizações",
+  "intro": "Um aplicativo para os perfis de jogo do QuadStick: leia os perfis, confira-os com o que o dispositivo realmente aceita, converta entre os nomes de botões do PlayStation e do Xbox e imprima um cartão de referência. Tudo roda no seu próprio computador — nada é enviado para lugar nenhum. Copiar o {csv} para a memória flash do QuadStick continua manual de propósito, e o aplicativo guia você passo a passo.",
+  "whyTitle": "Por que eu criei isto",
+  "why1": "Recebi meu QuadStick com a ajuda incrível de David Nelson, da {link}, que ajuda a levar equipamentos de jogo adaptados a pessoas de toda a Austrália. No começo, entender como ele funcionava, inclusive os perfis e os modos, foi bem difícil.",
+  "why2": "Comecei a mexer nos perfis, mas aquela planilha estava me deixando louco. Simplesmente não era clara o bastante, então achei que precisava aprender sozinho como tudo funcionava. Criei um aplicativo que agora me deixa configurar tudo muito mais rápido, e aprendi muito mais sobre o funcionamento no caminho.",
+  "why3": "Espero que ajude você também. Se ajudar, me mande uma mensagem — estou muito aberto a sugestões e mudanças, então me diga se quiser mais alguma coisa.",
+  "moreTitle": "Mais da MyAccessibility.ai",
+  "more": "Uma organização sem fins lucrativos que cria software de acessibilidade gratuito, arquivos de impressão 3D e recursos para pessoas com lesão medular e deficiência.",
+  "feedback": "Dúvidas ou sugestões:"
+}

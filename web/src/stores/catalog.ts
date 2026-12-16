@@ -1,10 +1,13 @@
 // The catalog is the single source of truth for every keyword the UI may produce,
-// and it comes from core/qsprofile/catalog.py via GET /api/catalog. It never
-// changes while the app is open, so it is fetched once and cached.
+// and it comes from core/qsprofile/catalog.py via GET /api/catalog. Its keywords
+// never change while the app is open; its friendly words (labels, descriptions,
+// setting names) come in the page's language, so it is fetched once per language
+// and fetched again when the language changes.
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { api } from '@/api/client'
 import { describe } from '@/api/errors'
+import { i18n } from '@/i18n'
 import type { Catalog, FunctionEntry, InputEntry, OutputEntry } from '@/api/types'
 
 /** One entry in an output picker. */
@@ -28,26 +31,52 @@ export const useCatalogStore = defineStore('catalog', () => {
   const loading = ref(false)
   const error = ref<string | null>(null)
   let inflight: Promise<void> | null = null
+  /** The newest request; an older one that answers late is dropped. */
+  let latest = 0
+  /** The language the catalog in hand speaks. */
+  let loadedLang: string | null = null
 
-  /** Fetch once; concurrent callers share the same request. */
+  /**
+   * Fetch once per language; concurrent callers share the same request. A reload in
+   * another language keeps the catalog in hand on screen until the new words
+   * arrive, so `loading` is only true while there is no catalog at all.
+   */
   async function load(force = false) {
-    if (catalog.value && !force) return
+    const lang = i18n.global.locale.value
+    if (catalog.value && !force && loadedLang === lang) return
     if (inflight && !force) return inflight
-    loading.value = true
+    const seq = ++latest
+    if (!catalog.value) loading.value = true
     error.value = null
-    inflight = (async () => {
+    const run = (async () => {
       try {
-        catalog.value = await api.catalog()
+        const got = await api.catalog(lang)
+        if (seq === latest) {
+          catalog.value = got
+          loadedLang = lang
+        }
       } catch (e) {
-        error.value = describe(e)
+        if (seq === latest) error.value = describe(e)
         throw e
       } finally {
-        loading.value = false
-        inflight = null
+        if (seq === latest) {
+          loading.value = false
+          inflight = null
+        }
       }
     })()
-    return inflight
+    inflight = run
+    return run
   }
+
+  // A new language: the same catalog, its words said again. Nothing to do before the
+  // first load, which asks in whatever language is current by then.
+  watch(
+    () => i18n.global.locale.value,
+    () => {
+      if (catalog.value || inflight) load(true).catch(() => {})
+    },
+  )
 
   const loaded = computed(() => catalog.value !== null)
 

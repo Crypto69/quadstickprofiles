@@ -1,0 +1,27 @@
+{
+  "button": {
+    "downloading": "正在下载 {percent}%",
+    "checking": "正在检查…",
+    "updateTo": "更新到 {version}"
+  },
+  "title": {
+    "check": "检查更新",
+    "available": "有可用更新"
+  },
+  "looking": "正在查找新版本…",
+  "newest": "{app} {version} 已是最新版本。",
+  "available": "{app} {version} 已推出。",
+  "youHave": "你当前的版本是 {version}。",
+  "progressLabel": "下载进度",
+  "percent": "{percent}%",
+  "downloadingSize": "正在下载… {received} / {size} MB",
+  "verifying": "正在检查下载的文件…",
+  "download": "下载更新",
+  "cancel": "取消下载",
+  "showZipAgain": "再次显示 zip 文件",
+  "showDiskImageAgain": "再次打开磁盘映像",
+  "tryAgain": "重试",
+  "releasePage": "打开发布页面",
+  "whatsNew": "新功能",
+  "whatsNewIn": "{version} 的新功能"
+}

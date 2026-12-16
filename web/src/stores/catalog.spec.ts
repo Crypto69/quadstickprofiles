@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useCatalogStore } from './catalog'
 import { catalog, stubFetch } from '@/test/factories'
+import { i18n } from '@/i18n'
 
 describe('catalog store', () => {
   beforeEach(() => {
@@ -99,6 +100,43 @@ describe('catalog store', () => {
     expect(store.hidesFlashDrive(4, 9999)).toBeNull()
     // ...unless no emulation mode is set, when there is nothing to hide with
     expect(store.hidesFlashDrive(null, 9999)).toBe(false)
+  })
+
+  it('fetches the words again, in the new language, when the language changes', async () => {
+    const french = catalog()
+    french.outputs = french.outputs.map((o) => (o.name === 'x' ? { ...o, label: 'Croix' } : o))
+    const fetchMock = stubFetch({ '/api/catalog': catalog(), '/api/catalog?lang=fr': french })
+    vi.stubGlobal('fetch', fetchMock)
+    const store = useCatalogStore()
+    await store.load()
+    expect(store.outputDescription('x')).toBe('Cross')
+    try {
+      i18n.global.locale.value = 'fr'
+      // the English words stay on screen while the French ones load: no loading flash
+      expect(store.loading).toBe(false)
+      await vi.waitFor(() => expect(store.outputDescription('x')).toBe('Croix'))
+      expect(fetchMock.mock.calls.at(-1)![0]).toBe('/api/catalog?lang=fr')
+      // (stores from earlier tests in this file are listening too, so count from here)
+      const calls = fetchMock.mock.calls.length
+      await store.load() // cached for French now
+      expect(fetchMock).toHaveBeenCalledTimes(calls)
+      // the keywords themselves never change with the language
+      expect(store.outputLabel('x', 'xbox')).toBe('A')
+    } finally {
+      i18n.global.locale.value = 'en'
+    }
+  })
+
+  it('asks in the current language on the first load', async () => {
+    const fetchMock = stubFetch({ '/api/catalog?lang=ja': catalog() })
+    vi.stubGlobal('fetch', fetchMock)
+    i18n.global.locale.value = 'ja'
+    try {
+      await useCatalogStore().load()
+      expect(fetchMock.mock.calls[0]![0]).toBe('/api/catalog?lang=ja')
+    } finally {
+      i18n.global.locale.value = 'en'
+    }
   })
 
   it('falls back to the keyword when the catalog has not loaded', () => {

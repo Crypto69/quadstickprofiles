@@ -7,9 +7,11 @@ other path is an app route (history-mode router), so it gets index.html."""
 import mimetypes
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+from .errors import fail
 
 IMMUTABLE = "public, max-age=31536000, immutable"
 NO_CACHE = "no-cache"
@@ -43,7 +45,7 @@ def mount_spa(app: FastAPI, static_dir: Path) -> None:
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
         if path.startswith("api/") or path == "api":
-            raise HTTPException(404, "Not found")    # an unknown API path is not an app route
+            raise fail(404, "not_found")    # an unknown API path is not an app route
         if path:
             candidate = (root / path).resolve()
             if root in candidate.parents and candidate.is_file():    # favicon.ico, robots.txt

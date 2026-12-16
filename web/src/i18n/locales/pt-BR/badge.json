@@ -1,0 +1,10 @@
+{
+  "notChecked": "Não verificado",
+  "errors": "{n} erro | {n} erros",
+  "warnings": "{n} aviso | {n} avisos",
+  "clean": "Sem problemas",
+  "notCheckedTitle": "Este perfil ainda não foi verificado",
+  "errorTitle": "O QuadStick não vai ler este perfil corretamente",
+  "warningTitle": "Carrega, mas algumas linhas não vão se comportar como esperado",
+  "cleanTitle": "Nenhum problema encontrado"
+}

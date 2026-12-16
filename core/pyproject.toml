@@ -17,5 +17,6 @@ where = ["."]
 # render.py embeds assets/front.webp as a data: URI, so it must travel with an
 # installed package (the API imports qsprofile, it does not read the repo).
 [tool.setuptools.package-data]
-# keywords/*.txt are the kb_* / ir_* output lists the catalog loads at import.
-qsprofile = ["assets/*.webp", "keywords/*.txt"]
+# keywords/*.txt are the kb_* / ir_* output lists the catalog loads at import;
+# locales/*.json are the catalog labels and the card text in every language (i18n.py).
+qsprofile = ["assets/*.webp", "keywords/*.txt", "locales/*.json"]

@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "(actual) {value}",
+    "then": "{before} y luego {after}",
+    "outputGroup": {
+      "button": "botón",
+      "dpad": "cruceta",
+      "stick": "stick",
+      "system": "sistema",
+      "keyboard": "teclado",
+      "ir": "ir",
+      "other": "otros",
+      "unknown": "desconocido"
+    }
+  },
+  "table": {
+    "hideUnused": "Ocultar la {n} fila que nada activa | Ocultar las {n} filas que nada activa",
+    "showing": "Se muestran {shown} de {total}. Las filas ocultas siguen en el archivo, y los números de fila de abajo siguen siendo los del archivo.",
+    "caption": "Todas las filas de este modo, en el orden en que las lee el QuadStick",
+    "colRow": "Fila",
+    "colOutput": "Salida",
+    "colFunction": "Cómo se comporta",
+    "colInput": "Entrada",
+    "colNote": "Nota",
+    "colActions": "Acciones",
+    "preferenceValue": "vale {value} mientras este modo está activo",
+    "outputAria": "Salida de la fila {row}",
+    "choose": "elige…",
+    "functionAria": "Cómo se comporta la fila {row}: {function}",
+    "inputAria": "Entrada de la fila {row}",
+    "noInput": "— nada (fila sin usar) —",
+    "noteAria": "Nota de la fila {row}",
+    "whyPreference": "Un ajuste solo para este modo: se conserva tal cual",
+    "whySequence": "Una secuencia: se conserva tal cual",
+    "deleteAria": "Eliminar la fila {row}",
+    "delete": "Eliminar",
+    "done": "Hecho",
+    "allUnused": "Todas las filas de este modo esperan una entrada. Desmarca la casilla de arriba para verlas.",
+    "problemRow": "Fila {row}",
+    "addRow": "Añadir una fila",
+    "notesHint": "Las notas se quedan en esta aplicación. El QuadStick nunca las ve, y deja de leer un modo en la primera fila sin salida."
+  },
+  "mappingEditor": {
+    "olderName": "nombre antiguo",
+    "nothingYet": "Todavía no pasa nada cuando usas esto.",
+    "sequenceSentence": "Se pulsa {output} al hacer {inputs}, en ese orden.",
+    "sequenceHint": "Esto es una secuencia: más de una entrada, hechas en orden. La aplicación la conserva tal cual, porque las secuencias aún no se han comprobado en un dispositivo.",
+    "sentence": "Se pulsa {output} con {input}.",
+    "sentenceAs": "Se pulsa {output} con {input}, como {function}.",
+    "nothingOutput": "nada todavía",
+    "chooseOutput": "elige una salida…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "Salida que se pulsa cuando usas {input}",
+    "details": "Detalles",
+    "hideDetails": "Ocultar detalles",
+    "remove": "Quitar",
+    "actionLabel": "Qué hace en el juego",
+    "actionPlaceholder": "Disparar, Saltar, Apuntar…",
+    "actionHint": "Es lo que muestra la tarjeta impresa en lugar del nombre del botón.",
+    "noteLabel": "Nota para ti",
+    "noteHint": "Solo se guarda en esta aplicación: las notas nunca se escriben en el QuadStick.",
+    "add": "Añadir algo aquí"
+  },
+  "chip": {
+    "after": "tras {inputs}"
+  },
+  "functionPicker": {
+    "label": "Cómo se comporta",
+    "unknown": "El QuadStick no conoce {function} y lo lee como {normal}. Elige la que querías.",
+    "notWholeNumber": "{value} no es un número entero; el QuadStick lo lee como 0. Escribe un número para sustituirlo.",
+    "param": {
+      "repeatRate": {
+        "label": "Pulsaciones por segundo",
+        "hint": "Lo rápido que dispara en automático mientras se mantiene"
+      },
+      "repeatDelay": {
+        "label": "Espera al mantener (ms)",
+        "hint": "Espera este tiempo antes de empezar a repetir"
+      },
+      "pulseLength": {
+        "label": "Duración de la pulsación (ms)",
+        "hint": "Cuánto dura cada pulsación"
+      },
+      "pulseCount": {
+        "label": "Cantidad",
+        "hint": "Cuántas pulsaciones por activación. Vacío o 0 significa una"
+      },
+      "dutyCycle": {
+        "label": "Ciclo (ms)",
+        "hint": "Duración de un ciclo de encendido y apagado. La fuerza con que sorbes o soplas decide cuánto de él está encendido"
+      },
+      "greaterThreshold": {
+        "label": "Umbral (%)",
+        "hint": "Se activa por encima de esta presión"
+      },
+      "greaterUpper": {
+        "label": "Límite superior (%)",
+        "hint": "Deja de activarse por encima de esta presión. Vacío significa sin límite superior"
+      },
+      "lessThreshold": {
+        "label": "Umbral (%)",
+        "hint": "Se activa por debajo de esta presión"
+      },
+      "forceOffDelay": {
+        "label": "Retardo (ms)",
+        "hint": "Espera este tiempo antes de forzar el apagado. Vacío significa al instante"
+      },
+      "latchHold": {
+        "label": "Tiempo de mantener (ms)",
+        "hint": "Mantén este tiempo para dejarlo fijo encendido"
+      },
+      "delayOffExtra": {
+        "label": "Tiempo extra (ms)",
+        "hint": "Sigue encendido este tiempo después de soltar"
+      },
+      "delayOnDelay": {
+        "label": "Retardo (ms)",
+        "hint": "Espera este tiempo antes de empezar"
+      },
+      "delayOnFor": {
+        "label": "Luego durante (ms)",
+        "hint": "Cuánto sigue encendido después. Vacío significa mientras se mantenga; exactamente 1 significa dejarlo fijo encendido"
+      },
+      "tapLength": {
+        "label": "Duración del toque (ms)",
+        "hint": "Más que esto cuenta como mantener"
+      },
+      "tapPress": {
+        "label": "Duración de la pulsación (ms)",
+        "hint": "Cuánto dura la pulsación del toque. Exactamente 1 significa alternar"
+      },
+      "valueStep": {
+        "label": "Paso (%)",
+        "hint": "Cuánto cambiarlo cada vez"
+      },
+      "valueEvery": {
+        "label": "Cada (ms)",
+        "hint": "Intervalo de repetición mientras se mantiene"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "libre",
+    "freeAria": "{input}: libre, sin nada asignado",
+    "mappedAria": "{input}: {count} asignado(s)"
+  },
+  "modeMap": {
+    "diagramAria": "Cómo se conecta el {count} modo | Cómo se conectan los {count} modos",
+    "trapWarning": "No puedes salir de {modes}: nada ahí dentro cambia de modo, así que la única forma de salir es desconectar el QuadStick.",
+    "trappedMode": "el modo {n} ({name})",
+    "listSeparator": ", ",
+    "noTraps": "Todos los modos tienen una forma de salir."
+  }
+}

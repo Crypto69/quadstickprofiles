@@ -2,11 +2,14 @@
 /**
  * One Learn page. The content is inline rather than in a CMS because it is nine
  * pages that change when the hardware facts change, and those facts live in docs/
- * beside it. Every number here traces to docs/ or a fixture.
+ * beside it. Every number here traces to docs/ or a fixture. The words are in
+ * locales/<lang>/learn.json (`learn.pages.<topic>.*`), one key per paragraph.
  */
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import FunctionDemo from '@/components/FunctionDemo.vue'
+import RichText from '@/components/RichText.vue'
 import frontPhoto from '@/assets/front.webp'
 import rearPhoto from '@/assets/rear.webp'
 import ps5Photo from '@/assets/ps5-controller.webp'
@@ -15,6 +18,8 @@ import { FUNCTION_DEMOS, PATTERNS, TOPICS, topicBySlug } from '@/learn/topics'
 import { useCatalogStore } from '@/stores/catalog'
 
 const props = defineProps<{ slug: string }>()
+
+const { t } = useI18n()
 
 const catalog = useCatalogStore()
 
@@ -54,119 +59,86 @@ const ledRows = computed(() =>
 
 <template>
   <article v-if="topic" class="topic">
-    <p class="crumb"><RouterLink to="/learn">← How it works</RouterLink></p>
+    <p class="crumb"><RouterLink to="/learn">{{ t('learn.common.crumb') }}</RouterLink></p>
     <h1>{{ topic.title }}</h1>
     <p class="lede">{{ topic.blurb }}</p>
 
     <!-- 1 ------------------------------------------------------------------ -->
     <template v-if="slug === 'three-parts'">
-      <p>
-        A profile is a list of rows. Every row says the same three things, in this order:
-      </p>
+      <p>{{ t('learn.pages.threeParts.intro') }}</p>
       <ol class="parts">
-        <li><b>What the console sees</b> — a button, a stick push, a key. The "output".</li>
-        <li><b>How it behaves</b> — held down, latched on, repeating. The "function".</li>
-        <li><b>What you do</b> — a sip, a puff, the joystick, the lip button. The "input".</li>
+        <RichText tag="li" :text="t('learn.pages.threeParts.output')" />
+        <RichText tag="li" :text="t('learn.pages.threeParts.function')" />
+        <RichText tag="li" :text="t('learn.pages.threeParts.input')" />
       </ol>
-      <p>
-        So one row reads: <b>press R2</b>, <b>while held</b>, <b>when I sip on the centre
-        hole</b>. That is the whole idea. Everything else is variations on it.
-      </p>
-      <p class="aside">
-        The order looks backwards when you read it out loud, and it is — the file lists the
-        output first because that is how the spreadsheet was laid out. The editor writes it
-        as a sentence so you never have to think about the column order.
-      </p>
+      <RichText tag="p" :text="t('learn.pages.threeParts.example')" />
+      <p class="aside">{{ t('learn.pages.threeParts.aside') }}</p>
     </template>
 
     <!-- 2 ------------------------------------------------------------------ -->
     <template v-if="slug === 'files-and-modes'">
-      <p>
-        One <b>file</b> is one game. It lives on the QuadStick's own flash drive as a
-        <span class="mono">.csv</span>, and the device can hold well over a hundred of them.
-      </p>
-      <p>
-        Inside a file are up to
-        <b>{{ limits?.max_modes ?? 16 }} modes</b>. A mode is a complete set of mappings,
-        and only one is active at a time. Each mode holds up to
-        <b>{{ limits?.max_rows_per_mode ?? 128 }} rows</b>.
-      </p>
-      <h2>Why bother with modes?</h2>
-      <p>
-        Because there are only so many sips and puffs. Three holes plus the side tube, each
-        with a sip and a puff, each soft or hard — that is sixteen, plus the hole
-        combinations, the lip button, the joystick and any switches. A modern game wants
-        more buttons than that.
-      </p>
-      <p>
-        Modes multiply what you have. Your Fortnite file uses seven: one built around the
-        left stick, one around the right stick, one around the D-pad, and others for
-        building and for sprinting. The same sip does a different job in each.
-      </p>
-      <img :src="ps5Photo" alt="A PlayStation 5 controller, for comparison with the mappings" class="wide" />
-      <p class="hint">
-        Every one of those buttons has to come from somewhere on the QuadStick.
-      </p>
+      <RichText tag="p" :text="t('learn.pages.filesAndModes.file')" />
+      <RichText
+        tag="p"
+        :text="
+          t('learn.pages.filesAndModes.modes', {
+            modes: limits?.max_modes ?? 16,
+            rows: limits?.max_rows_per_mode ?? 128,
+          })
+        "
+      />
+      <h2>{{ t('learn.pages.filesAndModes.whyHeading') }}</h2>
+      <p>{{ t('learn.pages.filesAndModes.why') }}</p>
+      <p>{{ t('learn.pages.filesAndModes.multiply') }}</p>
+      <img :src="ps5Photo" :alt="t('learn.pages.filesAndModes.photoAlt')" class="wide" />
+      <p class="hint">{{ t('learn.pages.filesAndModes.photoHint') }}</p>
     </template>
 
     <!-- 3 ------------------------------------------------------------------ -->
     <template v-if="slug === 'changing-mode'">
-      <h2>Changing mode: instant</h2>
-      <p>
-        Changing mode is just another output. A row can say "next mode" or "previous mode",
-        and you bind it to whatever you like — usually a sip or puff on the side tube,
-        because that tube is out of the way of the game controls.
-      </p>
-      <p>
-        It happens straight away, and it wraps around: past the last mode you are back at
-        the first. If a mode has <b>no</b> row that changes mode, you cannot leave it — the
-        only way out is unplugging the QuadStick. The editor warns you about that, and the
-        mode map draws a dashed ring round any mode you are stuck in.
-      </p>
+      <h2>{{ t('learn.pages.changingMode.instantHeading') }}</h2>
+      <p>{{ t('learn.pages.changingMode.instant') }}</p>
+      <RichText tag="p" :text="t('learn.pages.changingMode.wraps')" />
 
-      <h2>Changing file: slower, on purpose</h2>
-      <p>Swapping to a different game is a deliberate, three-part move:</p>
+      <h2>{{ t('learn.pages.changingMode.fileHeading') }}</h2>
+      <p>{{ t('learn.pages.changingMode.fileIntro') }}</p>
       <ol class="steps">
-        <li>A <b>long hard sip</b> on the side tube.</li>
-        <li>Move the <b>joystick</b> until the status lights show the file you want.</li>
-        <li>Press the <b>lip button</b>.</li>
+        <RichText tag="li" :text="t('learn.pages.changingMode.step1')" />
+        <RichText tag="li" :text="t('learn.pages.changingMode.step2')" />
+        <RichText tag="li" :text="t('learn.pages.changingMode.step3')" />
       </ol>
-      <p>
-        Files are in alphabetical order, and
-        <span class="mono">default.csv</span> is always number one. The next page explains
-        how to read the lights.
-      </p>
+      <RichText tag="p" :text="t('learn.pages.changingMode.order')" />
     </template>
 
     <!-- 4 ------------------------------------------------------------------ -->
     <template v-if="slug === 'lights'">
-      <p>
-        Five little lights across the top tell you which mode — or which file — you are on.
-      </p>
+      <p>{{ t('learn.pages.lights.intro') }}</p>
       <ul class="plain">
-        <li>Modes <b>1 to 5</b>: that one light is on, in <b class="purple">purple</b>.</li>
-        <li>
-          <b>6 to 9</b>: light 5 stays purple, and one more purple joins it. Add them up —
-          light 5 plus light 2 means mode 7.
-        </li>
-        <li>
-          <b>10 to 14</b>: light 5 turns <b class="blue">blue</b>, and the count starts again
-          beside it. Blue 5 on its own is mode 10; blue 5 plus purple 2 is mode 12.
-        </li>
-        <li>
-          <b>15 and 16</b>: light 5 turns <b class="red">red</b>. Red 5 on its own is 15; red 5
-          plus purple 1 is 16.
-        </li>
+        <i18n-t keypath="learn.pages.lights.rule1to5" tag="li" scope="global">
+          <template #range><b>{{ t('learn.pages.lights.range1to5') }}</b></template>
+          <template #purple><b class="purple">{{ t('learn.pages.lights.purple') }}</b></template>
+        </i18n-t>
+        <i18n-t keypath="learn.pages.lights.rule6to9" tag="li" scope="global">
+          <template #range><b>{{ t('learn.pages.lights.range6to9') }}</b></template>
+        </i18n-t>
+        <i18n-t keypath="learn.pages.lights.rule10to14" tag="li" scope="global">
+          <template #range><b>{{ t('learn.pages.lights.range10to14') }}</b></template>
+          <template #blue><b class="blue">{{ t('learn.pages.lights.blue') }}</b></template>
+        </i18n-t>
+        <i18n-t keypath="learn.pages.lights.rule15and16" tag="li" scope="global">
+          <template #range><b>{{ t('learn.pages.lights.range15and16') }}</b></template>
+          <template #red><b class="red">{{ t('learn.pages.lights.red') }}</b></template>
+        </i18n-t>
       </ul>
       <table class="leds-table">
         <caption>
-          The pattern for every mode
+          {{ t('learn.pages.lights.tableCaption') }}
         </caption>
         <thead>
           <tr>
-            <th>Mode</th>
-            <th>Lights</th>
-            <th>In words</th>
+            <th>{{ t('learn.pages.lights.colMode') }}</th>
+            <th>{{ t('learn.pages.lights.colLights') }}</th>
+            <th>{{ t('learn.pages.lights.colWords') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -181,81 +153,53 @@ const ledRows = computed(() =>
           </tr>
         </tbody>
       </table>
-      <p class="aside">
-        The colour of light 5 is doing real work. Mode 5 and mode 10 both show light 5 on
-        its own — purple for 5, blue for 10 — so look at the colour, not only at which
-        light is lit. Every one of the sixteen modes has its own pattern.
-      </p>
+      <p class="aside">{{ t('learn.pages.lights.aside') }}</p>
     </template>
 
     <!-- 5 ------------------------------------------------------------------ -->
     <template v-if="slug === 'soft-and-hard'">
-      <p>
-        Each hole notices <b>two</b> strengths, not one. A gentle sip and a firm sip are
-        different inputs, so the number of things you can do doubles.
-      </p>
+      <RichText tag="p" :text="t('learn.pages.softAndHard.intro')" />
       <dl class="pairs">
-        <dt class="sip">Soft sip / soft puff</dt>
-        <dd>Gentle. The QuadStick <b>beeps</b> to tell you it registered.</dd>
-        <dt class="puff">Hard sip / hard puff</dt>
-        <dd>Firm. It <b>clicks</b> instead.</dd>
+        <dt class="sip">{{ t('learn.pages.softAndHard.softTerm') }}</dt>
+        <RichText tag="dd" :text="t('learn.pages.softAndHard.softDesc')" />
+        <dt class="puff">{{ t('learn.pages.softAndHard.hardTerm') }}</dt>
+        <RichText tag="dd" :text="t('learn.pages.softAndHard.hardDesc')" />
       </dl>
-      <p>
-        The beep and the click matter: they are how you know which one the device thought you
-        did, without looking away from the game.
-      </p>
-      <img :src="frontPhoto" alt="The front of the QuadStick, showing the four holes" class="wide" />
-      <p>
-        Where the line sits between soft and hard is a setting
-        (<span class="mono">sip_puff_threshold</span>). If gentle sips keep triggering the
-        firm action, raise it. That is on the "Which setting wins" page.
-      </p>
-      <p class="aside">
-        Two or three holes at once also count as their own inputs — left and centre together
-        is not the same as left, then centre. Your Fortnite profile uses that for the stick
-        clicks.
-      </p>
+      <p>{{ t('learn.pages.softAndHard.feedback') }}</p>
+      <img :src="frontPhoto" :alt="t('learn.pages.softAndHard.photoAlt')" class="wide" />
+      <RichText
+        tag="p"
+        :text="t('learn.pages.softAndHard.threshold', { page: t('learn.topics.settings.title') })"
+      />
+      <p class="aside">{{ t('learn.pages.softAndHard.aside') }}</p>
     </template>
 
     <!-- 6 ------------------------------------------------------------------ -->
     <template v-if="slug === 'functions'">
-      <p>
-        The middle part of a row decides <b>how</b> the button behaves. In each picture, the
-        top row is what you are doing and the bottom row is what the console sees.
-      </p>
-      <p v-if="reduceMotion" class="hint">
-        The pictures are still, because your system asks for less movement. The whole
-        pattern is shown at once instead, which is arguably easier to read.
-      </p>
+      <RichText tag="p" :text="t('learn.pages.functions.intro')" />
+      <p v-if="reduceMotion" class="hint">{{ t('learn.pages.functions.reducedMotion') }}</p>
       <button v-else class="btn btn--small" type="button" @click="playDemos = !playDemos">
-        {{ playDemos ? 'Stop the pictures moving' : 'Start the pictures moving' }}
+        {{ playDemos ? t('learn.pages.functions.stop') : t('learn.pages.functions.start') }}
       </button>
       <div class="demos">
         <FunctionDemo v-for="d in FUNCTION_DEMOS" :key="d.name" :demo="d" :play="playDemos" />
       </div>
-      <p class="aside">
-        There are a few more in the editor's list — <span class="mono">duty</span>,
-        <span class="mono">less_than</span>, <span class="mono">force_off</span> and the
-        value steppers. Each one explains itself where you pick it.
-      </p>
+      <RichText tag="p" class="aside" :text="t('learn.pages.functions.aside')" />
     </template>
 
     <!-- 7 ------------------------------------------------------------------ -->
     <template v-if="slug === 'patterns'">
-      <p>
-        These are real rows out of your own two profiles. Nothing here is made up — the file
-        and mode are named under each one.
-      </p>
+      <p>{{ t('learn.pages.patterns.intro') }}</p>
       <div class="patterns">
-        <section v-for="p in PATTERNS" :key="p.title" class="pattern card">
+        <section v-for="p in PATTERNS" :key="p.key" class="pattern card">
           <h2>{{ p.title }}</h2>
           <p>{{ p.what }}</p>
           <table v-if="p.rows.length" class="rows">
             <thead>
               <tr>
-                <th>Output</th>
-                <th>How</th>
-                <th>When you</th>
+                <th>{{ t('learn.pages.patterns.colOutput') }}</th>
+                <th>{{ t('learn.pages.patterns.colHow') }}</th>
+                <th>{{ t('learn.pages.patterns.colWhen') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -266,93 +210,81 @@ const ledRows = computed(() =>
               </tr>
             </tbody>
           </table>
-          <p class="src">From {{ p.source }}</p>
+          <p class="src">{{ t('learn.pages.patterns.from', { source: p.source }) }}</p>
         </section>
       </div>
     </template>
 
     <!-- 8 ------------------------------------------------------------------ -->
     <template v-if="slug === 'settings'">
-      <p>
-        Settings like the sip threshold or the mouse speed can be set in three places. When
-        two disagree, the more specific one wins:
-      </p>
+      <p>{{ t('learn.pages.settings.intro') }}</p>
       <ol class="precedence">
-        <li>
-          <b>The device</b> — <span class="mono">prefs.csv</span> on the flash drive. Applies
-          to everything.
-        </li>
-        <li><b>The profile</b> — its own settings, while that file is loaded.</li>
-        <li><b>One mode</b> — a row inside a mode, while that mode is active.</li>
+        <RichText tag="li" :text="t('learn.pages.settings.device')" />
+        <RichText tag="li" :text="t('learn.pages.settings.profile')" />
+        <RichText tag="li" :text="t('learn.pages.settings.mode')" />
       </ol>
-      <p>
-        So a profile can run a higher threshold than the device normally uses, and a single
-        mode inside it can go higher still.
-      </p>
-      <p class="aside">
-        The per-mode kind is real in the file format but has <b>not</b> been tried on your
-        device yet. This app keeps any it finds exactly as they are and shows them read-only,
-        rather than guessing.
-      </p>
+      <p>{{ t('learn.pages.settings.example') }}</p>
+      <RichText tag="p" class="aside" :text="t('learn.pages.settings.aside')" />
     </template>
 
     <!-- 9 ------------------------------------------------------------------ -->
     <template v-if="slug === 'safety'">
-      <h2>Leave default.csv alone</h2>
-      <p>
-        <span class="mono">default.csv</span> is always file number one, and the QuadStick
-        leans on it. If it is broken or missing, <b>the flash drive stops appearing</b> when
-        you plug the device into a computer — and getting it back needs a hardware reset.
-      </p>
-      <p>
-        Give new profiles their own filename. The app refuses to export over
-        <span class="mono">default.csv</span> without warning you.
-      </p>
+      <h2>{{ t('learn.pages.safety.defaultHeading', { file: 'default.csv' }) }}</h2>
+      <RichText tag="p" :text="t('learn.pages.safety.defaultWhy')" />
+      <RichText tag="p" :text="t('learn.pages.safety.defaultAdvice')" />
 
-      <h2>The modes that hide the drive</h2>
+      <h2>{{ t('learn.pages.safety.hidingHeading') }}</h2>
+      <p>{{ t('learn.pages.safety.hidingIntro') }}</p>
       <p>
-        The QuadStick can pretend to be several different controllers. Some of those pretend
-        so thoroughly that the flash drive disappears too — which means you cannot copy a
-        fixed profile across if something goes wrong.
+        <b>{{ t('learn.pages.safety.dependsOnFirmware') }}</b>
       </p>
-      <p><b>Which ones depends on the firmware:</b></p>
       <ul class="plain">
-        <li v-for="(modes, fw) in hiddenModes" :key="fw">
-          Firmware <b>{{ fw }}</b>: modes
-          <b>{{ modes.join(', ') }}</b> hide the drive<span
-            v-if="String(fw) === String(catalog.catalog?.default_firmware)"
-          >
-            — this is the one your device runs</span
-          >.
-        </li>
+        <RichText
+          v-for="(modes, fw) in hiddenModes"
+          :key="fw"
+          tag="li"
+          :text="
+            t(
+              String(fw) === String(catalog.catalog?.default_firmware)
+                ? 'learn.pages.safety.firmwareModesYours'
+                : 'learn.pages.safety.firmwareModes',
+              { firmware: String(fw), modes: modes.join(', ') },
+            )
+          "
+        />
       </ul>
-      <p>
-        Your PlayStation profiles use mode
-        <b>4</b> ({{ emulationModes['4'] }}), which keeps the drive visible. Good.
-      </p>
-      <p class="aside">
-        If you do need one of the hiding modes, keep a profile you know works on the drive
-        first. Getting out otherwise means the side-tube recovery: long hard sip, joystick to
-        another file, lip press.
-      </p>
-      <img :src="rearPhoto" alt="The back of the QuadStick, showing its jacks and USB sockets" class="wide" />
+      <i18n-t keypath="learn.pages.safety.psMode" tag="p" scope="global">
+        <template #mode><b>4</b></template>
+        <template #name>{{ emulationModes['4'] }}</template>
+      </i18n-t>
+      <p class="aside">{{ t('learn.pages.safety.aside') }}</p>
+      <img :src="rearPhoto" :alt="t('learn.pages.safety.photoAlt')" class="wide" />
     </template>
 
     <nav class="pager">
-      <RouterLink v-if="prev" class="btn" :to="`/learn/${prev.slug}`">← {{ prev.title }}</RouterLink>
+      <RouterLink v-if="prev" class="btn" :to="`/learn/${prev.slug}`">{{
+        t('learn.common.prev', { title: prev.title })
+      }}</RouterLink>
       <span class="spacer" />
-      <RouterLink v-if="next" class="btn" :to="`/learn/${next.slug}`">{{ next.title }} →</RouterLink>
+      <RouterLink v-if="next" class="btn" :to="`/learn/${next.slug}`">{{
+        t('learn.common.next', { title: next.title })
+      }}</RouterLink>
     </nav>
   </article>
 
   <p v-else>
-    That page does not exist. <RouterLink to="/learn">Back to the list</RouterLink>
+    {{ t('learn.common.notFound') }} <RouterLink to="/learn">{{ t('learn.common.backToList') }}</RouterLink>
   </p>
 </template>
 
 <style scoped>
 .topic {
   max-width: 46rem;
+}
+/* RichText writes keywords as <code>; give them the same face as .mono */
+.topic :deep(code) {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
 }
 .crumb {
   margin: 0 0 var(--sp-2);

@@ -28,12 +28,34 @@ JOY_DIRS = ["up", "down", "left", "right"]
 JOY_ZONES = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 _JOY_RE = re.compile(r"^(up|down|left|right|N|NE|E|SE|S|SW|W|NW)(_inner)?$")
 _DIG_RE = re.compile(r"^digital_in_[1-8]$")
-# Which physical jack each switch input lives on (QuadStick manual, back panel):
-DIGITAL_JACKS = {1: "bottom 'In' jack", 2: "bottom 'In' jack",
-                 3: "USB-A jack", 4: "USB-A jack",
-                 5: "Lip button jack", 6: "Lip button jack",
-                 7: "top 'In 7-8' jack", 8: "top 'In 7-8' jack"}
+# Which physical jack each switch input lives on (QuadStick manual, back panel). The
+# ids name a jack for the language files (locales/*.json, catalog.jack.<id>).
+JACKS = {"bottom_in": "bottom 'In' jack", "usb_a": "USB-A jack",
+         "lip": "Lip button jack", "top_in": "top 'In 7-8' jack"}
+DIGITAL_JACK_IDS = {1: "bottom_in", 2: "bottom_in", 3: "usb_a", 4: "usb_a",
+                    5: "lip", 6: "lip", 7: "top_in", 8: "top_in"}
+DIGITAL_JACKS = {n: JACKS[j] for n, j in DIGITAL_JACK_IDS.items()}
 _USB_RE = re.compile(r"^usb_[12]_(up|down|left|right|N|NE|E|SE|S|SW|W|NW|button_(1[0-6]|[1-9]))(_inner)?$")
+# The input labels classify_input() composes, as whole phrases with blanks so a
+# translation can put the words in its own order (locales/*.json, catalog.input.*).
+# {tube} is a TUBES name or SIDE_TUBE, {direction} a joystick direction keyword as
+# written (up, NE...), {n} a switch input number. Keyword-named entries are fixed labels.
+SIDE_TUBE = "Side tube"
+INPUT_LABELS = {
+    "tubeSip": "{tube} sip", "tubeSoftSip": "{tube} soft sip",
+    "tubePuff": "{tube} puff", "tubeSoftPuff": "{tube} soft puff",
+    "lip": "Lip button", "lip_soft": "Lip button (soft)",
+    "joystick": "Joystick {direction}", "joystickInner": "Joystick {direction} (inner)",
+    "center": "Joystick centred", "any_direction": "Joystick any direction",
+    "switchInput": "Switch input {n}",
+}
+
+
+def tube_action_key(action, soft):
+    """Which INPUT_LABELS template names a sip or puff on a tube."""
+    return "tube" + ("Soft" if soft else "") + action.capitalize()
+
+
 # Inputs that are not a sensor: always on, or an explicit "nothing" placeholder.
 SPECIAL_INPUTS = {"constant": "Always on", "none": "No input"}
 # Older input names the firmware (2373) still parses; accepted with a warning.
@@ -164,32 +186,32 @@ def classify_input(name):
         tube, act, soft = m.groups()
         return {"kind": "mouthpiece", "tube": tube, "action": act,
                 "strength": "soft" if soft else "hard",
-                "label": f"{TUBES[tube]} {'soft ' if soft else ''}{act}"}
+                "label": INPUT_LABELS[tube_action_key(act, soft)].format(tube=TUBES[tube])}
     m = _SIDE_RE.match(name)
     if m:
         act, soft = m.groups()
         return {"kind": "side", "tube": "side", "action": act,
                 "strength": "soft" if soft else "hard",
-                "label": f"Side tube {'soft ' if soft else ''}{act}"}
+                "label": INPUT_LABELS[tube_action_key(act, soft)].format(tube=SIDE_TUBE)}
     m = _LIP_RE.match(name)
     if m:
         return {"kind": "lip", "strength": "soft" if m.group(1) else "hard",
-                "label": "Lip button" + (" (soft)" if m.group(1) else "")}
+                "label": INPUT_LABELS[name]}
     m = _JOY_RE.match(name)
     if m:
         d, inner = m.groups()
         return {"kind": "joystick", "dir": d, "ring": "inner" if inner else "outer",
-                "label": f"Joystick {d}" + (" (inner)" if inner else "")}
+                "label": INPUT_LABELS["joystickInner" if inner else "joystick"].format(direction=d)}
     if _DIG_RE.match(name):
         n = int(name[-1])
         return {"kind": "digital", "number": n, "jack": DIGITAL_JACKS[n],
-                "label": f"Switch input {n}"}
+                "label": INPUT_LABELS["switchInput"].format(n=n)}
     if _USB_RE.match(name):
         return {"kind": "usb", "label": name.replace("_", " ")}
     if name == "center":
-        return {"kind": "joystick", "dir": "center", "ring": "center", "label": "Joystick centred"}
+        return {"kind": "joystick", "dir": "center", "ring": "center", "label": INPUT_LABELS["center"]}
     if name == "any_direction":
-        return {"kind": "joystick", "dir": "any", "ring": "outer", "label": "Joystick any direction"}
+        return {"kind": "joystick", "dir": "any", "ring": "outer", "label": INPUT_LABELS["any_direction"]}
     if name in SPECIAL_INPUTS:
         return {"kind": name, "label": SPECIAL_INPUTS[name]}
     return None

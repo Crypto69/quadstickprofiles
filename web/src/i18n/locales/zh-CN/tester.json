@@ -1,0 +1,185 @@
+{
+  "title": "测试你的 QuadStick",
+  "lede": "QuadStick 一报告，你就能立刻看到每一次吸、吹、唇键按压和摇杆移动，还可以逐根检查每一根管子。也很适合用来练习。这个页面只负责读取，绝不会更改设备上的任何内容。",
+  "loadError": "无法加载测试工具：{error}",
+  "setup": {
+    "profileTitle": "把测试配置文件放到 QuadStick 上",
+    "profileText": "测试工具需要它专用的配置文件 {file}。它让页面知道 QuadStick 处于哪个模式，以及用的是哪根管子。把它作为新文件复制过去；你的其他配置文件编号不变。",
+    "download": "下载 {file}",
+    "connectTitle": "连接",
+    "insecure": "这个浏览器只允许安全页面读取 USB，而这个页面是通过普通 http 从另一台电脑打开的。请在插着 QuadStick 的那台电脑上打开测试工具：在桌面版应用中打开，或者通过应用的 HTTPS 地址打开（见 NAS 指南中的 Tailscale 步骤）。",
+    "desktopNoUsb": "应用窗口无法读取 USB。请在这台电脑上用 Chrome 或 Edge 打开这个页面。",
+    "openInBrowser": "在浏览器中打开测试工具",
+    "copyAddress": "如果它在 Safari 或 Firefox 中打开了，请把这个地址复制到 Chrome 或 Edge 中：{address}",
+    "browserNoUsb": "这个浏览器无法读取 USB 设备。请用 Chrome 或 Edge 打开这个页面。",
+    "connected": "已连接：{device}",
+    "plugIn": "用数据线插上 QuadStick，然后在浏览器的列表中选中它。浏览器会记住它，下次会自动连接。",
+    "connect": "连接 QuadStick",
+    "disconnect": "断开连接"
+  },
+  "hid": {
+    "openFailed": "找到了 QuadStick，但无法打开它。请关闭其他正在读取它的应用或标签页，然后再试一次。（{detail}）",
+    "refused": "浏览器拒绝了：{detail}"
+  },
+  "legend": {
+    "sip": "吸",
+    "puff": "吹",
+    "gentle": "浅色 = 轻",
+    "next": "下一步做这个"
+  },
+  "mode": {
+    "heading": "模式",
+    "waiting": "正在等待 QuadStick 报告…",
+    "notConnected": "尚未连接。",
+    "leds": "QuadStick 显示 {leds}。",
+    "notQstest": "不是测试配置文件",
+    "notQstestText": "QuadStick 当前不在 qstest 的任何模式中。要选择它：在侧管上长时间重吸，移动摇杆直到 LED 显示 qstest 的文件编号，然后按唇键。",
+    "notQstestHat": "QuadStick 当前不在 qstest 的任何模式中（方向键读数为 {hat}）。要选择它：在侧管上长时间重吸，移动摇杆直到 LED 显示 qstest 的文件编号，然后按唇键。"
+  },
+  "guided": {
+    "heading": "引导测试",
+    "progress": "· {section} · 第 {step} 步，共 {total} 步",
+    "askMode": "切换到{mode}：{name}",
+    "modeN": "模式 {n}",
+    "askJoy": "把摇杆{direction}，然后松开让它回中",
+    "allTheWay": {
+      "up": "推到最上方",
+      "down": "推到最下方",
+      "left": "推到最左侧",
+      "right": "推到最右侧"
+    },
+    "askOne": "在{tube}管上{action}",
+    "askTwo": "在{first} + {second}管上同时{action}",
+    "askSide": "在侧管上{action}",
+    "askAction": {
+      "hardSip": "重吸",
+      "hardPuff": "重吹",
+      "gentleSip": "轻吸",
+      "gentlePuff": "轻吹"
+    },
+    "askLip": "按下{lipButton}",
+    "lipButton": "唇键",
+    "wrongMode": "这一步请回到{mode}。",
+    "hintMode": "侧管：吸一下切到下一个模式，吹一下切到上一个模式。黄色圆圈标出了模式 {n} 对应的 LED。",
+    "hintJoy": "摇杆至少推到行程的 85% 才算数。",
+    "hintInput": "然后松开。结果会显示 QuadStick 报告的内容。",
+    "registered": "已识别：{got}",
+    "notAsked": "不是要求的操作。QuadStick 报告的是：{got}。再试一次就好。",
+    "done": "完成：{total} 项中有 {passed} 项按要求识别。",
+    "intro": "开始测试后，会带你逐根测完所有管子；也可以只选一个部分。",
+    "start": "开始测试",
+    "startAgain": "重新开始",
+    "skip": "跳过",
+    "back": "上一步",
+    "oneSection": "或只测一个部分：",
+    "section": {
+      "joystick": "摇杆",
+      "hard": "重吸重吹",
+      "gentle": "轻吸轻吹",
+      "combinations": "组合",
+      "everything": "全部"
+    }
+  },
+  "step": {
+    "goToMode": "切换到模式 {n}",
+    "joy": {
+      "up": "摇杆推到最上方",
+      "down": "摇杆推到最下方",
+      "left": "摇杆推到最左侧",
+      "right": "摇杆推到最右侧"
+    },
+    "modeReached": "模式 {n}，{name}",
+    "reached": {
+      "up": "向上达到 {pct}%（X {x}，Y {y}）",
+      "down": "向下达到 {pct}%（X {x}，Y {y}）",
+      "left": "向左达到 {pct}%（X {x}，Y {y}）",
+      "right": "向右达到 {pct}%（X {x}，Y {y}）"
+    },
+    "skipped": "已跳过",
+    "and": " + "
+  },
+  "input": {
+    "lip": "唇键",
+    "hardSip": "重吸，{where}",
+    "hardPuff": "重吹，{where}",
+    "gentleSip": "轻吸，{where}",
+    "gentlePuff": "轻吹，{where}",
+    "where": {
+      "left": "左管",
+      "center": "中管",
+      "right": "右管",
+      "side": "侧管",
+      "two": "{first} + {second}管"
+    }
+  },
+  "tube": {
+    "left": "左",
+    "center": "中",
+    "right": "右"
+  },
+  "live": {
+    "heading": "实时状态",
+    "buttons": "按键：{list}",
+    "buttonSeparator": "、",
+    "nothing": "没有按下任何按键。",
+    "joystick": "摇杆 {value}",
+    "stick": "X {x}（{xPct}），Y {y}（{yPct}）",
+    "toward": {
+      "up": "向上 {pct}",
+      "down": "向下 {pct}",
+      "left": "向左 {pct}",
+      "right": "向右 {pct}"
+    }
+  },
+  "button": {
+    "square": "方块",
+    "cross": "叉",
+    "circle": "圆圈",
+    "triangle": "三角",
+    "touchpad": "触摸板"
+  },
+  "results": {
+    "heading": "结果",
+    "number": "#",
+    "asked": "要求",
+    "registered": "识别到",
+    "outcome": "是否通过",
+    "skipped": "已跳过"
+  },
+  "photo": {
+    "left": "左",
+    "center": "中",
+    "right": "右",
+    "side": "侧管",
+    "lip": "唇键",
+    "pressed": "已按下",
+    "press": "按下",
+    "sip": "重吸",
+    "puff": "重吹",
+    "gentleSip": "轻吸",
+    "gentlePuff": "轻吹",
+    "changeMode": "吸 ▸ / 吹 ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "摇杆",
+      "help": "向上、下、左、右移动摇杆，数值会实时显示。唇键也能测试。"
+    },
+    "2": {
+      "name": "重吸和重吹",
+      "help": "在吹嘴三根管子中的任意一根上重吸或重吹。"
+    },
+    "3": {
+      "name": "轻吸和轻吹",
+      "help": "在吹嘴三根管子中的任意一根上轻吸或轻吹。"
+    },
+    "4": {
+      "name": "组合",
+      "help": "同时使用两根管子：左 + 中，或右 + 中，重或轻均可。在侧管上轻吸或轻吹也会显示在这里（重吸或重吹会切换模式）。"
+    },
+    "5": {
+      "name": "全部",
+      "help": "所有单管输入，重和轻都在这一个模式里。可以自由练习。还能看出一次重吸在用力的过程中是否也被识别成了轻吸。"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "（当前）{value}",
+    "then": "{before} 然后 {after}",
+    "outputGroup": {
+      "button": "按键",
+      "dpad": "方向键",
+      "stick": "摇杆",
+      "system": "系统",
+      "keyboard": "键盘",
+      "ir": "红外",
+      "other": "其他",
+      "unknown": "未知"
+    }
+  },
+  "table": {
+    "hideUnused": "隐藏没有输入触发的 {n} 行 | 隐藏没有输入触发的 {n} 行",
+    "showing": "显示 {total} 行中的 {shown} 行。隐藏的行仍在文件中，下面的行号也仍是文件中的行号。",
+    "caption": "这个模式的每一行，按 QuadStick 读取的顺序排列",
+    "colRow": "行",
+    "colOutput": "输出",
+    "colFunction": "行为方式",
+    "colInput": "输入",
+    "colNote": "备注",
+    "colActions": "操作",
+    "preferenceValue": "此模式启用时设为 {value}",
+    "outputAria": "第 {row} 行的输出",
+    "choose": "请选择…",
+    "functionAria": "第 {row} 行的行为方式：{function}",
+    "inputAria": "第 {row} 行的输入",
+    "noInput": "— 无（未使用的行）—",
+    "noteAria": "第 {row} 行的备注",
+    "whyPreference": "仅用于此模式的设置——保持原样",
+    "whySequence": "序列——保持原样",
+    "deleteAria": "删除第 {row} 行",
+    "delete": "删除",
+    "done": "完成",
+    "allUnused": "这个模式中的每一行都还没有输入。取消勾选上方的复选框即可看到它们。",
+    "problemRow": "第 {row} 行",
+    "addRow": "添加一行",
+    "notesHint": "备注只保存在本应用中。QuadStick 永远看不到它们；而且它读取模式时，遇到第一个没有输出的行就会停止。"
+  },
+  "mappingEditor": {
+    "olderName": "旧名称",
+    "nothingYet": "目前使用它还不会有任何反应。",
+    "sequenceSentence": "当你依次 {inputs} 时，按下 {output}。",
+    "sequenceHint": "这是一个序列——多个输入按顺序执行。本应用会原样保留它，因为序列尚未在设备上验证过。",
+    "sentence": "当你 {input} 时，按下 {output}。",
+    "sentenceAs": "当你 {input} 时，以 {function} 方式按下 {output}。",
+    "nothingOutput": "（尚未选择）",
+    "chooseOutput": "选择输出…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "使用 {input} 时按下的输出",
+    "details": "详细信息",
+    "hideDetails": "隐藏详细信息",
+    "remove": "移除",
+    "actionLabel": "在游戏中的作用",
+    "actionPlaceholder": "开火、跳跃、瞄准…",
+    "actionHint": "打印出的参考卡会显示这里的内容，而不是按键名称。",
+    "noteLabel": "给自己的备注",
+    "noteHint": "只保存在本应用中——备注永远不会写入 QuadStick。",
+    "add": "在这里添加"
+  },
+  "chip": {
+    "after": "在 {inputs} 之后"
+  },
+  "functionPicker": {
+    "label": "行为方式",
+    "unknown": "QuadStick 不认识 {function}，会把它按 {normal} 读取。请选择你想要的那一个。",
+    "notWholeNumber": "{value} 不是整数，QuadStick 会把它读作 0。请输入一个数字替换它。",
+    "param": {
+      "repeatRate": {
+        "label": "每秒按下次数",
+        "hint": "按住时自动连发的速度"
+      },
+      "repeatDelay": {
+        "label": "按住延迟（ms）",
+        "hint": "等待这么久之后才开始重复"
+      },
+      "pulseLength": {
+        "label": "按下时长（ms）",
+        "hint": "每次按下持续多久"
+      },
+      "pulseCount": {
+        "label": "次数",
+        "hint": "每次触发按下几次。留空或 0 表示一次"
+      },
+      "dutyCycle": {
+        "label": "周期（ms）",
+        "hint": "一次开和关循环的时长。吸气或吹气的力度决定其中开的部分有多长"
+      },
+      "greaterThreshold": {
+        "label": "阈值（%）",
+        "hint": "气压高于此值时触发"
+      },
+      "greaterUpper": {
+        "label": "上限（%）",
+        "hint": "气压高于此值时停止触发。留空表示没有上限"
+      },
+      "lessThreshold": {
+        "label": "阈值（%）",
+        "hint": "气压低于此值时触发"
+      },
+      "forceOffDelay": {
+        "label": "延迟（ms）",
+        "hint": "等待这么久之后强制关闭。留空表示立即关闭"
+      },
+      "latchHold": {
+        "label": "按住时间（ms）",
+        "hint": "按住这么久即锁定为开启"
+      },
+      "delayOffExtra": {
+        "label": "额外时间（ms）",
+        "hint": "松开后继续保持开启这么久"
+      },
+      "delayOnDelay": {
+        "label": "延迟（ms）",
+        "hint": "等待这么久之后才开始"
+      },
+      "delayOnFor": {
+        "label": "然后持续（ms）",
+        "hint": "之后保持开启多久。留空表示按住期间一直开启；恰好为 1 表示锁定为开启"
+      },
+      "tapLength": {
+        "label": "轻点时长（ms）",
+        "hint": "超过这个时长就算按住"
+      },
+      "tapPress": {
+        "label": "按下时长（ms）",
+        "hint": "轻点触发的按下持续多久。恰好为 1 表示切换"
+      },
+      "valueStep": {
+        "label": "步长（%）",
+        "hint": "每次改变多少"
+      },
+      "valueEvery": {
+        "label": "间隔（ms）",
+        "hint": "按住时重复的间隔"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "空闲",
+    "freeAria": "{input}：空闲，没有映射",
+    "mappedAria": "{input}：{count} 项映射"
+  },
+  "modeMap": {
+    "diagramAria": "{count} 个模式之间如何切换 | {count} 个模式之间如何切换",
+    "trapWarning": "你无法离开{modes}——那里没有任何切换模式的方式，唯一的出路是拔掉 QuadStick。",
+    "trappedMode": "模式 {n}（{name}）",
+    "listSeparator": "、",
+    "noTraps": "每个模式都有退出方式。"
+  }
+}

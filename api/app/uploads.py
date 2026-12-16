@@ -11,15 +11,17 @@ would need ASGI middleware and is out of scope.
 """
 from fastapi import HTTPException, UploadFile
 
+from .errors import fail
+
 from .settings import settings
 
 CHUNK = 64 * 1024
 
 
 def _too_big(file: UploadFile, limit: int) -> HTTPException:
-    name = file.filename or "the upload"
-    return HTTPException(413, f"{name} is larger than {limit // 1024} KB; a device .csv is "
-                              f"a few KB and a Google Sheet download a few MB at most")
+    if file.filename:
+        return fail(413, "upload_too_big", name=file.filename, kb=limit // 1024)
+    return fail(413, "upload_too_big_unnamed", kb=limit // 1024)
 
 
 async def read_capped(file: UploadFile, limit: int | None = None,

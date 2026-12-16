@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from qsprofile import Config, Mode as CMode, Mapping as CMapping, validate
 from qsprofile import catalog as C
 from . import models as M
+from .errors import Err
 from .catalog_seed import output_family_group
 
 ROW_OFFSET = 4          # data rows start at spreadsheet row 4 -> row_order 0 == row 4
@@ -80,7 +81,7 @@ def ensure_function(db: Session, name: str):
 
 def check_preference(key: str):
     if key not in C.PREFERENCES:
-        raise ValueError(f"Unknown preference '{key}'")
+        raise ValueError(Err("preference_unknown", key=key))
 
 
 def prune_unknown_words(db: Session, inputs, outputs, functions):

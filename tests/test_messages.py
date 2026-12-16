@@ -1,5 +1,5 @@
 """core/qsprofile/messages.py: every finding has a code, and the page's English copy
-(web/src/i18n/locales/en.json, "finding") is the same as core's."""
+(web/src/i18n/locales/en/finding.json) is the same as core's."""
 import copy
 import json
 import re
@@ -10,7 +10,8 @@ import pytest
 from qsprofile.messages import JOINS, MESSAGES, Joined, Msg, params_json
 
 ROOT = Path(__file__).resolve().parents[1]
-EN = json.loads((ROOT / "web/src/i18n/locales/en.json").read_text(encoding="utf-8"))
+EN = {name: json.loads((ROOT / f"web/src/i18n/locales/en/{name}.json").read_text(encoding="utf-8"))
+      for name in ("finding", "findingJoin")}
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 # codes built from parts or picked in an expression, so the scan below cannot see them
 COMPOSED = {"name_unsafe", "url_unsafe", "name_comma", "url_comma", "emulation_hides_drive",
@@ -61,3 +62,11 @@ def test_copies_keep_the_code():
     m = Msg("mode_no_exit", mode="Driving")
     for c in (copy.copy(m), copy.deepcopy(m)):
         assert c == m and c.code == "mode_no_exit" and c.params == {"mode": "Driving"}
+
+
+def test_the_page_has_the_tester_modes_english():
+    """The tester page says each test mode's name and help in its own language, keyed
+    by mode number; its English copy must stay core's (core/qsprofile/tester.py)."""
+    from qsprofile.tester import MODES
+    page = json.loads((ROOT / "web/src/i18n/locales/en/tester.json").read_text(encoding="utf-8"))
+    assert page["testMode"] == {str(m["n"]): {"name": m["name"], "help": m["help"]} for m in MODES}

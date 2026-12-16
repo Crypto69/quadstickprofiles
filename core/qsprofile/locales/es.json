@@ -1,0 +1,613 @@
+{
+  "catalog": {
+    "tube": {
+      "left": "Izquierdo",
+      "center": "Central",
+      "right": "Derecho",
+      "left_center": "Izquierdo + central",
+      "right_center": "Derecho + central",
+      "left_right": "Izquierdo + derecho",
+      "triple": "Los tres",
+      "right_mode": "Derecho + tubo lateral",
+      "side": "Tubo lateral"
+    },
+    "direction": {
+      "up": "arriba",
+      "down": "abajo",
+      "left": "izquierda",
+      "right": "derecha",
+      "N": "N",
+      "NE": "NE",
+      "E": "E",
+      "SE": "SE",
+      "S": "S",
+      "SW": "SO",
+      "W": "O",
+      "NW": "NO"
+    },
+    "input": {
+      "tubeSip": "{tube}: sorbo",
+      "tubeSoftSip": "{tube}: sorbo suave",
+      "tubePuff": "{tube}: soplo",
+      "tubeSoftPuff": "{tube}: soplo suave",
+      "lip": "Botón de labio",
+      "lip_soft": "Botón de labio (suave)",
+      "joystick": "Joystick {direction}",
+      "joystickInner": "Joystick {direction} (interior)",
+      "center": "Joystick centrado",
+      "any_direction": "Joystick en cualquier dirección",
+      "switchInput": "Entrada de interruptor {n}",
+      "constant": "Siempre activo",
+      "none": "Sin entrada"
+    },
+    "legacy": {
+      "push": "Empujar el joystick (nombre antiguo)",
+      "right_sip_long": "Tubo lateral: sorbo largo (nombre antiguo)",
+      "right_puff_long": "Tubo lateral: soplo largo (nombre antiguo)",
+      "bluetooth_status": "Bluetooth conectado (nombre antiguo)"
+    },
+    "jack": {
+      "bottom_in": "conector 'In' inferior",
+      "usb_a": "conector USB-A",
+      "lip": "conector de labio",
+      "top_in": "conector 'In 7-8' superior"
+    },
+    "output": {
+      "x": "✕",
+      "circle": "○",
+      "square": "□",
+      "triangle": "△",
+      "left_1": "L1",
+      "left_2": "L2",
+      "left_3": "L3",
+      "right_1": "R1",
+      "right_2": "R2",
+      "right_3": "R3",
+      "select": "Compartir",
+      "start": "Options",
+      "ps3": "PS",
+      "touch": "Panel táctil",
+      "dpad_N": "Cruceta N",
+      "dpad_NE": "Cruceta NE",
+      "dpad_E": "Cruceta E",
+      "dpad_SE": "Cruceta SE",
+      "dpad_S": "Cruceta S",
+      "dpad_SW": "Cruceta SO",
+      "dpad_W": "Cruceta O",
+      "dpad_NW": "Cruceta NO",
+      "left_joy_up": "Stick izquierdo arriba",
+      "left_joy_down": "Stick izquierdo abajo",
+      "left_joy_left": "Stick izquierdo a la izquierda",
+      "left_joy_right": "Stick izquierdo a la derecha",
+      "right_joy_up": "Stick derecho arriba",
+      "right_joy_down": "Stick derecho abajo",
+      "right_joy_left": "Stick derecho a la izquierda",
+      "right_joy_right": "Stick derecho a la derecha",
+      "increment_mode": "Modo siguiente",
+      "decrement_mode": "Modo anterior",
+      "load_file": "Elegir archivo de perfil",
+      "reset_quadstick": "Reiniciar el QuadStick",
+      "ps4_authentication": "Volver a autenticar USB",
+      "brightness_up": "LED más brillantes",
+      "brightness_down": "LED más tenues",
+      "volume_up": "Subir volumen",
+      "volume_down": "Bajar volumen",
+      "mouse_left": "Ratón a la izquierda",
+      "mouse_right": "Ratón a la derecha",
+      "mouse_up": "Ratón arriba",
+      "mouse_down": "Ratón abajo",
+      "mouse_wheel_up": "Rueda arriba",
+      "mouse_wheel_down": "Rueda abajo",
+      "mouse_pan_left": "Desplazar a la izquierda",
+      "mouse_pan_right": "Desplazar a la derecha",
+      "mouse_left_button": "Clic izquierdo",
+      "mouse_right_button": "Clic derecho",
+      "mouse_middle_button": "Clic central",
+      "mouse_back": "Botón Atrás del ratón",
+      "mouse_forward": "Botón Adelante del ratón",
+      "acceleration_x_right": "Acel. x_right",
+      "acceleration_x_left": "Acel. x_left",
+      "acceleration_y_fore": "Acel. y_fore",
+      "acceleration_y_aft": "Acel. y_aft",
+      "acceleration_z_up": "Acel. z_up",
+      "acceleration_z_down": "Acel. z_down",
+      "gyroscope_x_cw": "Giro x horario",
+      "gyroscope_x_ccw": "Giro x antihorario",
+      "gyroscope_y_cw": "Giro y horario",
+      "gyroscope_y_ccw": "Giro y antihorario",
+      "gyroscope_z_cw": "Giro z horario",
+      "gyroscope_z_ccw": "Giro z antihorario",
+      "gyroscope_cw": "Giro horario",
+      "gyroscope_ccw": "Giro antihorario",
+      "touch_up": "Panel táctil: deslizar arriba",
+      "touch_down": "Panel táctil: deslizar abajo",
+      "touch_left": "Panel táctil: deslizar a la izquierda",
+      "touch_right": "Panel táctil: deslizar a la derecha",
+      "xac_left_A": "XAC izquierdo A",
+      "xac_left_B": "XAC izquierdo B",
+      "xac_left_LB": "XAC izquierdo LB",
+      "xac_left_LS": "XAC izquierdo LS",
+      "xac_left_menu": "XAC izquierdo Menú",
+      "xac_left_view": "XAC izquierdo Vista",
+      "xac_left_up": "XAC izquierdo arriba",
+      "xac_left_down": "XAC izquierdo abajo",
+      "xac_right_X": "XAC derecho X",
+      "xac_right_Y": "XAC derecho Y",
+      "xac_right_RB": "XAC derecho RB",
+      "xac_right_RS": "XAC derecho RS",
+      "xac_right_menu": "XAC derecho Menú",
+      "xac_right_view": "XAC derecho Vista",
+      "xac_right_up": "XAC derecho arriba",
+      "xac_right_down": "XAC derecho abajo",
+      "digital_out_1": "Relé 1",
+      "digital_out_2": "Relé 2",
+      "digital_out_3": "Relé 3",
+      "digital_out_4": "Relé 4",
+      "digital_out1_on": "Relé 1 encendido",
+      "digital_out1_off": "Relé 1 apagado",
+      "digital_out1_toggle": "Relé 1 alternar",
+      "digital_out2_on": "Relé 2 encendido",
+      "digital_out2_off": "Relé 2 apagado",
+      "digital_out2_toggle": "Relé 2 alternar",
+      "digital_out3_on": "Relé 3 encendido",
+      "digital_out3_off": "Relé 3 apagado",
+      "digital_out3_toggle": "Relé 3 alternar",
+      "digital_out4_on": "Relé 4 encendido",
+      "digital_out4_off": "Relé 4 apagado",
+      "digital_out4_toggle": "Relé 4 alternar",
+      "none": "Sin salida"
+    },
+    "outputPattern": {
+      "keyboard": "Tecla {key}",
+      "ir": "IR {code}"
+    },
+    "function": {
+      "normal": "activo mientras la entrada está activa",
+      "toggle": "una acción lo activa y la siguiente lo desactiva",
+      "repeat": "se repite solo mientras lo mantienes",
+      "pulse": "una pulsación corta por cada acción",
+      "duty": "el tiempo activo depende de lo fuerte que sorbas o soples",
+      "greater_than": "activo por encima de un umbral de presión",
+      "less_than": "activo por debajo de un umbral de presión",
+      "force_off": "fuerza la salida a apagado",
+      "delayed_latch": "mantén para dejarlo fijo; un toque lo pulsa solo un momento",
+      "delay_off": "sigue activo un momento después de soltar",
+      "delay_on": "empieza tras una breve espera",
+      "tap": "un toque breve lo pulsa; mantener no hace nada",
+      "increment_value": "sube el valor un paso",
+      "decrement_value": "baja el valor un paso"
+    },
+    "emulation": {
+      "0": "QuadStick nativo (HID compuesto: PC, Mac, PS3, adaptadores Brook)",
+      "1": "DualShock 3",
+      "2": "x360ce",
+      "3": "Xbox 360",
+      "4": "DualShock 4 (PS4 / PS5 con adaptador)",
+      "5": "Nintendo Switch",
+      "6": "DualShock 4, sin memoria flash",
+      "7": "DualShock 4, passthrough inalámbrico"
+    },
+    "pref": {
+      "joystick_deflection_maximum": {
+        "label": "Sensibilidad del joystick",
+        "description": "Cuánto tiene que moverse el stick para dar la señal completa, lo que también se llama desviación máxima. Más bajo es más sensible, porque un empuje menor hace lo mismo."
+      },
+      "joystick_deflection_minimum": {
+        "label": "Zona muerta central del joystick",
+        "description": "Cuánto tiene que moverse el stick antes de que cuente. Más alto es menos sensible cerca del centro, y así el stick en reposo no se desvía solo."
+      },
+      "deflection_multiplier_up": {
+        "label": "Multiplicador de desviación arriba",
+        "description": "Iguala la dirección arriba con las demás. Más alto es más sensible hacia arriba."
+      },
+      "deflection_multiplier_down": {
+        "label": "Multiplicador de desviación abajo",
+        "description": "Iguala la dirección abajo con las demás. Más alto es más sensible hacia abajo."
+      },
+      "deflection_multiplier_left": {
+        "label": "Multiplicador de desviación izquierda",
+        "description": "Iguala la dirección izquierda con las demás. Más alto es más sensible hacia la izquierda."
+      },
+      "deflection_multiplier_right": {
+        "label": "Multiplicador de desviación derecha",
+        "description": "Iguala la dirección derecha con las demás. Más alto es más sensible hacia la derecha."
+      },
+      "joystick_D_Pad_inner": {
+        "label": "Anillo interior de la cruceta",
+        "description": "Dónde empieza el anillo interior de la cruceta, contando desde el centro. Primero espera un momento, para que puedas pasar por él sin activarlo."
+      },
+      "joystick_D_Pad_outer": {
+        "label": "Anillo exterior de la cruceta",
+        "description": "Dónde empieza el anillo exterior de la cruceta, contando desde el centro. Pasada esta línea, la dirección se activa al instante."
+      },
+      "joystick_dead_zone_shape": {
+        "label": "Zona muerta circular",
+        "description": "Hace redonda la zona muerta central en vez de cuadrada, para que se note igual en todas las direcciones."
+      },
+      "anti_dead_zone": {
+        "label": "Anti zona muerta",
+        "description": "Añade un empuje fijo a cada lectura del stick, en la dirección a la que apunta, para superar una zona muerta que añade el propio juego. Cero es desactivado."
+      },
+      "joystick_warning": {
+        "label": "Desviación de aviso del joystick",
+        "description": "Tu QuadStick no lo tiene en cuenta. Los antiguos avisaban aquí si empujabas el stick demasiado."
+      },
+      "joystick_alarm": {
+        "label": "Desviación de alarma del joystick",
+        "description": "Tu QuadStick no lo tiene en cuenta. Los antiguos hacían sonar una alarma aquí si empujabas el stick demasiado."
+      },
+      "enable_auto_zero": {
+        "label": "Puesta a cero automática de los sensores",
+        "description": "Tu QuadStick no lo tiene en cuenta y lo vuelve a dejar desactivado."
+      },
+      "sip_puff_threshold_soft": {
+        "label": "Umbral de sorbo/soplo suave",
+        "description": "Presión a partir de la cual empieza a contar un sorbo o soplo suave. Bájalo si los sorbos suaves te piden demasiado aire."
+      },
+      "sip_puff_threshold": {
+        "label": "Umbral de sorbo/soplo normal",
+        "description": "Presión a partir de la cual cuenta un sorbo o soplo normal. QMP lo llama umbral fuerte, pero es el que usan los controles normales de sorbo y soplo. Súbelo si los sorbos suaves siguen activando el normal."
+      },
+      "sip_puff_delay_soft": {
+        "label": "Retardo de sorbo/soplo suave",
+        "description": "Cuánto espera un sorbo o soplo suave antes de contar. Más largo ignora una respiración sin querer."
+      },
+      "sip_puff_delay_hard": {
+        "label": "Retardo de sorbo/soplo fuerte",
+        "description": "Cuánto tiempo mantienes un sorbo o soplo antes de que cuente como largo. En el tubo lateral, es lo que tienes que sorber para cambiar de archivo de juego. El tiempo empieza a contar en el umbral normal, y con 0 se activa al instante."
+      },
+      "sip_puff_maximum": {
+        "label": "Presión máxima de sorbo/soplo",
+        "description": "Presión que da la señal completa. Bájala si no llegas a la fuerza máxima."
+      },
+      "sip_threshold_soft": {
+        "label": "Umbral de sorbo suave",
+        "description": "Umbral suave solo para sorbos. Déjalo en 0 para usar el umbral suave compartido."
+      },
+      "sip_threshold": {
+        "label": "Umbral de sorbo normal",
+        "description": "Umbral normal solo para sorbos. Déjalo en 0 para usar el umbral normal compartido."
+      },
+      "sip_maximum": {
+        "label": "Vacío máximo de sorbo",
+        "description": "Punto de señal completa solo para sorbos. Déjalo en 0 para usar el máximo compartido."
+      },
+      "puff_threshold_soft": {
+        "label": "Umbral de soplo suave",
+        "description": "Umbral suave solo para soplos. Déjalo en 0 para usar el umbral suave compartido."
+      },
+      "puff_threshold": {
+        "label": "Umbral de soplo normal",
+        "description": "Umbral normal solo para soplos. Déjalo en 0 para usar el umbral normal compartido."
+      },
+      "puff_maximum": {
+        "label": "Presión máxima de soplo",
+        "description": "Punto de señal completa solo para soplos. Déjalo en 0 para usar el máximo compartido."
+      },
+      "enable_left_side_tube": {
+        "label": "Usar el tubo lateral izquierdo",
+        "description": "Intercambia los tubos laterales para que el izquierdo controle los modos, para quien llega mejor a la izquierda."
+      },
+      "lip_position_minimum": {
+        "label": "Mínimo del sensor de labio",
+        "description": "Cuánto tiene que moverse la placa del labio antes de que cuente. Súbelo si se activa cuando apoyas el labio."
+      },
+      "lip_position_maximum": {
+        "label": "Máximo del sensor de labio",
+        "description": "Cuánto se mueve la placa del labio para dar la señal completa. Bájalo si no llegas a la fuerza máxima."
+      },
+      "mouse_speed": {
+        "label": "Velocidad del ratón",
+        "description": "Lo rápido que se mueve el puntero con el mismo empuje del stick."
+      },
+      "mouse_response_curve": {
+        "label": "Curva de respuesta del ratón",
+        "description": "Cómo se convierte un empuje en velocidad del puntero. La parabólica da control fino cerca del centro y velocidad en el borde.",
+        "options": {
+          "0": "Lineal",
+          "1": "Parabólica",
+          "2": "Parabólica más pronunciada"
+        }
+      },
+      "volume": {
+        "label": "Volumen del altavoz",
+        "description": "Lo fuertes que suenan los pitidos del propio QuadStick."
+      },
+      "brightness": {
+        "label": "Brillo de los LED",
+        "description": "Lo brillantes que son las luces de modo de la carcasa."
+      },
+      "enable_rumble": {
+        "label": "Vibración",
+        "description": "Solo en el modo DualShock 3: reproduce la vibración del juego como un tono en el altavoz del propio QuadStick."
+      },
+      "bluetooth_device_mode": {
+        "label": "Modo de dispositivo Bluetooth",
+        "description": "Qué dispositivo imita el QuadStick por Bluetooth."
+      },
+      "bluetooth_authentication_mode": {
+        "label": "Modo de autenticación Bluetooth",
+        "description": "Cuánto emparejamiento pide el QuadStick. Se envía a la radio como su ajuste SA, así que solo importa mientras el Bluetooth está activado."
+      },
+      "bluetooth_connection_mode": {
+        "label": "Modo de conexión Bluetooth",
+        "description": "Si el QuadStick espera a que se conecten a él o se conecta él mismo. Se envía a la radio como su ajuste SM."
+      },
+      "bluetooth_remote_address": {
+        "label": "Dirección Bluetooth remota",
+        "description": "La dirección Bluetooth a la que se conecta el QuadStick. Déjala vacía salvo que el soporte de QuadStick te haya dado una. Dieciséis caracteres como máximo."
+      },
+      "bluetooth_remote_adapter": {
+        "label": "Adaptador Bluetooth remoto",
+        "description": "Convierte el QuadStick en un adaptador Bluetooth para otro aparato. Deja de leer su propia boquilla y su joystick mientras esto está activado y el modo de dispositivo Bluetooth es ssp."
+      },
+      "bluetooth_throttle": {
+        "label": "Limitación de Bluetooth",
+        "description": "El intervalo mínimo que deja el QuadStick entre envíos por Bluetooth."
+      },
+      "digital_out_1": {
+        "label": "Salida digital 1",
+        "description": "Enciende o apaga el conector de salida 1. Un modo no puede cambiarlo."
+      },
+      "digital_out_2": {
+        "label": "Salida digital 2",
+        "description": "Enciende o apaga el conector de salida 2. Un modo no puede cambiarlo."
+      },
+      "digital_out_3": {
+        "label": "Salida digital 3",
+        "description": "Enciende o apaga el conector de salida 3. Un modo no puede cambiarlo."
+      },
+      "digital_out_4": {
+        "label": "Salida digital 4",
+        "description": "Enciende o apaga el conector de salida 4. Un modo no puede cambiarlo."
+      },
+      "enable_swap_inputs": {
+        "label": "Intercambiar entradas con el tubo lateral",
+        "description": "Permite que el tubo lateral intercambie tus entradas."
+      },
+      "enable_select_files": {
+        "label": "Elegir archivos con el tubo lateral",
+        "description": "Permite que el tubo lateral elija qué archivo de perfil carga el QuadStick."
+      },
+      "enable_usb_a_host": {
+        "label": "Modo host USB-A",
+        "description": "Solo en QuadStick nuevos. Permite que un mando conectado al puerto USB-A alimente las entradas USB 1 y USB 2, salvo que esté activado el modo dispositivo USB-A."
+      },
+      "enable_DS3_emulation": {
+        "label": "Modo de emulación USB",
+        "description": "Qué mando imita el QuadStick. La consola tiene que reconocer el que elijas. Los modos 2 y 3 son ambos Xbox en un PC, pero no ofrecen lo mismo. En el modo 2 el QuadStick es un gamepad sencillo, y un programa del equipo tiene que convertirlo en un mando de Xbox: QuadStick Manager lo hace mientras está abierto, y x360ce lo hace para cada juego. Si no se ejecuta ninguno de los dos, un juego que te pide pulsar A no ve ningún mando. El modo 3 no necesita nada en ejecución, porque el QuadStick se presenta como un mando de Xbox 360 de verdad, pero es lo único que ofrece en ese modo: ni teclado, ni ratón, ni memoria flash."
+      },
+      "titan_two": {
+        "label": "Adaptador Titan Two",
+        "description": "Solo en QuadStick nuevos. Indica al QuadStick que llega a una PS4 a través de un Titan Two. Actívalo solo si usas uno."
+      },
+      "enable_usb_a_device": {
+        "label": "Modo dispositivo USB-A",
+        "description": "En qué conector USB aparece el QuadStick. Cero es su propio puerto; por encima de cero es el conector USB-A, y eso también desactiva el modo host USB-A."
+      },
+      "enable_usb_comm": {
+        "label": "Comandos de voz por USB",
+        "description": "Permite que los comandos de voz lleguen por el cable USB."
+      },
+      "usb_1_multiplier_up": {
+        "label": "Multiplicador arriba USB 1",
+        "description": "Refuerza el movimiento hacia arriba del stick izquierdo de un mando conectado al puerto USB-A."
+      },
+      "usb_1_multiplier_down": {
+        "label": "Multiplicador abajo USB 1",
+        "description": "Refuerza el movimiento hacia abajo del stick izquierdo de un mando conectado al puerto USB-A."
+      },
+      "usb_1_multiplier_left": {
+        "label": "Multiplicador izquierda USB 1",
+        "description": "Refuerza el movimiento hacia la izquierda del stick izquierdo de un mando conectado al puerto USB-A."
+      },
+      "usb_1_multiplier_right": {
+        "label": "Multiplicador derecha USB 1",
+        "description": "Refuerza el movimiento hacia la derecha del stick izquierdo de un mando conectado al puerto USB-A."
+      },
+      "usb_2_multiplier_up": {
+        "label": "Multiplicador arriba USB 2",
+        "description": "Refuerza el movimiento hacia arriba del stick derecho de un mando conectado al puerto USB-A."
+      },
+      "usb_2_multiplier_down": {
+        "label": "Multiplicador abajo USB 2",
+        "description": "Refuerza el movimiento hacia abajo del stick derecho de un mando conectado al puerto USB-A."
+      },
+      "usb_2_multiplier_left": {
+        "label": "Multiplicador izquierda USB 2",
+        "description": "Refuerza el movimiento hacia la izquierda del stick derecho de un mando conectado al puerto USB-A."
+      },
+      "usb_2_multiplier_right": {
+        "label": "Multiplicador derecha USB 2",
+        "description": "Refuerza el movimiento hacia la derecha del stick derecho de un mando conectado al puerto USB-A."
+      },
+      "usb_1_dead_zone": {
+        "label": "Zona muerta USB 1",
+        "description": "Solo en QuadStick nuevos. Zona muerta para un mando en el puerto USB-A, contada en unidades brutas del eje en vez de en porcentaje. 128 o más anula el eje."
+      },
+      "usb_2_dead_zone": {
+        "label": "Zona muerta USB 2",
+        "description": "Solo en QuadStick nuevos, y tu QuadStick no lo tiene en cuenta de todos modos: los dos sticks del puerto USB-A usan la zona muerta USB 1."
+      },
+      "watchdog_disable": {
+        "label": "Desactivar el watchdog",
+        "description": "Servía para evitar que el QuadStick se reiniciara solo cuando se bloquea. Tu QuadStick no lo tiene en cuenta."
+      },
+      "debug": {
+        "label": "Nivel de salida de depuración",
+        "description": "Cualquier valor por encima de cero activa la salida de consola del QuadStick."
+      }
+    },
+    "prefCategory": {
+      "joystick": "Joystick",
+      "sipAndPuff": "Sorbo y soplo",
+      "lipSensor": "Sensor de labio",
+      "mouse": "Ratón",
+      "soundAndLights": "Sonido y luces",
+      "bluetooth": "Bluetooth",
+      "inputsAndOutputs": "Entradas y salidas",
+      "usbAndCompatibility": "USB y compatibilidad",
+      "advanced": "Avanzado"
+    }
+  },
+  "card": {
+    "listSeparator": ", ",
+    "sequence": "{first} y luego {next}",
+    "softVariant": "{name} (suave)",
+    "legend": {
+      "sip": "Sorbo = meter aire",
+      "puff": "Soplo = echar aire"
+    },
+    "strength": {
+      "softPuff": "Soplo suave",
+      "puff": "Soplo",
+      "sip": "Sorbo",
+      "softSip": "Sorbo suave"
+    },
+    "glyph": {
+      "increment_mode": "Modo +",
+      "decrement_mode": "Modo –",
+      "load_file": "Perfil"
+    },
+    "fnWord": {
+      "toggle": "alternar",
+      "repeat": "autodisparo",
+      "pulse": "toque",
+      "delay_on": "con retardo",
+      "delay_off": "sigue al soltar",
+      "tap": "toque",
+      "delayed_latch": "mantén: fijo",
+      "force_off": "soltar",
+      "duty": "presión",
+      "greater_than": "por encima",
+      "less_than": "por debajo",
+      "increment_value": "subir",
+      "decrement_value": "bajar"
+    },
+    "chip": {
+      "after": "tras {inputs}"
+    },
+    "joystick": {
+      "name": "Joystick",
+      "dir": {
+        "up": "adelante",
+        "down": "atrás",
+        "left": "izquierda",
+        "right": "derecha"
+      },
+      "leftStick": "Stick izquierdo",
+      "rightStick": "Stick derecho",
+      "stickLine": "{stick} {action} ({directions})",
+      "dpad": "Cruceta",
+      "dpadLine": "{dpad} {zones}",
+      "dpadZone": "{zone} {action}",
+      "alsoHolds": "Empujar hacia {direction} también mantiene {button}",
+      "nothing": "El joystick no hace nada en este modo"
+    },
+    "lip": {
+      "press": "Pulsar",
+      "softPress": "Pulsar suave",
+      "switchN": "Interruptor {n}"
+    },
+    "switching": "{input} → {result}",
+    "led": {
+      "lit": "LED {n} {colour}",
+      "none": "ningún LED encendido",
+      "colour": {
+        "purple": "morado",
+        "blue": "azul",
+        "red": "rojo"
+      },
+      "letter": {
+        "purple": "M",
+        "blue": "A",
+        "red": "R"
+      }
+    },
+    "photo": {
+      "alt": "La parte delantera del QuadStick: los tres orificios de la boquilla, el tubo lateral, el {lip} y el joystick",
+      "statusLeds": "LED de estado",
+      "sideTubeNote": "cambia de modo",
+      "lipNote": "con el labio o la barbilla",
+      "joystickNote": "mueve toda la cabeza",
+      "ledsNote": "qué modo está activo"
+    },
+    "settingsInMode": "Ajustes en este modo",
+    "reference": {
+      "title": "{game}: referencia del QuadStick",
+      "subtitle": "Referencia del perfil del QuadStick — {file}",
+      "modes": "Modos",
+      "consoleNames": "Nombres de consola",
+      "output": "Salida",
+      "softHardNote": "Un sorbo o soplo suave es ligero: el QuadStick pita. Uno fuerte es firme: hace clic. Izquierdo + central significa sorber o soplar por los dos orificios a la vez.",
+      "modesHeading": "Modos de este perfil",
+      "ledNote": "Las cinco luces muestran qué modo está activo. Los modos 1–5 encienden una luz morada; del 6 al 9, la luz 5 sigue morada y se enciende una más. Desde el modo 10, la luz 5 pasa a azul (sola en el 10, con una luz morada del 11 al 14), y a roja en el 15 y el 16. La letra de cada punto es su color: {p} morado, {b} azul, {r} rojo.",
+      "changingMode": "Cambiar de modo",
+      "profileFileNote": "Para cambiar a otro archivo de perfil: sorbe largo y fuerte por el tubo lateral, mueve el joystick hasta que las luces muestren el archivo que quieres y luego pulsa el botón de labio.",
+      "notUsed": "Sin usar en este modo",
+      "switches": "Interruptores",
+      "freeInputs": "Entradas libres en este modo: {inputs}",
+      "print": "Imprimir esta tarjeta",
+      "printHint": "{n} páginas de modos en A4. El cuadro de diálogo de impresión del navegador también puede guardarla como PDF."
+    },
+    "checks": {
+      "title": "Comprobaciones",
+      "subtitle": "lo que el editor de perfiles marcaría antes de exportar",
+      "severity": {
+        "error": "Error",
+        "warning": "Aviso",
+        "info": "Nota"
+      },
+      "mode": "Modo {mode}",
+      "row": "fila {row}",
+      "modeRow": "Modo {mode}, fila {row}",
+      "line": "{severity} · {where}: {message}",
+      "lineNoWhere": "{severity}: {message}",
+      "none": "Sin problemas."
+    },
+    "summary": {
+      "title": "{game}: resumen del QuadStick",
+      "subtitle": "Resumen del QuadStick — {file}",
+      "overviewSubtitle": "cada comando, una vez — {file}",
+      "overviewLead": "Cada comando aparece una vez. En la columna Modo, un punto relleno significa que el comando funciona en ese modo; una flecha significa que el comando cambia de modo. Después vienen las tablas de cada modo.",
+      "game": "Juego",
+      "quadstick": "QuadStick",
+      "mode": "Modo",
+      "note": "Nota",
+      "print": "Imprimir este resumen",
+      "printHint": "La página 1 muestra cada comando una vez, con puntos para los modos en que funciona; después, una tabla compacta por modo. Para el diagrama y la cuadrícula completa, imprime mejor las hojas detalladas."
+    },
+    "dots": {
+      "next": "Pasa al modo siguiente",
+      "previous": "Pasa al modo anterior",
+      "loadFile": "Carga otro perfil",
+      "modes": "Modos {list}",
+      "mode": "Modo {n}"
+    },
+    "controls": {
+      "title": "{game}: tabla de controles del QuadStick",
+      "subtitle": "cada control, en cada modo — {file}",
+      "zone": {
+        "left": "Orificio izquierdo",
+        "center": "Orificio central",
+        "right": "Orificio derecho",
+        "combo": "Dos o tres orificios a la vez",
+        "digital": "Conectores de interruptor",
+        "usb": "Dispositivos USB",
+        "other": "Otras entradas"
+      },
+      "noModes": "Este perfil no tiene modos, así que no hay controles que mostrar.",
+      "noControls": "Todavía no hay ningún control asignado en ningún modo.",
+      "captionOne": "Modo {n} de {total}",
+      "captionMany": "Modos {first} a {last} de {total}",
+      "control": "Control",
+      "pastLimit": "Más allá de los {max} modos que lee el QuadStick",
+      "print": "Imprimir esta tabla",
+      "printHint": "Todos los controles en el lateral y todos los modos arriba, hasta {n} modos por página apaisada.",
+      "dashNote": "Un guion significa que el control no hace nada en ese modo. Un control que no hace nada en ningún modo de una página no aparece en esa página.",
+      "thenNote": "Un control con “y luego” se hace en ese orden, una parte tras otra. Hacer solo una parte no hace nada.",
+      "wordsHeading": "Qué significan las palabras",
+      "fnMeaning": "{description}."
+    }
+  }
+}

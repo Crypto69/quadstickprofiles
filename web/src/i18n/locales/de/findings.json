@@ -1,0 +1,16 @@
+{
+  "severity": {
+    "error": "Fehler",
+    "warning": "Warnung",
+    "info": "Hinweis"
+  },
+  "mode": "Modus {n}",
+  "row": "Zeile {n}",
+  "moreNotShown": "{n} weiterer Hinweis nicht angezeigt. | {n} weitere Hinweise nicht angezeigt.",
+  "none": "Keine Probleme gefunden.",
+  "consequence": {
+    "error": "Der QuadStick liest dieses Profil nicht richtig. Der Export ist gesperrt, bis das behoben ist.",
+    "warning": "Der QuadStick lädt dieses Profil, aber diese Zeilen verhalten sich nicht so, wie du erwartest.",
+    "info": "Nichts zu beheben. Diese Hinweise beschreiben, was dieses Profil tut."
+  }
+}

@@ -5,8 +5,18 @@ import type {
   ProfileSummary, Validation,
 } from './types'
 import type { TesterSpec } from '@/tester/decode'
+import { errorCode, errorText, type ErrorCode } from '@/i18n/errors'
+import { i18n } from '@/i18n'
 
 export const API_BASE = '/api'
+
+/**
+ * `?lang=xx` for the page's language, read when the URL is built; nothing for English,
+ * which is what the API speaks without one. Used by the catalog and the printed sheets.
+ */
+function langQuery(lang: string = i18n.global.locale.value) {
+  return lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : ''
+}
 
 /**
  * Sent on every request so the API can tell the app apart from a cross-site form
@@ -19,12 +29,17 @@ export const API_BASE = '/api'
 export const REQUESTED_WITH_HEADER = 'X-Requested-With'
 export const REQUESTED_WITH = 'QuadStickProfileStudio'
 
-/** An API error that carries the validation findings, so the UI can say *why*. */
+/**
+ * An API error that carries the validation findings, so the UI can say *why*. The
+ * message is in the page's language (see messageFrom); `code` is which sentence it
+ * is, when the API said.
+ */
 export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
     readonly validation?: Validation,
+    readonly code?: ErrorCode | null,
   ) {
     super(message)
     this.name = 'ApiError'
@@ -48,23 +63,40 @@ function qs(params?: Query) {
   return s ? `?${s}` : ''
 }
 
-/** FastAPI's error shapes: a string detail, a 422 validation list, or our 409 object. */
+/**
+ * FastAPI's error shapes: a string detail, a 422 validation list, or our 409 object.
+ * The API also says which sentence it is (`code` and `params`, api/app/errors.py), so
+ * the message is in the page's language; in English it is the server's text as sent.
+ * A 422 list is pydantic's own words: other languages get one sentence naming the fields.
+ */
 function messageFrom(status: number, body: unknown): { message: string; validation?: Validation } {
   const detail = (body as { detail?: unknown } | null)?.detail
-  if (typeof detail === 'string') return { message: detail }
+  const coded = errorCode(body)
+  const failed = () =>
+    errorText(`Request failed (${status})`, { code: 'request_failed', params: { status } })
+  if (typeof detail === 'string') return { message: errorText(detail, coded) }
   if (Array.isArray(detail)) {
     // 422 from Pydantic: [{loc: [...], msg: "..."}]
     const parts = detail.map((d: { loc?: unknown[]; msg?: string }) => {
       const where = (d.loc ?? []).filter((x) => x !== 'body').join('.')
       return where ? `${where}: ${d.msg}` : String(d.msg)
     })
-    return { message: parts.join('; ') || `Request rejected (${status})` }
+    const joined = parts.join('; ')
+    if (!joined) {
+      return {
+        message: errorText(`Request rejected (${status})`, { code: 'request_rejected', params: { status } }),
+      }
+    }
+    return { message: errorText(joined, coded) }
   }
   if (detail && typeof detail === 'object') {
     const d = detail as { message?: string; validation?: Validation }
-    return { message: d.message ?? `Request failed (${status})`, validation: d.validation }
+    return {
+      message: d.message === undefined ? failed() : errorText(d.message, coded),
+      validation: d.validation,
+    }
   }
-  return { message: `Request failed (${status})` }
+  return { message: failed() }
 }
 
 async function raise(res: Response): Promise<never> {
@@ -75,7 +107,7 @@ async function raise(res: Response): Promise<never> {
     /* a non-JSON error body (nginx, a proxy) leaves body null */
   }
   const { message, validation } = messageFrom(res.status, body)
-  throw new ApiError(res.status, message, validation)
+  throw new ApiError(res.status, message, validation, errorCode(body))
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -142,7 +174,8 @@ async function download(path: string, fallback: string): Promise<Download> {
 export const api = {
   health: () => request<{ status: string }>('/health'),
 
-  catalog: () => request<Catalog>('/catalog'),
+  /** The catalog with its labels in `lang` (the page's language unless given). */
+  catalog: (lang?: string) => request<Catalog>(`/catalog${langQuery(lang)}`),
 
   listProfiles: (opts?: { q?: string; validate?: boolean; templates?: boolean }) =>
     request<ProfileSummary[]>(
@@ -194,13 +227,14 @@ export const api = {
   exportXlsx: (id: number, filename?: string) =>
     download(`/profiles/${id}/export.xlsx${qs({ filename })}`, filename ?? 'profile.xlsx'),
 
-  cardUrl: (id: number) => `${API_BASE}/profiles/${id}/card.html`,
+  /** The printed sheets come in the page's language. */
+  cardUrl: (id: number) => `${API_BASE}/profiles/${id}/card.html${langQuery()}`,
 
   /** The compact three-column cheat sheet: game action | QuadStick | console button. */
-  summaryUrl: (id: number) => `${API_BASE}/profiles/${id}/summary.html`,
+  summaryUrl: (id: number) => `${API_BASE}/profiles/${id}/summary.html${langQuery()}`,
 
   /** Every control down the side, every mode across the top (after QCM's reference sheet). */
-  controlsUrl: (id: number) => `${API_BASE}/profiles/${id}/controls.html`,
+  controlsUrl: (id: number) => `${API_BASE}/profiles/${id}/controls.html${langQuery()}`,
 
   // ---------------------------------------------------------------- global prefs
   /**

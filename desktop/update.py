@@ -47,6 +47,7 @@ import urllib.request
 from pathlib import Path
 
 from host_os import IS_MAC, IS_WINDOWS
+from words import Said
 
 log = logging.getLogger("desktop.update")
 
@@ -65,7 +66,8 @@ APPMODEL_ERROR_NO_PACKAGE = 15700
 
 
 class UpdateError(Exception):
-    """Something the user is told, in a sentence."""
+    """Something the user is told, in a sentence: a `Said`, so it is shown in the
+    language the page shows when it is read (desktop/words.py)."""
 
 
 class OpenFailed(UpdateError):
@@ -187,24 +189,32 @@ def _as_url(where: str) -> str:
     return where if re.match(r"^[a-z][a-z0-9+.-]+://", where, re.I) else Path(where).resolve().as_uri()
 
 
-def _why(e: BaseException) -> str:
-    """A reason for a failed request, short enough for the dialog."""
+def _why(e: BaseException) -> Said | str:
+    """A reason for a failed request, short enough for the dialog. The system's or a
+    library's own text (an OS error, an odd URL reason) is passed on as it is."""
     if isinstance(e, urllib.error.HTTPError):
         if e.code in (403, 429):
-            return "GitHub is limiting requests from this network for now"
-        return f"the server answered {e.code}"
+            return Said("update.whyRateLimited")
+        return Said("update.whyServer", code=e.code)
     if isinstance(e, urllib.error.URLError):
         reason = e.reason
         if isinstance(reason, ssl.SSLError):
-            return "the secure connection could not be checked"
-        return "there is no connection to the internet" if isinstance(reason, OSError) else str(reason)
+            return Said("update.whySecure")
+        return Said("update.whyOffline") if isinstance(reason, OSError) else str(reason)
     if isinstance(e, TimeoutError):
-        return "the connection timed out"
+        return Said("update.whyTimeout")
     if isinstance(e, OSError) and getattr(e, "errno", None) == 28:
-        return "the disk is full"
+        return Said("update.whyDiskFull")
     if isinstance(e, OSError):
         return e.strerror or str(e)
-    return str(e) or type(e).__name__
+    return _said(e) or type(e).__name__
+
+
+def _said(e: BaseException) -> Said | str:
+    """What an exception says, kept as a Said when it is one."""
+    if e.args and isinstance(e.args[0], Said):
+        return e.args[0]
+    return str(e)
 
 
 # -------------------------------------------------------------------------- signature
@@ -251,8 +261,7 @@ def check_signature(path: Path) -> bool:
                        capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         log.error("signature check failed for %s: %s", path, (r.stderr or r.stdout).strip())
-        raise UpdateError("The download is not signed by the maker of this app, so it was "
-                          "not opened. Get the new version from the release page instead.")
+        raise UpdateError(Said("update.notSigned"))
     log.info("signature ok: %s is signed by team %s", path.name, team)
     return True
 
@@ -285,7 +294,7 @@ class Updater:
             return {"enabled": self.enabled,
                     "os": "mac" if IS_MAC else "windows" if IS_WINDOWS else "other",
                     "app": APP_NAME, "current": self.current,
-                    "status": self._s["status"], "message": self._s["message"],
+                    "status": self._s["status"], "message": str(self._s["message"]),
                     "latest": rel.get("version", ""), "notes": rel.get("notes", ""),
                     "page": rel.get("page", "") or RELEASES_PAGE, "name": asset.get("name", ""),
                     "size": asset.get("size", 0), "received": self._s["received"],
@@ -340,8 +349,7 @@ class Updater:
             log.warning("update check failed: %s", e)
             with self._lock:
                 if user:
-                    self._s.update(status="error", message=(
-                        f"Could not check for a new version: {_why(e)}."))
+                    self._s.update(status="error", message=Said("update.checkFailed", why=_why(e)))
                 else:                                            # as it was, minus the "checking"
                     self._s.update(status="available" if self._release else "idle", message="")
             return
@@ -374,7 +382,7 @@ class Updater:
             log.info("release %s has no file for this computer (yet)", latest)
             return None
         if self.strict and not asset["url"].startswith(DOWNLOAD_PREFIX):
-            raise UpdateError(f"the release points at an unexpected address ({asset['url']})")
+            raise UpdateError(Said("update.unexpectedAddress", url=asset["url"]))
         log.info("update available: %s -> %s (%s, %d bytes)",
                  self.current, latest, asset["name"], asset["size"])
         page = str(data.get("html_url") or RELEASES_PAGE)
@@ -413,7 +421,7 @@ class Updater:
             try:
                 self._show(path)
             except OpenFailed as e:
-                self._set("error", str(e), file="")
+                self._set("error", _said(e), file="")
             return
         threading.Thread(target=self._download, args=(release,),
                          name="update-download", daemon=True).start()
@@ -438,18 +446,17 @@ class Updater:
             self._set("verifying", received=asset["size"] or dest.stat().st_size)
             signed = check_signature(dest)
             if not (signed or asset["sha256"]):
-                raise UpdateError("The download could not be checked, so it was not opened.")
+                raise UpdateError(Said("update.notChecked"))
             self._show(dest)
             self._set("ready", _ready_text(release["version"], dest), file=str(dest))
             log.info("update %s is ready at %s", release["version"], dest)
         except OpenFailed as e:
-            self._set("error", str(e), file="")
+            self._set("error", _said(e), file="")
         except UpdateError as e:
-            self._fail(str(e), dest, part)
+            self._fail(_said(e), dest, part)
         except Exception as e:                                   # noqa: BLE001 - told to the user
             log.exception("the update download failed")
-            self._fail(f"The download did not finish: {_why(e)}. Try again, or get the new "
-                       "version from the release page.", None, part)
+            self._fail(Said("update.didNotFinish", why=_why(e)), None, part)
 
     def _fail(self, message, dest, part):
         for f in (dest, part):                                   # a bad file must not be reused
@@ -465,8 +472,7 @@ class Updater:
         need = asset["size"] or 0
         free = shutil.disk_usage(self.folder).free
         if need and free < need * 1.05 + 50 * 1024 * 1024:
-            raise UpdateError(f"There is not enough free disk space for the download "
-                              f"({need / 1e6:.0f} MB needed, {free / 1e6:.0f} MB free).")
+            raise UpdateError(Said("update.noSpace", need=f"{need / 1e6:.0f}", free=f"{free / 1e6:.0f}"))
         sha = hashlib.sha256()
         got = 0
         with _open_url(_as_url(asset["url"]), self.strict, timeout=60) as r, open(part, "wb") as out:
@@ -482,13 +488,11 @@ class Updater:
                 with self._lock:
                     self._s["received"] = got
         if need and got != need:
-            raise UpdateError(f"The download stopped early ({got / 1e6:.0f} of {need / 1e6:.0f} MB). "
-                              "Try again.")
+            raise UpdateError(Said("update.stoppedEarly", got=f"{got / 1e6:.0f}", need=f"{need / 1e6:.0f}"))
         if asset["sha256"] and sha.hexdigest() != asset["sha256"]:
             log.error("sha256 mismatch for %s: got %s, the release says %s",
                       asset["name"], sha.hexdigest(), asset["sha256"])
-            raise UpdateError("The download does not match the file in the release, so it was "
-                              "not opened. Try again.")
+            raise UpdateError(Said("update.mismatch"))
         return True
 
     def _show(self, path: Path):
@@ -504,8 +508,7 @@ class Updater:
                 subprocess.Popen(f'explorer /select,"{path}"')
         except Exception as e:                                   # noqa: BLE001 - told to the user
             log.exception("could not open %s", path)
-            raise OpenFailed(f"The new version was downloaded to {path}, but it could not be "
-                             f"opened from here ({_why(e)}). Open it by hand.") from e
+            raise OpenFailed(Said("update.openFailed", path=path, why=_why(e))) from e
 
 
 def _sha256(path: Path) -> str:
@@ -516,16 +519,12 @@ def _sha256(path: Path) -> str:
     return sha.hexdigest()
 
 
-def _ready_text(version: str, path: Path) -> str:
+def _ready_text(version: str, path: Path) -> Said:
     if IS_MAC:
-        return (f"The disk image is open and checked. Quit {APP_NAME}, drag the new "
-                f"{APP_NAME} onto Applications, replacing the old one, then open it again. "
-                "Your profiles stay where they are.")
+        return Said("update.readyMac", app=APP_NAME)
     if IS_WINDOWS:
-        return (f"{path.name} is in {path.parent} and checked. Quit {APP_NAME}, unzip it, "
-                f"and use the new {APP_NAME} folder in place of the old one. Your profiles "
-                "stay where they are.")
-    return f"The new version is at {path}."
+        return Said("update.readyWindows", file=path.name, folder=path.parent, app=APP_NAME)
+    return Said("update.readyOther", path=path)
 
 
 def download_folder(data_dir: Path, home_override: bool) -> tuple[Path, bool]:

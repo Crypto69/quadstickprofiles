@@ -5,7 +5,9 @@
 // file on it is stored, byte for byte, under the time it was taken. Restore: pick a backup, get it back as one .zip, copy
 // the files onto the drive. The copy onto the device stays manual, like every export.
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ModalDialog from './ModalDialog.vue'
+import RichText from './RichText.vue'
 import type { Download } from '@/api/client'
 import { api } from '@/api/client'
 import type { Backup } from '@/api/types'
@@ -16,6 +18,7 @@ import { backupWhen, backupZipName, filesFromFolderPicker, sizeLabel } from '@/l
 import { useBackupsStore } from '@/stores/backups'
 import { shellMessage as say, useDriveStore } from '@/stores/drive'
 
+const { t } = useI18n()
 const store = useBackupsStore()
 const drive = useDriveStore()
 const backups = computed(() => store.backups)
@@ -69,7 +72,7 @@ async function onFolderChosen(e: Event) {
 
 async function save(files: DriveFile[]) {
   if (files.length === 0) {
-    error.value = 'That folder has no files in it. Pick the QuadStick drive itself.'
+    error.value = t('drive.backup.emptyFolder')
     return
   }
   busy.value = true
@@ -145,39 +148,50 @@ async function deleteChosen() {
 }
 
 function fileCount(b: Backup) {
-  return `${b.file_count} ${b.file_count === 1 ? 'file' : 'files'}`
+  return t('drive.fileCount', { n: b.file_count }, b.file_count)
 }
 </script>
 
 <template>
   <section class="card backup" aria-labelledby="backup-title">
     <div class="text">
-      <h2 id="backup-title">QuadStick backup</h2>
+      <h2 id="backup-title">{{ t('drive.backup.title') }}</h2>
       <p v-if="justSaved" class="saved" role="status">
-        Backed up {{ fileCount(justSaved) }} on {{ backupWhen(justSaved.created_at) }}.
+        {{
+          t(
+            'drive.backup.justSaved',
+            { n: justSaved.file_count, when: backupWhen(justSaved.created_at) },
+            justSaved.file_count,
+          )
+        }}
       </p>
-      <p v-else-if="latest">
-        Last backed up <b>{{ backupWhen(latest.created_at) }}</b> ({{ fileCount(latest) }}).
-      </p>
-      <p v-else>Not backed up yet.</p>
-      <p v-if="drive.live" class="hint">
-        Plug in the QuadStick and press Back up. The app reads the drive
-        <b>{{ drive.state?.name ?? 'QuadStick' }}</b> itself. Every file on it is saved here with
-        the date, so you can put the drive back exactly as it was.
-      </p>
+      <RichText
+        v-else-if="latest"
+        tag="p"
+        :text="
+          t(
+            'drive.backup.lastBackedUp',
+            { n: latest.file_count, when: backupWhen(latest.created_at) },
+            latest.file_count,
+          )
+        "
+      />
+      <p v-else>{{ t('drive.backup.never') }}</p>
+      <i18n-t v-if="drive.live" keypath="drive.backup.hintLive" tag="p" class="hint" scope="global">
+        <template #name><b>{{ drive.state?.name ?? 'QuadStick' }}</b></template>
+      </i18n-t>
       <p v-else class="hint">
-        Plug in the QuadStick, then choose its drive when asked. Every file on it is saved here
-        with the date, so you can put the drive back exactly as it was.
-        <template v-if="!desktop">Your browser asks before it sends the files — only to this app.</template>
+        {{ t('drive.backup.hintChoose') }}
+        <template v-if="!desktop">{{ t('drive.backup.hintBrowser') }}</template>
       </p>
       <p v-if="error" class="banner banner--error" role="alert">{{ error }}</p>
     </div>
     <div class="buttons">
       <button class="btn btn--primary" type="button" :disabled="busy" @click="startBackup">
-        {{ busy && !restoreOpen ? 'Backing up…' : 'Back up the QuadStick' }}
+        {{ busy && !restoreOpen ? t('drive.backup.backingUp') : t('drive.backup.backUp') }}
       </button>
       <button class="btn" type="button" :disabled="!latest" @click="openRestore">
-        Restore a backup…
+        {{ t('drive.backup.restore') }}
       </button>
     </div>
     <input
@@ -186,15 +200,15 @@ function fileCount(b: Backup) {
       type="file"
       webkitdirectory
       multiple
-      aria-label="Choose the QuadStick drive to back up"
+      :aria-label="t('drive.backup.chooseDrive')"
       @change="onFolderChosen"
     />
   </section>
 
-  <ModalDialog :open="restoreOpen" title="Restore a backup" @close="restoreOpen = false">
+  <ModalDialog :open="restoreOpen" :title="t('drive.restore.title')" @close="restoreOpen = false">
     <div class="stack">
       <fieldset class="choices">
-        <legend>Which backup?</legend>
+        <legend>{{ t('drive.restore.which') }}</legend>
         <label
           v-for="b in backups"
           :key="b.id"
@@ -217,37 +231,45 @@ function fileCount(b: Backup) {
 
       <ol v-if="chosen" class="steps">
         <li>
-          <b>Save the backup.</b> It comes as one file,
-          <span class="mono">{{ backupZipName(new Date(chosen.created_at)) }}</span>.
-        </li>
-        <li><b>Open the .zip.</b> Inside are the {{ fileCount(chosen) }} from the drive.</li>
-        <li>
-          <b>Copy those files to the top level of the QuadStick drive.</b> Say “Replace” when
-          asked. Files on the drive that are not in the backup stay there; delete them if you want
-          the drive exactly as it was.
+          <!-- the space after </b> is the one between the two sentences -->
+          <b>{{ t('drive.restore.saveTitle') }}</b> <i18n-t keypath="drive.restore.saveText" scope="global">
+            <template #file>
+              <span class="mono">{{ backupZipName(new Date(chosen.created_at)) }}</span>
+            </template>
+          </i18n-t>
         </li>
         <li>
-          <b>Eject the drive, then unplug the QuadStick and plug it back in.</b> It only reads
-          its drive when it powers on.
+          <b>{{ t('drive.restore.openTitle') }}</b>
+          {{ t('drive.restore.openText', { n: chosen.file_count }, chosen.file_count) }}
+        </li>
+        <li>
+          <b>{{ t('drive.restore.copyTitle') }}</b>
+          {{ t('drive.restore.copyText') }}
+        </li>
+        <li>
+          <b>{{ t('drive.restore.ejectTitle') }}</b>
+          {{ t('drive.powersOn') }}
         </li>
       </ol>
 
       <p v-if="downloaded" class="saved" role="status">
-        <template v-if="desktop && downloaded.savedPath">
-          Saved to <span class="mono">{{ downloaded.savedPath }}</span>.
-        </template>
+        <i18n-t v-if="desktop && downloaded.savedPath" keypath="drive.restore.savedTo" scope="global">
+          <template #path><span class="mono">{{ downloaded.savedPath }}</span></template>
+        </i18n-t>
         <template v-else-if="desktop && downloaded.savedPath === null">
-          Not saved: the Save dialog was cancelled.
+          {{ t('drive.restore.cancelled') }}
         </template>
-        <template v-else-if="!desktop">Saved as <span class="mono">{{ downloaded.filename }}</span>.</template>
+        <i18n-t v-else-if="!desktop" keypath="drive.restore.savedAs" scope="global">
+          <template #file><span class="mono">{{ downloaded.filename }}</span></template>
+        </i18n-t>
       </p>
       <p v-if="restoreError" class="banner banner--error" role="alert">{{ restoreError }}</p>
 
       <p v-if="confirmingDelete && chosen" class="confirm" role="alert">
-        Delete the backup from {{ backupWhen(chosen.created_at) }}? This cannot be undone.
+        {{ t('drive.restore.confirmDelete', { when: backupWhen(chosen.created_at) }) }}
         <span class="confirm-buttons">
           <button class="btn btn--small" type="button" @click="confirmingDelete = false">
-            Keep it
+            {{ t('drive.restore.keep') }}
           </button>
           <button
             class="btn btn--small btn--danger"
@@ -255,7 +277,7 @@ function fileCount(b: Backup) {
             :disabled="busy"
             @click="deleteChosen"
           >
-            Yes, delete it
+            {{ t('drive.restore.yesDelete') }}
           </button>
         </span>
       </p>
@@ -268,16 +290,18 @@ function fileCount(b: Backup) {
         :disabled="!chosen || busy"
         @click="confirmingDelete = true"
       >
-        Delete this backup
+        {{ t('drive.restore.delete') }}
       </button>
-      <button class="btn" type="button" @click="restoreOpen = false">Close</button>
+      <button class="btn" type="button" @click="restoreOpen = false">
+        {{ t('drive.restore.close') }}
+      </button>
       <button
         class="btn btn--primary"
         type="button"
         :disabled="!chosen || busy"
         @click="downloadChosen"
       >
-        {{ downloaded ? 'Save it again' : 'Save the backup (.zip)' }}
+        {{ downloaded ? t('drive.restore.saveAgain') : t('drive.restore.save') }}
       </button>
     </template>
   </ModalDialog>

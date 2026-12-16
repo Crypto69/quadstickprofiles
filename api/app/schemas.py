@@ -93,7 +93,8 @@ class CatalogOut(BaseModel):
     output_families: dict[str, str]        # regex fallbacks for kb_* / ir_*
     # firmware knowledge the editor needs (Stage 0)
     preferences: dict[str, dict]           # 61 keys: label, category, editor, default, range, docs
-    preference_categories: list[str]
+    preference_categories: list[str]       # names, in the language asked for
+    preference_category_ids: list[str]     # the same categories by stable id (preferences.CATEGORY_IDS)
     mode_overridable: list[str]            # keys a per-mode override row may set
     emulation_modes: dict[int, str]
     hidden_drive_modes: dict[int, list[int]]   # firmware -> emulation modes that hide the drive

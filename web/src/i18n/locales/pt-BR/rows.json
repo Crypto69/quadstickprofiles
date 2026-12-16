@@ -1,0 +1,154 @@
+{
+  "shared": {
+    "current": "(atual) {value}",
+    "then": "{before}, depois {after}",
+    "outputGroup": {
+      "button": "botão",
+      "dpad": "direcional",
+      "stick": "analógico",
+      "system": "sistema",
+      "keyboard": "teclado",
+      "ir": "infravermelho",
+      "other": "outros",
+      "unknown": "desconhecido"
+    }
+  },
+  "table": {
+    "hideUnused": "Ocultar a {n} linha que nada aciona | Ocultar as {n} linhas que nada aciona",
+    "showing": "Mostrando {shown} de {total}. As linhas ocultas continuam no arquivo, e os números de linha abaixo continuam sendo os do próprio arquivo.",
+    "caption": "Todas as linhas deste modo, na ordem em que o QuadStick as lê",
+    "colRow": "Linha",
+    "colOutput": "Saída",
+    "colFunction": "Como se comporta",
+    "colInput": "Entrada",
+    "colNote": "Nota",
+    "colActions": "Ações",
+    "preferenceValue": "definido como {value} enquanto este modo está ativo",
+    "outputAria": "Saída da linha {row}",
+    "choose": "escolher…",
+    "functionAria": "Como a linha {row} se comporta: {function}",
+    "inputAria": "Entrada da linha {row}",
+    "noInput": "— nada (linha sem uso) —",
+    "noteAria": "Nota da linha {row}",
+    "whyPreference": "Uma configuração só para este modo — mantida como está",
+    "whySequence": "Uma sequência — mantida como está",
+    "deleteAria": "Excluir a linha {row}",
+    "delete": "Excluir",
+    "done": "Concluído",
+    "allUnused": "Todas as linhas deste modo estão esperando uma entrada. Desmarque a caixa acima para vê-las.",
+    "problemRow": "Linha {row}",
+    "addRow": "Adicionar uma linha",
+    "notesHint": "As notas ficam neste aplicativo. O QuadStick nunca as vê e para de ler um modo na primeira linha sem saída."
+  },
+  "mappingEditor": {
+    "olderName": "nome antigo",
+    "nothingYet": "Ainda não acontece nada quando você usa isto.",
+    "sequenceSentence": "Pressiona {output} quando você faz {inputs}, nessa ordem.",
+    "sequenceHint": "Isto é uma sequência — mais de uma entrada, feitas em ordem. O aplicativo a mantém exatamente como está, porque as sequências ainda não foram verificadas em um dispositivo.",
+    "sentence": "{input} pressiona {output}.",
+    "sentenceAs": "{input} pressiona {output} como {function}.",
+    "nothingOutput": "nada ainda",
+    "chooseOutput": "escolha uma saída…",
+    "outputOption": "{shown} — {label}",
+    "outputLabel": "Saída pressionada quando você usa {input}",
+    "details": "Detalhes",
+    "hideDetails": "Ocultar detalhes",
+    "remove": "Remover",
+    "actionLabel": "O que isto faz no jogo",
+    "actionPlaceholder": "Atirar, Pular, Mirar…",
+    "actionHint": "É isto que o cartão impresso mostra no lugar do nome do botão.",
+    "noteLabel": "Nota para você",
+    "noteHint": "Fica só neste aplicativo — as notas nunca são gravadas no QuadStick.",
+    "add": "Adicionar algo aqui"
+  },
+  "chip": {
+    "after": "depois de {inputs}"
+  },
+  "functionPicker": {
+    "label": "Como se comporta",
+    "unknown": "O QuadStick não conhece {function} e lê isto como {normal}. Escolha a que você queria.",
+    "notWholeNumber": "{value} não é um número inteiro; o QuadStick o lê como 0. Digite um número para substituí-lo.",
+    "param": {
+      "repeatRate": {
+        "label": "Apertos por segundo",
+        "hint": "A velocidade do disparo automático enquanto está pressionado"
+      },
+      "repeatDelay": {
+        "label": "Espera ao segurar (ms)",
+        "hint": "Espera este tempo antes de começar a repetir"
+      },
+      "pulseLength": {
+        "label": "Duração do aperto (ms)",
+        "hint": "Quanto tempo dura cada aperto"
+      },
+      "pulseCount": {
+        "label": "Quantidade",
+        "hint": "Quantos apertos por acionamento. Vazio ou 0 significa um"
+      },
+      "dutyCycle": {
+        "label": "Ciclo (ms)",
+        "hint": "Duração de um ciclo ligado e desligado. A força com que você suga ou sopra define quanto dele fica ligado"
+      },
+      "greaterThreshold": {
+        "label": "Limiar (%)",
+        "hint": "Dispara acima desta pressão"
+      },
+      "greaterUpper": {
+        "label": "Limite superior (%)",
+        "hint": "Para de disparar acima desta pressão. Vazio significa sem limite superior"
+      },
+      "lessThreshold": {
+        "label": "Limiar (%)",
+        "hint": "Dispara abaixo desta pressão"
+      },
+      "forceOffDelay": {
+        "label": "Espera (ms)",
+        "hint": "Espera este tempo antes de forçar o desligamento. Vazio significa na hora"
+      },
+      "latchHold": {
+        "label": "Tempo segurando (ms)",
+        "hint": "Segure por este tempo para deixá-lo travado ligado"
+      },
+      "delayOffExtra": {
+        "label": "Tempo extra (ms)",
+        "hint": "Continua ligado por este tempo depois que você solta"
+      },
+      "delayOnDelay": {
+        "label": "Espera (ms)",
+        "hint": "Espera este tempo antes de começar"
+      },
+      "delayOnFor": {
+        "label": "Depois, por (ms)",
+        "hint": "Quanto tempo ele fica ligado depois. Vazio significa enquanto está pressionado; exatamente 1 significa travar ligado"
+      },
+      "tapLength": {
+        "label": "Duração do toque (ms)",
+        "hint": "Mais que isso conta como segurar"
+      },
+      "tapPress": {
+        "label": "Duração do aperto (ms)",
+        "hint": "Quanto tempo dura o aperto do toque. Exatamente 1 significa alternar"
+      },
+      "valueStep": {
+        "label": "Passo (%)",
+        "hint": "Quanto mudar a cada vez"
+      },
+      "valueEvery": {
+        "label": "A cada (ms)",
+        "hint": "Intervalo de repetição enquanto está pressionado"
+      }
+    }
+  },
+  "inputSlot": {
+    "free": "livre",
+    "freeAria": "{input}: livre, nada mapeado",
+    "mappedAria": "{input}: {count} mapeado(s)"
+  },
+  "modeMap": {
+    "diagramAria": "Como o {count} modo se conecta | Como os {count} modos se conectam",
+    "trapWarning": "Não tem como sair de: {modes} — nada ali muda de modo, então o único jeito de sair é desconectar o QuadStick.",
+    "trappedMode": "modo {n} ({name})",
+    "listSeparator": ", ",
+    "noTraps": "Todo modo tem um jeito de sair."
+  }
+}

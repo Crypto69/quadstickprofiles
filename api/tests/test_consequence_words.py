@@ -6,8 +6,8 @@ from pathlib import Path
 
 from app.schemas import CONSEQUENCE
 
-EN = Path(__file__).resolve().parents[2] / "web/src/i18n/locales/en.json"
+EN = Path(__file__).resolve().parents[2] / "web/src/i18n/locales/en/findings.json"
 
 
 def test_the_page_has_the_apis_english_consequences():
-    assert json.loads(EN.read_text(encoding="utf-8"))["findings"]["consequence"] == CONSEQUENCE
+    assert json.loads(EN.read_text(encoding="utf-8"))["consequence"] == CONSEQUENCE

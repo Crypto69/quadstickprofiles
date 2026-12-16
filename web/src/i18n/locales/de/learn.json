@@ -1,0 +1,218 @@
+{
+  "common": {
+    "crumb": "← So funktioniert’s",
+    "prev": "← {title}",
+    "next": "{title} →",
+    "notFound": "Diese Seite gibt es nicht.",
+    "backToList": "Zurück zur Liste"
+  },
+  "index": {
+    "title": "So funktioniert der QuadStick",
+    "lede": "Neun kurze Seiten. Nichts einzurichten, nichts anzuschließen – nur, was die Teile tun und warum Profile so aufgebaut sind, wie sie sind."
+  },
+  "topics": {
+    "threeParts": {
+      "title": "Die drei Teile jeder Zeile",
+      "blurb": "Was du tust, wie es sich verhält, was die Konsole sieht."
+    },
+    "filesAndModes": {
+      "title": "Dateien, Modi und Zeilen",
+      "blurb": "Warum es Modi gibt: Saugen und Pusten reichen nicht für alles."
+    },
+    "changingMode": {
+      "title": "Modus wechseln, Datei wechseln",
+      "blurb": "Das eine geht sofort. Das andere braucht den Joystick und die LEDs."
+    },
+    "lights": {
+      "title": "Die LEDs lesen",
+      "blurb": "Eins bis fünf: je eine lila LED. Ab sechs zeigt LED 5 die Runde an: lila, blau oder rot."
+    },
+    "softAndHard": {
+      "title": "Sanft und kräftig",
+      "blurb": "Zwei Schwellen verdoppeln deine Eingaben. Ein Piepton oder ein Klicken sagt dir, welche es war."
+    },
+    "functions": {
+      "title": "Wie sich eine Ausgabe verhalten kann",
+      "blurb": "Halten, umschalten, wiederholen, Impuls, antippen, verzögern – mit einem Bild zu jedem."
+    },
+    "patterns": {
+      "title": "Tricks aus deinen eigenen Profilen",
+      "blurb": "Echte Zeilen aus den Fortnite- und Call-of-Duty-Dateien."
+    },
+    "settings": {
+      "title": "Welche Einstellung gewinnt",
+      "blurb": "Das Gerät, dann das Profil, dann der Modus."
+    },
+    "safety": {
+      "title": "Ärger vermeiden",
+      "blurb": "default.csv und die Modi, die den Flash-Speicher verbergen."
+    }
+  },
+  "pages": {
+    "threeParts": {
+      "intro": "Ein Profil ist eine Liste von Zeilen. Jede Zeile sagt dieselben drei Dinge, in dieser Reihenfolge:",
+      "output": "**Was die Konsole sieht** – eine Taste, eine Stick-Bewegung, eine Taste auf der Tastatur. Die „Ausgabe“.",
+      "function": "**Wie es sich verhält** – gedrückt gehalten, eingerastet, wiederholt. Die „Funktion“.",
+      "input": "**Was du tust** – Saugen, Pusten, der Joystick, die Lippentaste. Die „Eingabe“.",
+      "example": "Eine Zeile lautet also: **drücke R2**, **solange gehalten**, **wenn ich an der mittleren Öffnung sauge**. Das ist schon die ganze Idee. Alles andere sind Abwandlungen davon.",
+      "aside": "Laut vorgelesen klingt die Reihenfolge verkehrt herum, und das ist sie auch – die Datei nennt die Ausgabe zuerst, weil die Tabelle so aufgebaut war. Der Editor schreibt jede Zeile als Satz, damit du nie über die Reihenfolge der Spalten nachdenken musst."
+    },
+    "filesAndModes": {
+      "file": "Eine **Datei** ist ein Spiel. Sie liegt als `.csv` auf dem Flash-Speicher des QuadStick, und das Gerät fasst weit über hundert davon.",
+      "modes": "In einer Datei stecken bis zu **{modes} Modi**. Ein Modus ist ein vollständiger Satz Zuordnungen, und es ist immer nur einer aktiv. Jeder Modus fasst bis zu **{rows} Zeilen**.",
+      "whyHeading": "Wozu überhaupt Modi?",
+      "why": "Weil Saugen und Pusten nur für eine begrenzte Zahl von Eingaben reichen. Drei Öffnungen plus der Seitenschlauch, an jeder saugen und pusten, jeweils sanft oder kräftig – das sind sechzehn, dazu die Kombinationen mehrerer Öffnungen, die Lippentaste, der Joystick und eventuelle Schalter. Ein modernes Spiel braucht mehr Tasten als das.",
+      "multiply": "Modi vervielfachen, was du hast. Deine Fortnite-Datei verwendet sieben: einen rund um den linken Stick, einen rund um den rechten Stick, einen rund um das Steuerkreuz und weitere fürs Bauen und Sprinten. Dasselbe Saugen hat in jedem Modus eine andere Aufgabe.",
+      "photoAlt": "Ein PlayStation-5-Controller zum Vergleich mit den Zuordnungen",
+      "photoHint": "Jede dieser Tasten muss von irgendetwas am QuadStick ausgelöst werden."
+    },
+    "changingMode": {
+      "instantHeading": "Modus wechseln: sofort",
+      "instant": "Den Modus zu wechseln ist einfach eine weitere Ausgabe. Eine Zeile kann „nächster Modus“ oder „vorheriger Modus“ heißen, und du legst sie auf eine beliebige Eingabe – meist Saugen oder Pusten am Seitenschlauch, weil der den Spielsteuerungen nicht in die Quere kommt.",
+      "wraps": "Das passiert sofort, und es geht im Kreis: Nach dem letzten Modus bist du wieder beim ersten. Hat ein Modus **keine** Zeile, die den Modus wechselt, kommst du nicht mehr heraus – dann hilft nur noch, den QuadStick abzuziehen. Der Editor warnt dich davor, und die Moduskarte zeichnet einen gestrichelten Ring um jeden Modus, in dem du festsitzen würdest.",
+      "fileHeading": "Datei wechseln: langsamer, mit Absicht",
+      "fileIntro": "Zu einem anderen Spiel zu wechseln ist ein bewusster Ablauf in drei Schritten:",
+      "step1": "Am Seitenschlauch **lang und kräftig saugen**.",
+      "step2": "Den **Joystick** bewegen, bis die Status-LEDs die gewünschte Datei zeigen.",
+      "step3": "Die **Lippentaste** drücken.",
+      "order": "Die Dateien sind alphabetisch sortiert, und `default.csv` ist immer Nummer eins. Die nächste Seite erklärt, wie du die LEDs liest."
+    },
+    "lights": {
+      "intro": "Fünf kleine LEDs oben am Gerät zeigen dir, in welchem Modus – oder bei welcher Datei – du gerade bist.",
+      "rule1to5": "Modi {range}: Genau diese eine LED leuchtet, und zwar {purple}.",
+      "rule6to9": "{range}: LED 5 bleibt lila, und eine weitere lila LED kommt dazu. Zähl sie zusammen – LED 5 plus LED 2 ergibt Modus 7.",
+      "rule10to14": "{range}: LED 5 wird {blue}, und daneben beginnt die Zählung von vorn. LED 5 blau allein ist Modus 10; LED 5 blau plus LED 2 lila ist Modus 12.",
+      "rule15and16": "{range}: LED 5 wird {red}. LED 5 rot allein ist 15; LED 5 rot plus LED 1 lila ist 16.",
+      "range1to5": "1 bis 5",
+      "range6to9": "6 bis 9",
+      "range10to14": "10 bis 14",
+      "range15and16": "15 und 16",
+      "purple": "lila",
+      "blue": "blau",
+      "red": "rot",
+      "tableCaption": "Das Muster für jeden Modus",
+      "colMode": "Modus",
+      "colLights": "LEDs",
+      "colWords": "In Worten",
+      "aside": "Die Farbe von LED 5 ist entscheidend. Modus 5 und Modus 10 zeigen beide nur LED 5 – lila für 5, blau für 10 –, also achte auf die Farbe, nicht nur darauf, welche LED leuchtet. Jeder der sechzehn Modi hat sein eigenes Muster."
+    },
+    "softAndHard": {
+      "intro": "Jede Öffnung erkennt **zwei** Stärken, nicht nur eine. Sanftes und kräftiges Saugen sind verschiedene Eingaben – so verdoppelt sich, was du tun kannst.",
+      "softTerm": "Sanft saugen / sanft pusten",
+      "softDesc": "Mit wenig Druck. Der QuadStick **piept**, um zu bestätigen, dass er es erkannt hat.",
+      "hardTerm": "Kräftig saugen / kräftig pusten",
+      "hardDesc": "Mit viel Druck. Dann **klickt** er stattdessen.",
+      "feedback": "Piepton und Klicken sind wichtig: Daran erkennst du, was das Gerät verstanden hat, ohne den Blick vom Spiel zu nehmen.",
+      "photoAlt": "Die Vorderseite des QuadStick mit den vier Öffnungen",
+      "threshold": "Wo die Grenze zwischen sanft und kräftig liegt, ist eine Einstellung (`sip_puff_threshold`). Wenn sanftes Saugen immer wieder die kräftige Aktion auslöst, erhöhe den Wert. Das steht auf der Seite „{page}“.",
+      "aside": "Zwei oder drei Öffnungen gleichzeitig zählen ebenfalls als eigene Eingaben – links und Mitte zusammen ist nicht dasselbe wie erst links, dann Mitte. Dein Fortnite-Profil nutzt das für die Stick-Klicks."
+    },
+    "functions": {
+      "intro": "Der mittlere Teil einer Zeile entscheidet, **wie** sich die Taste verhält. In jedem Bild zeigt die obere Reihe, was du tust, und die untere, was die Konsole sieht.",
+      "reducedMotion": "Die Bilder stehen still, weil dein System weniger Bewegung wünscht. Stattdessen siehst du das ganze Muster auf einmal – das ist vielleicht sogar leichter zu lesen.",
+      "stop": "Bilder anhalten",
+      "start": "Bilder abspielen",
+      "aside": "In der Liste des Editors gibt es noch ein paar mehr – `duty`, `less_than`, `force_off` und die Funktionen, die einen Wert schrittweise ändern. Jede erklärt sich dort, wo du sie auswählst."
+    },
+    "patterns": {
+      "intro": "Das sind echte Zeilen aus deinen eigenen zwei Profilen. Nichts davon ist erfunden – unter jeder stehen Datei und Modus.",
+      "colOutput": "Ausgabe",
+      "colHow": "Wie",
+      "colWhen": "Wenn du",
+      "from": "Aus {source}"
+    },
+    "settings": {
+      "intro": "Einstellungen wie die Saug-Schwelle oder die Mausgeschwindigkeit lassen sich an drei Stellen festlegen. Widersprechen sich zwei, gewinnt die genauere:",
+      "device": "**Das Gerät** – `prefs.csv` auf dem Flash-Speicher. Gilt für alles.",
+      "profile": "**Das Profil** – seine eigenen Einstellungen, solange diese Datei geladen ist.",
+      "mode": "**Ein Modus** – eine Zeile in einem Modus, solange dieser Modus aktiv ist.",
+      "example": "Ein Profil kann also eine höhere Schwelle verwenden, als das Gerät sonst nutzt, und ein einzelner Modus darin kann noch höher gehen.",
+      "aside": "Einstellungen pro Modus gibt es im Dateiformat wirklich, sie wurden an deinem Gerät aber **noch nicht** ausprobiert. Diese App behält alle, die sie findet, genau so bei und zeigt sie nur zum Lesen an, statt zu raten."
+    },
+    "safety": {
+      "defaultHeading": "Lass {file} in Ruhe",
+      "defaultWhy": "`default.csv` ist immer Datei Nummer eins, und der QuadStick verlässt sich darauf. Ist sie kaputt oder fehlt sie, **erscheint der Flash-Speicher nicht mehr**, wenn du das Gerät an einen Rechner anschließt – und um ihn zurückzubekommen, ist ein Hardware-Reset nötig.",
+      "defaultAdvice": "Gib neuen Profilen einen eigenen Dateinamen. Die App exportiert nie über `default.csv`, ohne dich vorher zu warnen.",
+      "hidingHeading": "Die Modi, die den Flash-Speicher verbergen",
+      "hidingIntro": "Der QuadStick kann sich als verschiedene Controller ausgeben. Manche davon tun das so gründlich, dass auch der Flash-Speicher verschwindet – dann kannst du kein korrigiertes Profil hinüberkopieren, wenn etwas schiefgeht.",
+      "dependsOnFirmware": "Welche das sind, hängt von der Firmware ab:",
+      "firmwareModes": "Firmware **{firmware}**: Die Modi **{modes}** verbergen den Flash-Speicher.",
+      "firmwareModesYours": "Firmware **{firmware}**: Die Modi **{modes}** verbergen den Flash-Speicher – diese Firmware läuft auf deinem Gerät.",
+      "psMode": "Deine PlayStation-Profile verwenden Modus {mode} ({name}), bei dem der Flash-Speicher sichtbar bleibt. Gut so.",
+      "aside": "Wenn du doch einen der verbergenden Modi brauchst, leg vorher ein Profil auf den Flash-Speicher, von dem du weißt, dass es funktioniert. Sonst kommst du nur über die Wiederherstellung per Seitenschlauch heraus: lang und kräftig saugen, mit dem Joystick eine andere Datei wählen, Lippentaste drücken.",
+      "photoAlt": "Die Rückseite des QuadStick mit ihren Buchsen und USB-Anschlüssen"
+    }
+  },
+  "demos": {
+    "normal": {
+      "plain": "An, solange du hältst. Lässt du los, hört es auf."
+    },
+    "toggle": {
+      "plain": "Einmal saugen schaltet es ein, und es bleibt an. Beim nächsten Saugen geht es aus.",
+      "note": "Praktisch zum Zielen über Kimme und Korn, damit du nicht dauernd weitersaugen musst."
+    },
+    "repeat": {
+      "plain": "Drückt immer wieder, solange du hältst.",
+      "note": "Braucht zwei Zahlen: wie schnell und wie lange es wartet, bevor es losgeht."
+    },
+    "pulse": {
+      "plain": "Ein kurzer Druck, egal wie lange du hältst."
+    },
+    "tap": {
+      "plain": "Kurzes Antippen drückt die Taste. Länger halten bewirkt nichts."
+    },
+    "delayOn": {
+      "plain": "Wartet einen Moment, bevor es anfängt, sodass kurzes Saugen nichts bewirkt.",
+      "note": "Dein Fortnite-Profil nutzt das bei sanftem Pusten links für den rechten Stick-Klick."
+    },
+    "delayOff": {
+      "plain": "Bleibt noch kurz an, nachdem du losgelassen hast."
+    },
+    "delayedLatch": {
+      "plain": "Ein kurzer Druck bleibt ein kurzer Druck. Hältst du länger, rastet es ein."
+    },
+    "greaterThan": {
+      "plain": "Wird erst aktiv, wenn du stärker als ein festgelegter Wert saugst oder pustest.",
+      "note": "Das Bild zeigt, wie der Druck über die Linie steigt und wieder darunter fällt."
+    }
+  },
+  "demoChart": {
+    "label": "{name}: {plain}",
+    "you": "Du",
+    "console": "Konsole",
+    "sipping": "saugt",
+    "pressed": "Taste gedrückt"
+  },
+  "patterns": {
+    "threeAimModes": {
+      "title": "Drei Modi für drei Arten zu zielen",
+      "what": "Deine Fortnite-Datei hat einen Modus „Left joy“, einen „Right joy“ und einen „D-Pad“. Dasselbe Saugen hat in jedem eine andere Aufgabe – so decken sieben Modi ein ganzes Spiel ab.",
+      "source": "{file}, Modi 1, 3 und 5"
+    },
+    "aimDownSights": {
+      "title": "Über Kimme und Korn zielen, ohne festzuhalten",
+      "what": "Pusten an der linken Öffnung schaltet das Zielen ein und lässt es an. Erneutes Pusten schaltet es aus. Während du zielst, hältst du also nichts fest.",
+      "source": "{file}, Modi 4 bis 7"
+    },
+    "stickySprint": {
+      "title": "Sprint, der an bleibt",
+      "what": "Derselbe Trick in Call of Duty: Saug gleichzeitig an der linken und der mittleren Öffnung, um den Sprint einrasten zu lassen.",
+      "source": "{file}, Modi 1 bis 5"
+    },
+    "autoSprint": {
+      "title": "Auto-Sprint per Joystick",
+      "what": "Den Joystick nach oben zu drücken klickt zugleich den linken Stick – und das ist auf einem Controller der Sprint. Wenn du dich vorwärts bewegst, sprintest du also, ganz ohne Saugen.",
+      "source": "{file}, Modi 6 und 7"
+    },
+    "bothStickClicks": {
+      "title": "Beide Stick-Klicks mit einmal Saugen",
+      "what": "Einmal an der linken und der mittleren Öffnung gleichzeitig saugen klickt beide Sticks auf einmal. Zwei Zeilen, dieselbe Eingabe – der QuadStick führt beide aus.",
+      "source": "{file}, Modus 1"
+    },
+    "gentlePuff": {
+      "title": "Sanftes Pusten, das wartet",
+      "what": "Sanftes Pusten links klickt den rechten Stick, aber erst nach einem Moment. Ein versehentliches kurzes Pusten bewirkt nichts.",
+      "source": "{file}, Modi 4 bis 7"
+    }
+  }
+}

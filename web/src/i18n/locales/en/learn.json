@@ -1,0 +1,218 @@
+{
+  "common": {
+    "crumb": "← How it works",
+    "prev": "← {title}",
+    "next": "{title} →",
+    "notFound": "That page does not exist.",
+    "backToList": "Back to the list"
+  },
+  "index": {
+    "title": "How the QuadStick works",
+    "lede": "Nine short pages. No setting up, nothing to plug in — just what the parts do and why profiles are built the way they are."
+  },
+  "topics": {
+    "threeParts": {
+      "title": "The three parts of every row",
+      "blurb": "What you do, how it behaves, what the console sees."
+    },
+    "filesAndModes": {
+      "title": "Files, modes and rows",
+      "blurb": "Why modes exist: there are only so many sips and puffs."
+    },
+    "changingMode": {
+      "title": "Changing mode, and changing file",
+      "blurb": "One is instant. The other needs the joystick and the lights."
+    },
+    "lights": {
+      "title": "Reading the lights",
+      "blurb": "One to five, one purple light each. Past five, LED 5 says which round: purple, blue or red."
+    },
+    "softAndHard": {
+      "title": "Soft and hard",
+      "blurb": "Two thresholds double your inputs. A beep or a click tells you which."
+    },
+    "functions": {
+      "title": "How an output can behave",
+      "blurb": "Hold, toggle, repeat, pulse, tap, delay — with a picture of each."
+    },
+    "patterns": {
+      "title": "Tricks from your own profiles",
+      "blurb": "Real rows from the Fortnite and Call of Duty files."
+    },
+    "settings": {
+      "title": "Which setting wins",
+      "blurb": "The device, then the profile, then the mode."
+    },
+    "safety": {
+      "title": "Staying out of trouble",
+      "blurb": "default.csv, and the modes that hide the flash drive."
+    }
+  },
+  "pages": {
+    "threeParts": {
+      "intro": "A profile is a list of rows. Every row says the same three things, in this order:",
+      "output": "**What the console sees** — a button, a stick push, a key. The \"output\".",
+      "function": "**How it behaves** — held down, latched on, repeating. The \"function\".",
+      "input": "**What you do** — a sip, a puff, the joystick, the lip button. The \"input\".",
+      "example": "So one row reads: **press R2**, **while held**, **when I sip on the centre hole**. That is the whole idea. Everything else is variations on it.",
+      "aside": "The order looks backwards when you read it out loud, and it is — the file lists the output first because that is how the spreadsheet was laid out. The editor writes it as a sentence so you never have to think about the column order."
+    },
+    "filesAndModes": {
+      "file": "One **file** is one game. It lives on the QuadStick's own flash drive as a `.csv`, and the device can hold well over a hundred of them.",
+      "modes": "Inside a file are up to **{modes} modes**. A mode is a complete set of mappings, and only one is active at a time. Each mode holds up to **{rows} rows**.",
+      "whyHeading": "Why bother with modes?",
+      "why": "Because there are only so many sips and puffs. Three holes plus the side tube, each with a sip and a puff, each soft or hard — that is sixteen, plus the hole combinations, the lip button, the joystick and any switches. A modern game wants more buttons than that.",
+      "multiply": "Modes multiply what you have. Your Fortnite file uses seven: one built around the left stick, one around the right stick, one around the D-pad, and others for building and for sprinting. The same sip does a different job in each.",
+      "photoAlt": "A PlayStation 5 controller, for comparison with the mappings",
+      "photoHint": "Every one of those buttons has to come from somewhere on the QuadStick."
+    },
+    "changingMode": {
+      "instantHeading": "Changing mode: instant",
+      "instant": "Changing mode is just another output. A row can say \"next mode\" or \"previous mode\", and you bind it to whatever you like — usually a sip or puff on the side tube, because that tube is out of the way of the game controls.",
+      "wraps": "It happens straight away, and it wraps around: past the last mode you are back at the first. If a mode has **no** row that changes mode, you cannot leave it — the only way out is unplugging the QuadStick. The editor warns you about that, and the mode map draws a dashed ring round any mode you are stuck in.",
+      "fileHeading": "Changing file: slower, on purpose",
+      "fileIntro": "Swapping to a different game is a deliberate, three-part move:",
+      "step1": "A **long hard sip** on the side tube.",
+      "step2": "Move the **joystick** until the status lights show the file you want.",
+      "step3": "Press the **lip button**.",
+      "order": "Files are in alphabetical order, and `default.csv` is always number one. The next page explains how to read the lights."
+    },
+    "lights": {
+      "intro": "Five little lights across the top tell you which mode — or which file — you are on.",
+      "rule1to5": "Modes {range}: that one light is on, in {purple}.",
+      "rule6to9": "{range}: light 5 stays purple, and one more purple joins it. Add them up — light 5 plus light 2 means mode 7.",
+      "rule10to14": "{range}: light 5 turns {blue}, and the count starts again beside it. Blue 5 on its own is mode 10; blue 5 plus purple 2 is mode 12.",
+      "rule15and16": "{range}: light 5 turns {red}. Red 5 on its own is 15; red 5 plus purple 1 is 16.",
+      "range1to5": "1 to 5",
+      "range6to9": "6 to 9",
+      "range10to14": "10 to 14",
+      "range15and16": "15 and 16",
+      "purple": "purple",
+      "blue": "blue",
+      "red": "red",
+      "tableCaption": "The pattern for every mode",
+      "colMode": "Mode",
+      "colLights": "Lights",
+      "colWords": "In words",
+      "aside": "The colour of light 5 is doing real work. Mode 5 and mode 10 both show light 5 on its own — purple for 5, blue for 10 — so look at the colour, not only at which light is lit. Every one of the sixteen modes has its own pattern."
+    },
+    "softAndHard": {
+      "intro": "Each hole notices **two** strengths, not one. A gentle sip and a firm sip are different inputs, so the number of things you can do doubles.",
+      "softTerm": "Soft sip / soft puff",
+      "softDesc": "Gentle. The QuadStick **beeps** to tell you it registered.",
+      "hardTerm": "Hard sip / hard puff",
+      "hardDesc": "Firm. It **clicks** instead.",
+      "feedback": "The beep and the click matter: they are how you know which one the device thought you did, without looking away from the game.",
+      "photoAlt": "The front of the QuadStick, showing the four holes",
+      "threshold": "Where the line sits between soft and hard is a setting (`sip_puff_threshold`). If gentle sips keep triggering the firm action, raise it. That is on the \"{page}\" page.",
+      "aside": "Two or three holes at once also count as their own inputs — left and centre together is not the same as left, then centre. Your Fortnite profile uses that for the stick clicks."
+    },
+    "functions": {
+      "intro": "The middle part of a row decides **how** the button behaves. In each picture, the top row is what you are doing and the bottom row is what the console sees.",
+      "reducedMotion": "The pictures are still, because your system asks for less movement. The whole pattern is shown at once instead, which is arguably easier to read.",
+      "stop": "Stop the pictures moving",
+      "start": "Start the pictures moving",
+      "aside": "There are a few more in the editor's list — `duty`, `less_than`, `force_off` and the value steppers. Each one explains itself where you pick it."
+    },
+    "patterns": {
+      "intro": "These are real rows out of your own two profiles. Nothing here is made up — the file and mode are named under each one.",
+      "colOutput": "Output",
+      "colHow": "How",
+      "colWhen": "When you",
+      "from": "From {source}"
+    },
+    "settings": {
+      "intro": "Settings like the sip threshold or the mouse speed can be set in three places. When two disagree, the more specific one wins:",
+      "device": "**The device** — `prefs.csv` on the flash drive. Applies to everything.",
+      "profile": "**The profile** — its own settings, while that file is loaded.",
+      "mode": "**One mode** — a row inside a mode, while that mode is active.",
+      "example": "So a profile can run a higher threshold than the device normally uses, and a single mode inside it can go higher still.",
+      "aside": "The per-mode kind is real in the file format but has **not** been tried on your device yet. This app keeps any it finds exactly as they are and shows them read-only, rather than guessing."
+    },
+    "safety": {
+      "defaultHeading": "Leave {file} alone",
+      "defaultWhy": "`default.csv` is always file number one, and the QuadStick leans on it. If it is broken or missing, **the flash drive stops appearing** when you plug the device into a computer — and getting it back needs a hardware reset.",
+      "defaultAdvice": "Give new profiles their own filename. The app refuses to export over `default.csv` without warning you.",
+      "hidingHeading": "The modes that hide the drive",
+      "hidingIntro": "The QuadStick can pretend to be several different controllers. Some of those pretend so thoroughly that the flash drive disappears too — which means you cannot copy a fixed profile across if something goes wrong.",
+      "dependsOnFirmware": "Which ones depends on the firmware:",
+      "firmwareModes": "Firmware **{firmware}**: modes **{modes}** hide the drive.",
+      "firmwareModesYours": "Firmware **{firmware}**: modes **{modes}** hide the drive — this is the one your device runs.",
+      "psMode": "Your PlayStation profiles use mode {mode} ({name}), which keeps the drive visible. Good.",
+      "aside": "If you do need one of the hiding modes, keep a profile you know works on the drive first. Getting out otherwise means the side-tube recovery: long hard sip, joystick to another file, lip press.",
+      "photoAlt": "The back of the QuadStick, showing its jacks and USB sockets"
+    }
+  },
+  "demos": {
+    "normal": {
+      "plain": "On while you hold it. Let go and it stops."
+    },
+    "toggle": {
+      "plain": "One sip turns it on and it stays on. The next sip turns it off.",
+      "note": "Handy for aiming down sights, so you do not have to keep sipping."
+    },
+    "repeat": {
+      "plain": "Presses again and again while you hold it.",
+      "note": "Takes two numbers: how fast, and how long to wait before it starts."
+    },
+    "pulse": {
+      "plain": "One short press, however long you hold it."
+    },
+    "tap": {
+      "plain": "A quick tap presses it. Holding on does nothing."
+    },
+    "delayOn": {
+      "plain": "Waits a moment before it starts, so a quick sip does nothing.",
+      "note": "Your Fortnite profile uses this on a soft left puff for the right stick click."
+    },
+    "delayOff": {
+      "plain": "Stays on a little after you let go."
+    },
+    "delayedLatch": {
+      "plain": "A quick press is a quick press. Hold it and it latches on."
+    },
+    "greaterThan": {
+      "plain": "Only comes on once you sip or puff harder than a set amount.",
+      "note": "The picture shows pressure rising and falling past the line."
+    }
+  },
+  "demoChart": {
+    "label": "{name}: {plain}",
+    "you": "You",
+    "console": "Console",
+    "sipping": "sipping",
+    "pressed": "button pressed"
+  },
+  "patterns": {
+    "threeAimModes": {
+      "title": "Three modes for three ways of aiming",
+      "what": "Your Fortnite file has a Left joy mode, a Right joy mode and a D-Pad mode. The same sips do different jobs in each, which is how seven modes cover a whole game.",
+      "source": "{file}, modes 1, 3 and 5"
+    },
+    "aimDownSights": {
+      "title": "Aim down sights, hands-free",
+      "what": "A puff on the left hole turns aiming on and leaves it on. Another puff turns it off. You are not holding anything while you aim.",
+      "source": "{file}, modes 4 to 7"
+    },
+    "stickySprint": {
+      "title": "Sprint that stays on",
+      "what": "Same trick in Call of Duty: sip on the left and centre holes together to latch sprint.",
+      "source": "{file}, modes 1 to 5"
+    },
+    "autoSprint": {
+      "title": "Auto-sprint by pushing the stick",
+      "what": "Pushing the joystick up also clicks the left stick, which is what sprint is on a controller. So moving forward sprints, with no sip at all.",
+      "source": "{file}, modes 6 and 7"
+    },
+    "bothStickClicks": {
+      "title": "Both stick clicks from one sip",
+      "what": "One sip on the left and centre holes presses both stick clicks at once. Two rows, the same input — the QuadStick does both.",
+      "source": "{file}, mode 1"
+    },
+    "gentlePuff": {
+      "title": "A gentle puff that waits",
+      "what": "A soft left puff clicks the right stick, but only after a moment. A quick puff by accident does nothing.",
+      "source": "{file}, modes 4 to 7"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "layouts": {
+    "ps5": {
+      "name": "PS5-Controller",
+      "alt": "Ein PlayStation-5-Controller. Wähle in der Liste darunter eine Taste."
+    },
+    "xbox": {
+      "name": "Xbox-Controller",
+      "alt": "Ein Xbox-Controller. Wähle in der Liste darunter eine Taste."
+    }
+  },
+  "groups": {
+    "left": "Linke Seite",
+    "face": "Rechte Seite",
+    "middle": "Mitte",
+    "sticks": "Sticks"
+  },
+  "buttons": {
+    "dpadUp": "Steuerkreuz oben",
+    "dpadDown": "Steuerkreuz unten",
+    "dpadLeft": "Steuerkreuz links",
+    "dpadRight": "Steuerkreuz rechts",
+    "dpadDiagonals": "Steuerkreuz diagonal",
+    "triangle": "Dreieck",
+    "circle": "Kreis",
+    "square": "Quadrat",
+    "cross": "Kreuz",
+    "create": "Erstellen",
+    "touchpad": "Touchpad",
+    "options": "Optionen",
+    "psButton": "PS-Taste",
+    "leftStick": "Linker Stick",
+    "rightStick": "Rechter Stick",
+    "view": "Ansicht",
+    "xboxButton": "Xbox-Taste",
+    "menu": "Menü",
+    "share": "Teilen",
+    "leftStickClick": "Linker Stick-Klick (LS)",
+    "rightStickClick": "Rechter Stick-Klick (RS)"
+  },
+  "outputs": {
+    "press": "Drücken",
+    "pushUp": "Nach oben drücken",
+    "pushDown": "Nach unten drücken",
+    "pushLeft": "Nach links drücken",
+    "pushRight": "Nach rechts drücken",
+    "upRight": "Oben rechts",
+    "upLeft": "Oben links",
+    "downRight": "Unten rechts",
+    "downLeft": "Unten links",
+    "swipeUp": "Nach oben wischen",
+    "swipeDown": "Nach unten wischen",
+    "swipeLeft": "Nach links wischen",
+    "swipeRight": "Nach rechts wischen",
+    "clickLeftStick": "Linken Stick hineindrücken",
+    "clickRightStick": "Rechten Stick hineindrücken"
+  },
+  "inputKinds": {
+    "mouthpiece": "Mundstück",
+    "side": "Seitenschlauch",
+    "lip": "Lippentaste",
+    "joystick": "Joystick",
+    "digital": "Schaltereingänge",
+    "usb": "USB-Geräte",
+    "other": "Sonstiges"
+  },
+  "view": {
+    "caption": "Klick auf eine Taste, um festzulegen, womit der QuadStick sie in diesem Modus drückt.",
+    "nothingPresses": "Noch nichts drückt sie",
+    "outputPressedBy": "{output}: {inputs}",
+    "summaryMore": "{list} · +{n} weitere"
+  },
+  "editor": {
+    "otherNames": "Dieses Profil verwendet {console}-Namen. Es ist dieselbe Taste; die Datei nennt sie beim grau angezeigten Namen.",
+    "gameAction": "Was sie im Spiel tut",
+    "gameActionPlaceholder": "Springen, Nachladen, Karte …",
+    "nothingPresses": "In diesem Modus drückt nichts am QuadStick diese Taste.",
+    "sequence": "Gedrückt bei {inputs}, in dieser Reihenfolge.",
+    "sequenceHint": "Eine Abfolge. Die App lässt sie genau so, wie sie ist, weil Abfolgen noch nicht an einem Gerät überprüft sind.",
+    "pressedWhen": "Gedrückt bei {input}",
+    "pressedWhenAs": "Gedrückt bei {input} als {function}",
+    "inputPicker": "Gedrückt bei",
+    "choose": "auswählen …",
+    "currentInput": "(aktuell) {input}",
+    "details": "Details",
+    "hideDetails": "Details ausblenden",
+    "remove": "Entfernen",
+    "note": "Notiz für dich",
+    "noteHint": "Bleibt nur in dieser App – Notizen werden nie auf den QuadStick geschrieben.",
+    "emptyRows": "Die Datei hat dafür auch eine Zeile ohne Eingabe. Harmlos; der Tab „Zeilen“ zeigt sie. | Die Datei hat dafür auch {n} Zeilen ohne Eingabe. Harmlos; der Tab „Zeilen“ zeigt sie.",
+    "addAnother": "Weitere Eingabe dafür hinzufügen",
+    "addFirst": "Wählen, was sie drückt",
+    "showMore": "{n} weitere zeigen | {n} weitere zeigen"
+  }
+}

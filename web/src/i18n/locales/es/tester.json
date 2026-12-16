@@ -1,0 +1,185 @@
+{
+  "title": "Prueba tu QuadStick",
+  "lede": "Mira cada sorbo, soplo, pulsación del botón de labio y movimiento del joystick en el momento en que el QuadStick lo comunica, y comprueba cada tubo de uno en uno. También sirve para practicar. Esta página solo escucha: nunca cambia nada en el dispositivo.",
+  "loadError": "No se pudo cargar el probador: {error}",
+  "setup": {
+    "profileTitle": "Pon el perfil de prueba en el QuadStick",
+    "profileText": "El probador necesita su propio perfil, {file}. Le dice a la página en qué modo está el QuadStick y qué tubo se usó. Cópialo como un archivo nuevo; tus otros perfiles conservan sus números.",
+    "download": "Descargar {file}",
+    "connectTitle": "Conectar",
+    "insecure": "Este navegador solo deja que una página segura lea USB, y esta página llegó por http simple desde otro equipo. Abre el probador en el equipo al que está conectado el QuadStick: en la aplicación de escritorio o en la dirección HTTPS de la aplicación (el paso de Tailscale de la guía del NAS).",
+    "desktopNoUsb": "La ventana de la aplicación no puede leer USB. Abre esta página en Chrome o Edge en este equipo.",
+    "openInBrowser": "Abrir el probador en el navegador",
+    "copyAddress": "Si se abre en Safari o Firefox, copia esta dirección en Chrome o Edge: {address}",
+    "browserNoUsb": "Este navegador no puede leer dispositivos USB. Abre esta página en Chrome o Edge.",
+    "connected": "Conectado: {device}",
+    "plugIn": "Conecta el QuadStick con su cable de datos y elígelo en la lista del navegador. El navegador lo recuerda, así que la próxima vez se conecta solo.",
+    "connect": "Conectar el QuadStick",
+    "disconnect": "Desconectar"
+  },
+  "hid": {
+    "openFailed": "Se encontró el QuadStick, pero no se pudo abrir. Cierra cualquier otra aplicación o pestaña que lo esté leyendo y vuelve a intentarlo. ({detail})",
+    "refused": "El navegador lo rechazó: {detail}"
+  },
+  "legend": {
+    "sip": "sorbo",
+    "puff": "soplo",
+    "gentle": "pálido = suave",
+    "next": "haz esto ahora"
+  },
+  "mode": {
+    "heading": "Modo",
+    "waiting": "Esperando datos del QuadStick…",
+    "notConnected": "Todavía no está conectado.",
+    "leds": "El QuadStick muestra {leds}.",
+    "notQstest": "No es el perfil de prueba",
+    "notQstestText": "El QuadStick no está en ninguno de los modos de qstest. Para elegirlo: un sorbo largo y fuerte por el tubo lateral, el joystick hasta que los LED muestren el número de archivo de qstest y luego el botón de labio.",
+    "notQstestHat": "El QuadStick no está en ninguno de los modos de qstest (la cruceta marca {hat}). Para elegirlo: un sorbo largo y fuerte por el tubo lateral, el joystick hasta que los LED muestren el número de archivo de qstest y luego el botón de labio."
+  },
+  "guided": {
+    "heading": "Prueba guiada",
+    "progress": "· {section} · paso {step} de {total}",
+    "askMode": "Ve al {mode}: {name}",
+    "modeN": "modo {n}",
+    "askJoy": "Empuja el joystick {direction} y deja que vuelva al centro",
+    "allTheWay": {
+      "up": "del todo hacia arriba",
+      "down": "del todo hacia abajo",
+      "left": "del todo a la izquierda",
+      "right": "del todo a la derecha"
+    },
+    "askOne": "{action} por el tubo {tube}",
+    "askTwo": "{action} por los tubos {first} + {second} a la vez",
+    "askSide": "{action} por el tubo lateral",
+    "askAction": {
+      "hardSip": "Sorbe fuerte",
+      "hardPuff": "Sopla fuerte",
+      "gentleSip": "Sorbe suave",
+      "gentlePuff": "Sopla suave"
+    },
+    "askLip": "Pulsa el {lipButton}",
+    "lipButton": "botón de labio",
+    "wrongMode": "Vuelve al {mode} para este paso.",
+    "hintMode": "Tubo lateral: sorbe para ir al modo siguiente y sopla para volver al anterior. Los anillos amarillos marcan los LED del modo {n}.",
+    "hintJoy": "Cuenta cuando el joystick llega al menos al 85 % de su recorrido.",
+    "hintInput": "Luego suelta. El resultado muestra lo que comunicó el QuadStick.",
+    "registered": "Registrado: {got}",
+    "notAsked": "No es lo que se pedía. El QuadStick comunicó: {got}. Inténtalo otra vez.",
+    "done": "Terminado: {passed} de {total} registrados como se pedía.",
+    "intro": "Empieza la prueba para recorrer todos los tubos de uno en uno, o elige una sección.",
+    "start": "Empezar la prueba",
+    "startAgain": "Empezar de nuevo",
+    "skip": "Saltar",
+    "back": "Atrás",
+    "oneSection": "O una sección:",
+    "section": {
+      "joystick": "Joystick",
+      "hard": "Fuerte",
+      "gentle": "Suave",
+      "combinations": "Combinaciones",
+      "everything": "Todo"
+    }
+  },
+  "step": {
+    "goToMode": "ir al modo {n}",
+    "joy": {
+      "up": "joystick del todo hacia arriba",
+      "down": "joystick del todo hacia abajo",
+      "left": "joystick del todo a la izquierda",
+      "right": "joystick del todo a la derecha"
+    },
+    "modeReached": "modo {n}, {name}",
+    "reached": {
+      "up": "llegó al {pct} % hacia arriba (X {x}, Y {y})",
+      "down": "llegó al {pct} % hacia abajo (X {x}, Y {y})",
+      "left": "llegó al {pct} % hacia la izquierda (X {x}, Y {y})",
+      "right": "llegó al {pct} % hacia la derecha (X {x}, Y {y})"
+    },
+    "skipped": "omitido",
+    "and": " + "
+  },
+  "input": {
+    "lip": "botón de labio",
+    "hardSip": "sorbo fuerte, {where}",
+    "hardPuff": "soplo fuerte, {where}",
+    "gentleSip": "sorbo suave, {where}",
+    "gentlePuff": "soplo suave, {where}",
+    "where": {
+      "left": "tubo izquierdo",
+      "center": "tubo central",
+      "right": "tubo derecho",
+      "side": "tubo lateral",
+      "two": "tubos {first} + {second}"
+    }
+  },
+  "tube": {
+    "left": "izquierdo",
+    "center": "central",
+    "right": "derecho"
+  },
+  "live": {
+    "heading": "Ahora mismo",
+    "buttons": "Botones: {list}",
+    "buttonSeparator": ", ",
+    "nothing": "No hay nada pulsado.",
+    "joystick": "Joystick {value}",
+    "stick": "X {x} ({xPct}), Y {y} ({yPct})",
+    "toward": {
+      "up": "{pct} hacia arriba",
+      "down": "{pct} hacia abajo",
+      "left": "{pct} a la izquierda",
+      "right": "{pct} a la derecha"
+    }
+  },
+  "button": {
+    "square": "cuadrado",
+    "cross": "cruz",
+    "circle": "círculo",
+    "triangle": "triángulo",
+    "touchpad": "panel táctil"
+  },
+  "results": {
+    "heading": "Resultados",
+    "number": "#",
+    "asked": "Pedido",
+    "registered": "Registrado",
+    "outcome": "Correcto o no",
+    "skipped": "omitido"
+  },
+  "photo": {
+    "left": "izquierdo",
+    "center": "centro",
+    "right": "derecho",
+    "side": "tubo lateral",
+    "lip": "labio",
+    "pressed": "PULSADO",
+    "press": "PULSA",
+    "sip": "SORBO",
+    "puff": "SOPLO",
+    "gentleSip": "SORBO SUAVE",
+    "gentlePuff": "SOPLO SUAVE",
+    "changeMode": "SORBO ▸ / SOPLO ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "Joystick",
+      "help": "Mueve el joystick arriba, abajo, a la izquierda y a la derecha. Los valores se ven en directo. El botón de labio también funciona."
+    },
+    "2": {
+      "name": "Sorbos y soplos fuertes",
+      "help": "Un sorbo o un soplo firme por cualquiera de los tres tubos de la boquilla."
+    },
+    "3": {
+      "name": "Sorbos y soplos suaves",
+      "help": "Un sorbo o un soplo ligero por cualquiera de los tres tubos de la boquilla."
+    },
+    "4": {
+      "name": "Combinaciones",
+      "help": "Dos tubos a la vez: izquierdo + central o derecho + central, fuerte o suave. Un sorbo o soplo suave por el tubo lateral también aparece aquí (uno fuerte cambia de modo)."
+    },
+    "5": {
+      "name": "Todo",
+      "help": "Todas las entradas de un solo tubo, fuertes y suaves, a la vez. Practica libremente. Muestra si un sorbo fuerte también se registra como suave por el camino."
+    }
+  }
+}

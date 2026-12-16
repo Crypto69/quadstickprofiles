@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "Esta aplicación no conoce el firmware {firmware}, así que no puede saber si la memoria flash sigue visible en el modo de emulación {mode}. Antes de probarlo, deja en la memoria un perfil que sepas que funciona.",
+  "parts": {
+    "left": "Izquierdo",
+    "centre": "Central",
+    "right": "Derecho",
+    "leftHole": "Orificio izquierdo",
+    "centreHole": "Orificio central",
+    "rightHole": "Orificio derecho",
+    "sideTube": "Tubo lateral",
+    "lipButton": "Botón de labio",
+    "joystick": "Joystick",
+    "statusLeds": "LED de estado",
+    "topJack": "Conector superior",
+    "lipJack": "Conector de labio",
+    "bottomJack": "Conector inferior",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "El orificio izquierdo de la boquilla. Sorbe o sopla por él, suave o fuerte.",
+    "centreHole": "El orificio central de la boquilla. Sorbe o sopla por él, suave o fuerte.",
+    "rightHole": "El orificio derecho de la boquilla. Sorbe o sopla por él, suave o fuerte.",
+    "sideTube": "El tubo con su propio soporte, a la derecha. Suele cambiar de modo.",
+    "lipButton": "La almohadilla bajo la boquilla. Púlsala con el labio o la barbilla.",
+    "joystick": "El disco detrás de la boquilla. Mueve la cabeza para empujarlo.",
+    "jack": "{jack}: entradas de interruptor {first} y {second}."
+  },
+  "strengths": {
+    "softPuff": "Soplo suave",
+    "puff": "Soplo",
+    "sip": "Sorbo",
+    "softSip": "Sorbo suave"
+  },
+  "combos": {
+    "leftCentre": "Izquierdo + central",
+    "rightCentre": "Derecho + central",
+    "leftRight": "Izquierdo + derecho",
+    "allThree": "Los tres"
+  },
+  "hotspot": {
+    "mapped": "Nada asignado aquí en este modo. | 1 cosa asignada aquí en este modo. | {n} cosas asignadas aquí en este modo.",
+    "described": "{name}. {hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "La parte delantera del QuadStick: boquilla, tubo lateral, botón de labio y joystick",
+    "rearAlt": "La parte trasera del QuadStick, con los conectores {top}, {lip}, {bottom} y {usb}",
+    "ledKey": "En {mode}, el QuadStick enciende {leds}.",
+    "pickHint": "Haz clic en una parte de la imagen para ver solo lo que hace.",
+    "sipPuffHint": "Sorber es meter aire hacia dentro; soplar es echarlo hacia fuera. Uno suave es ligero: el QuadStick pita. Uno fuerte es firme: hace clic.",
+    "showingOnly": "Solo se muestra: {part}.",
+    "showWholeDevice": "Mostrar todo el dispositivo",
+    "mouthpieceHeading": "Boquilla y tubo lateral",
+    "hideUnused": "Ocultar sin usar",
+    "hiddenSummary": "Se muestran {shown} de {total} parte y {shownPressures} de {totalPressures} presiones. | Se muestran {shown} de {total} partes y {shownPressures} de {totalPressures} presiones.",
+    "untickFree": "Desmarca la casilla para poner algo en una libre.",
+    "nothingOnPart": "{part}: nada en este modo.",
+    "nothingOnMouthpiece": "En este modo no hay nada en la boquilla ni en el tubo lateral.",
+    "untickThere": "Desmarca la casilla para poner algo ahí.",
+    "pressure": "Presión",
+    "combosHeading": "Dos o tres orificios a la vez",
+    "joystickEmpty": "En este modo no hay nada en el joystick: aquí no hace nada.",
+    "jacksHeading": "Conectores de interruptor",
+    "jackNumbering": "La numeración sigue lo que está impreso en la carcasa: el conector superior es el **7–8**, no el 3–4."
+  },
+  "profiles": {
+    "title": "En el QuadStick",
+    "reading": "Leyendo ahora la unidad {name}.",
+    "needsPermission": "La unidad {name} está conectada. Pulsa {choose} y luego {open}, una sola vez, para que la aplicación pueda usarla.",
+    "openButton": "Abrir",
+    "plugIn": "Conecta el QuadStick. La aplicación busca la unidad llamada {name}.",
+    "chooseDrive": "Elegir la unidad…",
+    "useDifferentDrive": "Usar otra unidad…",
+    "loading": "Cargando…",
+    "emptyLive": "En cuanto lo conectes, aquí aparecerán sus perfiles, con las luces que eligen cada uno.",
+    "emptyBrowser": "Pulsa arriba “Hacer copia del QuadStick” y aquí aparecerán sus perfiles, con las luces que eligen cada uno.",
+    "untilThen": "Mientras tanto, esto es lo que contiene la copia de seguridad más reciente, del {when}.",
+    "fromBackup": "De la copia de seguridad hecha el {when}. Haz otra copia después de cambiar la unidad.",
+    "howToPick": "Para elegir un perfil: sorbe largo y fuerte por el tubo lateral, mueve el joystick hasta que las luces coincidan y luego pulsa el botón de labio.",
+    "noneOnDrive": "No hay perfiles en la unidad.",
+    "noneInBackup": "Esa copia de seguridad no tiene perfiles.",
+    "fileHeading": "Archivo",
+    "lightsHeading": "Luces",
+    "profileHeading": "Perfil",
+    "pastMax": "pasado el {max}: el QuadStick no puede elegirlo",
+    "skipped": "No están en la lista: {files}. El QuadStick omite cualquier archivo con {prefs} en el nombre, así que nunca se puede elegir. Cámbiale el nombre para usarlo como perfil."
+  },
+  "leds": {
+    "cannotPick": "el QuadStick no puede elegir este archivo"
+  },
+  "drive": {
+    "desktopOnlyWrite": "Solo la aplicación de escritorio puede escribir en la unidad."
+  }
+}

@@ -9,12 +9,15 @@
  * neither is verified on a device yet (see docs/file-format.md).
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import FunctionPicker from './FunctionPicker.vue'
 import type { EditMapping } from '@/stores/document'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 
 const props = defineProps<{ input: string }>()
+
+const { t } = useI18n()
 
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
@@ -43,6 +46,17 @@ function unknownOutput(row: EditMapping) {
   return row.output && !knownOutputs.value.has(row.output) ? row.output : null
 }
 
+/** Output groups the page names in words; any other group id shows as it is. */
+const GROUPS = new Set(['button', 'dpad', 'stick', 'system', 'keyboard', 'ir', 'other', 'unknown'])
+function groupLabel(grp: string) {
+  return GROUPS.has(grp) ? t(`rows.shared.outputGroup.${grp}`) : grp
+}
+
+/** An option: the output as this console names it, and its description when that differs. */
+function optionText(o: { name: string; shown: string; label: string }) {
+  return o.label !== o.name ? t('rows.mappingEditor.outputOption', { shown: o.shown, label: o.label }) : o.shown
+}
+
 function add() {
   if (!modeKey.value) return
   const row = docStore.addMapping(modeKey.value, { inputs: [props.input], output: '' })
@@ -67,7 +81,14 @@ function isSequence(row: EditMapping) {
 function sequenceText(row: EditMapping) {
   return row.inputs
     .map((i) => docStore.inputName(i, catalog.inputLabel(i)))
-    .join(' then ')
+    .reduce((before, after) => t('rows.shared.then', { before, after }))
+}
+
+/** The function and its parameters as the device reads them, or null for plain `normal`. */
+function fnText(row: EditMapping) {
+  const fn = row.function || 'normal' // an empty cell reads as normal on the device
+  if (fn === 'normal' && !row.params.length) return null
+  return `${fn}${row.params.length ? ' ' + row.params.join(' ') : ''}`
 }
 
 function actionFor(row: EditMapping) {
@@ -76,15 +97,13 @@ function actionFor(row: EditMapping) {
 
 /** The mapping as one readable sentence, for assistive technology. */
 function sentenceFor(row: EditMapping) {
-  const out = row.output
+  const output = row.output
     ? catalog.outputLabel(row.output, consoleName.value)
-    : 'nothing yet'
-  const fn = row.function || 'normal' // an empty cell reads as normal on the device
-  const how =
-    fn === 'normal' && !row.params.length
-      ? ''
-      : ` as ${fn}${row.params.length ? ' ' + row.params.join(' ') : ''}`
-  return `Press ${out} when you ${label.value}${how}.`
+    : t('rows.mappingEditor.nothingOutput')
+  const fn = fnText(row)
+  return fn
+    ? t('rows.mappingEditor.sentenceAs', { output, input: label.value, function: fn })
+    : t('rows.mappingEditor.sentence', { output, input: label.value })
 }
 
 function setAction(row: EditMapping, value: string) {
@@ -97,25 +116,22 @@ function setAction(row: EditMapping, value: string) {
     <header>
       <h3>{{ label }}</h3>
       <code class="mono">{{ input }}</code>
-      <span v-if="catalog.isLegacyInput(input)" class="badge badge--warning">older name</span>
+      <span v-if="catalog.isLegacyInput(input)" class="badge badge--warning">{{ t('rows.mappingEditor.olderName') }}</span>
     </header>
 
     <p v-if="!mappings.length" class="hint">
-      Nothing happens when you use this yet.
+      {{ t('rows.mappingEditor.nothingYet') }}
     </p>
 
     <ul class="rows">
       <li v-for="row in mappings" :key="row.key" class="row-card">
         <!-- a sequence row: read-only until one is verified on a device -->
         <template v-if="isSequence(row)">
-          <p class="sentence">
-            Press <b>{{ catalog.outputLabel(row.output, consoleName) }}</b> when you do
-            <b>{{ sequenceText(row) }}</b> in that order.
-          </p>
-          <p class="hint">
-            This is a sequence — more than one input, performed in order. The app keeps it
-            exactly as it is, because sequences are not verified on a device yet.
-          </p>
+          <i18n-t keypath="rows.mappingEditor.sequenceSentence" tag="p" class="sentence" scope="global">
+            <template #output><b>{{ catalog.outputLabel(row.output, consoleName) }}</b></template>
+            <template #inputs><b>{{ sequenceText(row) }}</b></template>
+          </i18n-t>
+          <p class="hint">{{ t('rows.mappingEditor.sequenceHint') }}</p>
         </template>
 
         <!-- an ordinary mapping -->
@@ -125,33 +141,30 @@ function setAction(row: EditMapping, value: string) {
                stays in the accessibility tree — nothing focusable is ever hidden. -->
           <p class="sentence">
             <span :id="`sent-${row.key}`" class="sr-only">{{ sentenceFor(row) }}</span>
-            <span>
-              Press
-              <select
+            <i18n-t :keypath="fnText(row) ? 'rows.mappingEditor.sentenceAs' : 'rows.mappingEditor.sentence'" tag="span" scope="global">
+              <template #output><select
                 :id="`out-${row.key}`"
                 class="inline"
                 :value="row.output"
                 :aria-describedby="`sent-${row.key}`"
                 @change="update(row, { output: ($event.target as HTMLSelectElement).value })"
               >
-                <option value="" disabled>choose an output…</option>
+                <option value="" disabled>{{ t('rows.mappingEditor.chooseOutput') }}</option>
                 <option v-if="unknownOutput(row)" :value="unknownOutput(row)!">
-                  (current) {{ unknownOutput(row) }}
+                  {{ t('rows.shared.current', { value: unknownOutput(row) }) }}
                 </option>
-                <optgroup v-for="g in outputGroups" :key="g.grp" :label="g.grp">
+                <optgroup v-for="g in outputGroups" :key="g.grp" :label="groupLabel(g.grp)">
                   <option v-for="o in g.items" :key="o.name" :value="o.name">
-                    {{ o.shown }}{{ o.label !== o.name ? ` — ${o.label}` : '' }}
+                    {{ optionText(o) }}
                   </option>
                 </optgroup>
-              </select>
-              when you <b>{{ label }}</b>
-              <span v-if="(row.function || 'normal') !== 'normal' || row.params.length">
-                as <b>{{ row.function || 'normal' }}{{ row.params.length ? ' ' + row.params.join(' ') : '' }}</b>
-              </span>.
-            </span>
+              </select></template>
+              <template #input><b>{{ label }}</b></template>
+              <template #function><b>{{ fnText(row) }}</b></template>
+            </i18n-t>
           </p>
           <label class="sr-only" :for="`out-${row.key}`">
-            Output pressed when you use {{ label }}
+            {{ t('rows.mappingEditor.outputLabel', { input: label }) }}
           </label>
 
           <div class="row-actions">
@@ -161,10 +174,10 @@ function setAction(row: EditMapping, value: string) {
               :aria-expanded="expandedKey === row.key"
               @click="expandedKey = expandedKey === row.key ? null : row.key"
             >
-              {{ expandedKey === row.key ? 'Hide details' : 'Details' }}
+              {{ expandedKey === row.key ? t('rows.mappingEditor.hideDetails') : t('rows.mappingEditor.details') }}
             </button>
             <button class="btn btn--small btn--danger" type="button" @click="remove(row)">
-              Remove
+              {{ t('rows.mappingEditor.remove') }}
             </button>
           </div>
 
@@ -176,20 +189,20 @@ function setAction(row: EditMapping, value: string) {
             />
 
             <div class="field">
-              <label :for="`act-${row.key}`">What this does in the game</label>
+              <label :for="`act-${row.key}`">{{ t('rows.mappingEditor.actionLabel') }}</label>
               <input
                 :id="`act-${row.key}`"
                 class="input"
                 type="text"
                 :value="actionFor(row)"
-                placeholder="Fire, Jump, Aim down sights…"
+                :placeholder="t('rows.mappingEditor.actionPlaceholder')"
                 @input="setAction(row, ($event.target as HTMLInputElement).value)"
               />
-              <p class="hint">This is what the printed card shows instead of the button name.</p>
+              <p class="hint">{{ t('rows.mappingEditor.actionHint') }}</p>
             </div>
 
             <div class="field">
-              <label :for="`c-${row.key}`">Note to yourself</label>
+              <label :for="`c-${row.key}`">{{ t('rows.mappingEditor.noteLabel') }}</label>
               <input
                 :id="`c-${row.key}`"
                 class="input"
@@ -197,14 +210,14 @@ function setAction(row: EditMapping, value: string) {
                 :value="row.comment ?? ''"
                 @input="update(row, { comment: ($event.target as HTMLInputElement).value || null })"
               />
-              <p class="hint">Kept in this app only — notes are never written to the QuadStick.</p>
+              <p class="hint">{{ t('rows.mappingEditor.noteHint') }}</p>
             </div>
           </div>
         </template>
       </li>
     </ul>
 
-    <button class="btn btn--small" type="button" @click="add">Add something here</button>
+    <button class="btn btn--small" type="button" @click="add">{{ t('rows.mappingEditor.add') }}</button>
   </div>
 </template>
 

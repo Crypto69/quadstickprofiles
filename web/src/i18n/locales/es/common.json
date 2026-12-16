@@ -1,0 +1,8 @@
+{
+  "close": "Cerrar",
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esa página no existe.",
+    "back": "Volver a los perfiles"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "page": {
+    "title": "QuadStick",
+    "heading": "QuadStick 自身的设置",
+    "lede": "无论加载哪个配置文件，这些设置都适用。配置文件可以为其中任何一项设置自己的值，加载期间以配置文件的值为准。",
+    "importButton": "导入 {file}…",
+    "exportButton": "导出 {file}",
+    "exportDisabled": "还没有可导出的内容，或者有错误需要修正",
+    "chooseFile": "选择要导入的 {file}",
+    "notSaved": "这些值没有保存。",
+    "firmwareLabel": "QuadStick 的固件",
+    "firmwareHint": "决定哪些模拟模式会隐藏闪存盘。设备主人的 QuadStick 运行的是 {firmware}。",
+    "driveHidden": "在固件 {firmware} 上，模拟模式 {mode} 会隐藏闪存盘。如果在整台设备上设置它，每次启动时都会对所有配置文件生效：你将无法把修正后的文件复制过去，要让驱动器重新出现需要进行硬件重置。请选择一个让闪存盘保持可见的模式，或者改为只在某个配置文件中设置。",
+    "driveUnknown": "本应用不认识固件 {firmware}，因此无法判断模拟模式 {mode} 是否会让闪存盘保持可见。如果在整台设备上设置，一旦判断错误，所有配置文件下驱动器都会被隐藏。",
+    "loading": "正在加载…",
+    "inheritedFrom": "QuadStick 内置的默认值",
+    "checks": "检查结果"
+  },
+  "precedence": {
+    "device": "{here}：设备的 {file}。{link}",
+    "here": "这里",
+    "howItWorks": "工作原理",
+    "profile": "其次是**配置文件**，在加载该文件期间生效。",
+    "mode": "再次是其中的**某个模式**，在该模式启用期间生效。"
+  },
+  "bar": {
+    "notSavedYet": "尚未保存。",
+    "savedExport": "已保存。请导出文件并复制到闪存盘上。",
+    "undo": "撤销我的更改",
+    "saving": "正在保存…",
+    "save": "保存",
+    "saved": "已保存"
+  },
+  "exported": {
+    "title": "把这些设置放到 QuadStick 上",
+    "wasSaved": "{file} 已保存。",
+    "savedTo": "已保存到 {path}。",
+    "cancelled": "未保存：“保存”对话框被取消了。",
+    "serverWrote": "服务器也把它写入了 {path}。",
+    "stepCopy": "把 {file} 复制到 QuadStick 闪存盘的最顶层，替换原有的同名文件。",
+    "stepReplug": "先弹出驱动器，再拔下并重新插上 QuadStick——它只在通电时重新读取驱动器。启动时，它会删除所有非 .csv 文件（{file} 除外）以及所有以点开头的文件，所以备份不要放在 QuadStick 上。",
+    "stepDefault": "不要动 {file}——那是一个配置文件，不是设置文件；弄坏它会让驱动器被隐藏。",
+    "done": "完成"
+  },
+  "editor": {
+    "findLabel": "查找设置",
+    "findPlaceholder": "阈值、鼠标、音量…",
+    "showAdvanced": "显示不常用的微调设置（{count}）",
+    "setCount": "这里设置了 {n} 项。 | 这里设置了 {n} 项。",
+    "blankDecidedBy": "留空的项由 {from} 决定。",
+    "theQuadStick": "QuadStick",
+    "noMatch": "没有与“{search}”匹配的设置。",
+    "otherCategory": "其他",
+    "groupCount": "已设置 {set}/{total}"
+  },
+  "field": {
+    "on": "开",
+    "off": "关",
+    "notSet": "（未设置）",
+    "leaveItTo": "由 {from} 决定",
+    "leaveItToValue": "由 {from} 决定（{value}）",
+    "range": "{min} 到 {max}",
+    "rangeUnit": "{min} 到 {max} {unit}",
+    "atLeast": "{min} 或以上",
+    "atLeastUnit": "{min} {unit}或以上",
+    "upTo": "最多 {max}",
+    "upToUnit": "最多 {max} {unit}",
+    "rangeNormally": "{range}，通常为 {default}",
+    "notSetHere": "此处未设置，由 {from} 决定。",
+    "notSetHereValue": "此处未设置，由 {from} 决定（{value}）。",
+    "unsetLabel": "不再在此处设置 {label}",
+    "unset": "取消设置",
+    "units": {
+      "percent": "%",
+      "milliseconds": "毫秒",
+      "rawAxisCounts": "原始轴读数"
+    }
+  }
+}

@@ -21,6 +21,7 @@ from ..bridge import (profile_from_config, config_from_profile, device_label,
                       ensure_output, ensure_input, ensure_function,
                       known_output, known_input, known_function, ROW_OFFSET)
 from ..db import get_session
+from ..errors import Err, fail, firmware_problem, refuse_with
 from ..headers import export_path_header
 from ..settings import settings
 from ..uploads import read_capped
@@ -35,7 +36,7 @@ _LOAD = (selectinload(M.Profile.modes).selectinload(M.Mode.mappings).selectinloa
 def _get(db: Session, profile_id: int) -> M.Profile:
     p = db.scalars(select(M.Profile).options(*_LOAD).where(M.Profile.id == profile_id)).first()
     if not p:
-        raise HTTPException(404, f"Profile {profile_id} not found")
+        raise fail(404, "profile_not_found", id=profile_id)
     return p
 
 
@@ -137,9 +138,9 @@ def _modes_from_body(db: Session | None, modes: list[S.ModeIn]) -> list[M.Mode]:
     know is kept when a file already brought it in (it has a catalog row, see
     bridge.UNKNOWN) and refused otherwise, so a save can carry an imported typo but
     can never mint a new one."""
-    def stored_or_422(model, word, what):
+    def stored_or_422(model, word, code):
         if db.get(model, word) is None:
-            raise HTTPException(422, f"Unknown {what} '{word[:40]}'; pick one from the list")
+            raise fail(422, code, word=word[:40])
 
     out = []
     for pos, mode in enumerate(modes, start=1):
@@ -159,12 +160,12 @@ def _modes_from_body(db: Session | None, modes: list[S.ModeIn]) -> list[M.Mode]:
                 if known_output(mp.output):       # one the seed does not hold yet (kb_* / ir_*)
                     ensure_output(db, mp.output)
                 else:
-                    stored_or_422(M.OutputCatalog, mp.output, "output")
+                    stored_or_422(M.OutputCatalog, mp.output, "output_not_stored")
                 if mp.function and not known_function(mp.function):
-                    stored_or_422(M.FunctionCatalog, mp.function, "output function")
+                    stored_or_422(M.FunctionCatalog, mp.function, "function_not_stored")
                 for inp in mp.inputs:
                     if not known_input(inp):
-                        stored_or_422(M.InputCatalog, inp, "input")
+                        stored_or_422(M.InputCatalog, inp, "input_not_stored")
             row = M.Mapping(row_order=i, kind="mapping", output=mp.output, function=mp.function or None,
                             params=list(mp.params), comment=mp.comment)
             row.inputs = [M.MappingInput(seq=s, input=inp) for s, inp in enumerate(mp.inputs)]
@@ -288,7 +289,7 @@ async def import_profile(file: UploadFile = File(...), game: str | None = Form(N
     """Upload a Google-Sheet `.xlsx` download or a device `.csv`; auto-detected by extension."""
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in (".xlsx", ".csv"):
-        raise HTTPException(415, "Upload a .xlsx (Google Sheet download) or a device .csv")
+        raise fail(415, "import_wrong_type")
     data = await read_capped(file)
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td) / (Path(file.filename).name or f"upload{suffix}")
@@ -296,14 +297,14 @@ async def import_profile(file: UploadFile = File(...), game: str | None = Form(N
         try:
             cfg, problems = load(str(tmp))
         except Exception as e:                       # openpyxl / csv failures
-            raise HTTPException(422, f"Could not read {file.filename}: {e}")
-    if problem := C.check_firmware(firmware):
+            raise fail(422, "file_unreadable", file=file.filename, reason=e)
+    if problem := firmware_problem(firmware):
         raise HTTPException(422, problem)
     # the name override is typed, not read from the file, so it follows the same line-1
     # rule as the JSON bodies (a line break or non-ASCII is a 422; a comma only warns),
     # and it goes onto the Config before the findings, so they describe what is stored
     if name and (problem := C.unsafe_text(name.replace(",", ""))):
-        raise HTTPException(422, f"name: '{name[:30]}' {problem}")
+        raise fail(422, "import_name_unsafe", name=name[:30], problem=problem)
     if name:
         cfg.name = name
     # a filename the QuadStick cannot load (a space, no .csv, nothing in A2) is put
@@ -326,23 +327,23 @@ async def import_profile(file: UploadFile = File(...), game: str | None = Form(N
         m.label = device_label(m.name, m.label)
     import_findings = _merge_findings(problems, findings_for_profile(M.Profile(firmware=firmware), cfg))
 
-    def refuse(why: str):
+    def refuse(*why: str):
         db.rollback()
-        raise HTTPException(422, detail={"message": f"Import refused: {why}",
-                                         "validation": S.ValidationOut.from_findings(import_findings).model_dump()})
+        raise refuse_with(422, "import_refused", S.ValidationOut.from_findings(import_findings).model_dump(),
+                          why=Joined(list(why), "semicolon"))
     # errors the database has no way to hold are refused up front, with the findings
     # that explain them; everything else is stored and reported, so the file can be fixed here
     if reasons := _unstorable(cfg):
-        refuse("; ".join(reasons))
+        refuse(*reasons)
     try:
         p = profile_from_config(db, cfg, game=game, firmware=firmware)
     except ValueError as e:                      # a preference key the catalog does not hold
-        refuse(str(e))
+        refuse(e.args[0] if e.args and isinstance(e.args[0], str) else str(e))
     db.add(p)
     try:
         db.commit()
     except IntegrityError as e:                  # a CHECK or FK the pre-checks did not cover
-        refuse(f"the database rejected the profile ({e.orig})")
+        refuse(Err("import_db_rejected", reason=e.orig))
     return S.ImportOut(profile=_out(_get(db, p.id)), findings=S.ValidationOut.from_findings(import_findings))
 
 
@@ -353,10 +354,9 @@ def _unstorable(cfg) -> list[str]:
     (bridge.UNKNOWN) and reported, so it can be fixed in the editor."""
     out = []
     if cfg.infrared_blocks:
-        out.append(f"the file contains {cfg.infrared_blocks} Infrared block(s), which this "
-                   "tool cannot store; importing it would re-export them as profile modes")
+        out.append(Err("import_infrared", count=cfg.infrared_blocks))
     if len(cfg.modes) > C.MAX_MODES:
-        out.append(f"{len(cfg.modes)} modes; the QuadStick allows at most {C.MAX_MODES}")
+        out.append(Msg("too_many_modes", count=len(cfg.modes), max=C.MAX_MODES))
     return out
 
 
@@ -392,8 +392,7 @@ def _export(db, profile_id, kind, filename):
     cfg = config_from_profile(p)
     findings = findings_for_profile(p, cfg)
     if has_errors(findings):
-        raise HTTPException(409, detail={"message": "Export refused: fix the validation errors first",
-                                         "validation": S.ValidationOut.from_findings(findings).model_dump()})
+        raise refuse_with(409, "export_refused", S.ValidationOut.from_findings(findings).model_dump())
     fname = filename or p.csv_filename
     _check_export_name(fname)
     out = _export_target(fname if kind == "csv" else Path(fname).with_suffix(".xlsx").name)
@@ -426,9 +425,9 @@ def _check_export_name(fname: str):
     before the device's own rule (bare name, <= 31 chars, .csv) is applied as a 422."""
     # a backslash counts as a separator too: exports/ is served as an SMB share
     if not fname or Path(fname).name != fname or Path(fname).is_absolute() or "\\" in fname:
-        raise HTTPException(400, f"filename must be a bare file name, not a path: '{fname}'")
+        raise fail(400, "export_filename_path", filename=fname)
     if problem := check_csv_filename(fname):
-        raise HTTPException(422, f"filename: {problem}")
+        raise fail(422, "export_filename_refused", problem=problem)
 
 
 def _export_target(name: str) -> Path:
@@ -440,7 +439,7 @@ def _export_target(name: str) -> Path:
     exports.mkdir(parents=True, exist_ok=True)
     out = (exports / name).resolve()
     if out.parent != exports or out.name != name:
-        raise HTTPException(400, f"'{name}' does not resolve to a file inside the exports directory")
+        raise fail(400, "export_outside", name=name)
     return out
 
 
@@ -466,7 +465,7 @@ def create_from_template(template_id: int, body: S.FromTemplateIn, db: Session =
     template, and it takes its own filename because the device picks files by name."""
     src = _get(db, template_id)
     if not src.is_template:
-        raise HTTPException(409, f"Profile {template_id} is not a starter profile")
+        raise fail(409, "not_a_template", id=template_id)
     cfg = config_from_profile(src)
     cfg.name = body.name
     cfg.filename = body.csv_filename
@@ -493,14 +492,14 @@ def duplicate_profile(profile_id: int, name: str | None = Query(None, descriptio
     independently settable."""
     src = _get(db, profile_id)
     if csv_filename and (problem := check_csv_filename(csv_filename)):
-        raise HTTPException(422, f"csv_filename: {problem}")
+        raise fail(422, "csv_filename_refused", problem=problem)
     if name and (problem := C.unsafe_text(name.replace(",", ""))):    # line 1: a comma only warns
-        raise HTTPException(422, f"name: '{name[:30]}' {problem}")
+        raise fail(422, "import_name_unsafe", name=name[:30], problem=problem)
     fname = csv_filename or C.derived_csv_filename(src.csv_filename, "copy")
     # the derived name is the server's own invention and the user never gets to shorten
     # it, so check it here rather than letting the profiles CHECK turn it into a 500
     if problem := check_csv_filename(fname):
-        raise HTTPException(422, f"csv_filename: {problem}")
+        raise fail(422, "csv_filename_refused", problem=problem)
     cfg = config_from_profile(src)
     # the default name is the filename's own stem, so name and file agree: the device
     # loads by filename and never reads the name, and a pair that disagrees is exactly
@@ -528,14 +527,13 @@ def convert_profile(profile_id: int, body: S.ConvertIn, db: Session = Depends(ge
     cfg = config_from_profile(src)
     findings = findings_for_profile(src, cfg)
     if has_errors(findings):
-        raise HTTPException(409, detail={"message": "Convert refused: fix the validation errors first",
-                                         "validation": S.ValidationOut.from_findings(findings).model_dump()})
+        raise refuse_with(409, "convert_refused", S.ValidationOut.from_findings(findings).model_dump())
     new_cfg, notes = convert(cfg, body.target)
     suffix = "ps" if body.target == "playstation" else "xbox"
     suggested = body.csv_filename or C.derived_csv_filename(src.csv_filename, suffix)
     # as in duplicate: a server-derived name must pass the device's rule before insert
     if problem := check_csv_filename(suggested):
-        raise HTTPException(422, f"csv_filename: {problem}")
+        raise fail(422, "csv_filename_refused", problem=problem)
     # as in duplicate, the default name is the suggested filename's stem so the two agree
     new_cfg.name = body.name or _stem(suggested)
     new_cfg.filename = suggested
@@ -550,23 +548,25 @@ def convert_profile(profile_id: int, body: S.ConvertIn, db: Session = Depends(ge
 
 
 # ---------------------------------------------------------------- card
+# `lang` picks the language the sheet is written in (qsprofile.i18n.LANGS); a missing
+# or unknown one is English. The finding messages on the card's Checks page stay English.
 @router.get("/{profile_id}/card.html", response_class=HTMLResponse)
-def card_html(profile_id: int, db: Session = Depends(get_session)):
+def card_html(profile_id: int, lang: str | None = None, db: Session = Depends(get_session)):
     """Printable A4 reference card (generated, never stored)."""
     p = _get(db, profile_id)
     cfg = config_from_profile(p)
-    return HTMLResponse(render(cfg, actions_for_profile(db, p), findings_for_profile(p, cfg)))
+    return HTMLResponse(render(cfg, actions_for_profile(db, p), findings_for_profile(p, cfg), lang=lang))
 
 
 @router.get("/{profile_id}/summary.html", response_class=HTMLResponse)
-def summary_html(profile_id: int, db: Session = Depends(get_session)):
+def summary_html(profile_id: int, lang: str | None = None, db: Session = Depends(get_session)):
     """Compact one-table-per-mode cheat sheet: game action | QuadStick | console button."""
     p = _get(db, profile_id)
-    return HTMLResponse(render_summary(config_from_profile(p), actions_for_profile(db, p)))
+    return HTMLResponse(render_summary(config_from_profile(p), actions_for_profile(db, p), lang=lang))
 
 
 @router.get("/{profile_id}/controls.html", response_class=HTMLResponse)
-def controls_html(profile_id: int, db: Session = Depends(get_session)):
+def controls_html(profile_id: int, lang: str | None = None, db: Session = Depends(get_session)):
     """Control table: every control down the side, every mode across the top."""
     p = _get(db, profile_id)
-    return HTMLResponse(render_controls(config_from_profile(p), actions_for_profile(db, p)))
+    return HTMLResponse(render_controls(config_from_profile(p), actions_for_profile(db, p), lang=lang))

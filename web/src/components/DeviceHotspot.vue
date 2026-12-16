@@ -10,6 +10,7 @@
  * the same.
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { Hotspot } from '@/device/layout'
 
 const props = defineProps<{
@@ -43,19 +44,17 @@ function leave() {
   emit('hover', null)
 }
 
-const mapped = computed(() =>
-  props.count === 0
-    ? 'Nothing mapped here in this mode.'
-    : props.count === 1
-      ? '1 thing mapped here in this mode.'
-      : `${props.count} things mapped here in this mode.`,
-)
+const { t } = useI18n()
+
+const mapped = computed(() => t('device.hotspot.mapped', { n: props.count }, props.count))
 
 /**
  * The accessible name carries what the tooltip says, because a tooltip that only
  * appears on hover reaches nobody using a screen reader.
  */
-const described = computed(() => `${props.name}. ${props.spot.hint} ${mapped.value}`)
+const described = computed(() =>
+  t('device.hotspot.described', { name: props.name, hint: props.spot.hint, mapped: mapped.value }),
+)
 </script>
 
 <template>

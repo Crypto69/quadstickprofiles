@@ -188,7 +188,7 @@ def test_learn_section_only_teaches_functions_the_firmware_has():
     from qsprofile.catalog import FUNCTIONS
 
     topics = (pathlib.Path(__file__).parent.parent / "web/src/learn/topics.ts").read_text()
-    demos = re.findall(r"^\s*name: '([a-z_]+)',$", topics, re.MULTILINE)
+    demos = re.findall(r"\bdemo\(\s*'([a-z_]+)',", topics)
     assert demos, "no function demos found; did topics.ts move?"
     unknown = [d for d in demos if d not in FUNCTIONS]
     assert not unknown, f"topics.ts teaches functions the firmware does not have: {unknown}"

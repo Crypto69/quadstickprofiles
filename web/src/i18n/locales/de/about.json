@@ -1,0 +1,13 @@
+{
+  "title": "Über QuadStick Profile Studio",
+  "version": "Version {version}",
+  "checkForUpdates": "Nach Updates suchen",
+  "intro": "Eine Anwendung für QuadStick-Spielprofile: Profile lesen, gegen das prüfen, was das Gerät wirklich annimmt, zwischen PlayStation- und Xbox-Tastennamen umwandeln und eine Übersichtskarte drucken. Alles läuft auf deinem eigenen Rechner – nichts wird irgendwohin hochgeladen. Das Kopieren der {csv} auf den Flash-Speicher des QuadStick bleibt bewusst Handarbeit, und die App führt dich Schritt für Schritt hindurch.",
+  "whyTitle": "Warum ich das gebaut habe",
+  "why1": "Meinen QuadStick habe ich mit der großartigen Hilfe von David Nelson von {link} bekommen, der Menschen in ganz Australien mit adaptiver Gaming-Ausrüstung versorgt. Zu verstehen, wie er funktioniert – auch wie Profile und Modi funktionieren –, war anfangs ziemlich schwierig.",
+  "why2": "Ich habe angefangen, mit den Profilen herumzuprobieren, aber diese Tabelle hat mich wahnsinnig gemacht. Sie war einfach nicht klar genug, also musste ich mir selbst beibringen, wie das Ganze funktioniert. Ich habe mir eine App gebaut, mit der ich jetzt viel schneller konfigurieren kann, und dabei sehr viel gelernt.",
+  "why3": "Hoffentlich hilft sie dir auch. Wenn ja, schreib mir – ich freue mich über Feedback und Änderungswünsche, also sag mir, wenn dir noch etwas fehlt.",
+  "moreTitle": "Mehr von MyAccessibility.ai",
+  "more": "Eine gemeinnützige Organisation, die kostenlose Barrierefreiheits-Software, 3D-Druckdateien und Ressourcen für Menschen mit Rückenmarksverletzungen und Behinderungen erstellt.",
+  "feedback": "Fragen oder Feedback:"
+}

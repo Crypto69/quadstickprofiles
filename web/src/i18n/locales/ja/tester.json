@@ -1,0 +1,185 @@
+{
+  "title": "QuadStick をテスト",
+  "lede": "吸う、吹く、リップボタン、ジョイスティックの動きを、QuadStick が報告したその瞬間に表示します。チューブを 1 本ずつ確かめることもでき、練習にも使えます。このページは読み取るだけで、デバイスの中身を変えることはありません。",
+  "loadError": "テストを読み込めませんでした：{error}",
+  "setup": {
+    "profileTitle": "テスト用プロファイルを QuadStick に入れる",
+    "profileText": "テストには専用のプロファイル {file} が必要です。QuadStick がどのモードにいて、どのチューブが使われたかをこのページに伝えます。新しいファイルとしてコピーしてください。ほかのプロファイルの番号は変わりません。",
+    "download": "{file} をダウンロード",
+    "connectTitle": "接続",
+    "insecure": "このブラウザーは、安全なページにしか USB の読み取りを許可しません。このページは別のコンピューターから暗号化されていない http で開かれています。QuadStick をつないでいるコンピューターでテストを開いてください。デスクトップアプリか、アプリの HTTPS アドレス（NAS ガイドの Tailscale の手順）を使います。",
+    "desktopNoUsb": "アプリのウィンドウからは USB を読み取れません。このコンピューターの Chrome か Edge でこのページを開いてください。",
+    "openInBrowser": "ブラウザーでテストを開く",
+    "copyAddress": "Safari や Firefox で開いた場合は、このアドレスを Chrome か Edge に貼り付けてください：{address}",
+    "browserNoUsb": "このブラウザーは USB デバイスを読み取れません。Chrome か Edge でこのページを開いてください。",
+    "connected": "接続中：{device}",
+    "plugIn": "データ通信用のケーブルで QuadStick をつなぎ、ブラウザーの一覧から選んでください。ブラウザーが覚えているので、次回からは自動で接続されます。",
+    "connect": "QuadStick を接続",
+    "disconnect": "切断"
+  },
+  "hid": {
+    "openFailed": "QuadStick は見つかりましたが、開けませんでした。QuadStick を読み取っているほかのアプリやタブを閉じてから、もう一度試してください。（{detail}）",
+    "refused": "ブラウザーに拒否されました：{detail}"
+  },
+  "legend": {
+    "sip": "吸う",
+    "puff": "吹く",
+    "gentle": "淡い色 = 弱く",
+    "next": "次にすること"
+  },
+  "mode": {
+    "heading": "モード",
+    "waiting": "QuadStick からの報告を待っています…",
+    "notConnected": "まだ接続されていません。",
+    "leds": "QuadStick は {leds} を点灯しています。",
+    "notQstest": "テスト用プロファイルではありません",
+    "notQstestText": "QuadStick が qstest のモードになっていません。選ぶには、サイドチューブを強く長く吸い、LED が qstest のファイル番号を示すまでジョイスティックを動かしてから、リップボタンを押します。",
+    "notQstestHat": "QuadStick が qstest のモードになっていません（方向キーの値は {hat}）。選ぶには、サイドチューブを強く長く吸い、LED が qstest のファイル番号を示すまでジョイスティックを動かしてから、リップボタンを押します。"
+  },
+  "guided": {
+    "heading": "ガイド付きテスト",
+    "progress": "· {section} · ステップ {step}/{total}",
+    "askMode": "{mode}に切り替え：{name}",
+    "modeN": "モード {n}",
+    "askJoy": "ジョイスティックを{direction}倒してから、中央に戻す",
+    "allTheWay": {
+      "up": "上いっぱいまで",
+      "down": "下いっぱいまで",
+      "left": "左いっぱいまで",
+      "right": "右いっぱいまで"
+    },
+    "askOne": "{tube}のチューブを{action}",
+    "askTwo": "{first} + {second}のチューブを同時に{action}",
+    "askSide": "サイドチューブを{action}",
+    "askAction": {
+      "hardSip": "強く吸う",
+      "hardPuff": "強く吹く",
+      "gentleSip": "弱く吸う",
+      "gentlePuff": "弱く吹く"
+    },
+    "askLip": "{lipButton}を押す",
+    "lipButton": "リップボタン",
+    "wrongMode": "このステップでは{mode}に戻ってください。",
+    "hintMode": "サイドチューブ：吸うと次のモード、吹くと前のモードです。黄色の輪は、モード {n} の LED を示しています。",
+    "hintJoy": "ジョイスティックが可動範囲の 85% 以上に達すると成功です。",
+    "hintInput": "終わったら力を抜いてください。結果には QuadStick が報告した内容が表示されます。",
+    "registered": "認識されました：{got}",
+    "notAsked": "指示と違います。QuadStick の報告：{got}。もう一度やってみてください。",
+    "done": "完了：{total} 件中 {passed} 件が指示どおりに認識されました。",
+    "intro": "テストを始めると、すべてのチューブを 1 本ずつ順番に案内します。セクションを 1 つだけ選ぶこともできます。",
+    "start": "テストを開始",
+    "startAgain": "最初からやり直す",
+    "skip": "スキップ",
+    "back": "戻る",
+    "oneSection": "セクションを選ぶ：",
+    "section": {
+      "joystick": "ジョイスティック",
+      "hard": "強く",
+      "gentle": "弱く",
+      "combinations": "組み合わせ",
+      "everything": "すべて"
+    }
+  },
+  "step": {
+    "goToMode": "モード {n} に切り替え",
+    "joy": {
+      "up": "ジョイスティックを上いっぱいまで",
+      "down": "ジョイスティックを下いっぱいまで",
+      "left": "ジョイスティックを左いっぱいまで",
+      "right": "ジョイスティックを右いっぱいまで"
+    },
+    "modeReached": "モード {n}、{name}",
+    "reached": {
+      "up": "上に {pct}% まで到達（X {x}、Y {y}）",
+      "down": "下に {pct}% まで到達（X {x}、Y {y}）",
+      "left": "左に {pct}% まで到達（X {x}、Y {y}）",
+      "right": "右に {pct}% まで到達（X {x}、Y {y}）"
+    },
+    "skipped": "スキップ",
+    "and": " + "
+  },
+  "input": {
+    "lip": "リップボタン",
+    "hardSip": "強く吸う（{where}）",
+    "hardPuff": "強く吹く（{where}）",
+    "gentleSip": "弱く吸う（{where}）",
+    "gentlePuff": "弱く吹く（{where}）",
+    "where": {
+      "left": "左のチューブ",
+      "center": "中央のチューブ",
+      "right": "右のチューブ",
+      "side": "サイドチューブ",
+      "two": "{first} + {second}のチューブ"
+    }
+  },
+  "tube": {
+    "left": "左",
+    "center": "中央",
+    "right": "右"
+  },
+  "live": {
+    "heading": "現在の入力",
+    "buttons": "ボタン：{list}",
+    "buttonSeparator": "、",
+    "nothing": "何も押されていません。",
+    "joystick": "ジョイスティック {value}",
+    "stick": "X {x}（{xPct}）、Y {y}（{yPct}）",
+    "toward": {
+      "up": "上 {pct}",
+      "down": "下 {pct}",
+      "left": "左 {pct}",
+      "right": "右 {pct}"
+    }
+  },
+  "button": {
+    "square": "四角",
+    "cross": "バツ",
+    "circle": "丸",
+    "triangle": "三角",
+    "touchpad": "タッチパッド"
+  },
+  "results": {
+    "heading": "結果",
+    "number": "#",
+    "asked": "指示",
+    "registered": "認識された入力",
+    "outcome": "判定",
+    "skipped": "スキップ"
+  },
+  "photo": {
+    "left": "左",
+    "center": "中央",
+    "right": "右",
+    "side": "サイドチューブ",
+    "lip": "リップ",
+    "pressed": "押下中",
+    "press": "押す",
+    "sip": "吸う",
+    "puff": "吹く",
+    "gentleSip": "弱く吸う",
+    "gentlePuff": "弱く吹く",
+    "changeMode": "吸う ▸ / 吹く ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "ジョイスティック",
+      "help": "ジョイスティックを上下左右に動かしてください。値はリアルタイムで表示されます。リップボタンも使えます。"
+    },
+    "2": {
+      "name": "強く吸う・吹く",
+      "help": "マウスピースの 3 本のチューブのどれかを、強く吸うか吹いてください。"
+    },
+    "3": {
+      "name": "弱く吸う・吹く",
+      "help": "マウスピースの 3 本のチューブのどれかを、弱く吸うか吹いてください。"
+    },
+    "4": {
+      "name": "組み合わせ",
+      "help": "2 本のチューブを同時に使います。左 + 中央、または右 + 中央を、強く、または弱く。サイドチューブを弱く吸う・吹くと、ここにも表示されます（強く吸う・吹くとモードが切り替わります）。"
+    },
+    "5": {
+      "name": "すべて",
+      "help": "1 本のチューブで行う入力を、強く・弱くともすべて同時に試せます。自由に練習してください。強く吸ったときに、途中で「弱く吸う」としても認識されてしまうかどうかがわかります。"
+    }
+  }
+}

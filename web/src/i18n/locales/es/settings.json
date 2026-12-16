@@ -1,0 +1,79 @@
+{
+  "page": {
+    "title": "El QuadStick",
+    "heading": "Los ajustes propios del QuadStick",
+    "lede": "Se aplican sea cual sea el perfil cargado. Un perfil puede fijar su propio valor para cualquiera de ellos, y ese valor manda mientras está cargado.",
+    "importButton": "Importar {file}…",
+    "exportButton": "Exportar {file}",
+    "exportDisabled": "Todavía no hay nada que exportar, o hay errores que corregir",
+    "chooseFile": "Elige un {file} para importar",
+    "notSaved": "Esos valores no se guardaron.",
+    "firmwareLabel": "Firmware del QuadStick",
+    "firmwareHint": "Decide qué modos de emulación de mando ocultan la memoria flash. El dispositivo del dueño usa la versión {firmware}.",
+    "driveHidden": "El modo de emulación {mode} oculta la memoria flash en el firmware {firmware}. Si lo pones para todo el dispositivo, se aplica a todos los perfiles en cada arranque: no podrías copiar un archivo corregido, y recuperar la memoria requiere un reinicio por hardware. Elige un modo que la deje visible, o ponlo solo en un perfil.",
+    "driveUnknown": "Esta aplicación no conoce el firmware {firmware}, así que no puede saber si el modo de emulación {mode} deja visible la memoria flash. Si lo pones para todo el dispositivo, una suposición equivocada oculta la memoria para todos los perfiles.",
+    "loading": "Cargando…",
+    "inheritedFrom": "el valor integrado del propio QuadStick",
+    "checks": "Comprobaciones"
+  },
+  "precedence": {
+    "device": "{here}: el {file} del dispositivo. {link}",
+    "here": "Aquí",
+    "howItWorks": "Cómo funciona",
+    "profile": "Luego **el perfil**, mientras ese archivo está cargado.",
+    "mode": "Luego **un modo** dentro de él, mientras ese modo está activo."
+  },
+  "bar": {
+    "notSavedYet": "Aún no se ha guardado.",
+    "savedExport": "Guardado. Exporta el archivo y cópialo en la memoria flash.",
+    "undo": "Deshacer mis cambios",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "saved": "Guardado"
+  },
+  "exported": {
+    "title": "Pon estos ajustes en el QuadStick",
+    "wasSaved": "{file} se guardó.",
+    "savedTo": "Guardado en {path}.",
+    "cancelled": "No se guardó: se canceló el cuadro de diálogo Guardar.",
+    "serverWrote": "El servidor también lo escribió en {path}.",
+    "stepCopy": "Copia {file} en el nivel superior de la memoria flash del QuadStick, sustituyendo el que ya está allí.",
+    "stepReplug": "Expulsa la unidad y luego desconecta y vuelve a conectar el QuadStick: solo vuelve a leer su unidad al encenderse. Al arrancar borra todos los archivos que no son .csv (salvo {file}) y todos los que empiezan por punto, así que guarda las copias de seguridad fuera del QuadStick.",
+    "stepDefault": "No toques {file}: es un perfil, no un archivo de ajustes, y si se estropea, oculta la unidad.",
+    "done": "Hecho"
+  },
+  "editor": {
+    "findLabel": "Buscar un ajuste",
+    "findPlaceholder": "umbral, ratón, volumen…",
+    "showAdvanced": "Mostrar los de ajuste fino ({count})",
+    "setCount": "Aquí hay {n} ajuste fijado. | Aquí hay {n} ajustes fijados.",
+    "blankDecidedBy": "Lo que dejes en blanco lo decide {from}.",
+    "theQuadStick": "el QuadStick",
+    "noMatch": "Nada coincide con “{search}”.",
+    "otherCategory": "Otros",
+    "groupCount": "{set} de {total} fijados"
+  },
+  "field": {
+    "on": "Activado",
+    "off": "Desactivado",
+    "notSet": "(sin fijar)",
+    "leaveItTo": "Que lo decida {from}",
+    "leaveItToValue": "Que lo decida {from} ({value})",
+    "range": "de {min} a {max}",
+    "rangeUnit": "de {min} a {max} {unit}",
+    "atLeast": "{min} o más",
+    "atLeastUnit": "{min} {unit} o más",
+    "upTo": "hasta {max}",
+    "upToUnit": "hasta {max} {unit}",
+    "rangeNormally": "{range}; normalmente {default}",
+    "notSetHere": "No se fija aquí: lo decide {from}.",
+    "notSetHereValue": "No se fija aquí: lo decide {from} ({value}).",
+    "unsetLabel": "Dejar de fijar {label} aquí",
+    "unset": "Quitar",
+    "units": {
+      "percent": "por ciento",
+      "milliseconds": "milisegundos",
+      "rawAxisCounts": "unidades brutas del eje"
+    }
+  }
+}

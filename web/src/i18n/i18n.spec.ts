@@ -12,11 +12,18 @@ import {
   setLocale,
 } from '@/i18n'
 import LanguagePicker from '@/components/LanguagePicker.vue'
-import en from './locales/en.json'
+import en from './locales/en'
 
 type Tree = { [k: string]: string | Tree }
 
-const files = import.meta.glob<Tree>('./locales/*.json', { eager: true, import: 'default' })
+const files = import.meta.glob<Tree>('./locales/*/*.json', { eager: true, import: 'default' })
+
+/** Every language's files, by language, then by file name (its top-level key). */
+const byLanguage: Record<string, Record<string, Tree>> = {}
+for (const [path, tree] of Object.entries(files)) {
+  const [, code, name] = path.match(/^\.\/locales\/([^/]+)\/(.+)\.json$/)!
+  ;(byLanguage[code!] ??= {})[name!] = tree
+}
 
 function flatten(tree: Tree, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {}
@@ -28,20 +35,30 @@ function flatten(tree: Tree, prefix = ''): Record<string, string> {
   return out
 }
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+/** The {placeholders} a message uses, each once: a plural branch may repeat one or leave it out. */
+const placeholders = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort()
 const branches = (s: string) => s.split('|').length
+/** RichText's marks: **bold** and `code`. A translation keeps as many as the English. */
+const marks = (s: string) => [(s.match(/\*\*/g) ?? []).length, (s.match(/`/g) ?? []).length]
 
 const source = flatten(en as Tree)
 
 describe('the language files', () => {
-  it('has a file for every language the menu offers, and no other', () => {
-    const codes = Object.keys(files).map((p) => p.replace('./locales/', '').replace('.json', ''))
-    expect(codes.sort()).toEqual(LOCALES.map((l) => l.code).sort())
+  it('has a folder for every language the menu offers, and no other', () => {
+    expect(Object.keys(byLanguage).sort()).toEqual(LOCALES.map((l) => l.code).sort())
+  })
+
+  it('imports every English file (the English index lists them by hand, for the types)', () => {
+    expect(Object.keys(en).sort()).toEqual(Object.keys(byLanguage.en!).sort())
   })
 
   for (const { code } of LOCALES.filter((l) => l.code !== 'en')) {
     describe(code, () => {
-      const messages = flatten(files[`./locales/${code}.json`]!)
+      const messages = flatten(byLanguage[code] ?? {})
+
+      it('has the same files as English', () => {
+        expect(Object.keys(byLanguage[code] ?? {}).sort()).toEqual(Object.keys(byLanguage.en!).sort())
+      })
 
       it('translates every English message (a shipped language has no English holes)', () => {
         expect(Object.keys(source).filter((k) => !(k in messages))).toEqual([])
@@ -57,6 +74,7 @@ describe('the language files', () => {
           if (english === undefined) continue
           expect(placeholders(text), k).toEqual(placeholders(english))
           expect(branches(text), k).toBe(branches(english))
+          expect(marks(text), k).toEqual(marks(english))
         }
       })
     })
@@ -73,9 +91,18 @@ describe('matchLocale', () => {
   })
 
   it('skips languages it does not have', () => {
-    expect(matchLocale(['ja-JP', 'es-AR'])).toBe('es')
-    expect(matchLocale(['ja-JP'])).toBeNull()
+    expect(matchLocale(['sv-SE', 'es-AR'])).toBe('es')
+    expect(matchLocale(['sv-SE'])).toBeNull()
     expect(matchLocale([])).toBeNull()
+  })
+
+  it('offers Simplified Chinese only to someone who reads it', () => {
+    expect(matchLocale(['zh-CN'])).toBe('zh-CN')
+    expect(matchLocale(['zh-Hans-CN'])).toBe('zh-CN')
+    expect(matchLocale(['zh-SG'])).toBe('zh-CN')
+    expect(matchLocale(['zh-TW'])).toBeNull()
+    expect(matchLocale(['zh-Hant-HK', 'ja-JP'])).toBe('ja')
+    expect(matchLocale(['ko-KR'])).toBe('ko')
   })
 })
 

@@ -10,9 +10,12 @@
  * space, so it scales with the image.
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import frontPhoto from '@/assets/front.webp'
 import { FRONT_HOLES, FRONT_LEDS, ledsFor } from '@/device/layout'
-import type { Stick, TesterInput, Tube } from '@/tester/decode'
+import { actionKey, type Stick, type TesterInput, type Tube } from '@/tester/decode'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   /** The mode the device is in, when the qstest marker says. */
@@ -35,13 +38,6 @@ const TUBE_OF: Record<string, Tube> = {
   mp_center: 'center',
   mp_right: 'right',
   right: 'side',
-}
-const TUBE_LABEL: Record<Tube, string> = {
-  left: 'left',
-  center: 'centre',
-  right: 'right',
-  side: 'side tube',
-  lip: 'lip',
 }
 const TUBE_R = 34
 /** How far above its tube the action label sits. The centre one sits higher so a
@@ -72,28 +68,33 @@ const aimed = computed<Set<Tube>>(() => {
   return new Set(t.input.tubes)
 })
 
-/** What to write above a tube: what it is doing, else what to do with it. */
-function actText(t: Tube): { text: string; cls: string } | null {
-  const a = props.lit[t]
-  if (a) {
-    const text = a.action === 'press' ? 'PRESSED' : `${a.level === 'gentle' ? 'gentle ' : ''}${a.action}`
-    return { text: text.toUpperCase(), cls: a.action }
-  }
-  const tg = props.target
-  if (!tg || !aimed.value.has(t)) return null
-  if ('mode' in tg) return { text: 'SIP ▸ / PUFF ◂', cls: 'aim' }
-  const i = tg.input
-  if (i.action === 'press') return { text: 'PRESS', cls: 'aim' }
-  return { text: `${i.level === 'gentle' ? 'gentle ' : ''}${i.action}`.toUpperCase(), cls: 'aim' }
+/** A sip or puff as written on the photo: SIP, GENTLE PUFF… */
+function actionWord(a: Pick<TesterInput, 'action' | 'level'>): string {
+  if (a.level !== 'gentle') return t(a.action === 'puff' ? 'tester.photo.puff' : 'tester.photo.sip')
+  return t(`tester.photo.${actionKey(a)}`)
 }
 
-function tubeClass(t: Tube) {
-  const a = props.lit[t]
+/** What to write above a tube: what it is doing, else what to do with it. */
+function actText(tube: Tube): { text: string; cls: string } | null {
+  const a = props.lit[tube]
+  if (a) {
+    return { text: a.action === 'press' ? t('tester.photo.pressed') : actionWord(a), cls: a.action }
+  }
+  const tg = props.target
+  if (!tg || !aimed.value.has(tube)) return null
+  if ('mode' in tg) return { text: t('tester.photo.changeMode'), cls: 'aim' }
+  const i = tg.input
+  if (i.action === 'press') return { text: t('tester.photo.press'), cls: 'aim' }
+  return { text: actionWord(i), cls: 'aim' }
+}
+
+function tubeClass(tube: Tube) {
+  const a = props.lit[tube]
   return [
     'tube',
     a && a.action,
     a && a.level === 'gentle' && 'soft',
-    aimed.value.has(t) && !a && 'aim',
+    aimed.value.has(tube) && !a && 'aim',
   ]
 }
 
@@ -132,16 +133,16 @@ const dot = computed(() => {
       <circle :cx="dot.x" :cy="dot.y" r="13" class="stick-dot" />
     </g>
 
-    <g v-for="t in tubes" :key="t.tube">
-      <circle :class="tubeClass(t.tube)" :cx="t.x" :cy="t.y" :r="TUBE_R" />
-      <text class="partlabel" :x="t.x" :y="t.y - 46">{{ TUBE_LABEL[t.tube] }}</text>
+    <g v-for="hole in tubes" :key="hole.tube">
+      <circle :class="tubeClass(hole.tube)" :cx="hole.x" :cy="hole.y" :r="TUBE_R" />
+      <text class="partlabel" :x="hole.x" :y="hole.y - 46">{{ t(`tester.photo.${hole.tube}`) }}</text>
       <text
-        v-if="actText(t.tube)"
-        :class="['actlabel', actText(t.tube)?.cls]"
-        :x="t.x"
-        :y="t.y - actLift(t.tube)"
+        v-if="actText(hole.tube)"
+        :class="['actlabel', actText(hole.tube)?.cls]"
+        :x="hole.x"
+        :y="hole.y - actLift(hole.tube)"
       >
-        {{ actText(t.tube)?.text }}
+        {{ actText(hole.tube)?.text }}
       </text>
     </g>
 
@@ -153,7 +154,7 @@ const dot = computed(() => {
       :height="LIP.h"
       rx="8"
     />
-    <text class="partlabel" :x="LIP.x + LIP.w / 2" :y="LIP.y + LIP.h / 2 + 8">lip</text>
+    <text class="partlabel" :x="LIP.x + LIP.w / 2" :y="LIP.y + LIP.h / 2 + 8">{{ t('tester.photo.lip') }}</text>
     <text
       v-if="actText('lip')"
       :class="['actlabel', actText('lip')?.cls]"

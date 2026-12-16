@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "本应用不认识固件 {firmware}，因此无法判断在模拟模式 {mode} 下闪存盘是否仍然可见。尝试之前，请先在驱动器上保留一个确认可用的配置文件。",
+  "parts": {
+    "left": "左",
+    "centre": "中",
+    "right": "右",
+    "leftHole": "左孔",
+    "centreHole": "中孔",
+    "rightHole": "右孔",
+    "sideTube": "侧管",
+    "lipButton": "唇键",
+    "joystick": "摇杆",
+    "statusLeds": "状态指示灯",
+    "topJack": "上插孔",
+    "lipJack": "唇键插孔",
+    "bottomJack": "下插孔",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "吹嘴的左孔。对它吸气或吹气，轻重均可。",
+    "centreHole": "吹嘴的中孔。对它吸气或吹气，轻重均可。",
+    "rightHole": "吹嘴的右孔。对它吸气或吹气，轻重均可。",
+    "sideTube": "右侧单独固定的那根管子。通常用来切换模式。",
+    "lipButton": "吹嘴下方的按垫。用嘴唇或下巴按压。",
+    "joystick": "吹嘴后面的圆盘。移动头部来推动它。",
+    "jack": "{jack}：开关输入 {first} 和 {second}。"
+  },
+  "strengths": {
+    "softPuff": "轻吹",
+    "puff": "重吹",
+    "sip": "重吸",
+    "softSip": "轻吸"
+  },
+  "combos": {
+    "leftCentre": "左 + 中",
+    "rightCentre": "右 + 中",
+    "leftRight": "左 + 右",
+    "allThree": "三孔同时"
+  },
+  "hotspot": {
+    "mapped": "此模式下这里没有映射。 | 此模式下这里有 1 项映射。 | 此模式下这里有 {n} 项映射。",
+    "described": "{name}。{hint}{mapped}"
+  },
+  "view": {
+    "frontAlt": "QuadStick 正面：吹嘴、侧管、唇键和摇杆",
+    "rearAlt": "QuadStick 背面，显示 {top}、{lip}、{bottom} 和 {usb} 插孔",
+    "ledKey": "在 {mode} 中，QuadStick 的指示灯为：{leds}。",
+    "pickHint": "点击图片中的某个部位，只查看它的作用。",
+    "sipPuffHint": "吸气是把空气吸进来；吹气是把空气吹出去。轻吸或轻吹要温和，QuadStick 会发出哔声。重吸或重吹要用力，它会发出咔哒声。",
+    "showingOnly": "只显示{part}。",
+    "showWholeDevice": "显示整个设备",
+    "mouthpieceHeading": "吹嘴和侧管",
+    "hideUnused": "隐藏未使用的",
+    "hiddenSummary": "显示 {total} 个部位中的 {shown} 个，以及 {totalPressures} 种气压中的 {shownPressures} 种。 | 显示 {total} 个部位中的 {shown} 个，以及 {totalPressures} 种气压中的 {shownPressures} 种。",
+    "untickFree": "取消勾选后，就能给空闲的部位分配功能。",
+    "nothingOnPart": "此模式下{part}上没有任何映射。",
+    "nothingOnMouthpiece": "此模式下吹嘴和侧管上没有任何映射。",
+    "untickThere": "取消勾选后，就能在这里分配功能。",
+    "pressure": "气压",
+    "combosHeading": "两个或三个孔同时使用",
+    "joystickEmpty": "此模式下摇杆上没有任何映射，在这里不起作用。",
+    "jacksHeading": "开关插孔",
+    "jackNumbering": "编号以外壳上印的为准：上插孔是 **7–8**，不是 3–4。"
+  },
+  "profiles": {
+    "title": "QuadStick 上的文件",
+    "reading": "正在读取驱动器 {name}。",
+    "needsPermission": "驱动器 {name} 已插入。请按 {choose}，再按 {open}（只需一次），让应用获得使用它的权限。",
+    "openButton": "打开",
+    "plugIn": "请插上 QuadStick。应用会查找名为 {name} 的驱动器。",
+    "chooseDrive": "选择驱动器…",
+    "useDifferentDrive": "使用其他驱动器…",
+    "loading": "正在加载…",
+    "emptyLive": "插上之后，上面的配置文件会显示在这里，并附有选择每个文件所用的指示灯组合。",
+    "emptyBrowser": "在上方备份 QuadStick 后，上面的配置文件会显示在这里，并附有选择每个文件所用的指示灯组合。",
+    "untilThen": "在此之前，这里显示的是最新备份（{when}）中的内容。",
+    "fromBackup": "来自 {when} 的备份。更改驱动器上的内容后，请重新备份。",
+    "howToPick": "选择配置文件：在侧管上长时间重吸，移动摇杆直到指示灯对上，然后按唇键。",
+    "noneOnDrive": "驱动器上没有配置文件。",
+    "noneInBackup": "该备份中没有配置文件。",
+    "fileHeading": "文件",
+    "lightsHeading": "指示灯",
+    "profileHeading": "配置文件",
+    "pastMax": "超过 {max} 个：QuadStick 无法选择它",
+    "skipped": "未列出：{files}。QuadStick 会跳过文件名中含有 {prefs} 的文件，所以永远无法选择它。重命名后才能作为配置文件使用。"
+  },
+  "leds": {
+    "cannotPick": "QuadStick 无法选择这个文件"
+  },
+  "drive": {
+    "desktopOnlyWrite": "只有桌面版应用才能写入驱动器。"
+  }
+}

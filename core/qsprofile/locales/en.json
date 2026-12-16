@@ -1,0 +1,613 @@
+{
+  "catalog": {
+    "tube": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "left_center": "Left + Center",
+      "right_center": "Right + Center",
+      "left_right": "Left + Right",
+      "triple": "All three",
+      "right_mode": "Right + Side tube",
+      "side": "Side tube"
+    },
+    "direction": {
+      "up": "up",
+      "down": "down",
+      "left": "left",
+      "right": "right",
+      "N": "N",
+      "NE": "NE",
+      "E": "E",
+      "SE": "SE",
+      "S": "S",
+      "SW": "SW",
+      "W": "W",
+      "NW": "NW"
+    },
+    "input": {
+      "tubeSip": "{tube} sip",
+      "tubeSoftSip": "{tube} soft sip",
+      "tubePuff": "{tube} puff",
+      "tubeSoftPuff": "{tube} soft puff",
+      "lip": "Lip button",
+      "lip_soft": "Lip button (soft)",
+      "joystick": "Joystick {direction}",
+      "joystickInner": "Joystick {direction} (inner)",
+      "center": "Joystick centred",
+      "any_direction": "Joystick any direction",
+      "switchInput": "Switch input {n}",
+      "constant": "Always on",
+      "none": "No input"
+    },
+    "legacy": {
+      "push": "Push on the joystick (older name)",
+      "right_sip_long": "Side tube long sip (older name)",
+      "right_puff_long": "Side tube long puff (older name)",
+      "bluetooth_status": "Bluetooth connected (older name)"
+    },
+    "jack": {
+      "bottom_in": "bottom 'In' jack",
+      "usb_a": "USB-A jack",
+      "lip": "Lip button jack",
+      "top_in": "top 'In 7-8' jack"
+    },
+    "output": {
+      "x": "✕",
+      "circle": "○",
+      "square": "□",
+      "triangle": "△",
+      "left_1": "L1",
+      "left_2": "L2",
+      "left_3": "L3",
+      "right_1": "R1",
+      "right_2": "R2",
+      "right_3": "R3",
+      "select": "Share",
+      "start": "Options",
+      "ps3": "PS",
+      "touch": "Touchpad",
+      "dpad_N": "D-pad N",
+      "dpad_NE": "D-pad NE",
+      "dpad_E": "D-pad E",
+      "dpad_SE": "D-pad SE",
+      "dpad_S": "D-pad S",
+      "dpad_SW": "D-pad SW",
+      "dpad_W": "D-pad W",
+      "dpad_NW": "D-pad NW",
+      "left_joy_up": "Left stick up",
+      "left_joy_down": "Left stick down",
+      "left_joy_left": "Left stick left",
+      "left_joy_right": "Left stick right",
+      "right_joy_up": "Right stick up",
+      "right_joy_down": "Right stick down",
+      "right_joy_left": "Right stick left",
+      "right_joy_right": "Right stick right",
+      "increment_mode": "Next mode",
+      "decrement_mode": "Previous mode",
+      "load_file": "Choose profile file",
+      "reset_quadstick": "Reset QuadStick",
+      "ps4_authentication": "Re-authenticate USB",
+      "brightness_up": "LEDs brighter",
+      "brightness_down": "LEDs dimmer",
+      "volume_up": "Volume up",
+      "volume_down": "Volume down",
+      "mouse_left": "Mouse left",
+      "mouse_right": "Mouse right",
+      "mouse_up": "Mouse up",
+      "mouse_down": "Mouse down",
+      "mouse_wheel_up": "Wheel up",
+      "mouse_wheel_down": "Wheel down",
+      "mouse_pan_left": "Pan left",
+      "mouse_pan_right": "Pan right",
+      "mouse_left_button": "Left click",
+      "mouse_right_button": "Right click",
+      "mouse_middle_button": "Middle click",
+      "mouse_back": "Mouse back",
+      "mouse_forward": "Mouse forward",
+      "acceleration_x_right": "Accel x_right",
+      "acceleration_x_left": "Accel x_left",
+      "acceleration_y_fore": "Accel y_fore",
+      "acceleration_y_aft": "Accel y_aft",
+      "acceleration_z_up": "Accel z_up",
+      "acceleration_z_down": "Accel z_down",
+      "gyroscope_x_cw": "Gyro x cw",
+      "gyroscope_x_ccw": "Gyro x ccw",
+      "gyroscope_y_cw": "Gyro y cw",
+      "gyroscope_y_ccw": "Gyro y ccw",
+      "gyroscope_z_cw": "Gyro z cw",
+      "gyroscope_z_ccw": "Gyro z ccw",
+      "gyroscope_cw": "Gyro cw",
+      "gyroscope_ccw": "Gyro ccw",
+      "touch_up": "Touchpad swipe up",
+      "touch_down": "Touchpad swipe down",
+      "touch_left": "Touchpad swipe left",
+      "touch_right": "Touchpad swipe right",
+      "xac_left_A": "XAC left A",
+      "xac_left_B": "XAC left B",
+      "xac_left_LB": "XAC left LB",
+      "xac_left_LS": "XAC left LS",
+      "xac_left_menu": "XAC left menu",
+      "xac_left_view": "XAC left view",
+      "xac_left_up": "XAC left up",
+      "xac_left_down": "XAC left down",
+      "xac_right_X": "XAC right X",
+      "xac_right_Y": "XAC right Y",
+      "xac_right_RB": "XAC right RB",
+      "xac_right_RS": "XAC right RS",
+      "xac_right_menu": "XAC right menu",
+      "xac_right_view": "XAC right view",
+      "xac_right_up": "XAC right up",
+      "xac_right_down": "XAC right down",
+      "digital_out_1": "Relay 1",
+      "digital_out_2": "Relay 2",
+      "digital_out_3": "Relay 3",
+      "digital_out_4": "Relay 4",
+      "digital_out1_on": "Relay 1 on",
+      "digital_out1_off": "Relay 1 off",
+      "digital_out1_toggle": "Relay 1 toggle",
+      "digital_out2_on": "Relay 2 on",
+      "digital_out2_off": "Relay 2 off",
+      "digital_out2_toggle": "Relay 2 toggle",
+      "digital_out3_on": "Relay 3 on",
+      "digital_out3_off": "Relay 3 off",
+      "digital_out3_toggle": "Relay 3 toggle",
+      "digital_out4_on": "Relay 4 on",
+      "digital_out4_off": "Relay 4 off",
+      "digital_out4_toggle": "Relay 4 toggle",
+      "none": "No output"
+    },
+    "outputPattern": {
+      "keyboard": "Key {key}",
+      "ir": "IR {code}"
+    },
+    "function": {
+      "normal": "on while the input is active",
+      "toggle": "one action turns it on, the next turns it off",
+      "repeat": "auto-fires while held",
+      "pulse": "one short press per action",
+      "duty": "on-time scales with how hard you sip or puff",
+      "greater_than": "on above a pressure threshold",
+      "less_than": "on below a pressure threshold",
+      "force_off": "forces the output off",
+      "delayed_latch": "hold to latch, tap for momentary",
+      "delay_off": "stays on briefly after you release",
+      "delay_on": "starts after a short delay",
+      "tap": "short tap presses, long hold does nothing",
+      "increment_value": "steps the value up",
+      "decrement_value": "steps the value down"
+    },
+    "emulation": {
+      "0": "QuadStick native (composite HID: PC, Mac, PS3, Brook adapters)",
+      "1": "DualShock 3",
+      "2": "x360ce",
+      "3": "Xbox 360",
+      "4": "DualShock 4 (PS4 / PS5 via adapter)",
+      "5": "Nintendo Switch",
+      "6": "DualShock 4, no USB drive",
+      "7": "DualShock 4 wireless passthrough"
+    },
+    "pref": {
+      "joystick_deflection_maximum": {
+        "label": "Joystick sensitivity",
+        "description": "How far the stick has to move for a full signal, also called full deflection. Lower is more sensitive, because a smaller push does the same thing."
+      },
+      "joystick_deflection_minimum": {
+        "label": "Joystick center dead zone",
+        "description": "How far the stick has to move before it counts. Larger is less sensitive near the center, which stops a resting stick drifting."
+      },
+      "deflection_multiplier_up": {
+        "label": "Up deflection multiplier",
+        "description": "Brings up level with the other directions. Larger is more sensitive going up."
+      },
+      "deflection_multiplier_down": {
+        "label": "Down deflection multiplier",
+        "description": "Brings down level with the other directions. Larger is more sensitive going down."
+      },
+      "deflection_multiplier_left": {
+        "label": "Left deflection multiplier",
+        "description": "Brings left level with the other directions. Larger is more sensitive going left."
+      },
+      "deflection_multiplier_right": {
+        "label": "Right deflection multiplier",
+        "description": "Brings right level with the other directions. Larger is more sensitive going right."
+      },
+      "joystick_D_Pad_inner": {
+        "label": "Inner D-Pad ring",
+        "description": "Where the inner D-Pad ring starts, out from the center. It waits a moment first, so you can pass through it."
+      },
+      "joystick_D_Pad_outer": {
+        "label": "Outer D-Pad ring",
+        "description": "Where the outer D-Pad ring starts, out from the center. Past this line the direction fires at once."
+      },
+      "joystick_dead_zone_shape": {
+        "label": "Circular dead zone",
+        "description": "Makes the center dead zone round instead of square, so it feels the same in every direction."
+      },
+      "anti_dead_zone": {
+        "label": "Anti dead zone",
+        "description": "Adds a fixed push to every stick reading, in the direction the stick is pointing, to get past a dead zone the game adds of its own. Zero is off."
+      },
+      "joystick_warning": {
+        "label": "Joystick warning deflection",
+        "description": "Your QuadStick ignores this. Older ones warned you here for pushing the stick too far."
+      },
+      "joystick_alarm": {
+        "label": "Joystick alarm deflection",
+        "description": "Your QuadStick ignores this. Older ones sounded an alarm here for pushing the stick too far."
+      },
+      "enable_auto_zero": {
+        "label": "Auto zero the sensors",
+        "description": "Your QuadStick ignores this and forces it back to off."
+      },
+      "sip_puff_threshold_soft": {
+        "label": "Soft sip/puff threshold",
+        "description": "Pressure where a soft sip or puff starts to count. Lower it if soft sips take too much breath."
+      },
+      "sip_puff_threshold": {
+        "label": "Normal sip/puff threshold",
+        "description": "Pressure where a normal sip or puff counts. QMP calls this the hard threshold, but it is what the ordinary sip and puff controls use. Raise it if soft sips keep firing the normal one."
+      },
+      "sip_puff_delay_soft": {
+        "label": "Soft sip/puff delay",
+        "description": "How long a soft sip or puff waits before it counts. Longer ignores a breath you did not mean."
+      },
+      "sip_puff_delay_hard": {
+        "label": "Hard sip/puff delay",
+        "description": "How long you hold a sip or puff before it counts as a long one. On the side tube that is how long you sip to switch game files. The clock starts at the normal threshold, and 0 fires at once."
+      },
+      "sip_puff_maximum": {
+        "label": "Sip/puff maximum pressure",
+        "description": "Pressure that gives a full signal. Lower it if you cannot reach full strength."
+      },
+      "sip_threshold_soft": {
+        "label": "Soft sip threshold",
+        "description": "Soft threshold for sips only. Leave it at 0 to use the shared soft threshold."
+      },
+      "sip_threshold": {
+        "label": "Normal sip threshold",
+        "description": "Normal threshold for sips only. Leave it at 0 to use the shared normal threshold."
+      },
+      "sip_maximum": {
+        "label": "Sip maximum vacuum",
+        "description": "Full signal point for sips only. Leave it at 0 to use the shared maximum."
+      },
+      "puff_threshold_soft": {
+        "label": "Soft puff threshold",
+        "description": "Soft threshold for puffs only. Leave it at 0 to use the shared soft threshold."
+      },
+      "puff_threshold": {
+        "label": "Normal puff threshold",
+        "description": "Normal threshold for puffs only. Leave it at 0 to use the shared normal threshold."
+      },
+      "puff_maximum": {
+        "label": "Puff maximum pressure",
+        "description": "Full signal point for puffs only. Leave it at 0 to use the shared maximum."
+      },
+      "enable_left_side_tube": {
+        "label": "Use the left side tube",
+        "description": "Swaps the side tubes so the left one does mode control, for people who reach the left more easily."
+      },
+      "lip_position_minimum": {
+        "label": "Lip sensor minimum",
+        "description": "How far the lip plate has to move before it counts. Raise it if it fires when you rest your lip."
+      },
+      "lip_position_maximum": {
+        "label": "Lip sensor maximum",
+        "description": "How far the lip plate moves for a full signal. Lower it if you cannot reach full strength."
+      },
+      "mouse_speed": {
+        "label": "Mouse speed",
+        "description": "How fast the pointer moves for the same push on the stick."
+      },
+      "mouse_response_curve": {
+        "label": "Mouse response curve",
+        "description": "How a push turns into pointer speed. Parabolic gives fine control near the center and speed at the edge.",
+        "options": {
+          "0": "Linear",
+          "1": "Parabolic",
+          "2": "Steeper parabolic"
+        }
+      },
+      "volume": {
+        "label": "Speaker volume",
+        "description": "How loud the QuadStick's own beeps are."
+      },
+      "brightness": {
+        "label": "LED brightness",
+        "description": "How bright the mode lights on the case are."
+      },
+      "enable_rumble": {
+        "label": "Rumble",
+        "description": "In DualShock 3 mode only, plays the game's rumble as a tone on the QuadStick's own speaker."
+      },
+      "bluetooth_device_mode": {
+        "label": "Bluetooth device mode",
+        "description": "What the QuadStick pretends to be over Bluetooth."
+      },
+      "bluetooth_authentication_mode": {
+        "label": "Bluetooth authentication mode",
+        "description": "How much pairing the QuadStick asks for. Sent to the radio as its SA setting, so it only matters while Bluetooth is on."
+      },
+      "bluetooth_connection_mode": {
+        "label": "Bluetooth connection mode",
+        "description": "Whether the QuadStick waits to be connected to or connects out itself. Sent to the radio as its SM setting."
+      },
+      "bluetooth_remote_address": {
+        "label": "Bluetooth remote address",
+        "description": "The Bluetooth address the QuadStick connects out to. Leave it empty unless QuadStick support gave you one. Sixteen characters at most."
+      },
+      "bluetooth_remote_adapter": {
+        "label": "Bluetooth remote adapter",
+        "description": "Makes the QuadStick a Bluetooth adapter for something else. It stops reading its own mouthpiece and stick while this is on and the Bluetooth device mode is ssp."
+      },
+      "bluetooth_throttle": {
+        "label": "Bluetooth throttle",
+        "description": "Smallest gap the QuadStick leaves between Bluetooth sends."
+      },
+      "digital_out_1": {
+        "label": "Digital output 1",
+        "description": "Turns output jack 1 on or off. A mode cannot change it."
+      },
+      "digital_out_2": {
+        "label": "Digital output 2",
+        "description": "Turns output jack 2 on or off. A mode cannot change it."
+      },
+      "digital_out_3": {
+        "label": "Digital output 3",
+        "description": "Turns output jack 3 on or off. A mode cannot change it."
+      },
+      "digital_out_4": {
+        "label": "Digital output 4",
+        "description": "Turns output jack 4 on or off. A mode cannot change it."
+      },
+      "enable_swap_inputs": {
+        "label": "Swap inputs with the side tube",
+        "description": "Lets the side tube swap your inputs over."
+      },
+      "enable_select_files": {
+        "label": "Select files with the side tube",
+        "description": "Lets the side tube pick which profile file the QuadStick loads."
+      },
+      "enable_usb_a_host": {
+        "label": "USB-A host mode",
+        "description": "Newer QuadSticks only. Lets a controller plugged into the USB-A port feed the USB 1 and USB 2 inputs, unless USB-A device mode is on."
+      },
+      "enable_DS3_emulation": {
+        "label": "USB emulation mode",
+        "description": "Which controller the QuadStick pretends to be. The console has to know the one you pick. Modes 2 and 3 are both Xbox on a PC and they are not the same trade. On mode 2 the QuadStick is a plain gamepad, and a program on the computer has to turn it into an Xbox controller: QuadStick Manager does this while it is open, and x360ce does it per game. With neither running, a game asking you to press A sees no controller at all. Mode 3 needs nothing running, because the QuadStick reports itself as a real Xbox 360 controller, but that is the only thing it offers on that mode: no keyboard, no mouse and no drive."
+      },
+      "titan_two": {
+        "label": "Titan Two adapter",
+        "description": "Newer QuadSticks only. Tells the QuadStick it reaches a PS4 through a Titan Two. Turn it on only if you use one."
+      },
+      "enable_usb_a_device": {
+        "label": "USB-A device mode",
+        "description": "Which USB socket the QuadStick appears on. Zero is its own port; above zero is the USB-A socket, and that also turns off USB-A host mode."
+      },
+      "enable_usb_comm": {
+        "label": "Voice commands over USB",
+        "description": "Lets voice commands arrive over the USB cable."
+      },
+      "usb_1_multiplier_up": {
+        "label": "USB 1 up multiplier",
+        "description": "Boosts up on the left stick of a controller plugged into the USB-A port."
+      },
+      "usb_1_multiplier_down": {
+        "label": "USB 1 down multiplier",
+        "description": "Boosts down on the left stick of a controller plugged into the USB-A port."
+      },
+      "usb_1_multiplier_left": {
+        "label": "USB 1 left multiplier",
+        "description": "Boosts left on the left stick of a controller plugged into the USB-A port."
+      },
+      "usb_1_multiplier_right": {
+        "label": "USB 1 right multiplier",
+        "description": "Boosts right on the left stick of a controller plugged into the USB-A port."
+      },
+      "usb_2_multiplier_up": {
+        "label": "USB 2 up multiplier",
+        "description": "Boosts up on the right stick of a controller plugged into the USB-A port."
+      },
+      "usb_2_multiplier_down": {
+        "label": "USB 2 down multiplier",
+        "description": "Boosts down on the right stick of a controller plugged into the USB-A port."
+      },
+      "usb_2_multiplier_left": {
+        "label": "USB 2 left multiplier",
+        "description": "Boosts left on the right stick of a controller plugged into the USB-A port."
+      },
+      "usb_2_multiplier_right": {
+        "label": "USB 2 right multiplier",
+        "description": "Boosts right on the right stick of a controller plugged into the USB-A port."
+      },
+      "usb_1_dead_zone": {
+        "label": "USB 1 dead zone",
+        "description": "Newer QuadSticks only. Dead zone for a controller on the USB-A port, counted in raw axis steps rather than percent. 128 or more kills the axis."
+      },
+      "usb_2_dead_zone": {
+        "label": "USB 2 dead zone",
+        "description": "Newer QuadSticks only, and your QuadStick ignores it anyway: both sticks on the USB-A port use the USB 1 dead zone."
+      },
+      "watchdog_disable": {
+        "label": "Disable the watchdog",
+        "description": "Was meant to stop the QuadStick restarting itself when it locks up. Your QuadStick ignores it."
+      },
+      "debug": {
+        "label": "Debug output level",
+        "description": "Any value above zero turns the QuadStick's console output on."
+      }
+    },
+    "prefCategory": {
+      "joystick": "Joystick",
+      "sipAndPuff": "Sip and puff",
+      "lipSensor": "Lip sensor",
+      "mouse": "Mouse",
+      "soundAndLights": "Sound and lights",
+      "bluetooth": "Bluetooth",
+      "inputsAndOutputs": "Inputs and outputs",
+      "usbAndCompatibility": "USB and compatibility",
+      "advanced": "Advanced"
+    }
+  },
+  "card": {
+    "listSeparator": ", ",
+    "sequence": "{first} then {next}",
+    "softVariant": "{name} (soft)",
+    "legend": {
+      "sip": "Sip = draw air in",
+      "puff": "Puff = blow out"
+    },
+    "strength": {
+      "softPuff": "Soft puff",
+      "puff": "Puff",
+      "sip": "Sip",
+      "softSip": "Soft sip"
+    },
+    "glyph": {
+      "increment_mode": "Mode +",
+      "decrement_mode": "Mode –",
+      "load_file": "File"
+    },
+    "fnWord": {
+      "toggle": "toggle",
+      "repeat": "auto-fire",
+      "pulse": "tap",
+      "delay_on": "after delay",
+      "delay_off": "held after release",
+      "tap": "tap",
+      "delayed_latch": "hold to latch",
+      "force_off": "release",
+      "duty": "pressure",
+      "greater_than": "above",
+      "less_than": "below",
+      "increment_value": "step up",
+      "decrement_value": "step down"
+    },
+    "chip": {
+      "after": "after {inputs}"
+    },
+    "joystick": {
+      "name": "Joystick",
+      "dir": {
+        "up": "forward",
+        "down": "back",
+        "left": "left",
+        "right": "right"
+      },
+      "leftStick": "Left stick",
+      "rightStick": "Right stick",
+      "stickLine": "{stick} {action} ({directions})",
+      "dpad": "D-pad",
+      "dpadLine": "{dpad} {zones}",
+      "dpadZone": "{zone} {action}",
+      "alsoHolds": "Pushing {direction} also holds {button}",
+      "nothing": "Joystick does nothing in this mode"
+    },
+    "lip": {
+      "press": "Press",
+      "softPress": "Soft press",
+      "switchN": "Switch {n}"
+    },
+    "switching": "{input} → {result}",
+    "led": {
+      "lit": "LED {n} {colour}",
+      "none": "no LEDs lit",
+      "colour": {
+        "purple": "purple",
+        "blue": "blue",
+        "red": "red"
+      },
+      "letter": {
+        "purple": "P",
+        "blue": "B",
+        "red": "R"
+      }
+    },
+    "photo": {
+      "alt": "The front of the QuadStick: the three mouthpiece holes, the side tube, the {lip} and the joystick",
+      "statusLeds": "Status LEDs",
+      "sideTubeNote": "changes mode",
+      "lipNote": "press with lip or chin",
+      "joystickNote": "move the whole head",
+      "ledsNote": "which mode is on"
+    },
+    "settingsInMode": "Settings in this mode",
+    "reference": {
+      "title": "{game} QuadStick reference",
+      "subtitle": "QuadStick profile reference — {file}",
+      "modes": "Modes",
+      "consoleNames": "Console names",
+      "output": "Output",
+      "softHardNote": "A soft sip or puff is gentle — the QuadStick beeps. A hard one is firm — it clicks. Left + Center means sip or puff on both holes at once.",
+      "modesHeading": "Modes in this profile",
+      "ledNote": "The five lights show which mode is active. Modes 1–5 light one purple light; 6–9 keep light 5 purple and add one more. From mode 10 light 5 turns blue (alone for 10, with one purple light for 11–14), and red for 15 and 16. The letter in each dot is its colour: {p} purple, {b} blue, {r} red.",
+      "changingMode": "Changing mode",
+      "profileFileNote": "To change to a different profile file: long hard sip on the side tube, move the joystick until the lights show the file you want, then press the lip.",
+      "notUsed": "Not used in this mode",
+      "switches": "Switches",
+      "freeInputs": "Free inputs in this mode: {inputs}",
+      "print": "Print this card",
+      "printHint": "{n} mode pages on A4. Your browser's print dialog can also save it as a PDF."
+    },
+    "checks": {
+      "title": "Checks",
+      "subtitle": "what the profile builder would flag before export",
+      "severity": {
+        "error": "Error",
+        "warning": "Warning",
+        "info": "Info"
+      },
+      "mode": "Mode {mode}",
+      "row": "row {row}",
+      "modeRow": "Mode {mode} row {row}",
+      "line": "{severity} · {where}: {message}",
+      "lineNoWhere": "{severity}: {message}",
+      "none": "No problems found."
+    },
+    "summary": {
+      "title": "{game} QuadStick summary",
+      "subtitle": "QuadStick summary — {file}",
+      "overviewSubtitle": "every command, once — {file}",
+      "overviewLead": "Every command once. In the Mode column a filled dot means the command works in that mode; an arrow means the command changes mode. The per-mode tables follow.",
+      "game": "Game",
+      "quadstick": "QuadStick",
+      "mode": "Mode",
+      "note": "Note",
+      "print": "Print this summary",
+      "printHint": "Page 1 lists every command once, with dots for the modes it works in; then one compact table per mode. For the diagram and the full grid, print the detailed sheets instead."
+    },
+    "dots": {
+      "next": "Steps to the next mode",
+      "previous": "Steps to the previous mode",
+      "loadFile": "Loads another profile",
+      "modes": "Modes {list}",
+      "mode": "Mode {n}"
+    },
+    "controls": {
+      "title": "{game} QuadStick control table",
+      "subtitle": "every control, every mode — {file}",
+      "zone": {
+        "left": "Left hole",
+        "center": "Center hole",
+        "right": "Right hole",
+        "combo": "Two or three holes at once",
+        "digital": "Switch jacks",
+        "usb": "USB devices",
+        "other": "Other inputs"
+      },
+      "noModes": "This profile has no modes, so there are no controls to list.",
+      "noControls": "No control is set in any mode yet.",
+      "captionOne": "Mode {n} of {total}",
+      "captionMany": "Modes {first} to {last} of {total}",
+      "control": "Control",
+      "pastLimit": "Past the {max} modes the QuadStick reads",
+      "print": "Print this table",
+      "printHint": "Every control down the side, every mode across the top, up to {n} modes to a landscape page.",
+      "dashNote": "A dash means the control does nothing in that mode. A control that does nothing in any mode on a page is not listed on that page.",
+      "thenNote": "A control with “then” is done in that order, one after the other. Doing only one part does nothing.",
+      "wordsHeading": "What the words mean",
+      "fnMeaning": "{description}."
+    }
+  }
+}

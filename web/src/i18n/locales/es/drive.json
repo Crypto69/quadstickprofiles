@@ -1,0 +1,83 @@
+{
+  "fileCount": "{n} archivo | {n} archivos",
+  "size": {
+    "bytes": "{n} byte | {n} bytes",
+    "kb": "{n} KB",
+    "mb": "{n} MB"
+  },
+  "powersOn": "Solo lee su memoria al encenderse.",
+  "backup": {
+    "title": "Copia de seguridad del QuadStick",
+    "justSaved": "Copia hecha: {n} archivo, el {when}. | Copia hecha: {n} archivos, el {when}.",
+    "lastBackedUp": "Última copia: **{when}** ({n} archivo). | Última copia: **{when}** ({n} archivos).",
+    "never": "Todavía no hay ninguna copia.",
+    "hintLive": "Conecta el QuadStick y pulsa “Hacer copia del QuadStick”. La aplicación lee directamente la unidad {name}. Cada archivo se guarda aquí con la fecha, para que puedas dejar la memoria exactamente como estaba.",
+    "hintChoose": "Conecta el QuadStick y, cuando se te pida, elige su unidad. Cada archivo se guarda aquí con la fecha, para que puedas dejar la memoria exactamente como estaba.",
+    "hintBrowser": "Tu navegador te pregunta antes de enviar los archivos, que solo van a esta aplicación.",
+    "emptyFolder": "Esa carpeta no tiene archivos. Elige la propia unidad del QuadStick.",
+    "backingUp": "Haciendo la copia…",
+    "backUp": "Hacer copia del QuadStick",
+    "restore": "Restaurar una copia…",
+    "chooseDrive": "Elige la unidad del QuadStick que quieres copiar"
+  },
+  "restore": {
+    "title": "Restaurar una copia",
+    "which": "¿Qué copia?",
+    "saveTitle": "Guarda la copia.",
+    "saveText": "Viene en un solo archivo, {file}.",
+    "openTitle": "Abre el .zip.",
+    "openText": "Dentro está el {n} archivo de la memoria. | Dentro están los {n} archivos de la memoria.",
+    "copyTitle": "Copia esos archivos en el nivel superior de la unidad del QuadStick.",
+    "copyText": "Elige “Reemplazar” cuando se te pregunte. Los archivos de la unidad que no están en la copia se quedan ahí; bórralos si quieres la memoria exactamente como estaba.",
+    "ejectTitle": "Expulsa la unidad y luego desconecta y vuelve a conectar el QuadStick.",
+    "savedTo": "Guardada en {path}.",
+    "cancelled": "No se guardó: se canceló el cuadro de diálogo Guardar.",
+    "savedAs": "Guardada como {file}.",
+    "confirmDelete": "¿Eliminar la copia del {when}? No se puede deshacer.",
+    "keep": "Conservarla",
+    "yesDelete": "Sí, eliminarla",
+    "delete": "Eliminar esta copia",
+    "close": "Cerrar",
+    "saveAgain": "Volver a guardarla",
+    "save": "Guardar la copia (.zip)"
+  },
+  "replace": {
+    "open": "Poner mis perfiles en el QuadStick…",
+    "title": "Poner mis perfiles en el QuadStick",
+    "chooseFirstTip": "Elige primero la unidad",
+    "plugInFirstTip": "Conecta primero el QuadStick",
+    "chooseFirst": "Elige primero la unidad.",
+    "plugInFirst": "Conecta primero el QuadStick.",
+    "done": "Hecho. La memoria del QuadStick tiene ahora {n} perfil y ya puedes desconectarlo. | Hecho. La memoria del QuadStick tiene ahora {n} perfiles y ya puedes desconectarlo.",
+    "before": "La memoria tal como estaba queda en la copia del **{when}**.",
+    "unplug": "Desconecta el QuadStick y vuelve a conectarlo.",
+    "steps": {
+      "backingUp": "Haciendo copia de la memoria…",
+      "preparing": "Preparando los perfiles…",
+      "writing": "Escribiendo en la memoria…"
+    },
+    "notPluggedIn": "El QuadStick no está conectado. No se cambió nada.",
+    "intro": "Marca los perfiles que quieres poner en el QuadStick. Sustituyen a los perfiles que tiene ahora. La aplicación hace antes una copia de la memoria, para que puedas volver a dejarla como estaba.",
+    "loading": "Cargando…",
+    "none": "Todavía no hay perfiles en la página Perfiles.",
+    "legend": "Perfiles",
+    "hasErrors": "Tiene {n} error, así que no se puede poner. {fix} | Tiene {n} errores, así que no se puede poner. {fix}",
+    "fixIt": "Corregirlo",
+    "afterTitle": "El QuadStick después",
+    "alreadyThere": "(ya está)",
+    "keptDefault": "{file} se queda como está: ninguno de los perfiles marcados se llama así. El QuadStick arranca con él.",
+    "removed": "Se quitan de la memoria: {files}. Siguen en la copia.",
+    "othersStay": "{file} y todos los demás archivos de la memoria se quedan como están. Lo que está guardado en la aplicación va a la memoria.",
+    "errorBackup": "La copia del **{when}** tiene la memoria tal como estaba. Restáurala si el QuadStick no funciona bien.",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "write": "Hacer copia y poner {n} perfil | Hacer copia y poner {n} perfiles",
+    "problems": {
+      "none": "Marca al menos un perfil.",
+      "twice": "Hay dos perfiles marcados que se llaman {file}. Desmarca uno de ellos.",
+      "prefsName": "{file} lleva prefs.csv en el nombre, así que el QuadStick nunca lo ofrecería.",
+      "tooMany": "Son {n} perfiles; el QuadStick solo puede elegir entre {max}. Desmarca algunos.",
+      "tooManyWithDefault": "Son {n} perfiles contando default.csv; el QuadStick solo puede elegir entre {max}. Desmarca algunos."
+    }
+  }
+}

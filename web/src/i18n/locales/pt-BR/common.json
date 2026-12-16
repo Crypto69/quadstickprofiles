@@ -1,0 +1,8 @@
+{
+  "close": "Fechar",
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe.",
+    "back": "Voltar à biblioteca"
+  }
+}

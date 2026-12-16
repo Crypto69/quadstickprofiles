@@ -11,7 +11,8 @@
  * the user picking it once. The browser remembers that choice, so the next
  * visit reconnects without asking.
  */
-import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { i18n } from '@/i18n'
 import type { Report } from './decode'
 
 /** Measured on the owner's unit. Other identities (16D0:092D after a profile
@@ -105,7 +106,12 @@ export function useQuadStickHid(onReport: (r: Report) => void) {
   const device = shallowRef<HIDDeviceLike | null>(null)
   const connected = ref(false)
   const report = shallowRef<Report | null>(null)
-  const error = ref('')
+  /** What went wrong, kept as a message key so a language change rewords it. */
+  const failure = ref<{ key: 'openFailed' | 'refused'; detail: string } | null>(null)
+  const error = computed(() =>
+    failure.value ? i18n.global.t(`tester.hid.${failure.value.key}`, { detail: failure.value.detail }) : '',
+  )
+  const detailOf = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
   function feed(r: Report) {
     report.value = r
@@ -118,14 +124,12 @@ export function useQuadStickHid(onReport: (r: Report) => void) {
   }
 
   async function use(d: HIDDeviceLike) {
-    error.value = ''
+    failure.value = null
     if (device.value && device.value !== d) await drop()
     try {
       if (!d.opened) await d.open()
     } catch (e) {
-      error.value =
-        'The QuadStick was found but could not be opened. Close any other app or tab that is ' +
-        `reading it, then try again. (${e instanceof Error ? e.message : String(e)})`
+      failure.value = { key: 'openFailed', detail: detailOf(e) }
       return
     }
     d.addEventListener('inputreport', onInput)
@@ -154,7 +158,7 @@ export function useQuadStickHid(onReport: (r: Report) => void) {
       const chosen = pick(await hid.requestDevice({ filters: GAMEPAD_FILTERS }))
       if (chosen) await use(chosen)
     } catch (e) {
-      error.value = `The browser refused: ${e instanceof Error ? e.message : String(e)}`
+      failure.value = { key: 'refused', detail: detailOf(e) }
     }
   }
 

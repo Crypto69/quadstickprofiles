@@ -9,6 +9,7 @@
  * on a device, so the editor will not invent or alter one.
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import FunctionPicker from './FunctionPicker.vue'
 import type { EditMapping } from '@/stores/document'
 import { useCatalogStore } from '@/stores/catalog'
@@ -16,6 +17,8 @@ import { useDocumentStore } from '@/stores/document'
 import { findingText } from '@/i18n/findings'
 
 const ROW_OFFSET = 4 // data rows start at spreadsheet row 4
+
+const { t } = useI18n()
 
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
@@ -91,9 +94,20 @@ function unknownInput(m: EditMapping) {
 }
 
 function why(m: EditMapping) {
-  if (m.kind === 'preference') return 'A setting for this mode only — kept as it is'
-  if (m.inputs.length > 1) return 'A sequence — kept as it is'
+  if (m.kind === 'preference') return t('rows.table.whyPreference')
+  if (m.inputs.length > 1) return t('rows.table.whySequence')
   return ''
+}
+
+/** Output groups the page names in words; any other group id shows as it is. */
+const GROUPS = new Set(['button', 'dpad', 'stick', 'system', 'keyboard', 'ir', 'other', 'unknown'])
+function groupLabel(grp: string) {
+  return GROUPS.has(grp) ? t(`rows.shared.outputGroup.${grp}`) : grp
+}
+
+/** A sequence's inputs, in order, as the file names them: "a then b then c". */
+function sequenceText(m: EditMapping) {
+  return m.inputs.reduce((before, after) => t('rows.shared.then', { before, after }))
 }
 
 function update(m: EditMapping, patch: Partial<EditMapping>) {
@@ -134,27 +148,26 @@ const rowProblems = computed(() => {
     <div class="toolbar">
       <label class="check">
         <input v-model="hideUnused" type="checkbox" :disabled="!unusedCount" />
-        Hide the {{ unusedCount }} {{ unusedCount === 1 ? 'row' : 'rows' }} nothing triggers
+        {{ t('rows.table.hideUnused', { n: unusedCount }, unusedCount) }}
       </label>
       <p v-if="hideUnused" class="hint" role="status">
-        Showing {{ rows.length }} of {{ allRows.length }}. The hidden rows are still in
-        the file, and the row numbers below are still the file's own.
+        {{ t('rows.table.showing', { shown: rows.length, total: allRows.length }) }}
       </p>
     </div>
 
     <div class="scroll">
       <table>
         <caption class="sr-only">
-          Every row of this mode, in the order the QuadStick reads them
+          {{ t('rows.table.caption') }}
         </caption>
         <thead>
           <tr>
-            <th class="rownum">Row</th>
-            <th>Output</th>
-            <th>How it behaves</th>
-            <th>Input</th>
-            <th>Note</th>
-            <th><span class="sr-only">Actions</span></th>
+            <th class="rownum">{{ t('rows.table.colRow') }}</th>
+            <th>{{ t('rows.table.colOutput') }}</th>
+            <th>{{ t('rows.table.colFunction') }}</th>
+            <th>{{ t('rows.table.colInput') }}</th>
+            <th>{{ t('rows.table.colNote') }}</th>
+            <th><span class="sr-only">{{ t('rows.table.colActions') }}</span></th>
           </tr>
         </thead>
         <tbody>
@@ -165,9 +178,9 @@ const rowProblems = computed(() => {
             <!-- a preference override row: key in A, value in C -->
             <template v-if="m.kind === 'preference'">
               <td class="mono">{{ m.output }}</td>
-              <td colspan="2">
-                set to <b>{{ m.value }}</b> while this mode is active
-              </td>
+              <i18n-t keypath="rows.table.preferenceValue" tag="td" colspan="2" scope="global">
+                <template #value><b>{{ m.value }}</b></template>
+              </i18n-t>
             </template>
 
             <template v-else>
@@ -176,14 +189,14 @@ const rowProblems = computed(() => {
                   v-if="editable(m)"
                   class="cell"
                   :value="m.output"
-                  :aria-label="`Output on row ${row}`"
+                  :aria-label="t('rows.table.outputAria', { row })"
                   @change="update(m, { output: ($event.target as HTMLSelectElement).value })"
                 >
-                  <option value="" disabled>choose…</option>
+                  <option value="" disabled>{{ t('rows.table.choose') }}</option>
                   <option v-if="unknownOutput(m)" :value="unknownOutput(m)!">
-                    (current) {{ unknownOutput(m) }}
+                    {{ t('rows.shared.current', { value: unknownOutput(m) }) }}
                   </option>
-                  <optgroup v-for="g in outputGroups" :key="g.grp" :label="g.grp">
+                  <optgroup v-for="g in outputGroups" :key="g.grp" :label="groupLabel(g.grp)">
                     <option v-for="o in g.items" :key="o.name" :value="o.name">{{ o.shown }}</option>
                   </optgroup>
                 </select>
@@ -195,7 +208,7 @@ const rowProblems = computed(() => {
                   v-if="editable(m)"
                   class="cell cell--button mono"
                   type="button"
-                  :aria-label="`How row ${row} behaves: ${fnText(m)}`"
+                  :aria-label="t('rows.table.functionAria', { row, function: fnText(m) })"
                   :aria-expanded="expandedKey === m.key"
                   @click="toggleFunction(m)"
                 >
@@ -209,18 +222,18 @@ const rowProblems = computed(() => {
                   v-if="editable(m)"
                   class="cell"
                   :value="m.inputs[0] ?? ''"
-                  :aria-label="`Input on row ${row}`"
+                  :aria-label="t('rows.table.inputAria', { row })"
                   @change="setInput(m, ($event.target as HTMLSelectElement).value)"
                 >
-                  <option value="">— nothing (unused row) —</option>
+                  <option value="">{{ t('rows.table.noInput') }}</option>
                   <option v-if="unknownInput(m)" :value="unknownInput(m)!">
-                    (current) {{ unknownInput(m) }}
+                    {{ t('rows.shared.current', { value: unknownInput(m) }) }}
                   </option>
                   <option v-for="i in inputOptions" :key="i.name" :value="i.name">
                     {{ docStore.inputName(i.name, i.label ?? i.name) }}
                   </option>
                 </select>
-                <span v-else class="mono">{{ m.inputs.join(' then ') }}</span>
+                <span v-else class="mono">{{ sequenceText(m) }}</span>
               </td>
             </template>
 
@@ -230,7 +243,7 @@ const rowProblems = computed(() => {
                 class="cell"
                 type="text"
                 :value="m.comment ?? ''"
-                :aria-label="`Note on row ${row}`"
+                :aria-label="t('rows.table.noteAria', { row })"
                 @input="update(m, { comment: ($event.target as HTMLInputElement).value || null })"
               />
               <span v-else class="hint">{{ why(m) }}</span>
@@ -241,10 +254,10 @@ const rowProblems = computed(() => {
                 v-if="editable(m)"
                 class="btn btn--small btn--quiet btn--danger"
                 type="button"
-                :aria-label="`Delete row ${row}`"
+                :aria-label="t('rows.table.deleteAria', { row })"
                 @click="remove(m)"
               >
-                Delete
+                {{ t('rows.table.delete') }}
               </button>
             </td>
           </tr>
@@ -257,7 +270,7 @@ const rowProblems = computed(() => {
                 :params="m.params"
                 @update="(fn, params) => update(m, { function: fn, params })"
               />
-              <button class="btn btn--small" type="button" @click="expandedKey = null">Done</button>
+              <button class="btn btn--small" type="button" @click="expandedKey = null">{{ t('rows.table.done') }}</button>
             </td>
           </tr>
           </template>
@@ -266,22 +279,19 @@ const rowProblems = computed(() => {
     </div>
 
     <p v-if="hideUnused && !rows.length" class="hint">
-      Every row in this mode is waiting for an input. Untick the box above to see them.
+      {{ t('rows.table.allUnused') }}
     </p>
 
     <!-- problems, tied to the row they are on -->
     <ul v-if="rowProblems.length" class="row-problems">
       <li v-for="p in rowProblems" :key="p.id" :class="p.severity">
-        <b>Row {{ p.row }}</b> · {{ p.message }}
+        <b>{{ t('rows.table.problemRow', { row: p.row }) }}</b> · {{ p.message }}
       </li>
     </ul>
 
     <div class="row">
-      <button class="btn btn--small" type="button" @click="add">Add a row</button>
-      <p class="hint">
-        Notes stay in this app. The QuadStick never sees them, and it stops reading a
-        mode at the first row with no output.
-      </p>
+      <button class="btn btn--small" type="button" @click="add">{{ t('rows.table.addRow') }}</button>
+      <p class="hint">{{ t('rows.table.notesHint') }}</p>
     </div>
   </div>
 </template>

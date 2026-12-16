@@ -3,23 +3,29 @@
 // its progress, and what to do once it is checked. Closing it does not stop the
 // download; the header button keeps showing how far it is.
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ModalDialog from './ModalDialog.vue'
 import { useUpdate } from '@/composables/useUpdate'
 import { parseNotes } from '@/lib/releaseNotes'
 
 const update = useUpdate()
+const { t, n } = useI18n()
 const s = update.state
 
 const app = computed(() => s.value.app || 'QuadStick Profile Studio')
 const title = computed(() =>
   ['idle', 'checking', 'current'].includes(s.value.status) || !s.value.latest
-    ? 'Check for updates'
-    : 'Update available',
+    ? t('update.title.check')
+    : t('update.title.available'),
 )
 const notes = computed(() => parseNotes(s.value.notes ?? ''))
-const mb = (n = 0) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0)
+/** Megabytes in the page's language: one decimal under 10 MB, none above. */
+function mb(bytes = 0) {
+  const digits = bytes < 1e7 ? 1 : 0
+  return n(bytes / 1e6, { minimumFractionDigits: digits, maximumFractionDigits: digits })
+}
 const showAgain = computed(() =>
-  s.value.os === 'windows' ? 'Show the zip again' : 'Show the disk image again',
+  s.value.os === 'windows' ? t('update.showZipAgain') : t('update.showDiskImageAgain'),
 )
 
 function tryAgain() {
@@ -37,21 +43,22 @@ function tryAgain() {
   >
     <div class="update">
       <div id="update-status" role="status" aria-live="polite">
-        <p v-if="s.status === 'checking'">Looking for a new version…</p>
+        <p v-if="s.status === 'checking'">{{ t('update.looking') }}</p>
         <p v-else-if="s.status === 'current' || (s.status === 'idle' && !s.latest)">
-          {{ app }} {{ s.current }} is the newest version.
+          {{ t('update.newest', { app, version: s.current ?? '' }) }}
         </p>
         <template v-else-if="s.latest">
           <p class="lead">
-            <strong>{{ app }} {{ s.latest }} is available.</strong> You have {{ s.current }}.
+            <strong>{{ t('update.available', { app, version: s.latest }) }}</strong>
+            {{ t('update.youHave', { version: s.current ?? '' }) }}
           </p>
           <template v-if="s.status === 'downloading'">
-            <progress :value="update.percent.value" max="100" aria-label="Download">
-              {{ update.percent.value }}%
+            <progress :value="update.percent.value" max="100" :aria-label="t('update.progressLabel')">
+              {{ t('update.percent', { percent: update.percent.value }) }}
             </progress>
-            <p class="hint">Downloading… {{ mb(s.received) }} of {{ mb(s.size) }} MB</p>
+            <p class="hint">{{ t('update.downloadingSize', { received: mb(s.received), size: mb(s.size) }) }}</p>
           </template>
-          <p v-else-if="s.status === 'verifying'">Checking the download…</p>
+          <p v-else-if="s.status === 'verifying'">{{ t('update.verifying') }}</p>
           <p v-else-if="s.status === 'ready'" class="ready">{{ s.message }}</p>
         </template>
         <p v-if="s.status === 'error'" class="error">{{ s.message }}</p>
@@ -64,7 +71,7 @@ function tryAgain() {
           type="button"
           @click="update.download()"
         >
-          Download update
+          {{ t('update.download') }}
         </button>
         <button
           v-else-if="s.status === 'downloading'"
@@ -72,7 +79,7 @@ function tryAgain() {
           type="button"
           @click="update.cancel()"
         >
-          Cancel download
+          {{ t('update.cancel') }}
         </button>
         <button
           v-else-if="s.status === 'ready'"
@@ -83,7 +90,7 @@ function tryAgain() {
           {{ showAgain }}
         </button>
         <button v-else-if="s.status === 'error'" class="btn btn--primary" type="button" @click="tryAgain">
-          Try again
+          {{ t('update.tryAgain') }}
         </button>
         <a
           v-if="s.page && (s.latest || s.status === 'error')"
@@ -91,12 +98,12 @@ function tryAgain() {
           :href="s.page"
           target="_blank"
           rel="noopener noreferrer"
-          >Open the release page</a
+          >{{ t('update.releasePage') }}</a
         >
       </div>
 
-      <section v-if="s.latest && notes.length" class="notes" aria-label="What's new">
-        <h3>What's new in {{ s.latest }}</h3>
+      <section v-if="s.latest && notes.length" class="notes" :aria-label="t('update.whatsNew')">
+        <h3>{{ t('update.whatsNewIn', { version: s.latest }) }}</h3>
         <template v-for="(b, i) in notes" :key="i">
           <h4 v-if="b.kind === 'heading'">
             <template v-for="(p, j) in b.parts" :key="j">{{ p.text }}</template>

@@ -1,0 +1,79 @@
+{
+  "page": {
+    "title": "Le QuadStick",
+    "heading": "Les réglages propres du QuadStick",
+    "lede": "Ils s’appliquent quel que soit le profil chargé. Un profil peut donner sa propre valeur à chacun d’eux, et elle l’emporte tant qu’il est chargé.",
+    "importButton": "Importer {file}…",
+    "exportButton": "Exporter {file}",
+    "exportDisabled": "Rien à exporter pour l’instant, ou des erreurs restent à corriger",
+    "chooseFile": "Choisissez un {file} à importer",
+    "notSaved": "Ces valeurs n’ont pas été enregistrées.",
+    "firmwareLabel": "Firmware du QuadStick",
+    "firmwareHint": "Détermine quels modes d’émulation de manette masquent la mémoire flash. L’appareil du propriétaire a le firmware {firmware}.",
+    "driveHidden": "Le mode d’émulation {mode} masque la mémoire flash avec le firmware {firmware}. Réglé pour tout l’appareil, cela s’applique à chaque profil à chaque démarrage : vous ne pourriez pas y copier un fichier corrigé, et récupérer le lecteur demande une réinitialisation matérielle. Choisissez un mode qui le laisse visible, ou réglez-le plutôt dans un seul profil.",
+    "driveUnknown": "Cette application ne connaît pas le firmware {firmware} ; elle ne peut donc pas savoir si le mode d’émulation {mode} laisse la mémoire flash visible. Réglé pour tout l’appareil, une erreur masquerait le lecteur pour chaque profil.",
+    "loading": "Chargement…",
+    "inheritedFrom": "la valeur intégrée du QuadStick",
+    "checks": "Vérifications"
+  },
+  "precedence": {
+    "device": "{here} : le {file} de l’appareil. {link}",
+    "here": "Ici",
+    "howItWorks": "Comment ça marche",
+    "profile": "Puis **le profil**, tant que ce fichier est chargé.",
+    "mode": "Puis **un mode** de ce profil, tant que ce mode est actif."
+  },
+  "bar": {
+    "notSavedYet": "Pas encore enregistré.",
+    "savedExport": "Enregistré. Exportez le fichier et copiez-le sur la mémoire flash.",
+    "undo": "Annuler mes modifications",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "saved": "Enregistré"
+  },
+  "exported": {
+    "title": "Mettre ces réglages sur le QuadStick",
+    "wasSaved": "{file} a été enregistré.",
+    "savedTo": "Enregistré dans {path}.",
+    "cancelled": "Pas enregistré : la fenêtre d’enregistrement a été annulée.",
+    "serverWrote": "Le serveur l’a aussi écrit dans {path}.",
+    "stepCopy": "Copiez {file} à la racine de la mémoire flash du QuadStick, en remplaçant celui qui s’y trouve déjà.",
+    "stepReplug": "Éjectez le lecteur, puis débranchez et rebranchez le QuadStick : il ne relit son lecteur qu’à la mise sous tension. Au démarrage, il supprime tous les fichiers qui ne sont pas des .csv (sauf {file}) et tous les fichiers dont le nom commence par un point : gardez donc vos sauvegardes ailleurs que sur le QuadStick.",
+    "stepDefault": "Ne touchez pas à {file} : c’est un profil, pas des réglages, et l’abîmer masque le lecteur.",
+    "done": "Terminé"
+  },
+  "editor": {
+    "findLabel": "Chercher un réglage",
+    "findPlaceholder": "seuil, souris, volume…",
+    "showAdvanced": "Afficher les réglages pointus ({count})",
+    "setCount": "{n} réglage est défini ici. | {n} réglages sont définis ici.",
+    "blankDecidedBy": "Tout ce qui reste vide est décidé par {from}.",
+    "theQuadStick": "le QuadStick",
+    "noMatch": "Rien ne correspond à « {search} ».",
+    "otherCategory": "Autres",
+    "groupCount": "{set} définis sur {total}"
+  },
+  "field": {
+    "on": "Activé",
+    "off": "Désactivé",
+    "notSet": "(non défini)",
+    "leaveItTo": "Laisser décider {from}",
+    "leaveItToValue": "Laisser décider {from} ({value})",
+    "range": "{min} à {max}",
+    "rangeUnit": "{min} à {max} {unit}",
+    "atLeast": "{min} ou plus",
+    "atLeastUnit": "{min} {unit} ou plus",
+    "upTo": "jusqu’à {max}",
+    "upToUnit": "jusqu’à {max} {unit}",
+    "rangeNormally": "{range}, normalement {default}",
+    "notSetHere": "Pas défini ici : c’est {from} qui décide.",
+    "notSetHereValue": "Pas défini ici : c’est {from} qui décide ({value}).",
+    "unsetLabel": "Ne plus définir {label} ici",
+    "unset": "Retirer",
+    "units": {
+      "percent": "%",
+      "milliseconds": "millisecondes",
+      "rawAxisCounts": "unités brutes de l’axe"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "lit": "LED {n} {colour}",
+  "and": " e ",
+  "none": "nenhum LED",
+  "colour": {
+    "purple": "roxo",
+    "blue": "azul",
+    "red": "vermelho"
+  }
+}

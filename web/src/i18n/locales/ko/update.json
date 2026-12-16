@@ -1,0 +1,27 @@
+{
+  "button": {
+    "downloading": "내려받는 중 {percent}%",
+    "checking": "확인하는 중…",
+    "updateTo": "업데이트: {version}"
+  },
+  "title": {
+    "check": "업데이트 확인",
+    "available": "업데이트 있음"
+  },
+  "looking": "새 버전을 찾는 중…",
+  "newest": "최신 버전을 쓰고 있어요: {app} {version}.",
+  "available": "새 버전이 나왔어요: {app} {version}.",
+  "youHave": "지금 쓰는 버전: {version}.",
+  "progressLabel": "다운로드",
+  "percent": "{percent}%",
+  "downloadingSize": "내려받는 중… {size} MB 중 {received} MB",
+  "verifying": "내려받은 파일을 확인하는 중…",
+  "download": "업데이트 내려받기",
+  "cancel": "다운로드 취소",
+  "showZipAgain": "zip 파일 다시 보기",
+  "showDiskImageAgain": "디스크 이미지 다시 열기",
+  "tryAgain": "다시 시도",
+  "releasePage": "릴리스 페이지 열기",
+  "whatsNew": "새로운 기능",
+  "whatsNewIn": "{version}의 새로운 기능"
+}

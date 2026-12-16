@@ -3,12 +3,14 @@
 // action if one is set, the function if it is not plain, and an "after …" tag when
 // the row is a sequence (the row fires on its LAST input, after the earlier ones).
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { EditMapping } from '@/stores/document'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
 
 const props = defineProps<{ mapping: EditMapping; consoleName: 'playstation' | 'xbox' }>()
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const docStore = useDocumentStore()
 
@@ -31,7 +33,7 @@ const after = computed(() => {
   return ins
     .slice(0, -1)
     .map((i) => docStore.inputName(i, catalog.inputLabel(i)))
-    .join(' then ')
+    .reduce((before, after) => t('rows.shared.then', { before, after }))
 })
 
 const isSystem = computed(() =>
@@ -45,7 +47,7 @@ const isSystem = computed(() =>
     <span class="name">{{ action ?? name }}</span>
     <span v-if="action" class="key">{{ name }}</span>
     <span v-if="fn" class="fn">{{ fn }}</span>
-    <span v-if="after" class="after">after {{ after }}</span>
+    <span v-if="after" class="after">{{ t('rows.chip.after', { inputs: after }) }}</span>
   </span>
 </template>
 

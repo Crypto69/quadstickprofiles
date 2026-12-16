@@ -1,0 +1,9 @@
+{
+  "skipToMain": "メインコンテンツへスキップ",
+  "nameFirst": "QuadStick",
+  "nameRest": "Profile Studio",
+  "loadingCatalog": "キーワードカタログを読み込んでいます…",
+  "apiUnreachable": "API に接続できませんでした：{error}",
+  "tryAgain": "再試行",
+  "deployedVersion": "デプロイ済みのバージョン"
+}

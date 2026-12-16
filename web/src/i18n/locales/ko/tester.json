@@ -1,0 +1,185 @@
+{
+  "title": "QuadStick 테스트",
+  "lede": "QuadStick이 보고하는 순간 모든 빨기, 불기, 입술 버튼 누르기, 조이스틱 움직임을 볼 수 있고, 튜브를 하나씩 모두 확인할 수 있어요. 연습용으로도 좋아요. 이 페이지는 듣기만 해요: 기기에서 아무것도 바꾸지 않아요.",
+  "loadError": "테스트 화면을 불러오지 못했어요: {error}",
+  "setup": {
+    "profileTitle": "QuadStick에 테스트 프로필 넣기",
+    "profileText": "테스트 화면에는 전용 프로필이 필요해요: {file}. 이 프로필 덕분에 페이지가 QuadStick이 어느 모드에 있는지, 어느 튜브를 썼는지 알 수 있어요. 새 파일로 복사해 넣으세요. 다른 프로필의 번호는 그대로예요.",
+    "download": "{file} 내려받기",
+    "connectTitle": "연결",
+    "insecure": "이 브라우저는 보안 페이지에서만 USB를 읽을 수 있게 해요. 그런데 이 페이지는 다른 컴퓨터에서 일반 http로 열렸어요. QuadStick이 연결된 컴퓨터에서 테스트 화면을 여세요: 데스크톱 앱에서, 또는 앱의 HTTPS 주소에서요(NAS 안내서의 Tailscale 단계).",
+    "desktopNoUsb": "앱 창에서는 USB를 읽을 수 없어요. 이 컴퓨터의 Chrome이나 Edge에서 이 페이지를 여세요.",
+    "openInBrowser": "브라우저에서 테스트 화면 열기",
+    "copyAddress": "Safari나 Firefox에서 열리면 이 주소를 Chrome이나 Edge에 복사해 넣으세요: {address}",
+    "browserNoUsb": "이 브라우저는 USB 기기를 읽을 수 없어요. Chrome이나 Edge에서 이 페이지를 여세요.",
+    "connected": "연결됨: {device}",
+    "plugIn": "데이터 케이블로 QuadStick을 연결한 다음 브라우저 목록에서 고르세요. 브라우저가 기억하므로 다음부터는 저절로 연결돼요.",
+    "connect": "QuadStick 연결",
+    "disconnect": "연결 끊기"
+  },
+  "hid": {
+    "openFailed": "QuadStick을 찾았지만 열 수 없어요. QuadStick을 읽고 있는 다른 앱이나 탭을 닫고 다시 시도하세요. ({detail})",
+    "refused": "브라우저가 거부했어요: {detail}"
+  },
+  "legend": {
+    "sip": "빨기",
+    "puff": "불기",
+    "gentle": "연한 색 = 약하게",
+    "next": "다음에 할 것"
+  },
+  "mode": {
+    "heading": "모드",
+    "waiting": "QuadStick의 보고를 기다리는 중…",
+    "notConnected": "아직 연결되지 않았어요.",
+    "leds": "QuadStick 표시: {leds}.",
+    "notQstest": "테스트 프로필이 아니에요",
+    "notQstestText": "QuadStick이 qstest의 모드에 있지 않아요. qstest를 고르려면: 측면 튜브를 길고 세게 빨아들이고, LED가 qstest의 파일 번호를 표시할 때까지 조이스틱을 움직인 다음, 입술 버튼을 누르세요.",
+    "notQstestHat": "QuadStick이 qstest의 모드에 있지 않아요(D패드 값: {hat}). qstest를 고르려면: 측면 튜브를 길고 세게 빨아들이고, LED가 qstest의 파일 번호를 표시할 때까지 조이스틱을 움직인 다음, 입술 버튼을 누르세요."
+  },
+  "guided": {
+    "heading": "안내 테스트",
+    "progress": "· {section} · {total}단계 중 {step}단계",
+    "askMode": "{mode}(으)로 가세요: {name}",
+    "modeN": "모드 {n}",
+    "askJoy": "조이스틱을 {direction} 밀었다가 가운데로 돌아오게 하세요",
+    "allTheWay": {
+      "up": "끝까지 위로",
+      "down": "끝까지 아래로",
+      "left": "끝까지 왼쪽으로",
+      "right": "끝까지 오른쪽으로"
+    },
+    "askOne": "{tube} 튜브를 {action}",
+    "askTwo": "{first} + {second} 튜브를 함께 {action}",
+    "askSide": "측면 튜브를 {action}",
+    "askAction": {
+      "hardSip": "세게 빨기",
+      "hardPuff": "세게 불기",
+      "gentleSip": "약하게 빨기",
+      "gentlePuff": "약하게 불기"
+    },
+    "askLip": "{lipButton}을 누르세요",
+    "lipButton": "입술 버튼",
+    "wrongMode": "이 단계에서는 {mode}(으)로 돌아가세요.",
+    "hintMode": "측면 튜브: 빨면 다음 모드, 불면 이전 모드예요. 노란 고리는 모드 {n}의 LED를 표시해요.",
+    "hintJoy": "조이스틱이 움직일 수 있는 범위의 85% 이상에 닿으면 인정돼요.",
+    "hintInput": "그런 다음 놓으세요. QuadStick이 보고한 내용이 결과에 나와요.",
+    "registered": "인식됨: {got}",
+    "notAsked": "요청한 입력이 아니에요. QuadStick이 보고한 내용: {got}. 다시 해 보세요.",
+    "done": "완료: {total}개 중 {passed}개가 요청한 대로 인식됐어요.",
+    "intro": "테스트를 시작하면 튜브를 하나씩 차례로 모두 안내해요. 한 부분만 골라도 돼요.",
+    "start": "테스트 시작",
+    "startAgain": "다시 시작",
+    "skip": "건너뛰기",
+    "back": "뒤로",
+    "oneSection": "또는 한 부분만:",
+    "section": {
+      "joystick": "조이스틱",
+      "hard": "세게",
+      "gentle": "약하게",
+      "combinations": "조합",
+      "everything": "전체"
+    }
+  },
+  "step": {
+    "goToMode": "모드 {n}(으)로 가기",
+    "joy": {
+      "up": "조이스틱 끝까지 위로",
+      "down": "조이스틱 끝까지 아래로",
+      "left": "조이스틱 끝까지 왼쪽으로",
+      "right": "조이스틱 끝까지 오른쪽으로"
+    },
+    "modeReached": "모드 {n}, {name}",
+    "reached": {
+      "up": "위로 {pct}% 도달 (X {x}, Y {y})",
+      "down": "아래로 {pct}% 도달 (X {x}, Y {y})",
+      "left": "왼쪽으로 {pct}% 도달 (X {x}, Y {y})",
+      "right": "오른쪽으로 {pct}% 도달 (X {x}, Y {y})"
+    },
+    "skipped": "건너뜀",
+    "and": " + "
+  },
+  "input": {
+    "lip": "입술 버튼",
+    "hardSip": "세게 빨기, {where}",
+    "hardPuff": "세게 불기, {where}",
+    "gentleSip": "약하게 빨기, {where}",
+    "gentlePuff": "약하게 불기, {where}",
+    "where": {
+      "left": "왼쪽 튜브",
+      "center": "가운데 튜브",
+      "right": "오른쪽 튜브",
+      "side": "측면 튜브",
+      "two": "{first} + {second} 튜브"
+    }
+  },
+  "tube": {
+    "left": "왼쪽",
+    "center": "가운데",
+    "right": "오른쪽"
+  },
+  "live": {
+    "heading": "지금",
+    "buttons": "버튼: {list}",
+    "buttonSeparator": ", ",
+    "nothing": "누른 것이 없어요.",
+    "joystick": "조이스틱 {value}",
+    "stick": "X {x} ({xPct}), Y {y} ({yPct})",
+    "toward": {
+      "up": "위로 {pct}",
+      "down": "아래로 {pct}",
+      "left": "왼쪽으로 {pct}",
+      "right": "오른쪽으로 {pct}"
+    }
+  },
+  "button": {
+    "square": "네모",
+    "cross": "엑스",
+    "circle": "동그라미",
+    "triangle": "세모",
+    "touchpad": "터치패드"
+  },
+  "results": {
+    "heading": "결과",
+    "number": "#",
+    "asked": "요청",
+    "registered": "인식됨",
+    "outcome": "판정",
+    "skipped": "건너뜀"
+  },
+  "photo": {
+    "left": "왼쪽",
+    "center": "가운데",
+    "right": "오른쪽",
+    "side": "측면 튜브",
+    "lip": "입술",
+    "pressed": "눌림",
+    "press": "누르기",
+    "sip": "빨기",
+    "puff": "불기",
+    "gentleSip": "약하게 빨기",
+    "gentlePuff": "약하게 불기",
+    "changeMode": "빨기 ▸ / 불기 ◂"
+  },
+  "testMode": {
+    "1": {
+      "name": "조이스틱",
+      "help": "조이스틱을 위, 아래, 왼쪽, 오른쪽으로 움직이세요. 값이 실시간으로 표시돼요. 입술 버튼도 작동해요."
+    },
+    "2": {
+      "name": "세게 빨기와 불기",
+      "help": "마우스피스의 세 튜브 중 아무 튜브나 세게 빨거나 불어 보세요."
+    },
+    "3": {
+      "name": "약하게 빨기와 불기",
+      "help": "마우스피스의 세 튜브 중 아무 튜브나 약하게 빨거나 불어 보세요."
+    },
+    "4": {
+      "name": "조합",
+      "help": "튜브 두 개를 동시에: 왼쪽 + 가운데 또는 오른쪽 + 가운데, 세게 또는 약하게. 측면 튜브를 약하게 빨거나 불어도 여기에 표시돼요(세게 하면 모드가 바뀌어요)."
+    },
+    "5": {
+      "name": "전체",
+      "help": "튜브 하나로 하는 모든 입력을 세게, 약하게 한꺼번에 볼 수 있어요. 자유롭게 연습하세요. 세게 빨 때 도중에 약하게 빨기로도 인식되는지 보여 줘요."
+    }
+  }
+}

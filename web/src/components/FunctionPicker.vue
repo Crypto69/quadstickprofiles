@@ -2,13 +2,18 @@
 // The output function, in plain English, with its parameters. Every option comes
 // from the catalog, so the UI can never offer a function the firmware rejects.
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useCatalogStore } from '@/stores/catalog'
 import type { FunctionParam } from '@/api/types'
+import type { MessageSchema } from '@/i18n'
 
 const props = defineProps<{ fn: string; params: FunctionParam[] }>()
 const emit = defineEmits<{ update: [fn: string, params: FunctionParam[]] }>()
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
+
+type ParamKey = keyof MessageSchema['rows']['functionPicker']['param']
 
 const functions = computed(() => catalog.catalog?.functions ?? [])
 /** An empty function cell is written back empty, but the device reads it as `normal`. */
@@ -25,7 +30,8 @@ const unknownFn = computed(() =>
 const maxParams = computed(() => current.value?.max_params ?? 0)
 
 /**
- * Names, hints and firmware defaults for the parameters a function takes. Read from
+ * Names, hints and firmware defaults for the parameters a function takes (the name
+ * and hint are messages under `rows.functionPicker.param.<key>`). Read from
  * the firmware's DataFlow.c (via QCM's FunctionParameters.cs), not from a guess: a
  * wrong label here writes a number into the wrong slot on the device.
  *
@@ -33,55 +39,39 @@ const maxParams = computed(() => current.value?.max_params ?? 0)
  * placeholder, and used to fill an earlier slot when a later one is set, so the
  * emitted list is always positional.
  */
-const PARAM_META: Record<string, { label: string; hint: string; default: number }[]> = {
+const PARAM_META: Record<string, { key: ParamKey; default: number }[]> = {
   repeat: [
-    { label: 'Presses per second', hint: 'How fast it auto-fires while held', default: 5 },
-    { label: 'Hold delay (ms)', hint: 'Wait this long before it starts repeating', default: 2000 },
+    { key: 'repeatRate', default: 5 },
+    { key: 'repeatDelay', default: 2000 },
   ],
   pulse: [
-    { label: 'Press length (ms)', hint: 'How long each press lasts', default: 100 },
-    { label: 'Count', hint: 'How many presses per trigger. Empty or 0 means one', default: 1 },
+    { key: 'pulseLength', default: 100 },
+    { key: 'pulseCount', default: 1 },
   ],
-  duty: [
-    {
-      label: 'Cycle (ms)',
-      hint: 'Length of one on-and-off cycle. How hard you sip or puff sets how much of it is on',
-      default: 100,
-    },
-  ],
+  duty: [{ key: 'dutyCycle', default: 100 }],
   greater_than: [
-    { label: 'Threshold (%)', hint: 'Fires above this pressure', default: 50 },
-    {
-      label: 'Upper limit (%)',
-      hint: 'Stops firing above this pressure. Empty means no upper limit',
-      default: 100,
-    },
+    { key: 'greaterThreshold', default: 50 },
+    { key: 'greaterUpper', default: 100 },
   ],
-  less_than: [{ label: 'Threshold (%)', hint: 'Fires below this pressure', default: 50 }],
-  force_off: [
-    { label: 'Delay (ms)', hint: 'Wait this long before forcing it off. Empty means at once', default: 0 },
-  ],
-  delayed_latch: [{ label: 'Hold time (ms)', hint: 'Hold this long to latch it on', default: 500 }],
-  delay_off: [{ label: 'Extra time (ms)', hint: 'Stays on this long after you let go', default: 200 }],
+  less_than: [{ key: 'lessThreshold', default: 50 }],
+  force_off: [{ key: 'forceOffDelay', default: 0 }],
+  delayed_latch: [{ key: 'latchHold', default: 500 }],
+  delay_off: [{ key: 'delayOffExtra', default: 200 }],
   delay_on: [
-    { label: 'Delay (ms)', hint: 'Waits this long before starting', default: 200 },
-    {
-      label: 'Then for (ms)',
-      hint: 'How long it then stays on. Empty means while held; exactly 1 means latch it on',
-      default: 0,
-    },
+    { key: 'delayOnDelay', default: 200 },
+    { key: 'delayOnFor', default: 0 },
   ],
   tap: [
-    { label: 'Tap length (ms)', hint: 'Longer than this counts as a hold', default: 300 },
-    { label: 'Press length (ms)', hint: 'How long the tap press lasts. Exactly 1 means toggle', default: 100 },
+    { key: 'tapLength', default: 300 },
+    { key: 'tapPress', default: 100 },
   ],
   increment_value: [
-    { label: 'Step (%)', hint: 'How much to change it by', default: 1 },
-    { label: 'Every (ms)', hint: 'Repeat interval while held', default: 200 },
+    { key: 'valueStep', default: 1 },
+    { key: 'valueEvery', default: 200 },
   ],
   decrement_value: [
-    { label: 'Step (%)', hint: 'How much to change it by', default: 1 },
-    { label: 'Every (ms)', hint: 'Repeat interval while held', default: 200 },
+    { key: 'valueStep', default: 1 },
+    { key: 'valueEvery', default: 200 },
   ],
 }
 
@@ -136,25 +126,25 @@ function setParam(i: number, raw: string) {
 <template>
   <div class="picker">
     <div class="field">
-      <label for="fn">How it behaves</label>
+      <label for="fn">{{ t('rows.functionPicker.label') }}</label>
       <select id="fn" class="input" :value="fnName" @change="pick(($event.target as HTMLSelectElement).value)">
-        <option v-if="unknownFn" :value="unknownFn">(current) {{ unknownFn }}</option>
+        <option v-if="unknownFn" :value="unknownFn">{{ t('rows.shared.current', { value: unknownFn }) }}</option>
         <option v-for="f in functions" :key="f.name" :value="f.name">
           {{ f.name }} — {{ f.description }}
         </option>
       </select>
     </div>
 
-    <p v-if="unknownFn" class="hint doc unknown">
-      The QuadStick does not know <b>{{ unknownFn }}</b> and reads this as <b>normal</b>. Pick
-      the one you meant.
-    </p>
+    <i18n-t v-if="unknownFn" keypath="rows.functionPicker.unknown" tag="p" class="hint doc unknown" scope="global">
+      <template #function><b>{{ unknownFn }}</b></template>
+      <template #normal><b>normal</b></template>
+    </i18n-t>
 
     <p v-if="current?.description" class="hint doc">{{ current.description }}</p>
 
     <div v-if="paramMeta.length" class="params">
-      <div v-for="(m, i) in paramMeta" :key="m.label" class="field">
-        <label :for="`p${i}`">{{ m.label }}</label>
+      <div v-for="(m, i) in paramMeta" :key="m.key" class="field">
+        <label :for="`p${i}`">{{ t(`rows.functionPicker.param.${m.key}.label`) }}</label>
         <input
           :id="`p${i}`"
           class="input"
@@ -168,11 +158,10 @@ function setParam(i: number, raw: string) {
           :placeholder="String(m.default)"
           @input="setParam(i, ($event.target as HTMLInputElement).value)"
         />
-        <p v-if="isText(i)" class="hint hint--warn" role="alert">
-          <b class="mono">{{ params[i] }}</b> is not a whole number; the QuadStick reads it as
-          0. Type a number to replace it.
-        </p>
-        <p class="hint">{{ m.hint }}</p>
+        <i18n-t v-if="isText(i)" keypath="rows.functionPicker.notWholeNumber" tag="p" class="hint hint--warn" role="alert" scope="global">
+          <template #value><b class="mono">{{ params[i] }}</b></template>
+        </i18n-t>
+        <p class="hint">{{ t(`rows.functionPicker.param.${m.key}.hint`) }}</p>
       </div>
     </div>
   </div>

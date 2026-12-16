@@ -1,0 +1,613 @@
+{
+  "catalog": {
+    "tube": {
+      "left": "左孔",
+      "center": "中孔",
+      "right": "右孔",
+      "left_center": "左孔 + 中孔",
+      "right_center": "右孔 + 中孔",
+      "left_right": "左孔 + 右孔",
+      "triple": "三孔同时",
+      "right_mode": "右孔 + 侧管",
+      "side": "侧管"
+    },
+    "direction": {
+      "up": "上",
+      "down": "下",
+      "left": "左",
+      "right": "右",
+      "N": "北",
+      "NE": "东北",
+      "E": "东",
+      "SE": "东南",
+      "S": "南",
+      "SW": "西南",
+      "W": "西",
+      "NW": "西北"
+    },
+    "input": {
+      "tubeSip": "{tube}重吸",
+      "tubeSoftSip": "{tube}轻吸",
+      "tubePuff": "{tube}重吹",
+      "tubeSoftPuff": "{tube}轻吹",
+      "lip": "唇键",
+      "lip_soft": "轻按唇键",
+      "joystick": "向{direction}推摇杆",
+      "joystickInner": "向{direction}推摇杆（内圈）",
+      "center": "摇杆回中",
+      "any_direction": "向任意方向推摇杆",
+      "switchInput": "开关输入 {n}",
+      "constant": "始终开启",
+      "none": "无输入"
+    },
+    "legacy": {
+      "push": "按下摇杆（旧名称）",
+      "right_sip_long": "侧管长时间吸气（旧名称）",
+      "right_puff_long": "侧管长时间吹气（旧名称）",
+      "bluetooth_status": "蓝牙已连接（旧名称）"
+    },
+    "jack": {
+      "bottom_in": "下插孔（In）",
+      "usb_a": "USB-A 插孔",
+      "lip": "唇键插孔",
+      "top_in": "上插孔（In 7-8）"
+    },
+    "output": {
+      "x": "✕",
+      "circle": "○",
+      "square": "□",
+      "triangle": "△",
+      "left_1": "L1",
+      "left_2": "L2",
+      "left_3": "L3",
+      "right_1": "R1",
+      "right_2": "R2",
+      "right_3": "R3",
+      "select": "Share",
+      "start": "Options",
+      "ps3": "PS",
+      "touch": "触摸板",
+      "dpad_N": "方向键上",
+      "dpad_NE": "方向键右上",
+      "dpad_E": "方向键右",
+      "dpad_SE": "方向键右下",
+      "dpad_S": "方向键下",
+      "dpad_SW": "方向键左下",
+      "dpad_W": "方向键左",
+      "dpad_NW": "方向键左上",
+      "left_joy_up": "左摇杆向上",
+      "left_joy_down": "左摇杆向下",
+      "left_joy_left": "左摇杆向左",
+      "left_joy_right": "左摇杆向右",
+      "right_joy_up": "右摇杆向上",
+      "right_joy_down": "右摇杆向下",
+      "right_joy_left": "右摇杆向左",
+      "right_joy_right": "右摇杆向右",
+      "increment_mode": "下一个模式",
+      "decrement_mode": "上一个模式",
+      "load_file": "选择配置文件",
+      "reset_quadstick": "重置 QuadStick",
+      "ps4_authentication": "重新进行 USB 认证",
+      "brightness_up": "LED 调亮",
+      "brightness_down": "LED 调暗",
+      "volume_up": "音量调高",
+      "volume_down": "音量调低",
+      "mouse_left": "鼠标左移",
+      "mouse_right": "鼠标右移",
+      "mouse_up": "鼠标上移",
+      "mouse_down": "鼠标下移",
+      "mouse_wheel_up": "滚轮向上",
+      "mouse_wheel_down": "滚轮向下",
+      "mouse_pan_left": "水平滚动向左",
+      "mouse_pan_right": "水平滚动向右",
+      "mouse_left_button": "鼠标左键",
+      "mouse_right_button": "鼠标右键",
+      "mouse_middle_button": "鼠标中键",
+      "mouse_back": "鼠标后退键",
+      "mouse_forward": "鼠标前进键",
+      "acceleration_x_right": "加速度 X 向右",
+      "acceleration_x_left": "加速度 X 向左",
+      "acceleration_y_fore": "加速度 Y 向前",
+      "acceleration_y_aft": "加速度 Y 向后",
+      "acceleration_z_up": "加速度 Z 向上",
+      "acceleration_z_down": "加速度 Z 向下",
+      "gyroscope_x_cw": "陀螺仪 X 顺时针",
+      "gyroscope_x_ccw": "陀螺仪 X 逆时针",
+      "gyroscope_y_cw": "陀螺仪 Y 顺时针",
+      "gyroscope_y_ccw": "陀螺仪 Y 逆时针",
+      "gyroscope_z_cw": "陀螺仪 Z 顺时针",
+      "gyroscope_z_ccw": "陀螺仪 Z 逆时针",
+      "gyroscope_cw": "陀螺仪顺时针",
+      "gyroscope_ccw": "陀螺仪逆时针",
+      "touch_up": "触摸板向上滑动",
+      "touch_down": "触摸板向下滑动",
+      "touch_left": "触摸板向左滑动",
+      "touch_right": "触摸板向右滑动",
+      "xac_left_A": "XAC 左侧 A",
+      "xac_left_B": "XAC 左侧 B",
+      "xac_left_LB": "XAC 左侧 LB",
+      "xac_left_LS": "XAC 左侧 LS",
+      "xac_left_menu": "XAC 左侧菜单",
+      "xac_left_view": "XAC 左侧视图",
+      "xac_left_up": "XAC 左侧向上",
+      "xac_left_down": "XAC 左侧向下",
+      "xac_right_X": "XAC 右侧 X",
+      "xac_right_Y": "XAC 右侧 Y",
+      "xac_right_RB": "XAC 右侧 RB",
+      "xac_right_RS": "XAC 右侧 RS",
+      "xac_right_menu": "XAC 右侧菜单",
+      "xac_right_view": "XAC 右侧视图",
+      "xac_right_up": "XAC 右侧向上",
+      "xac_right_down": "XAC 右侧向下",
+      "digital_out_1": "继电器 1",
+      "digital_out_2": "继电器 2",
+      "digital_out_3": "继电器 3",
+      "digital_out_4": "继电器 4",
+      "digital_out1_on": "继电器 1 开",
+      "digital_out1_off": "继电器 1 关",
+      "digital_out1_toggle": "继电器 1 切换",
+      "digital_out2_on": "继电器 2 开",
+      "digital_out2_off": "继电器 2 关",
+      "digital_out2_toggle": "继电器 2 切换",
+      "digital_out3_on": "继电器 3 开",
+      "digital_out3_off": "继电器 3 关",
+      "digital_out3_toggle": "继电器 3 切换",
+      "digital_out4_on": "继电器 4 开",
+      "digital_out4_off": "继电器 4 关",
+      "digital_out4_toggle": "继电器 4 切换",
+      "none": "无输出"
+    },
+    "outputPattern": {
+      "keyboard": "{key} 键",
+      "ir": "红外 {code}"
+    },
+    "function": {
+      "normal": "输入有效期间保持按下",
+      "toggle": "做一次打开，再做一次关闭",
+      "repeat": "按住期间自动连发",
+      "pulse": "每次操作只短按一下",
+      "duty": "按下的时长随吸或吹的力度变化",
+      "greater_than": "气压高于阈值时开启",
+      "less_than": "气压低于阈值时开启",
+      "force_off": "强制关闭该输出",
+      "delayed_latch": "按住则锁定保持，轻点则只按一下",
+      "delay_off": "松开后还会保持片刻",
+      "delay_on": "稍有延迟后才开始",
+      "tap": "快速轻点才会按下，长按无效",
+      "increment_value": "把数值调高一级",
+      "decrement_value": "把数值调低一级"
+    },
+    "emulation": {
+      "0": "QuadStick 原生（复合 HID：PC、Mac、PS3、Brook 转换器）",
+      "1": "DualShock 3",
+      "2": "x360ce",
+      "3": "Xbox 360",
+      "4": "DualShock 4（通过转换器用于 PS4 / PS5）",
+      "5": "Nintendo Switch",
+      "6": "DualShock 4，无 USB 驱动器",
+      "7": "DualShock 4 无线直通"
+    },
+    "pref": {
+      "joystick_deflection_maximum": {
+        "label": "摇杆灵敏度",
+        "description": "摇杆要移动多远才发出满信号，也叫满偏转。数值越小越灵敏，因为推得更少就能达到同样的效果。"
+      },
+      "joystick_deflection_minimum": {
+        "label": "摇杆中心死区",
+        "description": "摇杆要移动多远才开始算数。数值越大，中心附近越不灵敏，可以防止静止的摇杆漂移。"
+      },
+      "deflection_multiplier_up": {
+        "label": "向上偏转倍率",
+        "description": "让向上与其他方向保持一致。数值越大，向上越灵敏。"
+      },
+      "deflection_multiplier_down": {
+        "label": "向下偏转倍率",
+        "description": "让向下与其他方向保持一致。数值越大，向下越灵敏。"
+      },
+      "deflection_multiplier_left": {
+        "label": "向左偏转倍率",
+        "description": "让向左与其他方向保持一致。数值越大，向左越灵敏。"
+      },
+      "deflection_multiplier_right": {
+        "label": "向右偏转倍率",
+        "description": "让向右与其他方向保持一致。数值越大，向右越灵敏。"
+      },
+      "joystick_D_Pad_inner": {
+        "label": "方向键内圈",
+        "description": "方向键内圈从中心向外开始的位置。它会先稍等片刻再触发，所以你可以从中经过而不触发。"
+      },
+      "joystick_D_Pad_outer": {
+        "label": "方向键外圈",
+        "description": "方向键外圈从中心向外开始的位置。越过这条线，方向会立即触发。"
+      },
+      "joystick_dead_zone_shape": {
+        "label": "圆形死区",
+        "description": "让中心死区变成圆形而不是方形，这样每个方向的手感都一样。"
+      },
+      "anti_dead_zone": {
+        "label": "反死区",
+        "description": "沿摇杆所指的方向，给每次摇杆读数加上一个固定的推力，以越过游戏自带的死区。0 表示关闭。"
+      },
+      "joystick_warning": {
+        "label": "摇杆警告偏转",
+        "description": "你的 QuadStick 会忽略这一项。旧款设备会在摇杆推得太远时在这里发出警告。"
+      },
+      "joystick_alarm": {
+        "label": "摇杆警报偏转",
+        "description": "你的 QuadStick 会忽略这一项。旧款设备会在摇杆推得太远时在这里发出警报声。"
+      },
+      "enable_auto_zero": {
+        "label": "传感器自动归零",
+        "description": "你的 QuadStick 会忽略这一项，并强制把它改回关闭。"
+      },
+      "sip_puff_threshold_soft": {
+        "label": "轻吸/轻吹阈值",
+        "description": "轻吸或轻吹开始算数的气压。如果轻吸太费气，就调低它。"
+      },
+      "sip_puff_threshold": {
+        "label": "普通吸/吹阈值",
+        "description": "普通吸或吹算数的气压。QMP 称之为重阈值，而普通的吸和吹控制用的正是它。如果轻吸总是触发普通的吸，就调高它。"
+      },
+      "sip_puff_delay_soft": {
+        "label": "轻吸/轻吹延迟",
+        "description": "轻吸或轻吹要等多久才算数。时间越长，越能忽略无意的呼吸。"
+      },
+      "sip_puff_delay_hard": {
+        "label": "重吸/重吹延迟",
+        "description": "吸或吹要保持多久才算作长时间的吸或吹。在侧管上，这就是切换游戏文件所需的吸气时长。从达到普通阈值时开始计时，0 表示立即触发。"
+      },
+      "sip_puff_maximum": {
+        "label": "吸/吹最大气压",
+        "description": "发出满信号所需的气压。如果你达不到满强度，就调低它。"
+      },
+      "sip_threshold_soft": {
+        "label": "轻吸阈值",
+        "description": "只用于吸气的轻阈值。保持为 0 则使用共用的轻阈值。"
+      },
+      "sip_threshold": {
+        "label": "普通吸气阈值",
+        "description": "只用于吸气的普通阈值。保持为 0 则使用共用的普通阈值。"
+      },
+      "sip_maximum": {
+        "label": "吸气最大负压",
+        "description": "只用于吸气的满信号点。保持为 0 则使用共用的最大值。"
+      },
+      "puff_threshold_soft": {
+        "label": "轻吹阈值",
+        "description": "只用于吹气的轻阈值。保持为 0 则使用共用的轻阈值。"
+      },
+      "puff_threshold": {
+        "label": "普通吹气阈值",
+        "description": "只用于吹气的普通阈值。保持为 0 则使用共用的普通阈值。"
+      },
+      "puff_maximum": {
+        "label": "吹气最大气压",
+        "description": "只用于吹气的满信号点。保持为 0 则使用共用的最大值。"
+      },
+      "enable_left_side_tube": {
+        "label": "使用左侧管",
+        "description": "交换两侧的侧管，让左边那根负责切换模式，方便更容易够到左边的人。"
+      },
+      "lip_position_minimum": {
+        "label": "唇键传感器最小值",
+        "description": "唇板要移动多远才算数。如果嘴唇一靠上去就触发，就调高它。"
+      },
+      "lip_position_maximum": {
+        "label": "唇键传感器最大值",
+        "description": "唇板移动多远时发出满信号。如果你达不到满强度，就调低它。"
+      },
+      "mouse_speed": {
+        "label": "鼠标速度",
+        "description": "摇杆推动同样的幅度时，指针移动得多快。"
+      },
+      "mouse_response_curve": {
+        "label": "鼠标响应曲线",
+        "description": "推动幅度如何转换为指针速度。抛物线在中心附近控制更精细，在边缘速度更快。",
+        "options": {
+          "0": "线性",
+          "1": "抛物线",
+          "2": "更陡的抛物线"
+        }
+      },
+      "volume": {
+        "label": "扬声器音量",
+        "description": "QuadStick 自身哔声的音量。"
+      },
+      "brightness": {
+        "label": "LED 亮度",
+        "description": "外壳上模式指示灯的亮度。"
+      },
+      "enable_rumble": {
+        "label": "震动",
+        "description": "仅在 DualShock 3 模式下有效：把游戏的震动变成 QuadStick 自带扬声器上的提示音。"
+      },
+      "bluetooth_device_mode": {
+        "label": "蓝牙设备模式",
+        "description": "QuadStick 通过蓝牙模拟成什么设备。"
+      },
+      "bluetooth_authentication_mode": {
+        "label": "蓝牙认证模式",
+        "description": "QuadStick 对配对的要求有多严格。它作为 SA 设置发送给无线模块，所以只在蓝牙开启时才有作用。"
+      },
+      "bluetooth_connection_mode": {
+        "label": "蓝牙连接模式",
+        "description": "QuadStick 是等待别人连接，还是自己主动连接出去。它作为 SM 设置发送给无线模块。"
+      },
+      "bluetooth_remote_address": {
+        "label": "蓝牙远程地址",
+        "description": "QuadStick 主动连接的蓝牙地址。除非 QuadStick 客服给了你一个地址，否则请留空。最多 16 个字符。"
+      },
+      "bluetooth_remote_adapter": {
+        "label": "蓝牙远程适配器",
+        "description": "让 QuadStick 成为另一台设备的蓝牙适配器。开启此项且蓝牙设备模式为 ssp 时，它会停止读取自己的吹嘴和摇杆。"
+      },
+      "bluetooth_throttle": {
+        "label": "蓝牙节流",
+        "description": "QuadStick 两次蓝牙发送之间至少间隔多久。"
+      },
+      "digital_out_1": {
+        "label": "数字输出 1",
+        "description": "打开或关闭输出插孔 1。模式无法更改它。"
+      },
+      "digital_out_2": {
+        "label": "数字输出 2",
+        "description": "打开或关闭输出插孔 2。模式无法更改它。"
+      },
+      "digital_out_3": {
+        "label": "数字输出 3",
+        "description": "打开或关闭输出插孔 3。模式无法更改它。"
+      },
+      "digital_out_4": {
+        "label": "数字输出 4",
+        "description": "打开或关闭输出插孔 4。模式无法更改它。"
+      },
+      "enable_swap_inputs": {
+        "label": "用侧管交换输入",
+        "description": "允许用侧管互换你的输入。"
+      },
+      "enable_select_files": {
+        "label": "用侧管选择文件",
+        "description": "允许用侧管选择 QuadStick 要加载的配置文件。"
+      },
+      "enable_usb_a_host": {
+        "label": "USB-A 主机模式",
+        "description": "仅限较新的 QuadStick。让插在 USB-A 接口上的手柄为 USB 1 和 USB 2 输入提供信号，除非 USB-A 设备模式已开启。"
+      },
+      "enable_DS3_emulation": {
+        "label": "USB 模拟模式",
+        "description": "QuadStick 模拟成哪种手柄。你选的手柄必须是主机认识的。模式 2 和 3 在 PC 上都是 Xbox，但各有取舍。在模式 2 下，QuadStick 是一个普通游戏手柄，需要电脑上的程序把它变成 Xbox 手柄：QuadStick Manager 在打开期间会这样做，x360ce 则按游戏逐个处理。两者都没在运行时，要求你按 A 的游戏根本看不到手柄。模式 3 不需要运行任何程序，因为 QuadStick 会把自己报告为真正的 Xbox 360 手柄，但在这个模式下它也只提供这一样：没有键盘、没有鼠标，也没有驱动器。"
+      },
+      "titan_two": {
+        "label": "Titan Two 转换器",
+        "description": "仅限较新的 QuadStick。告诉 QuadStick 它是通过 Titan Two 连接到 PS4 的。只有在你使用 Titan Two 时才打开。"
+      },
+      "enable_usb_a_device": {
+        "label": "USB-A 设备模式",
+        "description": "QuadStick 出现在哪个 USB 接口上。0 表示它自己的接口；大于 0 表示 USB-A 接口，同时也会关闭 USB-A 主机模式。"
+      },
+      "enable_usb_comm": {
+        "label": "通过 USB 接收语音命令",
+        "description": "允许语音命令通过 USB 线传入。"
+      },
+      "usb_1_multiplier_up": {
+        "label": "USB 1 向上倍率",
+        "description": "增强插在 USB-A 接口上的手柄左摇杆的向上幅度。"
+      },
+      "usb_1_multiplier_down": {
+        "label": "USB 1 向下倍率",
+        "description": "增强插在 USB-A 接口上的手柄左摇杆的向下幅度。"
+      },
+      "usb_1_multiplier_left": {
+        "label": "USB 1 向左倍率",
+        "description": "增强插在 USB-A 接口上的手柄左摇杆的向左幅度。"
+      },
+      "usb_1_multiplier_right": {
+        "label": "USB 1 向右倍率",
+        "description": "增强插在 USB-A 接口上的手柄左摇杆的向右幅度。"
+      },
+      "usb_2_multiplier_up": {
+        "label": "USB 2 向上倍率",
+        "description": "增强插在 USB-A 接口上的手柄右摇杆的向上幅度。"
+      },
+      "usb_2_multiplier_down": {
+        "label": "USB 2 向下倍率",
+        "description": "增强插在 USB-A 接口上的手柄右摇杆的向下幅度。"
+      },
+      "usb_2_multiplier_left": {
+        "label": "USB 2 向左倍率",
+        "description": "增强插在 USB-A 接口上的手柄右摇杆的向左幅度。"
+      },
+      "usb_2_multiplier_right": {
+        "label": "USB 2 向右倍率",
+        "description": "增强插在 USB-A 接口上的手柄右摇杆的向右幅度。"
+      },
+      "usb_1_dead_zone": {
+        "label": "USB 1 死区",
+        "description": "仅限较新的 QuadStick。USB-A 接口上手柄的死区，以原始轴读数计，而不是百分比。128 或以上会让该轴完全失效。"
+      },
+      "usb_2_dead_zone": {
+        "label": "USB 2 死区",
+        "description": "仅限较新的 QuadStick，而且你的 QuadStick 反正会忽略它：USB-A 接口上的两个摇杆都使用 USB 1 死区。"
+      },
+      "watchdog_disable": {
+        "label": "禁用看门狗",
+        "description": "原本用于阻止 QuadStick 在卡死时自行重启。你的 QuadStick 会忽略它。"
+      },
+      "debug": {
+        "label": "调试输出级别",
+        "description": "任何大于 0 的值都会打开 QuadStick 的控制台输出。"
+      }
+    },
+    "prefCategory": {
+      "joystick": "摇杆",
+      "sipAndPuff": "吸和吹",
+      "lipSensor": "唇键传感器",
+      "mouse": "鼠标",
+      "soundAndLights": "声音和指示灯",
+      "bluetooth": "蓝牙",
+      "inputsAndOutputs": "输入和输出",
+      "usbAndCompatibility": "USB 与兼容性",
+      "advanced": "高级"
+    }
+  },
+  "card": {
+    "listSeparator": "、",
+    "sequence": "{first} 然后 {next}",
+    "softVariant": "{name}（轻按）",
+    "legend": {
+      "sip": "吸 = 把空气吸进来",
+      "puff": "吹 = 把空气吹出去"
+    },
+    "strength": {
+      "softPuff": "轻吹",
+      "puff": "重吹",
+      "sip": "重吸",
+      "softSip": "轻吸"
+    },
+    "glyph": {
+      "increment_mode": "模式 +",
+      "decrement_mode": "模式 –",
+      "load_file": "文件"
+    },
+    "fnWord": {
+      "toggle": "切换",
+      "repeat": "连发",
+      "pulse": "短按",
+      "delay_on": "延时后",
+      "delay_off": "松开后保持",
+      "tap": "轻点",
+      "delayed_latch": "按住锁定",
+      "force_off": "松开",
+      "duty": "按力度",
+      "greater_than": "高于",
+      "less_than": "低于",
+      "increment_value": "调高",
+      "decrement_value": "调低"
+    },
+    "chip": {
+      "after": "{inputs}之后"
+    },
+    "joystick": {
+      "name": "摇杆",
+      "dir": {
+        "up": "前",
+        "down": "后",
+        "left": "左",
+        "right": "右"
+      },
+      "leftStick": "左摇杆",
+      "rightStick": "右摇杆",
+      "stickLine": "{stick} {action}（{directions}）",
+      "dpad": "方向键",
+      "dpadLine": "{dpad} {zones}",
+      "dpadZone": "{zone} {action}",
+      "alsoHolds": "向{direction}推时，也会按住 {button}",
+      "nothing": "此模式下摇杆不起作用"
+    },
+    "lip": {
+      "press": "按下",
+      "softPress": "轻按",
+      "switchN": "开关 {n}"
+    },
+    "switching": "{input} → {result}",
+    "led": {
+      "lit": "LED {n}（{colour}）",
+      "none": "LED 全部熄灭",
+      "colour": {
+        "purple": "紫色",
+        "blue": "蓝色",
+        "red": "红色"
+      },
+      "letter": {
+        "purple": "紫",
+        "blue": "蓝",
+        "red": "红"
+      }
+    },
+    "photo": {
+      "alt": "QuadStick 正面：吹嘴的三个孔、侧管、{lip}和摇杆",
+      "statusLeds": "状态指示灯",
+      "sideTubeNote": "切换模式",
+      "lipNote": "用嘴唇或下巴按",
+      "joystickNote": "移动整个头部",
+      "ledsNote": "显示当前模式"
+    },
+    "settingsInMode": "此模式中的设置",
+    "reference": {
+      "title": "{game} QuadStick 参考卡",
+      "subtitle": "QuadStick 配置文件参考卡——{file}",
+      "modes": "模式",
+      "consoleNames": "按键名称",
+      "output": "输出",
+      "softHardNote": "轻吸或轻吹要温和——QuadStick 会发出哔声。重吸或重吹要用力——它会发出咔哒声。“左孔 + 中孔”表示同时在两个孔上吸或吹。",
+      "modesHeading": "本配置文件中的模式",
+      "ledNote": "五个指示灯显示当前启用的是哪个模式。模式 1–5 亮起一个紫色灯；6–9 保持 LED 5 为紫色，再多亮一个。从模式 10 起，LED 5 变为蓝色（模式 10 只亮它，11–14 再加一个紫色灯），15 和 16 则变为红色。每个圆点里的字就是它的颜色：{p}、{b}、{r}。",
+      "changingMode": "切换模式",
+      "profileFileNote": "要切换到另一个配置文件：在侧管上长时间重吸，移动摇杆直到指示灯显示你要的文件，然后按唇键。",
+      "notUsed": "此模式下未使用",
+      "switches": "开关",
+      "freeInputs": "此模式下的空闲输入：{inputs}",
+      "print": "打印参考卡",
+      "printHint": "共 {n} 页模式页，A4 纸。你也可以用浏览器的打印对话框把它存为 PDF。"
+    },
+    "checks": {
+      "title": "检查",
+      "subtitle": "导出前编辑器会标出的问题",
+      "severity": {
+        "error": "错误",
+        "warning": "警告",
+        "info": "提示"
+      },
+      "mode": "模式 {mode}",
+      "row": "第 {row} 行",
+      "modeRow": "模式 {mode} 第 {row} 行",
+      "line": "{severity} · {where}：{message}",
+      "lineNoWhere": "{severity}：{message}",
+      "none": "未发现问题。"
+    },
+    "summary": {
+      "title": "{game} QuadStick 速查表",
+      "subtitle": "QuadStick 速查表——{file}",
+      "overviewSubtitle": "每条指令只列一次——{file}",
+      "overviewLead": "每条指令只列一次。在“模式”列中，实心圆点表示该指令在那个模式下有效；箭头表示该指令会切换模式。后面是每个模式各自的表格。",
+      "game": "游戏",
+      "quadstick": "QuadStick",
+      "mode": "模式",
+      "note": "备注",
+      "print": "打印速查表",
+      "printHint": "第 1 页把每条指令列一次，并用圆点标出它在哪些模式下有效；之后每个模式一张简表。如需示意图和完整网格，请改为打印详细版。"
+    },
+    "dots": {
+      "next": "切换到下一个模式",
+      "previous": "切换到上一个模式",
+      "loadFile": "加载另一个配置文件",
+      "modes": "模式 {list}",
+      "mode": "模式 {n}"
+    },
+    "controls": {
+      "title": "{game} QuadStick 操作表",
+      "subtitle": "所有操作，所有模式——{file}",
+      "zone": {
+        "left": "左孔",
+        "center": "中孔",
+        "right": "右孔",
+        "combo": "两个或三个孔同时",
+        "digital": "开关插孔",
+        "usb": "USB 设备",
+        "other": "其他输入"
+      },
+      "noModes": "这个配置文件没有模式，所以没有可列出的操作。",
+      "noControls": "还没有在任何模式中设置操作。",
+      "captionOne": "模式 {n}（共 {total} 个）",
+      "captionMany": "模式 {first} 到 {last}（共 {total} 个）",
+      "control": "操作",
+      "pastLimit": "超出 QuadStick 能读取的 {max} 个模式",
+      "print": "打印操作表",
+      "printHint": "左侧列出所有操作，顶部列出所有模式，每张横向页面最多 {n} 个模式。",
+      "dashNote": "短横线表示该操作在那个模式下不起作用。在某一页的所有模式下都不起作用的操作，不会列在那一页上。",
+      "thenNote": "带有“然后”的操作要按顺序依次完成。只做其中一部分不会有任何作用。",
+      "wordsHeading": "用语说明",
+      "fnMeaning": "{description}。"
+    }
+  }
+}

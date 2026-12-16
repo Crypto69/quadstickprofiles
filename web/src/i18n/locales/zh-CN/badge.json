@@ -1,0 +1,10 @@
+{
+  "notChecked": "未检查",
+  "errors": "{n} 个错误 | {n} 个错误",
+  "warnings": "{n} 个警告 | {n} 个警告",
+  "clean": "无问题",
+  "notCheckedTitle": "这个配置文件还没有检查过",
+  "errorTitle": "QuadStick 无法正确读取这个配置文件",
+  "warningTitle": "可以加载，但有些行的表现会与预期不同",
+  "cleanTitle": "未发现问题"
+}

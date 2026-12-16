@@ -28,6 +28,8 @@ from urllib.parse import urlsplit
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from .errors import Err, coded
+
 #: Methods that do not change state, so they need no guard.
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "TRACE"})
 
@@ -50,8 +52,8 @@ def _hostname(value: str | None) -> str | None:
     return urlsplit(value if "://" in value else f"//{value}").hostname
 
 
-def _refuse(detail: str) -> JSONResponse:
-    return JSONResponse({"detail": detail}, status_code=403)
+def _refuse(detail: Err) -> JSONResponse:
+    return JSONResponse({"detail": detail, **coded(detail)}, status_code=403)
 
 
 def install_csrf_guard(app: FastAPI, api_prefix: str) -> None:
@@ -64,7 +66,7 @@ def install_csrf_guard(app: FastAPI, api_prefix: str) -> None:
             if origin is not None:
                 # "null" is what a sandboxed iframe or a file:// page sends.
                 if origin == "null" or _hostname(origin) != _hostname(request.headers.get("host")):
-                    return _refuse("Cross-origin request refused")
+                    return _refuse(Err("csrf_cross_origin"))
             if request.headers.get(HEADER) != REQUESTED_WITH:
-                return _refuse(f"Missing {HEADER}: {REQUESTED_WITH}")
+                return _refuse(Err("csrf_missing_header", header=HEADER, value=REQUESTED_WITH))
         return await call_next(request)

@@ -1,0 +1,16 @@
+{
+  "severity": {
+    "error": "error",
+    "warning": "aviso",
+    "info": "nota"
+  },
+  "mode": "Modo {n}",
+  "row": "fila {n}",
+  "moreNotShown": "{n} nota más sin mostrar. | {n} notas más sin mostrar.",
+  "none": "No se encontraron problemas.",
+  "consequence": {
+    "error": "El QuadStick no leerá bien este perfil. No se puede exportar hasta que corrijas estos errores.",
+    "warning": "El QuadStick carga este perfil igualmente, pero estas filas no se comportarán como esperas.",
+    "info": "No hay nada que corregir. Estas notas describen lo que hace este perfil."
+  }
+}

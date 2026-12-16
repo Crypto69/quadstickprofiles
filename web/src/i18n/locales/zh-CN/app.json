@@ -1,0 +1,9 @@
+{
+  "skipToMain": "跳到主要内容",
+  "nameFirst": "QuadStick",
+  "nameRest": "Profile Studio",
+  "loadingCatalog": "正在加载关键字目录…",
+  "apiUnreachable": "无法连接到 API：{error}",
+  "tryAgain": "重试",
+  "deployedVersion": "已部署版本"
+}

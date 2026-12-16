@@ -3,6 +3,7 @@
 // whole slot is a single button, so assigning a mapping is one click with no
 // held keys — the rule the whole editor follows.
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import MappingChip from './MappingChip.vue'
 import type { EditMapping } from '@/stores/document'
 
@@ -19,12 +20,14 @@ const props = defineProps<{
 
 const emit = defineEmits<{ select: [input: string] }>()
 
+const { t } = useI18n()
+
 const empty = computed(() => props.mappings.length === 0)
 
 const describedAs = computed(() =>
   empty.value
-    ? `${props.label}: free, nothing mapped`
-    : `${props.label}: ${props.mappings.length} mapped`,
+    ? t('rows.inputSlot.freeAria', { input: props.label })
+    : t('rows.inputSlot.mappedAria', { input: props.label, count: props.mappings.length }),
 )
 </script>
 
@@ -41,7 +44,7 @@ const describedAs = computed(() =>
     @click="emit('select', input)"
   >
     <span class="slot-label">{{ label }}</span>
-    <span v-if="empty" class="free">free</span>
+    <span v-if="empty" class="free">{{ t('rows.inputSlot.free') }}</span>
     <MappingChip
       v-for="m in mappings"
       :key="m.key"

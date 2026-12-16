@@ -1,0 +1,10 @@
+{
+  "notChecked": "Not checked",
+  "errors": "{n} error | {n} errors",
+  "warnings": "{n} warning | {n} warnings",
+  "clean": "Clean",
+  "notCheckedTitle": "This profile has not been checked yet",
+  "errorTitle": "The QuadStick will not read this profile correctly",
+  "warningTitle": "Loads, but some rows will not behave as expected",
+  "cleanTitle": "No problems found"
+}

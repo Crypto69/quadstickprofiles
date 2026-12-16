@@ -1,0 +1,218 @@
+{
+  "common": {
+    "crumb": "← Comment ça marche",
+    "prev": "← {title}",
+    "next": "{title} →",
+    "notFound": "Cette page n’existe pas.",
+    "backToList": "Retour à la liste"
+  },
+  "index": {
+    "title": "Comment fonctionne le QuadStick",
+    "lede": "Neuf pages courtes. Rien à configurer, rien à brancher : seulement ce que fait chaque partie, et pourquoi les profils sont construits ainsi."
+  },
+  "topics": {
+    "threeParts": {
+      "title": "Les trois parties de chaque ligne",
+      "blurb": "Ce que vous faites, comment ça se comporte, ce que voit la console."
+    },
+    "filesAndModes": {
+      "title": "Fichiers, modes et lignes",
+      "blurb": "Pourquoi les modes existent : le nombre d’aspirations et de souffles est limité."
+    },
+    "changingMode": {
+      "title": "Changer de mode, changer de fichier",
+      "blurb": "L’un est instantané. L’autre demande le joystick et les LED."
+    },
+    "lights": {
+      "title": "Lire les LED",
+      "blurb": "Modes 1 à 5 : une LED violette chacun. Au-delà de 5, la LED 5 indique la série : violet, bleu ou rouge."
+    },
+    "softAndHard": {
+      "title": "Léger et fort",
+      "blurb": "Deux seuils doublent vos entrées. Un bip ou un clic vous dit lequel."
+    },
+    "functions": {
+      "title": "Comment une sortie peut se comporter",
+      "blurb": "Maintien, bascule, répétition, impulsion, appui bref, délai : avec une image pour chacun."
+    },
+    "patterns": {
+      "title": "Astuces tirées de vos propres profils",
+      "blurb": "De vraies lignes des fichiers Fortnite et Call of Duty."
+    },
+    "settings": {
+      "title": "Quel réglage l’emporte",
+      "blurb": "L’appareil, puis le profil, puis le mode."
+    },
+    "safety": {
+      "title": "Éviter les ennuis",
+      "blurb": "default.csv, et les modes qui masquent la mémoire flash."
+    }
+  },
+  "pages": {
+    "threeParts": {
+      "intro": "Un profil est une liste de lignes. Chaque ligne dit les trois mêmes choses, dans cet ordre :",
+      "output": "**Ce que voit la console** : un bouton, une poussée de stick, une touche. C’est la « sortie ».",
+      "function": "**Comment ça se comporte** : maintenu enfoncé, verrouillé, répété. C’est la « fonction ».",
+      "input": "**Ce que vous faites** : une aspiration, un souffle, le joystick, le bouton des lèvres. C’est l’« entrée ».",
+      "example": "Une ligne se lit donc : **appuyer sur R2**, **tant que je maintiens**, **quand j’aspire dans le trou central**. C’est toute l’idée. Tout le reste n’en est que des variantes.",
+      "aside": "Lu à voix haute, l’ordre semble à l’envers, et c’est le cas : le fichier met la sortie en premier parce que le tableur était organisé ainsi. L’éditeur l’écrit sous forme de phrase, pour que vous n’ayez jamais à penser à l’ordre des colonnes."
+    },
+    "filesAndModes": {
+      "file": "Un **fichier** correspond à un jeu. Il se trouve sur la mémoire flash du QuadStick sous forme de `.csv`, et l’appareil peut en contenir bien plus d’une centaine.",
+      "modes": "Un fichier contient jusqu’à **{modes} modes**. Un mode est un ensemble complet d’assignations, et un seul est actif à la fois. Chaque mode contient jusqu’à **{rows} lignes**.",
+      "whyHeading": "Pourquoi des modes ?",
+      "why": "Parce que le nombre d’aspirations et de souffles est limité. Trois trous plus le tube latéral, chacun avec une aspiration et un souffle, chacun léger ou fort : cela fait seize, plus les combinaisons de trous, le bouton des lèvres, le joystick et les éventuels contacteurs. Un jeu moderne demande plus de boutons que ça.",
+      "multiply": "Les modes multiplient ce dont vous disposez. Votre fichier Fortnite en utilise sept : un construit autour du stick gauche, un autour du stick droit, un autour de la croix directionnelle, et d’autres pour construire et pour sprinter. La même aspiration fait un travail différent dans chacun.",
+      "photoAlt": "Une manette PlayStation 5, pour comparer avec les assignations",
+      "photoHint": "Chacun de ces boutons doit venir de quelque part sur le QuadStick."
+    },
+    "changingMode": {
+      "instantHeading": "Changer de mode : instantané",
+      "instant": "Changer de mode est une sortie comme une autre. Une ligne peut dire « mode suivant » ou « mode précédent », et vous l’associez à ce que vous voulez : en général une aspiration ou un souffle dans le tube latéral, parce que ce tube ne gêne pas les commandes du jeu.",
+      "wraps": "Le changement est immédiat, et il boucle : après le dernier mode, vous revenez au premier. Si un mode n’a **aucune** ligne qui change de mode, vous ne pouvez pas en sortir : la seule issue est de débrancher le QuadStick. L’éditeur vous en avertit, et la carte des modes entoure d’un cercle en pointillés tout mode où vous resteriez bloqué.",
+      "fileHeading": "Changer de fichier : plus lent, exprès",
+      "fileIntro": "Passer à un autre jeu est un geste volontaire, en trois temps :",
+      "step1": "Une **longue aspiration forte** dans le tube latéral.",
+      "step2": "Bougez le **joystick** jusqu’à ce que les LED d’état montrent le fichier voulu.",
+      "step3": "Appuyez sur le **bouton des lèvres**.",
+      "order": "Les fichiers sont classés par ordre alphabétique, et `default.csv` est toujours le numéro un. La page suivante explique comment lire les LED."
+    },
+    "lights": {
+      "intro": "Cinq petites LED alignées en haut de l’appareil vous indiquent sur quel mode, ou sur quel fichier, vous êtes.",
+      "rule1to5": "Modes {range} : seule la LED du même numéro est allumée, en {purple}.",
+      "rule6to9": "{range} : la LED 5 reste violette, et une autre LED violette s’y ajoute. Additionnez-les : LED 5 plus LED 2, c’est le mode 7.",
+      "rule10to14": "{range} : la LED 5 passe au {blue}, et le compte reprend à côté d’elle. La LED 5 bleue seule, c’est le mode 10 ; LED 5 bleue plus LED 2 violette, c’est le mode 12.",
+      "rule15and16": "{range} : la LED 5 passe au {red}. La LED 5 rouge seule, c’est le 15 ; LED 5 rouge plus LED 1 violette, c’est le 16.",
+      "range1to5": "1 à 5",
+      "range6to9": "6 à 9",
+      "range10to14": "10 à 14",
+      "range15and16": "15 et 16",
+      "purple": "violet",
+      "blue": "bleu",
+      "red": "rouge",
+      "tableCaption": "Le motif de chaque mode",
+      "colMode": "Mode",
+      "colLights": "LED",
+      "colWords": "En toutes lettres",
+      "aside": "La couleur de la LED 5 a un vrai rôle. Les modes 5 et 10 allument tous deux la LED 5 seule (violette pour 5, bleue pour 10) : regardez donc la couleur, pas seulement quelle LED est allumée. Chacun des seize modes a son propre motif."
+    },
+    "softAndHard": {
+      "intro": "Chaque trou distingue **deux** forces, pas une seule. Une aspiration légère et une aspiration forte sont des entrées différentes : le nombre de choses que vous pouvez faire double.",
+      "softTerm": "Aspiration légère / souffle léger",
+      "softDesc": "En douceur. Le QuadStick émet un **bip** pour vous dire qu’il l’a reconnue.",
+      "hardTerm": "Aspiration forte / souffle fort",
+      "hardDesc": "Franchement. Il émet un **clic** à la place.",
+      "feedback": "Le bip et le clic comptent : c’est grâce à eux que vous savez ce que l’appareil a cru reconnaître, sans quitter le jeu des yeux.",
+      "photoAlt": "L’avant du QuadStick, avec ses quatre trous",
+      "threshold": "La limite entre léger et fort est un réglage (`sip_puff_threshold`). Si vos aspirations légères déclenchent sans cesse l’action forte, augmentez-le. Il se trouve sur la page « {page} ».",
+      "aside": "Deux ou trois trous à la fois comptent aussi comme des entrées à part entière : gauche et centre ensemble, ce n’est pas la même chose que gauche puis centre. Votre profil Fortnite s’en sert pour les clics des sticks."
+    },
+    "functions": {
+      "intro": "La partie du milieu d’une ligne décide **comment** le bouton se comporte. Dans chaque image, la rangée du haut montre ce que vous faites, et celle du bas ce que voit la console.",
+      "reducedMotion": "Les images sont fixes, parce que votre système demande moins d’animations. Le motif entier est montré d’un seul coup, ce qui est sans doute plus facile à lire.",
+      "stop": "Arrêter l’animation",
+      "start": "Animer les images",
+      "aside": "La liste de l’éditeur en contient quelques autres : `duty`, `less_than`, `force_off` et celles qui font varier une valeur par paliers. Chacune s’explique là où vous la choisissez."
+    },
+    "patterns": {
+      "intro": "Voici de vraies lignes tirées de vos deux profils. Rien n’est inventé : le fichier et le mode sont indiqués sous chacune.",
+      "colOutput": "Sortie",
+      "colHow": "Comment",
+      "colWhen": "Votre geste",
+      "from": "Tiré de {source}"
+    },
+    "settings": {
+      "intro": "Des réglages comme le seuil d’aspiration ou la vitesse de la souris peuvent être définis à trois endroits. S’ils ne sont pas d’accord, le plus précis l’emporte :",
+      "device": "**L’appareil** : `prefs.csv` sur la mémoire flash. S’applique à tout.",
+      "profile": "**Le profil** : ses propres réglages, tant que ce fichier est chargé.",
+      "mode": "**Un mode** : une ligne à l’intérieur d’un mode, tant que ce mode est actif.",
+      "example": "Un profil peut donc utiliser un seuil plus élevé que celui de l’appareil, et un seul de ses modes peut aller encore plus haut.",
+      "aside": "Les réglages par mode existent bien dans le format de fichier, mais ils n’ont **pas** encore été essayés sur votre appareil. Cette application garde tels quels ceux qu’elle trouve et les affiche en lecture seule, plutôt que de deviner."
+    },
+    "safety": {
+      "defaultHeading": "Ne touchez pas à {file}",
+      "defaultWhy": "`default.csv` est toujours le fichier numéro un, et le QuadStick en dépend. S’il est abîmé ou absent, **la mémoire flash n’apparaît plus** quand vous branchez l’appareil sur un ordinateur, et la récupérer demande une réinitialisation matérielle.",
+      "defaultAdvice": "Donnez aux nouveaux profils leur propre nom de fichier. L’application n’exporte jamais par-dessus `default.csv` sans vous prévenir.",
+      "hidingHeading": "Les modes qui masquent la mémoire flash",
+      "hidingIntro": "Le QuadStick peut se faire passer pour plusieurs manettes différentes. Certains de ces modes l’imitent si bien que la mémoire flash disparaît elle aussi : si quelque chose tourne mal, vous ne pouvez alors plus y copier un profil corrigé.",
+      "dependsOnFirmware": "Lesquels ? Cela dépend du firmware :",
+      "firmwareModes": "Firmware **{firmware}** : les modes **{modes}** masquent la mémoire flash.",
+      "firmwareModesYours": "Firmware **{firmware}** : les modes **{modes}** masquent la mémoire flash. C’est celui de votre appareil.",
+      "psMode": "Vos profils PlayStation utilisent le mode {mode} ({name}), qui laisse la mémoire flash visible. Parfait.",
+      "aside": "Si vous avez vraiment besoin d’un de ces modes, mettez d’abord sur la mémoire flash un profil dont vous savez qu’il fonctionne. Sinon, pour en sortir, il faut passer par la récupération au tube latéral : longue aspiration forte, joystick jusqu’à un autre fichier, appui sur le bouton des lèvres.",
+      "photoAlt": "L’arrière du QuadStick, avec ses prises jack et ses ports USB"
+    }
+  },
+  "demos": {
+    "normal": {
+      "plain": "Actif tant que vous maintenez. Relâchez, et ça s’arrête."
+    },
+    "toggle": {
+      "plain": "Une aspiration l’active, et il reste actif. L’aspiration suivante le désactive.",
+      "note": "Pratique pour viser, sans avoir à aspirer en continu."
+    },
+    "repeat": {
+      "plain": "Appuie encore et encore tant que vous maintenez.",
+      "note": "Prend deux nombres : la cadence, et le temps d’attente avant de commencer."
+    },
+    "pulse": {
+      "plain": "Un seul appui bref, quelle que soit la durée de votre geste."
+    },
+    "tap": {
+      "plain": "Un geste rapide déclenche l’appui. Maintenir ne fait rien."
+    },
+    "delayOn": {
+      "plain": "Attend un instant avant de démarrer : une aspiration rapide ne fait donc rien.",
+      "note": "Votre profil Fortnite l’utilise sur un souffle léger à gauche pour le clic du stick droit."
+    },
+    "delayOff": {
+      "plain": "Reste actif un petit moment après que vous avez relâché."
+    },
+    "delayedLatch": {
+      "plain": "Un appui rapide reste un appui rapide. Maintenez, et il se verrouille."
+    },
+    "greaterThan": {
+      "plain": "Ne s’active que si vous aspirez ou soufflez plus fort qu’un niveau donné.",
+      "note": "L’image montre la pression qui monte puis redescend en passant la ligne."
+    }
+  },
+  "demoChart": {
+    "label": "{name} : {plain}",
+    "you": "Vous",
+    "console": "Console",
+    "sipping": "aspiration",
+    "pressed": "bouton enfoncé"
+  },
+  "patterns": {
+    "threeAimModes": {
+      "title": "Trois modes pour trois façons de viser",
+      "what": "Votre fichier Fortnite a un mode Left joy, un mode Right joy et un mode D-Pad. Les mêmes aspirations y font des choses différentes : c’est ainsi que sept modes couvrent tout un jeu.",
+      "source": "{file}, modes 1, 3 et 5"
+    },
+    "aimDownSights": {
+      "title": "Viser sans les mains",
+      "what": "Un souffle dans le trou gauche active la visée et la laisse active. Un autre souffle la désactive. Vous ne maintenez rien pendant que vous visez.",
+      "source": "{file}, modes 4 à 7"
+    },
+    "stickySprint": {
+      "title": "Un sprint qui reste actif",
+      "what": "Même astuce dans Call of Duty : aspirez dans les trous gauche et central ensemble pour verrouiller le sprint.",
+      "source": "{file}, modes 1 à 5"
+    },
+    "autoSprint": {
+      "title": "Sprint automatique en poussant le stick",
+      "what": "Pousser le joystick vers le haut déclenche aussi le clic du stick gauche, qui sert à sprinter sur une manette. Avancer fait donc sprinter, sans aucune aspiration.",
+      "source": "{file}, modes 6 et 7"
+    },
+    "bothStickClicks": {
+      "title": "Les deux clics de stick d’une seule aspiration",
+      "what": "Une aspiration dans les trous gauche et central appuie sur les deux clics de stick à la fois. Deux lignes, la même entrée : le QuadStick fait les deux.",
+      "source": "{file}, mode 1"
+    },
+    "gentlePuff": {
+      "title": "Un souffle léger qui attend",
+      "what": "Un souffle léger à gauche déclenche le clic du stick droit, mais seulement après un instant. Un souffle rapide involontaire ne fait rien.",
+      "source": "{file}, modes 4 à 7"
+    }
+  }
+}

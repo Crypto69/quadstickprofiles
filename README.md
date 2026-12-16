@@ -243,6 +243,15 @@ animations showing what you do next to what the console sees.
 
 ![How it works](docs/screenshots/08-learn.webp)
 
+### In your language
+
+English, Español, Français, Deutsch, Português (Brasil), 日本語, 简体中文 and 한국어.
+Pick one from the globe menu at the top; the desktop app starts in your computer's
+language. The screens, the How it works pages, the warnings and the printed card all
+follow it. The words that go onto the QuadStick — button keywords, file names, mode
+names — stay exactly as the firmware spells them. The translations are new: if a
+sentence reads wrong in your language, please say so.
+
 ### Built to be usable
 
 - Single-pointer: nothing needs you to hold one control while operating another. No

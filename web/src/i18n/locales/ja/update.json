@@ -1,0 +1,27 @@
+{
+  "button": {
+    "downloading": "ダウンロード中 {percent}%",
+    "checking": "確認中…",
+    "updateTo": "{version} に更新"
+  },
+  "title": {
+    "check": "アップデートを確認",
+    "available": "アップデートがあります"
+  },
+  "looking": "新しいバージョンを探しています…",
+  "newest": "{app} {version} は最新バージョンです。",
+  "available": "{app} {version} が利用できます。",
+  "youHave": "お使いのバージョンは {version} です。",
+  "progressLabel": "ダウンロード",
+  "percent": "{percent}%",
+  "downloadingSize": "ダウンロード中… {received} / {size} MB",
+  "verifying": "ダウンロードしたファイルを確認しています…",
+  "download": "アップデートをダウンロード",
+  "cancel": "ダウンロードを中止",
+  "showZipAgain": "zip をもう一度表示",
+  "showDiskImageAgain": "ディスクイメージをもう一度開く",
+  "tryAgain": "再試行",
+  "releasePage": "リリースページを開く",
+  "whatsNew": "更新内容",
+  "whatsNewIn": "{version} の更新内容"
+}

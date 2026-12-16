@@ -1,0 +1,93 @@
+{
+  "unknownFirmware": "Firmware {firmware} is not one this app knows, so it cannot tell whether the flash drive stays visible in emulation mode {mode}. Keep a known-good profile on the drive before trying it.",
+  "parts": {
+    "left": "Left",
+    "centre": "Centre",
+    "right": "Right",
+    "leftHole": "Left hole",
+    "centreHole": "Centre hole",
+    "rightHole": "Right hole",
+    "sideTube": "Side tube",
+    "lipButton": "Lip button",
+    "joystick": "Joystick",
+    "statusLeds": "Status LEDs",
+    "topJack": "Top jack",
+    "lipJack": "Lip jack",
+    "bottomJack": "Bottom jack",
+    "usbA": "USB-A"
+  },
+  "hints": {
+    "leftHole": "The left hole of the mouthpiece. Sip or puff on it, softly or hard.",
+    "centreHole": "The centre hole of the mouthpiece. Sip or puff on it, softly or hard.",
+    "rightHole": "The right hole of the mouthpiece. Sip or puff on it, softly or hard.",
+    "sideTube": "The tube on its own mount to the right. Usually changes mode.",
+    "lipButton": "The pad under the mouthpiece. Press it with your lip or chin.",
+    "joystick": "The disc behind the mouthpiece. Move your head to push it.",
+    "jack": "{jack}: switch inputs {first} and {second}."
+  },
+  "strengths": {
+    "softPuff": "Soft puff",
+    "puff": "Puff",
+    "sip": "Sip",
+    "softSip": "Soft sip"
+  },
+  "combos": {
+    "leftCentre": "Left + Centre",
+    "rightCentre": "Right + Centre",
+    "leftRight": "Left + Right",
+    "allThree": "All three"
+  },
+  "hotspot": {
+    "mapped": "Nothing mapped here in this mode. | 1 thing mapped here in this mode. | {n} things mapped here in this mode.",
+    "described": "{name}. {hint} {mapped}"
+  },
+  "view": {
+    "frontAlt": "The front of the QuadStick: mouthpiece, side tube, lip button and joystick",
+    "rearAlt": "The back of the QuadStick, showing the {top}, {lip}, {bottom} and {usb} jacks",
+    "ledKey": "In {mode} the QuadStick lights {leds}.",
+    "pickHint": "Click a part of the picture to see only what it does.",
+    "sipPuffHint": "Sip means draw air in; puff means blow out. A soft one is gentle — the QuadStick beeps. A hard one is firm — it clicks.",
+    "showingOnly": "Showing only {part}.",
+    "showWholeDevice": "Show the whole device",
+    "mouthpieceHeading": "Mouthpiece and side tube",
+    "hideUnused": "Hide unused",
+    "hiddenSummary": "Showing {shown} of {total} part and {shownPressures} of {totalPressures} pressures. | Showing {shown} of {total} parts and {shownPressures} of {totalPressures} pressures.",
+    "untickFree": "Untick to put something on a free one.",
+    "nothingOnPart": "Nothing on {part} in this mode.",
+    "nothingOnMouthpiece": "Nothing on the mouthpiece or side tube in this mode.",
+    "untickThere": "Untick to put something there.",
+    "pressure": "Pressure",
+    "combosHeading": "Two or three holes together",
+    "joystickEmpty": "Nothing on the joystick in this mode — it does nothing here.",
+    "jacksHeading": "Switch jacks",
+    "jackNumbering": "The numbering follows what is printed on the case: the top jack is **7–8**, not 3–4."
+  },
+  "profiles": {
+    "title": "On the QuadStick",
+    "reading": "Reading the drive {name} now.",
+    "needsPermission": "The drive {name} is plugged in. Press {choose} and then {open}, once, so the app is allowed to use it.",
+    "openButton": "Open",
+    "plugIn": "Plug in the QuadStick. The app looks for the drive called {name}.",
+    "chooseDrive": "Choose the drive…",
+    "useDifferentDrive": "Use a different drive…",
+    "loading": "Loading…",
+    "emptyLive": "Once it is plugged in, the profiles on it show here, with the lights that pick each one.",
+    "emptyBrowser": "Back up the QuadStick above, and the profiles on it show here, with the lights that pick each one.",
+    "untilThen": "Until then, this is what the newest backup holds, from {when}.",
+    "fromBackup": "From the backup taken {when}. Back up again after you change the drive.",
+    "howToPick": "To pick a profile: long hard sip on the side tube, move the joystick until the lights match, then press the lip.",
+    "noneOnDrive": "There are no profiles on the drive.",
+    "noneInBackup": "That backup has no profiles in it.",
+    "fileHeading": "File",
+    "lightsHeading": "Lights",
+    "profileHeading": "Profile",
+    "pastMax": "past {max}: the QuadStick cannot pick it",
+    "skipped": "Not on the list: {files}. The QuadStick leaves out any file with {prefs} in its name, so it can never be picked. Rename it to use it as a profile."
+  },
+  "leds": {
+    "cannotPick": "the QuadStick cannot pick this file"
+  },
+  "drive": {
+    "desktopOnlyWrite": "Only the desktop app can write to the drive."
+  }
+}

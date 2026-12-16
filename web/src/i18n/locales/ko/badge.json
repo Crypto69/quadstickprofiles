@@ -1,0 +1,10 @@
+{
+  "notChecked": "검사 안 함",
+  "errors": "오류 {n}개 | 오류 {n}개",
+  "warnings": "경고 {n}개 | 경고 {n}개",
+  "clean": "문제 없음",
+  "notCheckedTitle": "이 프로필은 아직 검사하지 않았어요",
+  "errorTitle": "QuadStick이 이 프로필을 제대로 읽지 못해요",
+  "warningTitle": "불러오기는 되지만 일부 행이 예상대로 작동하지 않아요",
+  "cleanTitle": "문제가 없어요"
+}

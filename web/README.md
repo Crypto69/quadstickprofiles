@@ -36,6 +36,56 @@ npm run build          # type-check then build to dist/
 | `src/views/TesterView.vue` | the QuadStick tester: reads the device over WebHID (`src/tester/hid.ts`), decodes the raw report with the spec the API generates alongside `qstest.csv` (`src/tester/decode.ts`), and runs the guided test (`src/tester/guided.ts`, pure, clock injected) |
 | `src/views/EditorView.vue` | the profile editor: firmware budget, mode rail, mapping grid, live checks |
 
+## Languages
+
+The app speaks English, Spanish, French, German, Portuguese (Brazil), Japanese,
+Simplified Chinese and Korean (vue-i18n 11, Composition API). The language menu in
+the header picks one; otherwise the desktop app follows the system, a browser
+follows `navigator.languages`, and English is the fallback.
+
+Where the words live:
+
+| words | English source | other languages |
+|---|---|---|
+| the page's own text | `src/i18n/locales/en/<part>.json` | `src/i18n/locales/<lang>/<part>.json` |
+| findings (validation messages) | `core/qsprofile/messages.py`, copied by `scripts/sync_finding_messages.py` into `en/finding.json` | `<lang>/finding.json` |
+| API error messages | `api/app/errors.py`, copied by `scripts/sync_error_messages.py` into `en/error.json` | `<lang>/error.json` |
+| catalog labels (inputs, outputs, functions, settings) and the printed card | `core/qsprofile/locales/en.json` | `core/qsprofile/locales/<lang>.json`; the API sends them translated (`/api/catalog?lang=`, `card.html?lang=`) |
+| desktop app dialogs and messages | `desktop/locales/en.json` | `desktop/locales/<lang>.json`; the page tells the app its language (`set_language`) |
+
+Each JSON file in `src/i18n/locales/<lang>/` holds the messages under the key that is
+its file name (`en/library.json` is `library.*`). `en/index.ts` imports the English
+files one by one so `t('…')` keys are type-checked.
+
+**Adding or changing English text** means giving every other language its words in the
+same commit: `src/i18n/i18n.spec.ts` fails when a language lacks a key English has,
+keeps one English dropped, or changes a `{placeholder}`, the number of plural forms
+(`one | many`) or the `**bold**` / `` `code` `` marks. When English *wording* changes
+without a key change, update the translations too; no test can see that.
+
+Rules the components follow:
+- Whole sentences with `{placeholders}`, never fragments glued in code; word order
+  differs between languages.
+- A sentence with a link, a button or a keyword inside it uses `<i18n-t>` with named
+  slots. Prose with bold or code words uses `<RichText>` (`**bold**`, `` `code` ``),
+  which never reads text as HTML. No `v-html`.
+- Outside components, `i18n.global.t` is called when the text is shown, never at
+  module load, so a language change reaches it.
+- Never translated: profile keywords (`r2`, `mouse_left`…), file names, and anything
+  written to a `.csv` / `.xlsx` or sent to the device. Mode names an app creates stay
+  ASCII for the same reason.
+- vue-i18n reads `{ } @ $ |` as syntax: keep them out of message text.
+
+**Adding a language:** add it to `LOCALES` in `src/i18n/index.ts`, copy
+`src/i18n/locales/es/index.ts` into a new folder, give it every file `en/` has, and add
+`core/qsprofile/locales/<lang>.json` and `desktop/locales/<lang>.json`. A script with no
+Latin letters needs a system-font fallback in `src/styles/tokens.css` (see `:lang(ja)`)
+and in the card's styles. The Mac app declares its languages in `CFBundleLocalizations`
+(`desktop/quadstick.spec`).
+
+Translations are drafted by Claude and need a native speaker's read before a release
+announces the language.
+
 ## Design rules these files follow
 
 - **Single-pointer operable.** Nothing requires holding one control while using
