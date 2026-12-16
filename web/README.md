@@ -84,7 +84,8 @@ and in the card's styles. The Mac app declares its languages in `CFBundleLocaliz
 (`desktop/quadstick.spec`).
 
 Translations are drafted by Claude and need a native speaker's read before a release
-announces the language.
+announces the language. Each language's chosen terms are in
+`docs/translation-glossaries/`; a reviewer starts there.
 
 ## Design rules these files follow
 
