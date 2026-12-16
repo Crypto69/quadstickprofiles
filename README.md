@@ -70,6 +70,19 @@ and the page narrows to just that part, with a way back out.
 
 ![One part selected](docs/screenshots/03-device-part-selected.webp)
 
+### Or start from the game controller
+
+The tab next to **The device** shows a PlayStation 5 controller. Click a button on it,
+say Cross, and choose what on the QuadStick presses it: a sip, a puff, the lip button, a
+switch. You can also say what the button does in the game, like "Jump".
+
+![The PS5 controller tab, with Cross picked](docs/screenshots/19-controller-ps5.webp)
+
+On Xbox? Click the small arrow on the tab and choose **Xbox controller**. The app
+remembers your choice for every profile.
+
+![The Xbox controller tab, with A picked](docs/screenshots/20-controller-xbox.webp)
+
 ### Rows, when you want the detail
 
 The raw rows, with the spreadsheet row numbers you'd see in the Google Sheet. Output,
@@ -251,6 +264,8 @@ language. The screens, the How it works pages, the warnings and the printed card
 follow it. The words that go onto the QuadStick — button keywords, file names, mode
 names — stay exactly as the firmware spells them. The translations are new: if a
 sentence reads wrong in your language, please say so.
+
+![The app in Spanish, picked from the globe menu at the top](docs/screenshots/21-language.webp)
 
 ### Built to be usable
 
