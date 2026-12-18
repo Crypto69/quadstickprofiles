@@ -406,22 +406,17 @@ describe('LibraryView', () => {
     w.unmount()
   })
 
-  it('offers the starter profiles when creating a new one', async () => {
+  it('offers two panels, Default or a game, and none of the other starters', async () => {
     vi.stubGlobal(
       'fetch',
       stubFetch({
         '/api/catalog': catalog(),
         '/api/profiles?validate=true': [summary()],
         '/api/profiles?templates=true': [
-          summary({
-            id: 10, name: 'Fortnite starter', game: 'Fortnite', is_template: true,
-            template_note: 'Seven modes built around the sticks', mode_count: 7,
-          }),
-          summary({
-            id: 11, name: 'Xbox-named starter', game: 'Call of Duty', console: 'xbox',
-            is_template: true, template_note: 'Five modes, Xbox names', mode_count: 5,
-          }),
+          summary({ id: 9, name: 'Default', csv_filename: 'default.csv', is_template: true, mode_count: 6 }),
+          summary({ id: 10, name: 'Fortnite starter', is_template: true, mode_count: 7 }),
         ],
+        '/api/games': [{ game: 'Racer (Xbox)', modes: ['Drive', 'Walk'] }],
       }),
     )
     const w = mountLibrary()
@@ -429,72 +424,133 @@ describe('LibraryView', () => {
     button('New profile')!.click()
     await settle()
     const text = document.body.textContent ?? ''
-    // blank is offered first, then each starter with what it is for
-    expect(text).toContain('Start from')
-    expect(text).toContain('Nothing')
-    expect(text).toContain('Fortnite starter')
-    expect(text).toContain('Seven modes built around the sticks')
-    expect(text).toContain('Xbox-named starter')
-    expect(text).toContain('Xbox names')
+    expect(text).toContain('Default')
+    expect(text).toContain('6 modes')
+    expect(text).toContain('Which game is it for?')
+    expect(text).not.toContain('Fortnite starter')
+    const box = document.body.querySelector<HTMLInputElement>('[data-test="game"]')!
+    expect(box.placeholder).toBe('Choose your game profile')
+    // the arrow makes it a drop-down: it opens every game
+    document.body.querySelector<HTMLButtonElement>('[data-test="game-arrow"]')!.click()
+    await settle()
+    expect(document.body.querySelectorAll('[data-test="game-option"]')).toHaveLength(1)
     w.unmount()
   })
 
-  it('creates from a starter, and prefills the name from it', async () => {
+  it('is Default or a game, never both, and copies the Default starter', async () => {
     const fetchMock = stubFetch({
       '/api/catalog': catalog(),
       '/api/profiles?validate=true': [summary()],
       '/api/profiles?templates=true': [
-        summary({ id: 10, name: 'Fortnite starter', game: 'Fortnite', is_template: true,
-                  template_note: 'Seven modes', mode_count: 7 }),
+        summary({ id: 9, name: 'Default', csv_filename: 'default.csv', is_template: true, mode_count: 6 }),
       ],
-      'POST /api/profiles/from-template/10': profile({ id: 20, name: 'Fortnite' }),
+      '/api/games': [{ game: 'Racer (Xbox)', modes: ['Drive'] }],
+      'POST /api/profiles/from-template/9': profile({ id: 24, name: 'Mine' }),
     })
     vi.stubGlobal('fetch', fetchMock)
     const w = mountLibrary()
     await settle()
     button('New profile')!.click()
     await settle()
-
-    // choosing a starter fills in the name, so one more click is enough
-    const radios = [...document.body.querySelectorAll<HTMLInputElement>('input[name="start"]')]
-    expect(radios).toHaveLength(2) // nothing + one starter
-    radios[1]!.checked = true
-    radios[1]!.dispatchEvent(new Event('change'))
-    await settle()
     const name = document.body.querySelector<HTMLInputElement>('#np-name')!
-    expect(name.value).toBe('Fortnite')
+    name.value = 'Mine'
+    name.dispatchEvent(new Event('input'))
+    await settle()
+    // a name alone is not enough: it starts from one of the two
+    expect(button('Create')!.disabled).toBe(true)
+
+    const box = document.body.querySelector<HTMLInputElement>('[data-test="game"]')!
+    box.value = 'Tetris'
+    box.dispatchEvent(new Event('input'))
+    await settle()
+    expect(document.body.querySelector('[data-test="start-game"]')!.classList).toContain('on')
+
+    // choosing Default empties the game
+    const radio = document.body.querySelector<HTMLInputElement>('[data-test="start-default"] input')!
+    radio.checked = true
+    radio.dispatchEvent(new Event('change'))
+    await settle()
+    expect(box.value).toBe('')
+    expect(document.body.querySelector('[data-test="start-game"]')!.classList).not.toContain('on')
+    expect(button('Create')!.disabled).toBe(false)
 
     button('Create')!.click()
     await settle()
-    const call = fetchMock.mock.calls.find((c) => String(c[0]).includes('from-template/10'))
-    expect(call).toBeTruthy()
-    expect(JSON.parse(String(call![1]!.body))).toMatchObject({
-      name: 'Fortnite', csv_filename: 'fortnite.csv',
-    })
+    const call = fetchMock.mock.calls.find((c) => String(c[0]).includes('from-template/9'))
+    expect(JSON.parse(String(call![1]!.body))).toEqual({ name: 'Mine', csv_filename: 'mine.csv' })
     w.unmount()
   })
 
-  it('creates a blank profile when nothing is chosen', async () => {
+  it('makes a mode per game mode, with its labels and nothing mapped', async () => {
     const fetchMock = stubFetch({
       '/api/catalog': catalog(),
       '/api/profiles?validate=true': [summary()],
-      '/api/profiles?templates=true': [],
-      'POST /api/profiles': profile({ id: 21, name: 'Empty' }),
+      '/api/games': [{ game: 'Racer (Xbox)', modes: ['Drive', 'Walk'] }],
+      '/api/games/Racer%20(Xbox)': {
+        game: 'Racer (Xbox)',
+        outputs: { start: 'Pause' },
+        modes: [
+          { name: 'Drive', actions: { right_2: 'Gas' } },
+          { name: 'Walk', actions: { x: 'Jump' } },
+        ],
+      },
+      'POST /api/profiles': profile({ id: 22, name: 'Racer (Xbox)' }),
     })
     vi.stubGlobal('fetch', fetchMock)
     const w = mountLibrary()
     await settle()
     button('New profile')!.click()
     await settle()
+
+    const box = document.body.querySelector<HTMLInputElement>('[data-test="game"]')!
+    box.value = 'racer'
+    box.dispatchEvent(new Event('input'))
+    await settle()
+    document.body.querySelector<HTMLElement>('[data-test="game-option"]')!.click()
+    await settle()
+    // picking the game names the profile and says what it will make
+    expect(document.body.querySelector<HTMLInputElement>('#np-name')!.value).toBe('Racer (Xbox)')
+    expect(document.body.querySelector('[data-test="game-modes"]')!.textContent).toContain('Drive, Walk')
+
+    button('Create')!.click()
+    await settle()
+    const call = fetchMock.mock.calls.find((c) => String(c[0]).endsWith('/api/profiles') && c[1]?.method === 'POST')
+    const body = JSON.parse(String(call![1]!.body))
+    expect(body).toMatchObject({ name: 'Racer (Xbox)', game: 'Racer (Xbox)', console: 'xbox' })
+    expect(body.modes.map((m: { name: string }) => m.name)).toEqual(['Drive', 'Walk'])
+    expect(body.modes[0].mappings.map((m: { output: string }) => m.output))
+      .toEqual(['increment_mode', 'decrement_mode'])
+    expect(body.game_actions).toContainEqual({ output: 'x', action: 'Jump', mode_name: 'Walk' })
+    w.unmount()
+  })
+
+  it('keeps a game with no list as just its name', async () => {
+    const fetchMock = stubFetch({
+      '/api/catalog': catalog(),
+      '/api/profiles?validate=true': [summary()],
+      '/api/games': [{ game: 'Racer (Xbox)', modes: ['Drive'] }],
+      'POST /api/profiles': profile({ id: 23, name: 'Tetris' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const w = mountLibrary()
+    await settle()
+    button('New profile')!.click()
+    await settle()
+    const box = document.body.querySelector<HTMLInputElement>('[data-test="game"]')!
+    box.value = 'Tetris'
+    box.dispatchEvent(new Event('input'))
+    box.dispatchEvent(new Event('blur'))
+    await settle()
+    expect(document.body.querySelector('[data-test="game-no-list"]')!.textContent).toContain('Tetris')
     const name = document.body.querySelector<HTMLInputElement>('#np-name')!
-    name.value = 'Empty'
+    name.value = 'Tetris'
     name.dispatchEvent(new Event('input'))
     await settle()
     button('Create')!.click()
     await settle()
-    // the plain create endpoint, not from-template
-    expect(fetchMock.mock.calls.some((c) => String(c[0]).endsWith('/api/profiles') && c[1]?.method === 'POST')).toBe(true)
-    expect(fetchMock.mock.calls.some((c) => String(c[0]).includes('from-template'))).toBe(false)
+    const call = fetchMock.mock.calls.find((c) => String(c[0]).endsWith('/api/profiles') && c[1]?.method === 'POST')
+    const body = JSON.parse(String(call![1]!.body))
+    expect(body).toEqual({ name: 'Tetris', csv_filename: 'tetris.csv', game: 'Tetris' })
     w.unmount()
   })
 
@@ -822,6 +878,9 @@ describe('LibraryView', () => {
     await settle()
     button('New profile')!.click()
     await settle()
+    const box = document.body.querySelector<HTMLInputElement>('[data-test="game"]')!
+    box.value = 'Call of Duty WWII'      // a game with no list: the game panel, nothing copied
+    box.dispatchEvent(new Event('input'))
     await type('np-name', 'cod_ww2')
     button('Create')!.click()
     await settle()

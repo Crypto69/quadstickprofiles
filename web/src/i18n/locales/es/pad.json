@@ -96,6 +96,7 @@
     "game": "Juego",
     "searchPlaceholder": "Escribe el nombre de un juego, como GTA 6",
     "clear": "Quitar el juego: mostrar las etiquetas propias de este perfil",
+    "showAll": "Mostrar todos los juegos",
     "noMatch": "Ninguna lista de juego coincide con '{q}'. Importa una con el botón de al lado.",
     "matches": "Coincide un juego | Coinciden {n} juegos",
     "gameMode": "Modo de juego",

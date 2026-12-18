@@ -96,6 +96,7 @@
     "game": "游戏",
     "searchPlaceholder": "输入游戏名，例如 GTA 6",
     "clear": "取消游戏：显示此配置文件自己的标签",
+    "showAll": "显示所有游戏",
     "noMatch": "没有与 '{q}' 匹配的游戏列表。可用旁边的按钮导入。",
     "matches": "1 个游戏匹配 | {n} 个游戏匹配",
     "gameMode": "游戏模式",

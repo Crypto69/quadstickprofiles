@@ -58,7 +58,9 @@ Platform: PlayStation
 Name the file after the game and console, with underscores:
 `Elden_Ring_PS5_Controls.md`, `Elden_Ring_Xbox_Controls.md`.
 
-An Xbox list always shows as "Game (Xbox)", so it sits beside the PlayStation one.
+The app adds the console to the name, "Game (PS5)" or "Game (Xbox)", so the two
+sit side by side. Don't write it in the heading yourself.
+
 Send both when you can: games don't always put a job on the same button (GTA 6 opens
 the map with the Touchpad on PlayStation but with View on Xbox).
 

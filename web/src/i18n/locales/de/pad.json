@@ -96,6 +96,7 @@
     "game": "Spiel",
     "searchPlaceholder": "Spielnamen eintippen, z. B. GTA 6",
     "clear": "Spiel abwählen: die eigenen Bezeichnungen dieses Profils zeigen",
+    "showAll": "Alle Spiele zeigen",
     "noMatch": "Keine Spielliste passt zu '{q}'. Importiere eine mit der Schaltfläche daneben.",
     "matches": "Ein Spiel passt | {n} Spiele passen",
     "gameMode": "Spielmodus",

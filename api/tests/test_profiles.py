@@ -150,11 +150,34 @@ def test_convert_to_xbox_warns_about_touch(client):
     assert "touch_up" in r.json()["notes"][0]["message"] and "no Xbox equivalent" in r.json()["notes"][0]["message"]
 
 
-def test_card_uses_game_actions_and_input_names(client):
+def fortnite(client) -> dict:
+    """ddfortnite with the labels actions_fortnite.json gives it, as the seeded profile has
+    them (seed_fixtures). The shared Fortnite list is per game mode ("Old School - combat")
+    and names none of this profile's modes."""
     actions = json.loads((ACTIONS / "actions_fortnite.json").read_text())
     p = upload(client, FIXTURES / "ddfortnite.csv", game="Fortnite")["profile"]
+    labels = [{"output": o, "action": a} for o, a in actions["outputs"].items() if a]
+    labels += [{"output": o, "action": a, "mode_name": m}
+               for m, outs in actions.get("modes", {}).items() for o, a in outs.items() if a]
+    r = client.patch(f"/profiles/{p['id']}", json={"game_actions": labels})
+    assert r.status_code == 200, r.text
+    return p
+
+
+def test_card_falls_back_to_the_shared_list_named_with_the_console(client, db):
+    """A profile's game "Racer" finds the shared list "Racer (PS5)" (lists carry their console)."""
+    from app import models as M
+    db.add(M.GameAction(game="Racer (PS5)", output="x", action="Handbrake turn"))
+    db.commit()
+    p = upload(client, FIXTURES / "ddfortnite.csv", game="Racer")["profile"]
+    assert "Handbrake turn" in client.get(f"/profiles/{p['id']}/card.html").text
+
+
+def test_card_uses_game_actions_and_input_names(client):
+    actions = json.loads((ACTIONS / "actions_fortnite.json").read_text())
+    p = fortnite(client)
     html = client.get(f"/profiles/{p['id']}/card.html").text
-    assert "Fortnite" in html and "Aim down sights" in html      # from the shared template
+    assert "Fortnite" in html and "Aim down sights" in html      # from its game labels
     assert "Chin switch" not in html
     r = client.patch(f"/profiles/{p['id']}", json={"input_names": actions["inputs"]})
     assert r.status_code == 200
@@ -164,7 +187,7 @@ def test_card_uses_game_actions_and_input_names(client):
 
 
 def test_summary_is_three_columns_of_the_same_facts(client):
-    p = upload(client, FIXTURES / "ddfortnite.csv", game="Fortnite")["profile"]
+    p = fortnite(client)
     html = client.get(f"/profiles/{p['id']}/summary.html").text
     # the per-mode headings: game name first, PS names third, the note last
     assert "<th>Fortnite</th><th>QuadStick</th><th>PS5</th><th>Note</th>" in html
@@ -192,7 +215,7 @@ def test_control_table_is_every_control_by_every_mode(client):
 
 def test_summary_opens_with_every_command_once(client):
     """Page 1 collapses the repeats; the per-mode tables below keep them."""
-    p = upload(client, FIXTURES / "ddfortnite.csv", game="Fortnite")["profile"]
+    p = fortnite(client)
     html = client.get(f"/profiles/{p['id']}/summary.html").text
 
     overview = html[html.index('class="page summary overview"'):html.index('<div class="modebar"')]
@@ -218,14 +241,14 @@ def test_summary_opens_with_every_command_once(client):
 
 def test_seed_imports_every_fixture(client, db):
     imported = seed_fixtures(db, FIXTURES, ACTIONS)
-    assert len(imported) == len(SEED_FIXTURES) == 6      # 5 real + synthetic_pref_override.csv
+    assert len(imported) == len(SEED_FIXTURES) == 7      # 6 real + synthetic_pref_override.csv
     assert seed_fixtures(db, FIXTURES, ACTIONS) == []             # idempotent
 
     # the library shows the owner's own profiles; the starter ones are a separate shelf
     lst = client.get("/profiles", params={"validate": "true"}).json()
     templates = client.get("/profiles", params={"templates": "true", "validate": "true"}).json()
-    assert len(lst) + len(templates) == 6
-    assert len(templates) == 3            # the three .xlsx starters
+    assert len(lst) + len(templates) == 7
+    assert len(templates) == 4            # Default and the three .xlsx starters
     assert all(x["validation"]["errors"] == 0 for x in lst + templates)
     assert all(not x["is_template"] for x in lst)
     assert all(x["is_template"] and x["template_note"] for x in templates)

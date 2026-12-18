@@ -6,7 +6,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api } from '@/api/client'
 import { describe } from '@/api/errors'
-import type { GameImportResult, GameList, GameMode, GameSummary } from '@/api/types'
+import type { Console, GameImportResult, GameList, GameMode, GameSummary } from '@/api/types'
 import { searchGames } from '@/lib/gameSearch'
 
 /** A game mode's action for one output: the mode's own, else the game's every-mode one. */
@@ -42,10 +42,20 @@ export const useGamesStore = defineStore('games', () => {
     return inflight
   }
 
-  /** A game's name as the list spells it, however it was typed or capitalised. */
-  function summary(name: string | null | undefined): GameSummary | null {
+  /**
+   * A game's name as the list spells it, however it was typed or capitalised. Lists
+   * carry their console ("Fortnite (PS5)") and a profile's game may not ("Fortnite"):
+   * then the list for the profile's console, else the PS5 one (api/app/bridge.py does
+   * the same for the printed card).
+   */
+  function summary(name: string | null | undefined, console?: Console | null): GameSummary | null {
     if (!name?.trim()) return null
-    return summaries.value.find((g) => keyOf(g.game) === keyOf(name)) ?? null
+    const tries = [name, `${name} (${console === 'xbox' ? 'Xbox' : 'PS5'})`, `${name} (PS5)`]
+    for (const n of tries) {
+      const hit = summaries.value.find((g) => keyOf(g.game) === keyOf(n))
+      if (hit) return hit
+    }
+    return null
   }
 
   /** The whole list for a game, once `open` has fetched it. */

@@ -96,6 +96,7 @@
     "game": "Game",
     "searchPlaceholder": "Type a game's name, like GTA 6",
     "clear": "Clear the game: show this profile's own labels",
+    "showAll": "Show all games",
     "noMatch": "No game list matches '{q}'. Import one with the button beside it.",
     "matches": "One game matches | {n} games match",
     "gameMode": "Game mode",

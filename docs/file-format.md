@@ -234,8 +234,11 @@ replaces it.
   PS5, DualSense, or Xbox. It matters because Xbox X is PlayStation Square. Without
   that line, a title ending in the console says it: `# Valorant: PlayStation 5
   Controller Commands` is Valorant on PlayStation.
-- An Xbox list is always named "<game> (Xbox)", so the two consoles' lists of one game
-  sit side by side and an upload replaces only its own.
+- Every list is named with its console: "<game> (PS5)" or "<game> (Xbox)" ("(PS4)" when
+  the platform says PS4), so the two consoles' lists of one game sit side by side and an
+  upload replaces only its own. A profile whose game field says only "Fortnite" finds
+  "Fortnite (PS5)" (or the Xbox one, for an Xbox profile). Lists stored under the bare
+  name before 2026-12-18 are moved to the new name at start-up, unless they were uploaded.
 - Each `##` heading is a game mode. A leading number and a trailing "controls" are
   dropped ("1. On-foot controls" → "On-foot"). The name becomes a QuadStick mode name
   (C1), so it must be plain ASCII with no comma (`catalog.unsafe_text`).
@@ -261,5 +264,5 @@ replaces it.
   beside them; their `outputs` hold in every mode.
 - The controller tab finds a list by name as it is typed (`web/src/lib/gameSearch.ts`):
   "gta 6", "GTA VI" and "gta6" all find Grand Theft Auto VI, "cod" finds Call of Duty.
-  So name a game in full, the way its box says it; a second list for one console gets
-  the console in brackets, e.g. "Grand Theft Auto VI (Xbox)".
+  So name a game in full, the way its box says it; the console is added in brackets,
+  e.g. "Grand Theft Auto VI (PS5)" and "Grand Theft Auto VI (Xbox)".

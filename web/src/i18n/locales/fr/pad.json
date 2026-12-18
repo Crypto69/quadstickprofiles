@@ -96,6 +96,7 @@
     "game": "Jeu",
     "searchPlaceholder": "Tapez le nom d’un jeu, par ex. GTA 6",
     "clear": "Retirer le jeu : afficher les libellés propres à ce profil",
+    "showAll": "Afficher tous les jeux",
     "noMatch": "Aucune liste de jeu ne correspond à '{q}'. Importez-en une avec le bouton à côté.",
     "matches": "Un jeu correspond | {n} jeux correspondent",
     "gameMode": "Mode de jeu",

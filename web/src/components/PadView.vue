@@ -57,7 +57,7 @@ const onThisMode = computed(() => !game.value || sameName(gameMode.value?.name, 
 watch(
   () => [docStore.id, games.loaded] as const,
   () => {
-    gameName.value = games.summary(docStore.doc?.game)?.game ?? ''
+    gameName.value = games.summary(docStore.doc?.game, docStore.doc?.console)?.game ?? ''
   },
   { immediate: true },
 )

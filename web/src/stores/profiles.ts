@@ -6,7 +6,7 @@ import { computed, ref } from 'vue'
 import { ApiError, api } from '@/api/client'
 import { describe } from '@/api/errors'
 import type { Download } from '@/api/client'
-import type { Console, ImportResult, Profile, ProfileSummary, Validation } from '@/api/types'
+import type { Console, ImportResult, Profile, ProfileCreate, ProfileSummary, Validation } from '@/api/types'
 
 export type Health = 'clean' | 'warnings' | 'errors' | 'unknown'
 
@@ -267,7 +267,8 @@ export const useProfilesStore = defineStore('profiles', () => {
     }
   }
 
-  async function create(body: { name: string; csv_filename: string; game?: string }) {
+  /** A new profile: empty, or whole (a game's modes and labels, lib/gameProfile). */
+  async function create(body: ProfileCreate) {
     loading.value = true
     error.value = null
     try {

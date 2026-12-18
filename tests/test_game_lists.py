@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from qsprofile.catalog import OUTPUTS
-from qsprofile.games import GameListError, parse_game_list
+from qsprofile.games import GameListError, bare_name, parse_game_list, with_console
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,7 +58,7 @@ def test_no_two_lists_in_games_are_the_same_game():
 
 def test_the_bundled_gta6_list_reads_cleanly():
     gl = parse_game_list((ROOT / "games/GTA_6_PS5_Controls.md").read_text(encoding="utf-8"))
-    assert gl.game == "Grand Theft Auto VI" and gl.platform == "playstation"
+    assert gl.game == "Grand Theft Auto VI (PS5)" and gl.platform == "playstation"
     assert [n for n, _ in gl.modes] == ["On foot", "Aiming", "Melee", "Vehicle", "Aircraft",
                                         "Bicycle", "Swimming", "Parachute"]
     assert gl.warnings == []
@@ -157,5 +157,16 @@ def test_a_title_may_name_the_console_and_an_xbox_list_is_called_so():
                          "|-|-|\n| L1 | X |\n")
     xb = parse_game_list("# Valorant: Xbox Series X|S Controller Commands\n## A\n| Button | Action |\n"
                          "|-|-|\n| LB | X |\n")
-    assert (ps.game, ps.platform) == ("Valorant", "playstation")
+    assert (ps.game, ps.platform) == ("Valorant (PS5)", "playstation")
     assert (xb.game, xb.platform) == ("Valorant (Xbox)", "xbox")
+
+
+def test_every_list_says_its_console():
+    assert with_console("Apex Legends", "playstation") == "Apex Legends (PS5)"
+    assert with_console("Apex Legends", "playstation", "PS4") == "Apex Legends (PS4)"
+    assert with_console("Apex Legends", "xbox") == "Apex Legends (Xbox)"
+    assert with_console("NBA 2K26 PS5", "playstation") == "NBA 2K26 PS5"      # already says it
+    assert bare_name("Apex Legends (PS5)") == bare_name("Apex Legends (Xbox)") == "Apex Legends"
+    assert bare_name("Apex Legends") == "Apex Legends"
+    assert parse_game_list("# G\nPlatform: PlayStation 4\n## A\n| Button | Action |\n|-|-|\n"
+                           "| L1 | X |\n").game == "G (PS4)"

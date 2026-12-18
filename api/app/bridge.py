@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from qsprofile import Config, Mode as CMode, Mapping as CMapping, validate
 from qsprofile import catalog as C
+from qsprofile.games import with_console
 from . import models as M
 from .errors import Err
 from .catalog_seed import output_family_group
@@ -181,13 +182,24 @@ def config_from_profile(p: M.Profile) -> Config:
 
 
 # ------------------------------------------------------------- actions dict for render()
+def shared_game_rows(db: Session, game: str, console: str = "playstation") -> list:
+    """The shared list for a profile's game. Lists carry their console ("Fortnite (PS5)")
+    since 2026-12-18 and a profile's game field may not ("Fortnite"): the exact name
+    first, then the name with the profile's console, then with PS5."""
+    for name in dict.fromkeys([game, with_console(game, console), with_console(game, "playstation")]):
+        rows = db.query(M.GameAction).filter(M.GameAction.profile_id.is_(None),
+                                             M.GameAction.game == name).order_by(M.GameAction.id).all()
+        if rows:
+            return rows
+    return []
+
+
 def actions_for_profile(db: Session, p: M.Profile) -> dict:
     """Shape expected by qsprofile.render: {game, outputs{}, modes{name:{}}, inputs{}}.
     Per-profile game_actions win; otherwise fall back to the shared template for the game."""
     rows = p.game_actions
     if not rows and p.game:
-        rows = db.query(M.GameAction).filter(M.GameAction.profile_id.is_(None),
-                                             M.GameAction.game == p.game).order_by(M.GameAction.id).all()
+        rows = shared_game_rows(db, p.game, p.console)
     actions = {"game": p.game or "", "outputs": {}, "modes": {}, "inputs": {}}
     for ga in rows:
         if ga.mode_name:

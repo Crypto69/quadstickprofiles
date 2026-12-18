@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ExportChecklist from '@/components/ExportChecklist.vue'
 import FindingsList from '@/components/FindingsList.vue'
+import GamePicker from '@/components/GamePicker.vue'
 import ModalDialog from '@/components/ModalDialog.vue'
 import ValidationBadge from '@/components/ValidationBadge.vue'
 import type { Download } from '@/api/client'
@@ -14,24 +15,32 @@ import { openExternal } from '@/composables/useExternalLink'
 import { useFilePicker } from '@/composables/useFilePicker'
 import { unknownFirmwareWarning } from '@/device/flashDrive'
 import { convertedName, copyName, csvFilenameForName } from '@/lib/filename'
+import { profileFromGame } from '@/lib/gameProfile'
 import { useCatalogStore } from '@/stores/catalog'
+import { useGamesStore } from '@/stores/games'
 import { useProfilesStore } from '@/stores/profiles'
 
 const store = useProfilesStore()
 const catalog = useCatalogStore()
+const games = useGamesStore()
 const { t, d } = useI18n()
 
 const exported = ref<Download | null>(null)
 const exportedFrom = ref('')
 const confirmDelete = ref<ProfileSummary | null>(null)
+/**
+ * A new profile starts from one of two things, never both: "default", a copy of
+ * QuadStick's own default.csv (the one starter offered), or "game", the game typed or
+ * picked. A game with a list (games/) gives a mode per game mode with its button names;
+ * any other name is only the game field.
+ */
 const newProfile = ref<{
   open: boolean
   name: string
   filename: string
   game: string
-  /** null = start blank; otherwise the starter profile to copy. */
-  from: number | null
-}>({ open: false, name: '', filename: '', game: '', from: null })
+  start: 'default' | 'game' | null
+}>({ open: false, name: '', filename: '', game: '', start: null })
 
 // The catalog answers the drive-hiding question per firmware, so the warning on a
 // library row depends on it. App.vue loads it too; load() is cached and shared, so
@@ -39,6 +48,7 @@ const newProfile = ref<{
 onMounted(() => {
   store.load()
   store.loadTemplates()
+  games.load()
   catalog.load().catch(() => {
     /* App.vue shows the connection banner */
   })
@@ -231,15 +241,63 @@ async function runJob() {
   if (ok) job.value = null
 }
 
+const maxModes = computed(() => catalog.catalog?.limits.max_modes ?? 16)
+/** The picked game's list, when the name typed is one. */
+const pickedGame = computed(() => games.summary(newProfile.value.game))
+
+/** QuadStick's default.csv, seeded as a starter (api/app/seed.py FIXTURES). */
+const defaultStarter = computed(() => store.templates.find((t) => t.csv_filename === 'default.csv') ?? null)
+
+function chooseDefault() {
+  newProfile.value.start = 'default'
+  newProfile.value.game = ''
+}
+
+// Typing a game is choosing the game panel; emptying the box chooses nothing.
+watch(
+  () => newProfile.value.game,
+  (game) => {
+    if (game.trim()) newProfile.value.start = 'game'
+    else if (newProfile.value.start === 'game') newProfile.value.start = null
+  },
+)
+
+const canCreate = computed(
+  () =>
+    !!newProfile.value.name.trim() &&
+    (newProfile.value.start === 'game' || (newProfile.value.start === 'default' && !!defaultStarter.value)),
+)
+
+// Picking a game names the profile after it, unless a name was typed by hand.
+let autoName = ''
+watch(
+  () => pickedGame.value?.game,
+  (game) => {
+    if (game && (!newProfile.value.name.trim() || newProfile.value.name === autoName)) {
+      newProfile.value.name = autoName = game
+    }
+    if (game) games.open(game)
+  },
+)
+
 async function createProfile() {
   const name = newProfile.value.name.trim()
   const filename = newProfile.value.filename.trim() || csvFilenameForName(name)
-  const game = newProfile.value.game.trim() || undefined
-  const from = newProfile.value.from
-  const p = from
-    ? await store.createFromTemplate(from, { name, csv_filename: filename, game })
-    : await store.create({ name, csv_filename: filename, game })
-  if (p) newProfile.value = { open: false, name: '', filename: '', game: '', from: null }
+  let p
+  if (newProfile.value.start === 'default' && defaultStarter.value) {
+    p = await store.createFromTemplate(defaultStarter.value.id, { name, csv_filename: filename })
+  } else {
+    const game = newProfile.value.game.trim() || undefined
+    const list = pickedGame.value ? await games.open(pickedGame.value.game) : null
+    if (pickedGame.value && !list) return // the list did not come; games.error says why
+    p = list
+      ? await store.create({ name, csv_filename: filename, ...profileFromGame(list, maxModes.value) })
+      : await store.create({ name, csv_filename: filename, game })
+  }
+  if (p) {
+    newProfile.value = { open: false, name: '', filename: '', game: '', start: null }
+    autoName = ''
+  }
 }
 
 /**
@@ -255,15 +313,6 @@ async function doDelete() {
   if (await store.remove(p.id)) confirmDelete.value = null
 }
 
-/** Prefill the name and game from the starter, so one click is usually enough. */
-function chooseStart(id: number | null) {
-  newProfile.value.from = id
-  const t = store.templates.find((x) => x.id === id)
-  if (t && !newProfile.value.name.trim()) {
-    newProfile.value.name = t.game ?? t.name
-    newProfile.value.game = t.game ?? ''
-  }
-}
 
 const suggestedFilename = computed(
   () => newProfile.value.filename.trim() || csvFilenameForName(newProfile.value.name),
@@ -537,53 +586,65 @@ const suggestedFilename = computed(
   >
     <div class="stack">
       <fieldset class="starts">
-        <legend>{{ t('library.startFrom') }}</legend>
-        <label class="start" :class="{ on: newProfile.from === null }">
-          <input
-            type="radio"
-            name="start"
-            :checked="newProfile.from === null"
-            @change="chooseStart(null)"
-          />
-          <span>
-            <b>{{ t('library.nothing') }}</b>
-            <small>{{ t('library.nothingText') }}</small>
-          </span>
-        </label>
+        <legend class="sr-only">{{ t('library.startFrom') }}</legend>
         <label
-          v-for="tpl in store.templates"
-          :key="tpl.id"
+          v-if="defaultStarter"
           class="start"
-          :class="{ on: newProfile.from === tpl.id }"
+          :class="{ on: newProfile.start === 'default' }"
+          data-test="start-default"
         >
           <input
             type="radio"
             name="start"
-            :checked="newProfile.from === tpl.id"
-            @change="chooseStart(tpl.id)"
+            :checked="newProfile.start === 'default'"
+            @change="chooseDefault"
           />
           <span>
-            <b>{{ tpl.name }}</b>
-            <small>{{ tpl.template_note }}</small>
-            <small class="facts">
+            <b>{{ t('library.defaultTitle') }}</b>
+            <small>
               {{
-                t('library.templateFacts', {
-                  modes: t('library.modes', { n: tpl.mode_count }, tpl.mode_count),
-                  console: consoleLabel(tpl.console),
+                t('library.defaultText', {
+                  file: 'default.csv',
+                  modes: t('library.modes', { n: defaultStarter.mode_count }, defaultStarter.mode_count),
                 })
               }}
             </small>
           </span>
         </label>
+        <div class="start start--game" :class="{ on: newProfile.start === 'game' }" data-test="start-game">
+          <GamePicker
+            v-model="newProfile.game"
+            :names="games.names"
+            :label="t('library.gameQuestion')"
+            :placeholder="t('library.gamePlaceholder')"
+            free-text
+            wide
+          />
+          <p v-if="pickedGame" class="hint" data-test="game-modes">
+            {{
+              t(
+                'library.gameModes',
+                {
+                  n: Math.min(pickedGame.modes.length, maxModes),
+                  modes: pickedGame.modes.slice(0, maxModes).join(', '),
+                },
+                Math.min(pickedGame.modes.length, maxModes),
+              )
+            }}
+            <template v-if="pickedGame.modes.length > maxModes">
+              {{ t('library.gameTooMany', { max: maxModes }) }}
+            </template>
+          </p>
+          <p v-else-if="newProfile.game.trim()" class="hint" data-test="game-no-list">
+            {{ t('library.gameNoList', { game: newProfile.game.trim() }) }}
+          </p>
+          <p v-else class="hint">{{ t('library.gameHint') }}</p>
+        </div>
       </fieldset>
 
       <div class="field">
         <label for="np-name">{{ t('library.name') }}</label>
         <input id="np-name" v-model="newProfile.name" class="input" type="text" />
-      </div>
-      <div class="field">
-        <label for="np-game">{{ t('library.game') }}</label>
-        <input id="np-game" v-model="newProfile.game" class="input" type="text" />
       </div>
       <div class="field">
         <label for="np-file">{{ t('library.filename') }}</label>
@@ -607,7 +668,7 @@ const suggestedFilename = computed(
       <button
         class="btn btn--primary"
         type="button"
-        :disabled="!newProfile.name.trim() || store.loading"
+        :disabled="!canCreate || store.loading"
         @click="createProfile"
       >
         {{ t('library.create') }}
@@ -860,32 +921,31 @@ const suggestedFilename = computed(
   border: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
-}
-.starts legend {
-  padding: 0;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--ink-soft);
+  gap: var(--sp-3);
 }
 
-/* Each choice is a whole label, so one click anywhere on it selects — no need to
-   hit a small radio button. */
+/* Two panels, one or the other: the Default box is a whole label, so one click
+   anywhere on it chooses it; the game panel is chosen by picking or typing a game. */
 .start {
   display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
+  flex-direction: column;
+  gap: var(--sp-1);
   min-height: var(--target);
   padding: var(--sp-3);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+}
+label.start {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--sp-3);
   cursor: pointer;
 }
 .start.on {
   border-color: var(--mode);
   background: var(--mode-soft);
 }
-.start input {
+.start input[type='radio'] {
   width: 20px;
   height: 20px;
   margin-top: 2px;
@@ -899,9 +959,8 @@ const suggestedFilename = computed(
   color: var(--ink-soft);
   font-size: var(--text-sm);
 }
-.start .facts {
-  color: var(--ink-faint);
-  font-size: var(--text-xs);
+.start--game .hint {
+  margin: 0;
 }
 
 @media (max-width: 640px) {

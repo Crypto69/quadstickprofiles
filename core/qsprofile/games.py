@@ -17,8 +17,9 @@ plain one such guides already use (docs/file-format.md, "Game lists"):
 The `#` heading is the game. `Platform:` says whose button names the tables use,
 PlayStation or Xbox, because Xbox X is PlayStation Square. Without that line, a title
 that ends in the console, as guides write them ("# Valorant: PlayStation 5 Controller
-Commands"), says it instead. An Xbox list is always called "<game> (Xbox)", so it sits
-beside the PlayStation list of the same game rather than replacing it on upload. Each `##` heading is a game
+Commands"), says it instead. A list is always called "<game> (PS5)" or "<game> (Xbox)"
+("(PS4)" when the platform says PS4), so the two consoles' lists of one game sit side
+by side rather than one replacing the other on upload. Each `##` heading is a game
 mode: its name becomes a QuadStick mode name when the editor makes one per game mode,
 so it must be text the device can store (catalog.unsafe_text). Anything else in the
 file (notes, sources, a summary table without a Button column) is passed over.
@@ -244,6 +245,26 @@ def _titled(title: str) -> tuple[str, str] | None:
     return head.strip(), platform
 
 
+_NAMED_CONSOLE = re.compile(r"\b(xbox|playstation|ps ?\d)\b", re.IGNORECASE)
+_CONSOLE_TAIL = re.compile(r"\s*\((?:ps ?\d|xbox)\)$", re.IGNORECASE)
+
+
+def with_console(game: str, platform: str, said: str = "") -> str:
+    """The list's name with its console on the end: "Apex Legends (PS5)", "Apex Legends
+    (Xbox)". A name that already names a console is kept; PS4 only when the file says it."""
+    if _NAMED_CONSOLE.search(game):
+        return game
+    if platform == "xbox":
+        return f"{game} (Xbox)"
+    return f"{game} (PS4)" if re.search(r"\b(ps ?4|playstation ?4)\b", said, re.IGNORECASE) else f"{game} (PS5)"
+
+
+def bare_name(game: str) -> str:
+    """The name without the console on the end: "Apex Legends (PS5)" -> "Apex Legends".
+    Lists were stored under that name before the console was added (2026-12-18)."""
+    return _CONSOLE_TAIL.sub("", game)
+
+
 _PLATFORM_LINE = re.compile(r"^[*_\s]*platform[*_\s]*:[*_\s]*(.*)$", re.IGNORECASE)
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*$")
 
@@ -257,14 +278,14 @@ def parse_game_list(text: str) -> GameList:
         raise GameListError(Msg("game_no_name"))
     given = next((m.group(1).strip() for ln in lines if (m := _PLATFORM_LINE.match(ln.strip()))), None)
     platform = _platform(given) if given is not None else None
+    titled_from = game
     if given is None and (titled := _titled(game)):
         game, platform = titled
     if platform is None:
         raise GameListError(Msg("game_no_platform", given=given or ""))
     # Lists for one game on both consoles sit side by side, and an upload replaces only
-    # the list of the same name: so an Xbox list is always "<game> (Xbox)".
-    if platform == "xbox" and "xbox" not in game.lower():
-        game = f"{game} (Xbox)"
+    # the list of the same name: so every list says its console, "<game> (Xbox)".
+    game = with_console(game, platform, given if given is not None else titled_from)
 
     # mode name -> output -> [(qualifier, action)], and the rows with a name not known
     modes: dict[str, dict[str, list[tuple[str, str]]]] = {}

@@ -9,7 +9,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from qsprofile import load
-from qsprofile.games import parse_game_list
+from qsprofile.games import bare_name, parse_game_list, with_console
 from . import models as M
 from .bridge import profile_from_config, prune_unknown_words
 from .catalog_seed import input_rows, output_rows, function_rows
@@ -23,6 +23,12 @@ from .settings import settings
 # CSVs stay as ordinary profiles: they are his live files, and a re-export of one
 # must still be byte-identical to what is on the flash drive.
 FIXTURES = {
+    # QuadStick's own default.csv, as it ships on every flash drive (QuadStick's "Default
+    # Configuration" sheet, copied off the owner's device 2026-12-18). The New profile
+    # window offers it as "Default", the one starter it shows (LibraryView.vue).
+    "default.csv": (None, "Default",
+                    "The profile every QuadStick ships with: left stick, mixed sticks, right "
+                    "stick, D-pad and two mouse modes."),
     "ddfortnite.csv": ("actions_fortnite.json", "ddfortnite", None),
     "cod.csv": ("actions_cod.json", "Call of Duty", None),
     "ddfortnite.xlsx": ("actions_fortnite.json", "Fortnite starter",
@@ -98,30 +104,48 @@ def game_list_files(games_dir: Path | None) -> list[Path]:
 
 def seed_templates(db: Session, actions_dir: Path, games_dir: Path | None = None):
     """Shared (profile_id NULL) game lists: one per Markdown list in games/, then one per
-    actions_*.json. A game already there is left alone, so an uploaded list is never
-    overwritten by a bundled one, with one exception: a game whose stored rows are
-    exactly what an actions_*.json seeds (Fortnite, Call of Duty) was never uploaded,
-    and a Markdown list of the same game, fuller, takes its place."""
+    actions_*.json not covered by one. Every list is named with its console, the JSON
+    ones as PlayStation ("Fortnite (PS5)"). A game already there is left alone, so an
+    uploaded list is never overwritten by a bundled one.
+
+    Seeded rows that were never uploaded do move on. Lists were stored without their
+    console until 2026-12-18 ("Apex Legends", now "Apex Legends (PS5)"): rows under the
+    bare name that are exactly this list's, or exactly the JSON's of that game, go, and
+    the list is stored under its new name. A Markdown list also takes the place of the
+    shorter JSON list of the same game."""
+    def shared(game: str):
+        return list(db.scalars(select(M.GameAction).where(M.GameAction.profile_id.is_(None),
+                                                          M.GameAction.game == game)))
+
     bundled_json = {}
     for f in sorted(actions_dir.glob("actions_*.json")):
         actions = json.loads(f.read_text())
-        bundled_json[actions["game"]] = actions
-    for f in game_list_files(games_dir):
-        actions = parse_game_list(f.read_text(encoding="utf-8")).to_actions()
-        stored = list(db.scalars(select(M.GameAction).where(M.GameAction.profile_id.is_(None),
-                                                            M.GameAction.game == actions["game"])))
+        bundled_json[bare_name(actions["game"])] = actions
+    lists = [(parse_game_list(f.read_text(encoding="utf-8")).to_actions(), True)
+             for f in game_list_files(games_dir)]
+    covered = {a["game"] for a, _ in lists}
+    for bare, actions in bundled_json.items():
+        named = {**actions, "game": with_console(actions["game"], "playstation")}
+        if named["game"] not in covered:
+            lists.append((named, False))
+
+    for actions, markdown in lists:
+        game, old = actions["game"], bare_name(actions["game"])
+        json_rows = _row_set(game_action_rows(bundled_json[old])) if old in bundled_json else None
+        if old != game and (stale := shared(old)) and _row_set(stale) in (
+                _row_set(game_action_rows(actions)), json_rows):
+            for r in stale:
+                db.delete(r)
+            db.flush()
+        stored = shared(game)
         if stored:
-            seeded = bundled_json.get(actions["game"])
-            if seeded is None or _row_set(stored) != _row_set(game_action_rows(seeded)):
+            if not (markdown and _row_set(stored) == json_rows):
                 continue
             for r in stored:
                 db.delete(r)
+            db.flush()
         db.add_all(game_action_rows(actions))
-    for game, actions in bundled_json.items():
-        exists = db.scalar(select(M.GameAction.id).where(M.GameAction.profile_id.is_(None),
-                                                         M.GameAction.game == game).limit(1))
-        if not exists:
-            db.add_all(game_action_rows(actions))
+        db.flush()      # the session does not autoflush: the next list's query must see these
     db.commit()
 
 
@@ -135,9 +159,9 @@ def seed_fixtures(db: Session, fixtures_dir: Path, actions_dir: Path):
         if db.scalar(select(M.Profile.id).where(M.Profile.name == display).limit(1)):
             print(f"  skip {fname}: '{display}' already imported")
             continue
-        actions = json.loads((actions_dir / actions_file).read_text())
+        actions = json.loads((actions_dir / actions_file).read_text()) if actions_file else {}
         cfg, _problems = load(str(path))
-        p = profile_from_config(db, cfg, game=actions["game"])
+        p = profile_from_config(db, cfg, game=actions.get("game"))
         p.name = display
         # The owner's PlayStation profiles run DualShock 4 emulation (mode 4) through the
         # Brook Wingman, but none of his files carries an enable_DS3_emulation row: the
@@ -147,7 +171,7 @@ def seed_fixtures(db: Session, fixtures_dir: Path, actions_dir: Path):
             p.is_template = True
             p.template_note = template_note
         p.notes = f"Imported from fixtures/{fname}"
-        p.game_actions = game_action_rows(actions)
+        p.game_actions = game_action_rows(actions) if actions else []
         p.input_names = [M.InputName(input=k, name=v) for k, v in actions.get("inputs", {}).items()]
         db.add(p)
         db.commit()

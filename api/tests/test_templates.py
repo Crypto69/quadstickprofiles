@@ -117,14 +117,15 @@ def test_duplicating_a_template_keeps_it_a_template(client):
 def test_the_seeded_starters_are_usable_as_starters(client, db):
     seed_fixtures(db, FIXTURES, ACTIONS)
     templates = client.get("/profiles", params={"templates": "true"}).json()
-    assert len(templates) == 3
+    assert len(templates) == 4      # Default and the three .xlsx starters
     for t in templates:
         r = client.post(f"/profiles/from-template/{t['id']}",
                         json={"name": f"From {t['name']}", "csv_filename": "fromstarter.csv"})
         assert r.status_code == 201, r.text
         new = r.json()
         assert len(new["modes"]) == t["mode_count"]
-        assert new["game_actions"], "a starter should bring its game-action labels"
+        if t["csv_filename"] != "default.csv":       # QuadStick's default names no game
+            assert new["game_actions"], "a starter should bring its game-action labels"
         # and the result is clean enough to export
         assert client.get(f"/profiles/{new['id']}/export.csv").status_code == 200
         client.delete(f"/profiles/{new['id']}")
@@ -192,3 +193,18 @@ def test_the_three_copy_paths_all_carry_the_preferences_and_the_labels(client):
         # one row each, not two: the preferences are copied once
         assert len(new["preferences"]) == 1 and len(new["input_names"]) == 1
         assert len(new["game_actions"]) == 1
+
+
+def test_the_default_starter_is_quadsticks_own_default_csv(client, db):
+    """fixtures/default.csv, the profile on every QuadStick, is the "Default" the New profile
+    window offers; a copy of it gets a filename of its own, never default.csv."""
+    seed_fixtures(db, FIXTURES, ACTIONS)
+    templates = client.get("/profiles", params={"templates": "true"}).json()
+    default = next(t for t in templates if t["csv_filename"] == "default.csv")
+    assert default["name"] == "Default" and default["mode_count"] == 6
+    r = client.post(f"/profiles/from-template/{default['id']}",
+                    json={"name": "My default", "csv_filename": "mydefault.csv"})
+    assert r.status_code == 201, r.text
+    new = r.json()
+    assert [m["name"] for m in new["modes"]][:4] == ["Left  Joystick", "Mixed Joystick", "Right joy", "D-Pad"]
+    assert client.get(f"/profiles/{new['id']}/validate").json()["errors"] == 0
