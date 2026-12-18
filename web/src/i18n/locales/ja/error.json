@@ -20,6 +20,7 @@
   "game_list_wrong_type": "ゲームリストを選んでください（.md で終わる Markdown ファイル）",
   "game_list_invalid": "{file} はゲームリストではありません：{problem}",
   "game_not_found": "'{game}' というゲームリストはありません",
+  "game_sample_not_found": "{file} という見本のゲームリストはありません",
   "import_name_unsafe": "name: 「{name}」は{problem}",
   "csv_filename_refused": "csv_filename: {problem}",
   "import_refused": "インポートできません：{why}",

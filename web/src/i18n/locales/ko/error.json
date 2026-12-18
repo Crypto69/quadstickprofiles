@@ -20,6 +20,7 @@
   "game_list_wrong_type": "게임 목록을 고르세요: .md로 끝나는 Markdown 파일",
   "game_list_invalid": "{file}은(는) 게임 목록이 아니에요: {problem}",
   "game_not_found": "'{game}'라는 게임 목록이 없어요",
+  "game_sample_not_found": "{file}라는 예시 게임 목록이 없어요",
   "import_name_unsafe": "name: '{name}' — {problem}",
   "csv_filename_refused": "csv_filename: {problem}",
   "import_refused": "가져오기 거부됨: {why}",

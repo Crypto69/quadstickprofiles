@@ -524,6 +524,100 @@ describe('LibraryView', () => {
     w.unmount()
   })
 
+  it('imports a game profile of your own and picks it, and explains the format', async () => {
+    let imported = false
+    const fetchMock = stubFetch({
+      '/api/catalog': catalog(),
+      '/api/profiles?validate=true': [summary()],
+      '/api/games': () => (imported ? [{ game: 'Kart (PS5)', modes: ['Race', 'Menu'] }] : []),
+      'POST /api/games/import': () => {
+        imported = true
+        return {
+          game: { game: 'Kart (PS5)', outputs: {}, modes: [
+            { name: 'Race', actions: { right_2: 'Gas' } }, { name: 'Menu', actions: { x: 'OK' } },
+          ] },
+          replaced: false,
+          warnings: [{ message: 'Line 9: "Paddle" is not a button the app knows', code: null, params: {} }],
+        }
+      },
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const w = mountLibrary()
+    await settle()
+    button('New profile')!.click()
+    await settle()
+
+    // the help: a small "?" that opens how a game profile is written
+    const help = document.body.querySelector<HTMLButtonElement>('[data-test="np-game-help"]')!
+    expect(help.getAttribute('aria-expanded')).toBe('false')
+    help.click()
+    await settle()
+    const text = document.body.querySelector('[data-test="np-game-help-text"]')!.textContent!
+    expect(text).toContain('Platform: PlayStation')
+    expect(text).toContain('## On foot')
+    expect(help.getAttribute('aria-expanded')).toBe('true')
+
+    // the import: the same Markdown upload as the controller tab, then that game is picked
+    expect(button('Import game profile')).toBeTruthy()
+    const input = document.body.querySelector<HTMLInputElement>('input[type="file"][accept=".md,.markdown,.txt"]')!
+    const file = new File(['# Kart\nPlatform: PS5\n'], 'kart.md', { type: 'text/markdown' })
+    Object.defineProperty(input, 'files', { value: [file] })
+    input.dispatchEvent(new Event('change'))
+    await settle(10)
+    expect(fetchMock.mock.calls.some((c) => String(c[0]).endsWith('/api/games/import'))).toBe(true)
+    expect(document.body.querySelector<HTMLInputElement>('[data-test="game"]')!.value).toBe('Kart (PS5)')
+    expect(document.body.querySelector('[data-test="np-game-notice"]')!.textContent).toContain('Kart (PS5)')
+    expect(document.body.querySelector('[data-test="game-modes"]')!.textContent).toContain('Race, Menu')
+    expect(document.body.textContent).toContain('Paddle')
+    expect(document.body.querySelector<HTMLInputElement>('#np-name')!.value).toBe('Kart (PS5)')
+    w.unmount()
+  })
+
+  it('downloads a sample game file, the game chosen from a drop-down', async () => {
+    const click = vi.fn()
+    const orig = document.createElement.bind(document)
+    vi.spyOn(document, 'createElement').mockImplementation((tag: string) => {
+      const el = orig(tag) as HTMLElement
+      if (tag === 'a') el.click = click
+      return el
+    })
+    URL.createObjectURL = vi.fn(() => 'blob:x')
+    URL.revokeObjectURL = vi.fn()
+    const fetchMock = stubFetch({
+      '/api/catalog': catalog(),
+      '/api/profiles?validate=true': [summary()],
+      '/api/games': [],
+      '/api/games/samples': [
+        { game: 'Apex Legends (PS5)', file: 'Apex_Legends_PS5_Controls.md' },
+        { game: 'Grand Theft Auto VI (PS5)', file: 'GTA_6_PS5_Controls.md' },
+      ],
+      '/api/games/samples/Apex_Legends_PS5_Controls.md': fileResponse('# Apex Legends\n', {
+        filename: 'Apex_Legends_PS5_Controls.md', contentType: 'text/markdown',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const w = mountLibrary()
+    await settle()
+    button('New profile')!.click()
+    await settle()
+    document.body.querySelector<HTMLButtonElement>('[data-test="np-game-help"]')!.click()
+    await settle()
+    button('Download sample file')!.click()
+    await settle()
+    const select = document.body.querySelector<HTMLSelectElement>('[data-test="np-sample-game"]')!
+    expect([...select.options].map((o) => o.text)).toEqual(['Apex Legends (PS5)', 'Grand Theft Auto VI (PS5)'])
+    expect(select.value).toBe('GTA_6_PS5_Controls.md') // GTA 6 first, the fullest
+    select.value = 'Apex_Legends_PS5_Controls.md'
+    select.dispatchEvent(new Event('change'))
+    await settle()
+    document.body.querySelector<HTMLButtonElement>('[data-test="np-sample-save"]')!.click()
+    await settle(10)
+    expect(fetchMock.mock.calls.some((c) => String(c[0]).endsWith('/api/games/samples/Apex_Legends_PS5_Controls.md'))).toBe(true)
+    expect(click).toHaveBeenCalled()
+    expect(document.body.querySelector('[data-test="np-sample-note"]')!.textContent).toContain('Apex_Legends_PS5_Controls.md')
+    w.unmount()
+  })
+
   it('keeps a game with no list as just its name', async () => {
     const fetchMock = stubFetch({
       '/api/catalog': catalog(),

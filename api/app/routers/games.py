@@ -7,10 +7,14 @@ with no profile). The bundled ones are seeded from `actions/` at start: the
 for a game that already has a list replaces it. A profile's own game actions are
 never touched by any of this: the editor copies a game mode's actions into the
 profile when it makes a QuadStick mode for it.
+
+The bundled Markdown files are also offered as they are, as samples to start a list
+of one's own from (GET /games/samples).
 """
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi.responses import Response
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 from qsprofile.games import GameListError, parse_game_list
@@ -18,8 +22,11 @@ from qsprofile.games import GameListError, parse_game_list
 from .. import models as M, schemas as S
 from ..db import get_session
 from ..errors import fail
-from ..seed import game_action_rows
+from ..headers import export_path_header
+from ..seed import game_action_rows, game_list_files
+from ..settings import settings
 from ..uploads import read_capped
+from .profiles import _export_target, write_atomically
 
 router = APIRouter(prefix="/games", tags=["games"])
 
@@ -44,6 +51,40 @@ def _shared(db: Session, game: str | None = None) -> list[M.GameAction]:
     if game is not None:
         q = q.where(M.GameAction.game == game)
     return list(db.scalars(q.order_by(M.GameAction.id)))
+
+
+def _samples() -> dict[str, str]:
+    """File name -> game, for every bundled Markdown list (games/*.md)."""
+    out = {}
+    for f in game_list_files(settings.games_dir):
+        try:
+            out[f.name] = parse_game_list(f.read_text(encoding="utf-8")).game
+        except (GameListError, OSError, UnicodeDecodeError):
+            continue                     # tests/test_game_lists.py keeps every one valid
+    return out
+
+
+# Declared before /{game}, which would otherwise take "samples" for a game's name.
+@router.get("/samples", response_model=list[S.GameSample])
+def list_samples():
+    """The bundled game lists, to download one as a sample: the game and its file."""
+    samples = _samples()
+    return [S.GameSample(game=g, file=f) for f, g in sorted(samples.items(), key=lambda x: x[1].casefold())]
+
+
+@router.get("/samples/{file}")
+def download_sample(file: str):
+    """One bundled game list, byte for byte. Only a file `GET /games/samples` names:
+    nothing else under games/ (or anywhere) is served. Written to exports/ like every
+    other download, so the desktop app hands it over the same way (its Save dialog)."""
+    if file not in _samples():
+        raise fail(404, "game_sample_not_found", file=file[:60])
+    data = (settings.games_dir / file).read_bytes()
+    out = _export_target(file)
+    write_atomically(out, lambda path: Path(path).write_bytes(data))
+    return Response(data, media_type="text/markdown; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{file}"',
+                             "X-Export-Path": export_path_header(out)})
 
 
 @router.get("", response_model=list[S.GameSummary])

@@ -304,6 +304,12 @@ export interface GameList {
 }
 
 /** A game list in the list of them (GET /api/games): enough to search and pick from. */
+/** A bundled game list offered as a sample (GET /api/games/samples). */
+export interface GameSample {
+  game: string
+  file: string
+}
+
 export interface GameSummary {
   game: string
   /** Its game modes' names, in order. */

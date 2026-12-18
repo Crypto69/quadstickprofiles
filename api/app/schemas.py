@@ -469,6 +469,12 @@ class GameOut(BaseModel):
     modes: list[GameMode]            # in the order the list gives them
 
 
+class GameSample(BaseModel):
+    """A bundled game list offered as a sample: its game and its file in games/."""
+    game: str
+    file: str
+
+
 class GameSummary(BaseModel):
     """A game list in the list of them: its name and its game modes' names."""
     game: str

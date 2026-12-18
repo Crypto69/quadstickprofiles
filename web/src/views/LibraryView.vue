@@ -9,10 +9,12 @@ import ModalDialog from '@/components/ModalDialog.vue'
 import ValidationBadge from '@/components/ValidationBadge.vue'
 import type { Download } from '@/api/client'
 import { api } from '@/api/client'
-import type { Console, ProfileSummary } from '@/api/types'
+import { describe } from '@/api/errors'
+import type { Coded, Console, GameSample, ProfileSummary } from '@/api/types'
 import { deliver } from '@/composables/useDownload'
 import { openExternal } from '@/composables/useExternalLink'
 import { useFilePicker } from '@/composables/useFilePicker'
+import { findingText } from '@/i18n/findings'
 import { unknownFirmwareWarning } from '@/device/flashDrive'
 import { convertedName, copyName, csvFilenameForName } from '@/lib/filename'
 import { profileFromGame } from '@/lib/gameProfile'
@@ -245,6 +247,22 @@ const maxModes = computed(() => catalog.catalog?.limits.max_modes ?? 16)
 /** The picked game's list, when the name typed is one. */
 const pickedGame = computed(() => games.summary(newProfile.value.game))
 
+const GAME_EXAMPLE = `# Grand Theft Auto VI
+Platform: PlayStation
+
+## On foot
+| Button | Input | Action |
+|---|---|---|
+| X | Press | Jump |
+| L1 | Hold | Weapon wheel |
+| L3 | Press | Sprint |
+
+## Vehicle
+| Button | Action |
+|---|---|
+| R2 | Accelerate |
+| L2 | Brake / reverse |`
+
 /** QuadStick's default.csv, seeded as a starter (api/app/seed.py FIXTURES). */
 const defaultStarter = computed(() => store.templates.find((t) => t.csv_filename === 'default.csv') ?? null)
 
@@ -279,6 +297,84 @@ watch(
     if (game) games.open(game)
   },
 )
+
+// A game profile of one's own: the same Markdown import as the controller tab's
+// (POST /games/import, core/qsprofile/games.py), and the imported game is then picked.
+const gameNotice = ref('')
+const gameProblem = ref('')
+const gameLeftOut = ref<Coded[]>([])
+const gameHelp = ref(false)
+const {
+  fileInput: gameFileInput,
+  pickFile: pickGameFile,
+  onFileChosen: onGameFileChosen,
+} = useFilePicker(async (file) => {
+  gameNotice.value = ''
+  gameProblem.value = ''
+  gameLeftOut.value = []
+  try {
+    const r = await games.importFile(file)
+    newProfile.value.game = r.game.game
+    const n = r.game.modes.length
+    gameNotice.value = t(r.replaced ? 'pad.games.replaced' : 'pad.games.imported', { game: r.game.game, n }, n)
+    gameLeftOut.value = r.warnings
+  } catch (e) {
+    gameProblem.value = describe(e)
+  }
+})
+
+// A sample to start from: one of the bundled lists, byte for byte, saved the way every
+// download is (deliver: the desktop app's Save dialog where the store builds need one).
+const samples = ref<GameSample[]>([])
+const sampleOpen = ref(false)
+const sampleFile = ref('')
+const sampleNote = ref('')
+const sampleBusy = ref(false)
+
+async function openSamples() {
+  sampleOpen.value = true
+  sampleNote.value = ''
+  try {
+    if (!samples.value.length) samples.value = await api.gameSamples()
+  } catch (e) {
+    gameProblem.value = describe(e)
+    return
+  }
+  // the game already picked, if it has a sample; else GTA 6, the fullest; else the first
+  const picked = pickedGame.value?.game
+  sampleFile.value =
+    samples.value.find((x) => x.game === picked)?.file ??
+    samples.value.find((x) => x.file === 'GTA_6_PS5_Controls.md')?.file ??
+    samples.value[0]?.file ??
+    ''
+}
+
+async function downloadSample() {
+  if (!sampleFile.value || sampleBusy.value) return
+  sampleBusy.value = true
+  sampleNote.value = ''
+  try {
+    const dl = await deliver(await api.gameSample(sampleFile.value))
+    if (dl.savedPath === null) return // the Save dialog was cancelled
+    sampleNote.value = dl.savedPath
+      ? t('library.gameHelp.sampleSavedAt', { path: dl.savedPath })
+      : t('library.gameHelp.sampleSaved', { file: dl.filename })
+  } catch (e) {
+    gameProblem.value = describe(e)
+  } finally {
+    sampleBusy.value = false
+  }
+}
+
+function openNewProfile() {
+  newProfile.value.open = true
+  gameNotice.value = ''
+  gameProblem.value = ''
+  gameLeftOut.value = []
+  gameHelp.value = false
+  sampleOpen.value = false
+  sampleNote.value = ''
+}
 
 async function createProfile() {
   const name = newProfile.value.name.trim()
@@ -336,7 +432,7 @@ const suggestedFilename = computed(
         />
       </div>
       <button class="btn" type="button" @click="pickFile">{{ t('library.importFile') }}</button>
-      <button class="btn btn--primary" type="button" @click="newProfile.open = true">
+      <button class="btn btn--primary" type="button" @click="openNewProfile">
         {{ t('library.newProfile') }}
       </button>
       <input
@@ -639,6 +735,98 @@ const suggestedFilename = computed(
             {{ t('library.gameNoList', { game: newProfile.game.trim() }) }}
           </p>
           <p v-else class="hint">{{ t('library.gameHint') }}</p>
+
+          <div class="game-import">
+            <button type="button" class="btn" data-test="np-import-game" @click="pickGameFile">
+              {{ t('library.gameImport') }}
+            </button>
+            <input
+              ref="gameFileInput"
+              class="sr-only"
+              type="file"
+              accept=".md,.markdown,.txt"
+              :aria-label="t('library.gameImport')"
+              @change="onGameFileChosen"
+            />
+            <button
+              type="button"
+              class="help-btn"
+              :aria-expanded="gameHelp"
+              aria-controls="np-game-help"
+              :aria-label="t('library.gameHelp.open')"
+              :title="t('library.gameHelp.open')"
+              data-test="np-game-help"
+              @click="gameHelp = !gameHelp"
+            >
+              <span aria-hidden="true">?</span>
+            </button>
+          </div>
+          <p v-if="gameNotice" class="hint" role="status" data-test="np-game-notice">{{ gameNotice }}</p>
+          <p v-if="gameProblem" class="error" role="alert">{{ gameProblem }}</p>
+          <div v-if="gameLeftOut.length" class="left-out">
+            <p class="hint">{{ t('pad.games.leftOut') }}</p>
+            <ul>
+              <li v-for="(w, i) in gameLeftOut" :key="i">{{ findingText(w) }}</li>
+            </ul>
+          </div>
+
+          <section v-if="gameHelp" id="np-game-help" class="game-help" data-test="np-game-help-text">
+            <h3>{{ t('library.gameHelp.title') }}</h3>
+            <ul>
+              <i18n-t keypath="library.gameHelp.file" tag="li" scope="global">
+                <template #ext><code>.md</code></template>
+                <template #h1><code>#</code></template>
+              </i18n-t>
+              <i18n-t keypath="library.gameHelp.platform" tag="li" scope="global">
+                <template #ps><code>Platform: PlayStation</code></template>
+                <template #xbox><code>Platform: Xbox</code></template>
+              </i18n-t>
+              <i18n-t keypath="library.gameHelp.mode" tag="li" scope="global">
+                <template #h2><code>##</code></template>
+              </i18n-t>
+              <i18n-t keypath="library.gameHelp.table" tag="li" scope="global">
+                <template #button><code>Button</code></template>
+                <template #action><code>Action</code></template>
+                <template #input><code>Input</code></template>
+              </i18n-t>
+              <li>{{ t('library.gameHelp.leftOut') }}</li>
+              <li>{{ t('library.gameHelp.again') }}</li>
+            </ul>
+            <p class="hint">{{ t('library.gameHelp.example') }}</p>
+            <!-- the file itself is never translated: its keywords are what the parser reads -->
+            <pre class="example" translate="no">{{ GAME_EXAMPLE }}</pre>
+
+            <div class="sample">
+              <button
+                v-if="!sampleOpen"
+                type="button"
+                class="btn"
+                data-test="np-sample"
+                @click="openSamples"
+              >
+                {{ t('library.gameHelp.sample') }}
+              </button>
+              <div v-else class="sample-pick">
+                <div class="field">
+                  <label for="np-sample-game">{{ t('library.gameHelp.sampleWhich') }}</label>
+                  <select id="np-sample-game" v-model="sampleFile" class="input" data-test="np-sample-game">
+                    <option v-for="x in samples" :key="x.file" :value="x.file">{{ x.game }}</option>
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  data-test="np-sample-save"
+                  :disabled="!sampleFile || sampleBusy"
+                  @click="downloadSample"
+                >
+                  {{ t('library.gameHelp.sampleSave') }}
+                </button>
+              </div>
+              <p class="hint">{{ t('library.gameHelp.sampleHint') }}</p>
+              <p v-if="sampleNote" class="hint" role="status" data-test="np-sample-note">{{ sampleNote }}</p>
+            </div>
+          </section>
         </div>
       </fieldset>
 
@@ -961,6 +1149,96 @@ label.start {
 }
 .start--game .hint {
   margin: 0;
+}
+.game-import {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+/* small to look at, full size to hit: a 44px target around a round "?" */
+.help-btn {
+  width: var(--target);
+  height: var(--target);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.help-btn span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.help-btn:hover span,
+.help-btn[aria-expanded='true'] span {
+  border-color: var(--mode);
+  color: var(--mode);
+}
+.help-btn:focus-visible {
+  outline: var(--focus);
+  outline-offset: var(--focus-offset);
+  border-radius: 50%;
+}
+.left-out ul,
+.game-help ul {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: var(--text-sm);
+}
+.game-help {
+  margin-top: var(--sp-2);
+  padding: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.game-help h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--text-base);
+}
+.game-help li {
+  margin-bottom: var(--sp-1);
+}
+.game-help code {
+  font-family: var(--font-mono);
+}
+.sample {
+  margin-top: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  align-items: flex-start;
+}
+.sample .hint {
+  margin: 0;
+}
+.sample-pick {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  width: 100%;
+}
+.sample-pick .field {
+  flex: 1;
+  min-width: 0;
+}
+.example {
+  margin: var(--sp-1) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
 }
 
 @media (max-width: 640px) {

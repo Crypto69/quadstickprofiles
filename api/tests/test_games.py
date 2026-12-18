@@ -115,3 +115,19 @@ def test_lists_stored_before_the_console_was_named_move_to_the_new_name(db):
     assert "Apex Legends" not in games and "Apex Legends (PS5)" in games
     assert "Valorant" in games and "Valorant (PS5)" in games
     assert not {"Fortnite", "Call of Duty"} & games
+
+
+def test_a_bundled_list_downloads_as_a_sample_byte_for_byte(client):
+    samples = client.get("/games/samples").json()
+    by_game = {s["game"]: s["file"] for s in samples}
+    assert by_game["Grand Theft Auto VI (PS5)"] == "GTA_6_PS5_Controls.md"
+    assert "README.md" not in by_game.values() and len(samples) >= 100
+    r = client.get("/games/samples/GTA_6_PS5_Controls.md")
+    assert r.status_code == 200
+    assert r.content == (GAMES / "GTA_6_PS5_Controls.md").read_bytes()
+    assert 'filename="GTA_6_PS5_Controls.md"' in r.headers["content-disposition"]
+    assert r.headers["x-export-path"]            # the desktop app hands it over from exports/
+    # only the files the list names: not the guide, not a path
+    for bad in ("README.md", "nope.md", "..%2F..%2Fapi%2Fapp%2Fsettings.py"):
+        r = client.get(f"/games/samples/{bad}")
+        assert r.status_code == 404 and b"BaseSettings" not in r.content

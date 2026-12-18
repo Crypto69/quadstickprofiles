@@ -20,6 +20,7 @@
   "game_list_wrong_type": "请选择游戏列表：以 .md 结尾的 Markdown 文件",
   "game_list_invalid": "{file} 不是游戏列表：{problem}",
   "game_not_found": "没有名为 '{game}' 的游戏列表",
+  "game_sample_not_found": "没有名为 {file} 的示例游戏列表",
   "import_name_unsafe": "name：“{name}”{problem}",
   "csv_filename_refused": "csv_filename：{problem}",
   "import_refused": "导入被拒绝：{why}",

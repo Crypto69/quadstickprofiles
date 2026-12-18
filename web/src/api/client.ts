@@ -1,7 +1,7 @@
 // Typed client for the FastAPI service. Every path is relative, so the same build
 // works behind the nginx proxy and against the Vite dev proxy.
 import type {
-  Backup, Catalog, ConvertResult, GameImportResult, GameList, GameSummary, ImportResult, Prefs, Profile,
+  Backup, Catalog, ConvertResult, GameImportResult, GameList, GameSample, GameSummary, ImportResult, Prefs, Profile,
   ProfileCreate, ProfilePatch,
   ProfileSummary, Validation,
 } from './types'
@@ -230,6 +230,10 @@ export const api = {
     return request<GameImportResult>('/games/import', { method: 'POST', body: form })
   },
 
+  /** The bundled game lists, to download one as a sample. */
+  gameSamples: () => request<GameSample[]>('/games/samples'),
+  /** One bundled game list, byte for byte (written to exports/ for the desktop app). */
+  gameSample: (file: string) => download(`/games/samples/${encodeURIComponent(file)}`, file),
   deleteGame: (game: string) => request<void>(`/games/${encodeURIComponent(game)}`, { method: 'DELETE' }),
 
   validateProfile: (id: number) => request<Validation>(`/profiles/${id}/validate`),

@@ -20,6 +20,7 @@
   "game_list_wrong_type": "Choisissez une liste de jeu : un fichier Markdown se terminant par .md",
   "game_list_invalid": "{file} n’est pas une liste de jeu : {problem}",
   "game_not_found": "Aucune liste de jeu nommée '{game}'",
+  "game_sample_not_found": "Aucune liste d'exemple nommée {file}",
   "import_name_unsafe": "name : « {name} » {problem}",
   "csv_filename_refused": "csv_filename : {problem}",
   "import_refused": "Import refusé : {why}",

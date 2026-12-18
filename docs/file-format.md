@@ -266,3 +266,5 @@ replaces it.
   "gta 6", "GTA VI" and "gta6" all find Grand Theft Auto VI, "cod" finds Call of Duty.
   So name a game in full, the way its box says it; the console is added in brackets,
   e.g. "Grand Theft Auto VI (PS5)" and "Grand Theft Auto VI (Xbox)".
+- Every bundled list can be downloaded as it is, as a sample to start from: the New
+  profile window's help (`GET /api/games/samples`, then `/api/games/samples/<file>`).
