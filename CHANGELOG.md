@@ -3,6 +3,33 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
+## 1.34 — 18 December 2026
+
+### Game lists: what each button does in your game
+
+The app now knows the controls of more than 50 popular games, for PlayStation and Xbox.
+
+- On the **Controller** tab, pick your game and a game mode, like *On foot* or
+  *Driving*. Each button shows what it does in that game.
+- Type to find a game: "gta 6", "cod" and "forza" all work.
+- **Add a mode per game mode** makes a QuadStick mode for each one. Sip or puff
+  the right side tube to change mode.
+
+### A simpler New profile window
+
+Choose one of two starting points:
+
+- **Default**: a copy of `default.csv`, the profile every QuadStick comes with.
+- **Which game is it for?**: pick a game. You get one mode per game mode, with the
+  game's button names, ready for you to fill in.
+
+### Add your own games
+
+- **Import game profile** reads a game list you wrote, as a Markdown (`.md`) file.
+- The **?** next to it shows how to write one, with an example.
+- **Download sample file** gives you any game's list to copy and change.
+- Want to share a game? Send it to us on GitHub, see the `games` folder.
+
 ## 1.33 — 16 December 2026
 
 ### The app speaks eight languages
