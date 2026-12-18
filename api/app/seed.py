@@ -23,12 +23,6 @@ from .settings import settings
 # CSVs stay as ordinary profiles: they are his live files, and a re-export of one
 # must still be byte-identical to what is on the flash drive.
 FIXTURES = {
-    # QuadStick's own default.csv, as it ships on every flash drive (QuadStick's "Default
-    # Configuration" sheet, copied off the owner's device 2026-12-18). The New profile
-    # window offers it as "Default", the one starter it shows (LibraryView.vue).
-    "default.csv": (None, "Default",
-                    "The profile every QuadStick ships with: left stick, mixed sticks, right "
-                    "stick, D-pad and two mouse modes."),
     "ddfortnite.csv": ("actions_fortnite.json", "ddfortnite", None),
     "cod.csv": ("actions_cod.json", "Call of Duty", None),
     "ddfortnite.xlsx": ("actions_fortnite.json", "Fortnite starter",
@@ -45,6 +39,14 @@ FIXTURES = {
     # preference override example, so the DB round-trip for kind="preference" is seeded
     "synthetic_pref_override.csv": ("actions_cod.json", "Per-mode override (synthetic, unverified)",
                                     None),
+    # QuadStick's own default.csv, as it ships on every flash drive (QuadStick's "Default
+    # Configuration" sheet, copied off the owner's device 2026-12-18). The New profile
+    # window offers it as "Default", the one starter it shows (LibraryView.vue).
+    # Last, so the fixtures keep their ids: scripts/desktop_check.sh exports profile 1,
+    # ddfortnite.
+    "default.csv": (None, "Default",
+                    "The profile every QuadStick ships with: left stick, mixed sticks, right "
+                    "stick, D-pad and two mouse modes."),
 }
 
 

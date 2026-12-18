@@ -3,7 +3,7 @@
 Each release, in plain words. The newest is first. The part for a version is also
 shown at the top of its page on GitHub.
 
-## 1.34 — 18 December 2026
+## 1.35 — 18 December 2026
 
 ### Game lists: what each button does in your game
 
