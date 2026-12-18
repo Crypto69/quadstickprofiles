@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fromProfile, toBody, useDocumentStore } from './document'
 import { budget, deferredFetch, editableProfile, stubFetch, validation } from '@/test/factories'
+import type { GameList } from '@/api/types'
 
 function routes(extra: Record<string, unknown> = {}) {
   return {
@@ -651,5 +652,71 @@ describe('live checks', () => {
     expect(store.doc?.name).toBe('Other')
     expect(store.loading).toBe(false)
     expect(calls).toHaveLength(3)
+  })
+})
+
+describe('addGameModes', () => {
+  const GAME: GameList = {
+    game: 'Racer',
+    outputs: { start: 'Pause' },
+    modes: [
+      { name: 'left', actions: { x: 'Handbrake', right_2: 'Accelerate' } },
+      { name: 'Boat', actions: { right_2: 'Throttle' } },
+      { name: 'Plane', actions: { right_2: 'Climb' } },
+    ],
+  }
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.unstubAllGlobals()
+  })
+
+  async function loaded() {
+    vi.stubGlobal(
+      'fetch',
+      stubFetch({
+        '/api/profiles/1': editableProfile(),
+        'POST /api/profiles/validate': validation({ budget: budget() }),
+      }),
+    )
+    const s = useDocumentStore()
+    await s.load(1)
+    return s
+  }
+
+  it('copies the selected mode for each game mode it lacks, with that game mode\'s actions', async () => {
+    const s = await loaded()
+    const r = s.addGameModes(GAME, 16)
+    expect(r).toEqual({ added: ['Boat', 'Plane'], noRoom: [] })
+    const boat = s.doc!.modes.find((m) => m.name === 'Boat')!
+    const left = s.doc!.modes[0]!
+    // the same rows, as copies: changing one leaves the other alone
+    expect(boat.mappings.map((m) => [m.output, m.inputs])).toEqual(left.mappings.map((m) => [m.output, m.inputs]))
+    boat.mappings[0]!.inputs.push('lip')
+    expect(left.mappings[0]!.inputs).toEqual(['mp_center_sip'])
+    expect(new Set(boat.mappings.map((m) => m.key)).size).toBe(boat.mappings.length)
+    expect(s.actionFor('right_2', 'Boat')).toBe('Throttle')
+    expect(s.actionFor('start', 'Plane')).toBe('Pause')
+  })
+
+  it("labels a mode it already has without replacing a label, and keeps to the mode limit", async () => {
+    const s = await loaded()
+    s.setAction('x', 'Jump', 'Left')
+    const r = s.addGameModes(GAME, 3)
+    expect(r).toEqual({ added: ['Boat'], noRoom: ['Plane'] })
+    expect(s.actionFor('x', 'Left')).toBe('Jump')
+    expect(s.actionFor('right_2', 'Left')).toBe('Accelerate')
+  })
+
+  it('gives a copy with no way out the side-tube rows', async () => {
+    const s = await loaded()
+    s.selectMode(s.doc!.modes[1]!.key)          // Right: decrement_mode only, which is a way out
+    s.deleteMapping(s.doc!.modes[1]!.key, s.doc!.modes[1]!.mappings[1]!.key)
+    s.addGameModes({ game: 'G', outputs: {}, modes: [{ name: 'Walk', actions: {} }] }, 16)
+    const walk = s.doc!.modes.find((m) => m.name === 'Walk')!
+    expect(walk.mappings.filter((m) => m.kind === 'mapping').map((m) => [m.output, m.inputs])).toEqual([
+      ['increment_mode', ['right_sip']],
+      ['decrement_mode', ['right_puff']],
+    ])
   })
 })

@@ -10,7 +10,7 @@ from app import models as M
 from app.db import Base, make_engine
 from app.seed import seed_catalogs, seed_fixtures, seed_templates
 from app.standalone import SchemaError, alembic_config, prepare_schema
-from conftest import ACTIONS, FIXTURES
+from conftest import ACTIONS, FIXTURES, GAMES
 
 # The indexes migrations 0001-0003 create. models.py must declare all of them,
 # or a desktop file (create_all + stamp head) is missing them while claiming head.
@@ -109,7 +109,7 @@ def test_the_seed_runs_on_the_prepared_schema(fresh):
     prepare_schema(fresh)
     with Session(fresh) as db:
         seed_catalogs(db)
-        seed_templates(db, ACTIONS)
+        seed_templates(db, ACTIONS, GAMES)
         seed_fixtures(db, FIXTURES, ACTIONS)
         db.commit()
         assert db.scalar(select(M.Profile.id).limit(1)) is not None

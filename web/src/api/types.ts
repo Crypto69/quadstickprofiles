@@ -287,3 +287,40 @@ export interface Backup {
   total_bytes: number
   files: BackupFile[]
 }
+
+/** One game mode of a game list: what each button does in it. */
+export interface GameMode {
+  name: string
+  /** Canonical (PlayStation) output -> the game action, e.g. right_2 -> "Accelerate". */
+  actions: Record<string, string>
+}
+
+/** A game list (GET /api/games): what each button does, per game mode. */
+export interface GameList {
+  game: string
+  /** Actions that hold in every mode (the older JSON lists have them). */
+  outputs: Record<string, string>
+  modes: GameMode[]
+}
+
+/** A game list in the list of them (GET /api/games): enough to search and pick from. */
+export interface GameSummary {
+  game: string
+  /** Its game modes' names, in order. */
+  modes: string[]
+}
+
+/** A sentence with its code, like a finding's message, for the page to translate. */
+export interface Coded {
+  message: string
+  code: string
+  params: Record<string, FindingParam>
+}
+
+export interface GameImportResult {
+  game: GameList
+  /** A list for this game was there before and is replaced. */
+  replaced: boolean
+  /** Rows left out, e.g. a button name the app does not know. */
+  warnings: Coded[]
+}

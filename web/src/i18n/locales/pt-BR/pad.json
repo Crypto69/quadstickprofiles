@@ -91,5 +91,28 @@
     "addAnother": "Adicionar outro jeito de pressioná-lo",
     "addFirst": "Escolher o que o pressiona",
     "showMore": "Mostrar mais {n} | Mostrar mais {n}"
+  },
+  "games": {
+    "game": "Jogo",
+    "searchPlaceholder": "Digite o nome de um jogo, como GTA 6",
+    "clear": "Tirar o jogo: mostrar os rótulos próprios deste perfil",
+    "noMatch": "Nenhuma lista de jogo corresponde a '{q}'. Importe uma com o botão ao lado.",
+    "matches": "Um jogo corresponde | {n} jogos correspondem",
+    "gameMode": "Modo de jogo",
+    "addModes": "Criar um modo do QuadStick para o modo de jogo que falta | Criar um modo do QuadStick para cada um dos {n} modos de jogo que faltam",
+    "addModesHint": "Cada modo novo começa como cópia deste, então as mesmas sucções e sopros pressionam os mesmos botões. Sugue ou sopre no tubo lateral para passar de um modo a outro.",
+    "added": "Modo {names} criado. | {n} modos criados: {names}.",
+    "noRoom": "Não há espaço para {names}: um perfil tem no máximo {max} modos.",
+    "preview": "Mostrando {mode} de {game}. Este perfil ainda não tem um modo do QuadStick com esse nome.",
+    "import": "Importar uma lista de jogo",
+    "importHint": "Uma lista de jogo é um arquivo Markdown (.md): o nome do jogo como título, uma linha “Platform:” (PlayStation ou Xbox) e, para cada modo de jogo, um título e uma tabela com as colunas Button, Input e Action (essas palavras em inglês). Importar um jogo de novo substitui a lista dele.",
+    "imported": "{game} importado com um modo de jogo. | {game} importado com {n} modos de jogo.",
+    "replaced": "A lista de {game} foi substituída. Ela tem um modo de jogo. | A lista de {game} foi substituída. Ela tem {n} modos de jogo.",
+    "leftOut": "Algumas linhas ficaram de fora:",
+    "remove": "Remover esta lista de jogo",
+    "removeConfirm": "Remover a lista de {game}? Os perfis mantêm os rótulos que já têm.",
+    "removeYes": "Remover",
+    "keep": "Manter",
+    "removed": "A lista de {game} foi removida."
   }
 }

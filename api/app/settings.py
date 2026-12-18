@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     exports_dir: Path = REPO_ROOT / "exports"      # also an SMB share on the NAS later
     fixtures_dir: Path = REPO_ROOT / "fixtures"
     actions_dir: Path = REPO_ROOT / "actions"
+    # Game lists people contribute: what each button does in a game (games/README.md)
+    games_dir: Path = REPO_ROOT / "games"
     # The built web app (web/dist). Set only by the desktop build: this process then
     # serves the SPA itself (app/spa.py). On the NAS nginx does it and this stays None.
     static_dir: Path | None = None

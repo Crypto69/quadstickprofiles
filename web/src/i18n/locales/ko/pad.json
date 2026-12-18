@@ -91,5 +91,28 @@
     "addAnother": "누르는 방법 하나 더 추가",
     "addFirst": "누르는 입력 선택",
     "showMore": "{n}개 더 보기 | {n}개 더 보기"
+  },
+  "games": {
+    "game": "게임",
+    "searchPlaceholder": "게임 이름을 입력하세요 (예: GTA 6)",
+    "clear": "게임 해제: 이 프로필 자체의 라벨 보기",
+    "noMatch": "'{q}'와 맞는 게임 목록이 없어요. 옆의 버튼으로 가져오세요.",
+    "matches": "게임 1개가 맞아요 | 게임 {n}개가 맞아요",
+    "gameMode": "게임 모드",
+    "addModes": "없는 게임 모드의 QuadStick 모드 만들기 | 없는 게임 모드 {n}개마다 QuadStick 모드 만들기",
+    "addModesHint": "새 모드는 이 모드의 복사본으로 시작해서, 같은 빨기와 불기로 같은 버튼이 눌려요. 측면 튜브를 빨거나 불어서 모드를 차례로 옮겨 가세요.",
+    "added": "{names} 모드를 만들었어요. | 모드 {n}개를 만들었어요: {names}.",
+    "noRoom": "{names}를 넣을 자리가 없어요. 프로필 하나에는 모드가 {max}개까지 들어가요.",
+    "preview": "{game}의 {mode}를 보여 주고 있어요. 이 프로필에는 아직 그 이름의 QuadStick 모드가 없어요.",
+    "import": "게임 목록 가져오기",
+    "importHint": "게임 목록은 Markdown(.md) 파일이에요. 게임 이름을 제목으로, 'Platform:' 줄(PlayStation 또는 Xbox)을 쓰고, 게임 모드마다 제목과 Button, Input, Action 열이 있는 표를 써요(이 단어들은 영어 그대로). 같은 게임을 다시 가져오면 목록이 바뀌어요.",
+    "imported": "{game}을(를) 가져왔어요. 게임 모드 1개. | {game}을(를) 가져왔어요. 게임 모드 {n}개.",
+    "replaced": "{game}의 목록을 바꿨어요. 게임 모드 1개. | {game}의 목록을 바꿨어요. 게임 모드 {n}개.",
+    "leftOut": "일부 줄은 빠졌어요:",
+    "remove": "이 게임 목록 삭제",
+    "removeConfirm": "{game}의 목록을 삭제할까요? 프로필에 이미 있는 라벨은 그대로 남아요.",
+    "removeYes": "삭제",
+    "keep": "그대로 두기",
+    "removed": "{game}의 목록을 삭제했어요."
   }
 }

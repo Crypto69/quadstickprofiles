@@ -457,6 +457,37 @@ class ProfileOut(BaseModel):
     input_names: dict[str, str]
 
 
+class GameMode(BaseModel):
+    name: str
+    actions: dict[str, str]          # canonical (PlayStation) output -> what it does in this mode
+
+
+class GameOut(BaseModel):
+    """A game list: what each button does, per game mode (routers/games.py)."""
+    game: str
+    outputs: dict[str, str]          # actions that hold in every mode
+    modes: list[GameMode]            # in the order the list gives them
+
+
+class GameSummary(BaseModel):
+    """A game list in the list of them: its name and its game modes' names."""
+    game: str
+    modes: list[str]
+
+
+class Coded(BaseModel):
+    """A sentence with its code, as a finding carries one, for the page to translate."""
+    message: str
+    code: str
+    params: dict
+
+
+class GameImportOut(BaseModel):
+    game: GameOut
+    replaced: bool                   # a list for this game was there before and is gone
+    warnings: list[Coded]            # rows left out
+
+
 class ImportOut(BaseModel):
     profile: ProfileOut
     findings: ValidationOut         # includes import-time problems (e.g. stale Reference Card sheet)

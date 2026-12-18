@@ -91,5 +91,28 @@
     "addAnother": "Weitere Eingabe dafür hinzufügen",
     "addFirst": "Wählen, was sie drückt",
     "showMore": "{n} weitere zeigen | {n} weitere zeigen"
+  },
+  "games": {
+    "game": "Spiel",
+    "searchPlaceholder": "Spielnamen eintippen, z. B. GTA 6",
+    "clear": "Spiel abwählen: die eigenen Bezeichnungen dieses Profils zeigen",
+    "noMatch": "Keine Spielliste passt zu '{q}'. Importiere eine mit der Schaltfläche daneben.",
+    "matches": "Ein Spiel passt | {n} Spiele passen",
+    "gameMode": "Spielmodus",
+    "addModes": "Einen QuadStick-Modus für den fehlenden Spielmodus anlegen | Für jeden der {n} fehlenden Spielmodi einen QuadStick-Modus anlegen",
+    "addModesHint": "Jeder neue Modus beginnt als Kopie dieses Modus, also drückt dasselbe Saugen und Pusten dieselben Tasten. Saug oder puste am Seitenschlauch, um von Modus zu Modus zu wechseln.",
+    "added": "Modus {names} angelegt. | {n} Modi angelegt: {names}.",
+    "noRoom": "Kein Platz für {names}: Ein Profil hat höchstens {max} Modi.",
+    "preview": "Angezeigt wird {mode} aus {game}. Dieses Profil hat noch keinen QuadStick-Modus mit diesem Namen.",
+    "import": "Spielliste importieren",
+    "importHint": "Eine Spielliste ist eine Markdown-Datei (.md): der Name des Spiels als Überschrift, eine Zeile „Platform:“ (PlayStation oder Xbox), dann für jeden Spielmodus eine Überschrift und eine Tabelle mit den Spalten Button, Input und Action (diese Wörter auf Englisch). Importierst du ein Spiel erneut, ersetzt das seine Liste.",
+    "imported": "{game} mit einem Spielmodus importiert. | {game} mit {n} Spielmodi importiert.",
+    "replaced": "Liste für {game} ersetzt. Sie hat einen Spielmodus. | Liste für {game} ersetzt. Sie hat {n} Spielmodi.",
+    "leftOut": "Einige Zeilen wurden ausgelassen:",
+    "remove": "Diese Spielliste entfernen",
+    "removeConfirm": "Die Liste für {game} entfernen? Profile behalten die Bezeichnungen, die sie schon haben.",
+    "removeYes": "Entfernen",
+    "keep": "Behalten",
+    "removed": "Die Liste für {game} wurde entfernt."
   }
 }

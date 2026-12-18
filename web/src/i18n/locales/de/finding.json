@@ -112,5 +112,10 @@
   "prefs_unknown_key": "'{key}' ist keine Einstellung, die diese App kennt; sie bleibt unverändert erhalten",
   "import_filename_fixed": "A2 ist '{was}': {problem}. Hier als {filename} gespeichert; ändere das im Editor, wenn du einen anderen Namen willst",
   "import_filename_missing": "A2 enthält keinen Dateinamen. Hier als {filename} gespeichert; ändere das im Editor, wenn du einen anderen Namen willst",
-  "import_labels_differ": "Jeder Modus heißt wie sein Tabellenblatt, und der Export schreibt diesen Namen auf den QuadStick. Die Bezeichnung in Zelle C1 wich ab und wird nicht verwendet: {renamed}"
+  "import_labels_differ": "Jeder Modus heißt wie sein Tabellenblatt, und der Export schreibt diesen Namen auf den QuadStick. Die Bezeichnung in Zelle C1 wich ab und wird nicht verwendet: {renamed}",
+  "game_no_name": "Die Datei hat keinen Spielnamen. Beginne sie mit dem Namen des Spiels als Überschrift, etwa '# Grand Theft Auto VI'",
+  "game_no_platform": "Gib an, wessen Tastennamen die Datei verwendet: Füge unter dem Spielnamen eine Zeile 'Platform: PlayStation' oder 'Platform: Xbox' hinzu. Dort steht '{given}'",
+  "game_no_modes": "Keine Spielmodi gefunden. Jeder braucht eine Überschrift '## ' mit seinem Namen und darunter eine Tabelle mit den Spalten Button, Input und Action",
+  "game_mode_name_unsafe": "Der Spielmodus '{mode}' {problem}. Er wird zum Namen eines QuadStick-Modus, also ändere ihn in der Datei",
+  "game_unknown_button": "Zeile {line}: '{button}' ist keine {platform}-Taste, daher wurde die Zeile ausgelassen"
 }

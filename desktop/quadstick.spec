@@ -23,6 +23,7 @@ datas += [
     (str(ROOT / "web" / "dist"), "web_dist"),
     (str(ROOT / "fixtures"), "fixtures"),
     (str(ROOT / "actions"), "actions"),
+    (str(ROOT / "games"), "games"),                           # game lists (games/README.md)
     (str(ROOT / "api" / "alembic"), "alembic"),               # env.py + versions/, loaded by path
     (str(HERE / "locales"), "desktop_locales"),               # words.py: message boxes, drive refusals
 ]

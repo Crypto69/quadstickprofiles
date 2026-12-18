@@ -112,5 +112,10 @@
   "prefs_unknown_key": "« {key} » n’est pas une préférence connue de cette application ; elle est gardée telle quelle",
   "import_filename_fixed": "A2 vaut « {was} » : {problem}. Enregistré ici sous {filename} ; changez-le dans l’éditeur si vous voulez un autre nom",
   "import_filename_missing": "A2 ne contient aucun nom de fichier. Enregistré ici sous {filename} ; changez-le dans l’éditeur si vous voulez un autre nom",
-  "import_labels_differ": "Chaque mode porte le nom de l’onglet de sa feuille, et l’export écrit ce nom sur le QuadStick. Le libellé de la cellule C1 était différent et n’est pas utilisé : {renamed}"
+  "import_labels_differ": "Chaque mode porte le nom de l’onglet de sa feuille, et l’export écrit ce nom sur le QuadStick. Le libellé de la cellule C1 était différent et n’est pas utilisé : {renamed}",
+  "game_no_name": "Le fichier n’a pas de nom de jeu. Commencez-le par le nom du jeu en titre, par exemple '# Grand Theft Auto VI'",
+  "game_no_platform": "Indiquez à quelle manette appartiennent les noms de boutons du fichier : ajoutez une ligne 'Platform: PlayStation' ou 'Platform: Xbox' sous le nom du jeu. Elle indique '{given}'",
+  "game_no_modes": "Aucun mode de jeu trouvé. Chacun a besoin d’un titre '## ' avec son nom et, en dessous, d’un tableau avec les colonnes Button, Input et Action",
+  "game_mode_name_unsafe": "Le mode de jeu '{mode}' {problem}. Il devient un nom de mode QuadStick : changez-le dans le fichier",
+  "game_unknown_button": "Ligne {line} : '{button}' n’est pas un bouton {platform}, la ligne a donc été laissée de côté"
 }

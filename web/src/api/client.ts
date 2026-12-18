@@ -1,7 +1,8 @@
 // Typed client for the FastAPI service. Every path is relative, so the same build
 // works behind the nginx proxy and against the Vite dev proxy.
 import type {
-  Backup, Catalog, ConvertResult, ImportResult, Prefs, Profile, ProfileCreate, ProfilePatch,
+  Backup, Catalog, ConvertResult, GameImportResult, GameList, GameSummary, ImportResult, Prefs, Profile,
+  ProfileCreate, ProfilePatch,
   ProfileSummary, Validation,
 } from './types'
 import type { TesterSpec } from '@/tester/decode'
@@ -214,6 +215,22 @@ export const api = {
     if (opts?.firmware) form.append('firmware', String(opts.firmware))
     return request<ImportResult>('/profiles/import', { method: 'POST', body: form })
   },
+
+  // ---------------------------------------------------------------- game lists
+  /** Every game list's name and game modes: small, to search and pick from. */
+  games: () => request<GameSummary[]>('/games'),
+
+  /** One game list whole: what each button does in each game mode. */
+  game: (name: string) => request<GameList>(`/games/${encodeURIComponent(name)}`),
+
+  /** Upload a Markdown game list; it replaces the list of the same game. */
+  importGame: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return request<GameImportResult>('/games/import', { method: 'POST', body: form })
+  },
+
+  deleteGame: (game: string) => request<void>(`/games/${encodeURIComponent(game)}`, { method: 'DELETE' }),
 
   validateProfile: (id: number) => request<Validation>(`/profiles/${id}/validate`),
 

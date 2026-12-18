@@ -31,6 +31,7 @@ from app.settings import settings
 REPO = pathlib.Path(__file__).resolve().parents[2]
 FIXTURES = REPO / "fixtures"
 ACTIONS = REPO / "actions"
+GAMES = REPO / "games"
 
 # Every client here speaks for the SPA, which sends this on every request; without
 # it the same-origin guard (app/csrf.py) refuses every POST/PUT/PATCH/DELETE.
@@ -72,7 +73,7 @@ def clean_db(engine, Session):
             db.execute(Base.metadata.tables[t].delete())
         db.commit()
         seed_catalogs(db)
-        seed_templates(db, ACTIONS)
+        seed_templates(db, ACTIONS, GAMES)
     yield
 
 

@@ -7,21 +7,40 @@ import { PAD_LAYOUTS, padPart } from '@/device/pad'
 import type { PadKind } from '@/device/pad'
 import { useCatalogStore } from '@/stores/catalog'
 import { useDocumentStore } from '@/stores/document'
+import { useGamesStore } from '@/stores/games'
+import type { GameList, Profile } from '@/api/types'
+import { flushPromises } from '@vue/test-utils'
 import { budget, catalog, editableProfile, stubFetch, validation } from '@/test/factories'
 
 const PS5 = PAD_LAYOUTS.ps5
 const XBOX = PAD_LAYOUTS.xbox
 
-async function load() {
+/** A game list as GET /api/games gives it: two game modes, one named like a profile mode. */
+const RACER: GameList = {
+  game: 'Racer',
+  outputs: { start: 'Pause' },
+  modes: [
+    { name: 'Left', actions: { right_2: 'Accelerate', x: 'Handbrake', left_joy_up: 'Steer', left_joy_left: 'Steer' } },
+    { name: 'Boat', actions: { right_2: 'Throttle', dpad_N: 'Phone' } },
+  ],
+}
+
+async function load(over: Partial<Profile> = {}) {
   vi.stubGlobal(
     'fetch',
     stubFetch({
       '/api/catalog': catalog(),
-      '/api/profiles/1': editableProfile(),
+      '/api/games': [
+        { game: 'Call of Duty', modes: [] },
+        { game: 'Racer', modes: RACER.modes.map((m) => m.name) },
+      ],
+      '/api/games/Racer': RACER,
+      '/api/profiles/1': editableProfile(over),
       'POST /api/profiles/validate': validation({ budget: budget() }),
     }),
   )
   await useCatalogStore().load()
+  await useGamesStore().load()
   const docStore = useDocumentStore()
   await docStore.load(1)
   return docStore
@@ -79,6 +98,19 @@ describe('the controller layouts', () => {
     }
   })
 
+  it('gives every drawn button a place for its game action, on the drawing', () => {
+    for (const layout of [PS5, XBOX]) {
+      for (const p of layout.parts) {
+        if (!p.spots.length) continue
+        expect(p.tag, `${layout.kind} ${p.key}`).toBeDefined()
+        expect(p.tag!.x).toBeGreaterThan(0)
+        expect(p.tag!.x).toBeLessThan(100)
+        expect(p.tag!.y).toBeGreaterThan(0)
+        expect(p.tag!.y).toBeLessThan(100)
+      }
+    }
+  })
+
   it('has both stick clicks on both drawings', () => {
     for (const kind of ['ps5', 'xbox'] as PadKind[]) {
       expect(part(kind, 'l3').outputs[0]!.name).toBe('left_3')
@@ -127,6 +159,114 @@ describe('PadView', () => {
     const w = mount(PadView, { props: { layout: PS5, selected: null } })
     for (const s of w.findAll('.spot')) expect(s.attributes('tabindex')).toBe('-1')
     for (const e of w.findAll('.entry')) expect(e.attributes('tabindex')).toBeUndefined()
+  })
+})
+
+describe('PadView with a game list', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.unstubAllGlobals()
+  })
+
+  it("shows the profile's own labels until a game list is picked", async () => {
+    await load()
+    const w = mount(PadView, { props: { layout: PS5, selected: null } })
+    await flushPromises()
+    expect(w.find('[data-test="game"]').element).toHaveProperty('value', '')
+    expect(w.find('.tag[data-tag="cross"]').text()).toBe('Jump')
+    expect(w.find('.entry[data-part="cross"] .act').text()).toBe('Jump')
+    expect(w.find('.tag[data-tag="r2"]').exists()).toBe(false)
+  })
+
+  it("opens on the profile's game, and writes each game action beside its button", async () => {
+    await load({ game: 'racer' })
+    const w = mount(PadView, { props: { layout: PS5, selected: null } })
+    await flushPromises()
+    expect(w.find('[data-test="game"]').element).toHaveProperty('value', 'Racer')
+    expect(w.find('[data-test="game-clear"]').exists()).toBe(true)
+    // the selected QuadStick mode is Left, and so is the game mode
+    expect(w.find('[data-test="game-mode"]').element).toHaveProperty('value', 'Left')
+    expect(w.find('.tag[data-tag="r2"]').text()).toBe('Accelerate')
+    expect(w.find('.tag[data-tag="lstick"]').text()).toBe('Steer') // said once for the stick
+    expect(w.find('.tag[data-tag="options"]').text()).toBe('Pause') // the every-mode one
+    // the profile's own label wins in its own mode
+    expect(w.find('.tag[data-tag="cross"]').text()).toBe('Jump')
+    expect(w.find('[data-test="preview"]').exists()).toBe(false)
+  })
+
+  it('previews a game mode the profile has no mode for, then makes the modes', async () => {
+    const docStore = await load({ game: 'Racer' })
+    const w = mount(PadView, { props: { layout: PS5, selected: null } })
+    await flushPromises()
+    await w.find('[data-test="game-mode"]').setValue('Boat')
+    expect(w.find('[data-test="preview"]').text()).toContain('Boat')
+    expect(w.find('.tag[data-tag="r2"]').text()).toBe('Throttle')
+    expect(w.find('.tag[data-tag="dpad_n"]').text()).toBe('↑ Phone')
+
+    await w.find('[data-test="make-modes"]').trigger('click')
+    expect(docStore.doc!.modes.map((m) => m.name)).toEqual(['Left', 'Right', 'Boat'])
+    expect(w.find('[role="status"]').text()).toContain('Boat')
+    expect(w.find('[data-test="make-modes"]').exists()).toBe(false)
+
+    // picking the game mode now selects the QuadStick mode of that name
+    await w.find('[data-test="game-mode"]').setValue('Boat')
+    expect(docStore.selectedMode!.name).toBe('Boat')
+    expect(w.find('[data-test="preview"]').exists()).toBe(false)
+    expect(w.find('.tag[data-tag="r2"]').text()).toBe('Throttle')
+  })
+})
+
+describe('the game search box', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.unstubAllGlobals()
+  })
+
+  it('finds a game by typing part of its name, and a click serves it', async () => {
+    await load()
+    const w = mount(PadView, { props: { layout: PS5, selected: null }, attachTo: document.body })
+    await flushPromises()
+    const box = w.find('[data-test="game"]')
+    await box.trigger('focus')
+    expect(w.findAll('[data-test="game-option"]').map((o) => o.text())).toEqual(['Call of Duty', 'Racer'])
+    await box.setValue('cod')
+    expect(w.findAll('[data-test="game-option"]').map((o) => o.text())).toEqual(['Call of Duty'])
+    await box.setValue('rac')
+    await w.find('[data-test="game-option"]').trigger('click')
+    await flushPromises()
+    expect(box.element).toHaveProperty('value', 'Racer')
+    expect(w.find('.tag[data-tag="r2"]').text()).toBe('Accelerate') // the whole list was fetched
+    w.unmount()
+  })
+
+  it('works by keyboard: arrows, Enter, Escape', async () => {
+    await load()
+    const w = mount(PadView, { props: { layout: PS5, selected: null }, attachTo: document.body })
+    await flushPromises()
+    const box = w.find('[data-test="game"]')
+    await box.trigger('focus')
+    await box.trigger('keydown', { key: 'ArrowDown' })
+    expect(box.attributes('aria-activedescendant')).toMatch(/-1$/)
+    await box.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(box.element).toHaveProperty('value', 'Racer')
+    expect(box.attributes('aria-expanded')).toBe('false')
+
+    await box.setValue('zzz')
+    expect(w.find('.list').text()).toContain('zzz')     // says nothing matches
+    await box.trigger('keydown', { key: 'Escape' })
+    expect(box.element).toHaveProperty('value', 'Racer') // back to the game picked
+    w.unmount()
+  })
+
+  it('clears back to the profile\'s own labels', async () => {
+    await load({ game: 'Racer' })
+    const w = mount(PadView, { props: { layout: PS5, selected: null } })
+    await flushPromises()
+    await w.find('[data-test="game-clear"]').trigger('click')
+    expect(w.find('[data-test="game"]').element).toHaveProperty('value', '')
+    expect(w.find('[data-test="game-mode"]').exists()).toBe(false)
+    expect(w.find('.tag[data-tag="cross"]').text()).toBe('Jump')
   })
 })
 

@@ -112,5 +112,10 @@
   "prefs_unknown_key": "“{key}”不是本应用已知的设置；会按原样保留",
   "import_filename_fixed": "A2 为“{was}”：{problem}。已在此保存为 {filename}；如需其他名称，请在编辑器中更改",
   "import_filename_missing": "A2 中没有文件名。已在此保存为 {filename}；如需其他名称，请在编辑器中更改",
-  "import_labels_differ": "每个模式都以其工作表标签命名，导出时会把这个名称写入 QuadStick。C1 单元格中的标签与之不同，不会被使用：{renamed}"
+  "import_labels_differ": "每个模式都以其工作表标签命名，导出时会把这个名称写入 QuadStick。C1 单元格中的标签与之不同，不会被使用：{renamed}",
+  "game_no_name": "文件没有游戏名。请以游戏名作标题开头，例如 '# Grand Theft Auto VI'",
+  "game_no_platform": "请说明文件用的是哪种手柄的按键名：在游戏名下面加一行 'Platform: PlayStation' 或 'Platform: Xbox'。现在写的是 '{given}'",
+  "game_no_modes": "没有找到游戏模式。每个模式需要一个带名字的 '## ' 标题，下面是一张含 Button、Input、Action 三列的表",
+  "game_mode_name_unsafe": "游戏模式 '{mode}' {problem}。它会成为 QuadStick 模式名，请在文件中修改",
+  "game_unknown_button": "第 {line} 行：'{button}' 不是 {platform} 的按键，所以这一行未导入"
 }

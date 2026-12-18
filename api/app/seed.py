@@ -9,6 +9,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from qsprofile import load
+from qsprofile.games import parse_game_list
 from . import models as M
 from .bridge import profile_from_config, prune_unknown_words
 from .catalog_seed import input_rows, output_rows, function_rows
@@ -84,15 +85,43 @@ def game_action_rows(actions: dict, profile_id=None):
     return rows
 
 
-def seed_templates(db: Session, actions_dir: Path):
-    """Shared (profile_id NULL) game-action templates, one per actions_*.json."""
+def _row_set(rows) -> set[tuple]:
+    return {(r.mode_name, r.output, r.action) for r in rows}
+
+
+def game_list_files(games_dir: Path | None) -> list[Path]:
+    """The Markdown game lists in games/ (games/README.md is the guide, not a list)."""
+    if not games_dir or not games_dir.is_dir():
+        return []
+    return sorted(f for f in games_dir.glob("*.md") if f.name.lower() != "readme.md")
+
+
+def seed_templates(db: Session, actions_dir: Path, games_dir: Path | None = None):
+    """Shared (profile_id NULL) game lists: one per Markdown list in games/, then one per
+    actions_*.json. A game already there is left alone, so an uploaded list is never
+    overwritten by a bundled one, with one exception: a game whose stored rows are
+    exactly what an actions_*.json seeds (Fortnite, Call of Duty) was never uploaded,
+    and a Markdown list of the same game, fuller, takes its place."""
+    bundled_json = {}
     for f in sorted(actions_dir.glob("actions_*.json")):
         actions = json.loads(f.read_text())
-        exists = db.scalar(select(M.GameAction.id).where(M.GameAction.profile_id.is_(None),
-                                                         M.GameAction.game == actions["game"]).limit(1))
-        if exists:
-            continue
+        bundled_json[actions["game"]] = actions
+    for f in game_list_files(games_dir):
+        actions = parse_game_list(f.read_text(encoding="utf-8")).to_actions()
+        stored = list(db.scalars(select(M.GameAction).where(M.GameAction.profile_id.is_(None),
+                                                            M.GameAction.game == actions["game"])))
+        if stored:
+            seeded = bundled_json.get(actions["game"])
+            if seeded is None or _row_set(stored) != _row_set(game_action_rows(seeded)):
+                continue
+            for r in stored:
+                db.delete(r)
         db.add_all(game_action_rows(actions))
+    for game, actions in bundled_json.items():
+        exists = db.scalar(select(M.GameAction.id).where(M.GameAction.profile_id.is_(None),
+                                                         M.GameAction.game == game).limit(1))
+        if not exists:
+            db.add_all(game_action_rows(actions))
     db.commit()
 
 
@@ -137,7 +166,7 @@ def main(argv=None):
         if "--catalog-only" in argv:
             return 0
         print("seeding shared game-action templates")
-        seed_templates(db, settings.actions_dir)
+        seed_templates(db, settings.actions_dir, settings.games_dir)
         print("importing fixtures")
         seed_fixtures(db, settings.fixtures_dir, settings.actions_dir)
     return 0

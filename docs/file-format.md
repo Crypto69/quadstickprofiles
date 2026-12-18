@@ -205,3 +205,61 @@ Internally everything is stored under the PlayStation name (canonical). The PS
 gamepad-named profile run in emulation mode 0/2/3; true keyboard/mouse profiles
 use `kb_*` / `mouse_*` outputs and cannot be auto-converted from buttons without
 a per-game keybinding table (a later feature).
+
+## Game lists (`.md`, what each button does in a game)
+
+Not a device format: nothing here is written to the QuadStick. A game list says what
+each controller button does in one game, per game mode ("On foot", "Vehicle"…). The
+controller tab writes it beside each button, and can make one QuadStick mode per game
+mode. Read by `core/qsprofile/games.py` (`parse_game_list`); bundled ones live in
+`games/` (one file per game and console, `games/README.md` for contributors) and are
+seeded at start; people upload their own from the controller
+tab (`POST /api/games/import`). Uploading a list for a game that already has one
+replaces it.
+
+    # Grand Theft Auto VI
+    Platform: PlayStation
+
+    ## On foot
+    | Button     | Input        | Action         |
+    |------------|--------------|----------------|
+    | Left Stick | Move         | Move           |
+    | L1         | Press        | Holster weapon |
+    | L1         | Hold         | Weapon wheel   |
+    | L3         | Double press | Sprint         |
+
+- The first `#` heading is the game's name. Nothing else is needed at the top; any
+  other text (a source, notes) is passed over.
+- `Platform:` says whose button names the tables use: anything with PlayStation, PS,
+  PS5, DualSense, or Xbox. It matters because Xbox X is PlayStation Square. Without
+  that line, a title ending in the console says it: `# Valorant: PlayStation 5
+  Controller Commands` is Valorant on PlayStation.
+- An Xbox list is always named "<game> (Xbox)", so the two consoles' lists of one game
+  sit side by side and an upload replaces only its own.
+- Each `##` heading is a game mode. A leading number and a trailing "controls" are
+  dropped ("1. On-foot controls" → "On-foot"). The name becomes a QuadStick mode name
+  (C1), so it must be plain ASCII with no comma (`catalog.unsafe_text`).
+- Under it, a table with `Button` and `Action` columns (`Input` optional). These
+  header words, and `Platform:`, stay in English in every language.
+- Button names: PlayStation (Cross / X, Circle, Square, Triangle, L1–R3, Touchpad,
+  Options, Create, PS) or Xbox (A, B, X, Y, LB, RB, LT, RT, View, Menu, Share, Xbox),
+  plus on both: D-Pad Up/Down/Left/Right, Left/Right Stick, "Left Stick Up" for one
+  direction. Brackets are ignored ("Cross (X)"). A stick row whose Input says
+  press / click / tap / hold / double is the stick click (L3 / R3, LS / RS); any other
+  stick row is the stick moved, all four directions. A name not known is left out and
+  reported with its line number; the rest of the file still imports.
+- A Button cell may say more than the button: `L1 / R1` and `L1 or R1` put the action on
+  both; `Hold L1` and `R2 while aiming` add "hold" / "while aiming" to the label;
+  `A Button`, `↑ ← ↓ →` (the D-pad) and brackets in brackets are read. Combos
+  (`L1 + R1`) and sentences are left out and reported. Curly quotes and dashes in a
+  mode name become plain ones, and AI citation marks (`【35†#】`) are dropped.
+- Rows for the same button fold into one label: Input "Press", "Move", "Tap" or blank
+  is the plain action; any other Input is added in brackets, e.g.
+  `Holster weapon (hold: Weapon wheel)`, `Run (double press: Sprint)`, `Pedal (hold)`.
+- Stored as shared `game_actions` rows (no profile) under canonical PlayStation
+  outputs, `mode_name` = the game mode. The older `actions_*.json` files are listed
+  beside them; their `outputs` hold in every mode.
+- The controller tab finds a list by name as it is typed (`web/src/lib/gameSearch.ts`):
+  "gta 6", "GTA VI" and "gta6" all find Grand Theft Auto VI, "cod" finds Call of Duty.
+  So name a game in full, the way its box says it; a second list for one console gets
+  the console in brackets, e.g. "Grand Theft Auto VI (Xbox)".

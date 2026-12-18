@@ -91,5 +91,28 @@
     "addAnother": "Add another way to press it",
     "addFirst": "Choose what presses it",
     "showMore": "Show {n} more | Show {n} more"
+  },
+  "games": {
+    "game": "Game",
+    "searchPlaceholder": "Type a game's name, like GTA 6",
+    "clear": "Clear the game: show this profile's own labels",
+    "noMatch": "No game list matches '{q}'. Import one with the button beside it.",
+    "matches": "One game matches | {n} games match",
+    "gameMode": "Game mode",
+    "addModes": "Make a QuadStick mode for the game mode it lacks | Make a QuadStick mode for each of the {n} game modes it lacks",
+    "addModesHint": "Each new mode starts as a copy of this mode, so the same sips and puffs press the same buttons. Sip or puff on the side tube to move from mode to mode.",
+    "added": "Added the mode {names}. | Added {n} modes: {names}.",
+    "noRoom": "No room for {names}: a profile holds at most {max} modes.",
+    "preview": "Showing {mode} from {game}. This profile has no QuadStick mode called that yet.",
+    "import": "Import a game list",
+    "importHint": "A game list is a Markdown (.md) file: the game's name as a heading, a Platform line (PlayStation or Xbox), then a heading and a Button, Input and Action table for each game mode. Importing a game again replaces its list.",
+    "imported": "Imported {game} with one game mode. | Imported {game} with {n} game modes.",
+    "replaced": "Replaced the list for {game}. It has one game mode. | Replaced the list for {game}. It has {n} game modes.",
+    "leftOut": "Some rows were left out:",
+    "remove": "Remove this game list",
+    "removeConfirm": "Remove the list for {game}? Profiles keep the labels they already have.",
+    "removeYes": "Remove",
+    "keep": "Keep it",
+    "removed": "Removed the list for {game}."
   }
 }

@@ -112,5 +112,10 @@
   "prefs_unknown_key": "「{key}」はこのアプリが知らない設定です。そのまま残します",
   "import_filename_fixed": "A2 は「{was}」です：{problem}。ここでは {filename} として保存しました。別の名前にしたい場合はエディターで変更してください",
   "import_filename_missing": "A2 にファイル名がありません。ここでは {filename} として保存しました。別の名前にしたい場合はエディターで変更してください",
-  "import_labels_differ": "各モードの名前にはシートのタブ名を使い、エクスポートではその名前が QuadStick に書き込まれます。セル C1 のラベルは異なっていたため使用しません：{renamed}"
+  "import_labels_differ": "各モードの名前にはシートのタブ名を使い、エクスポートではその名前が QuadStick に書き込まれます。セル C1 のラベルは異なっていたため使用しません：{renamed}",
+  "game_no_name": "ファイルにゲーム名がありません。'# Grand Theft Auto VI' のように、ゲーム名の見出しから始めてください",
+  "game_no_platform": "ファイルがどのコントローラーのボタン名を使うか書いてください。ゲーム名の下に 'Platform: PlayStation' か 'Platform: Xbox' の行を足します。今は '{given}' です",
+  "game_no_modes": "ゲームモードが見つかりません。それぞれに名前の付いた '## ' 見出しと、その下に Button・Input・Action 列の表が必要です",
+  "game_mode_name_unsafe": "ゲームモード '{mode}' は{problem}。QuadStick のモード名になるので、ファイルで変更してください",
+  "game_unknown_button": "{line} 行目：'{button}' は {platform} のボタンではないので、その行は取り込みませんでした"
 }

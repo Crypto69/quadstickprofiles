@@ -205,6 +205,17 @@ MESSAGES = {
                                "want another name",
     "import_labels_differ": "Each mode is named after its sheet tab, and the export writes that name to the "
                             "QuadStick. The label in cell C1 differed and is not used: {renamed}",
+
+    # ---- game lists (games.parse_game_list)
+    "game_no_name": "The file has no game name. Start it with the game's name as a heading, "
+                    "like '# Grand Theft Auto VI'",
+    "game_no_platform": "Say whose button names the file uses: add a line 'Platform: PlayStation' or "
+                        "'Platform: Xbox' under the game's name. It says '{given}'",
+    "game_no_modes": "No game modes found. Each one needs a '## ' heading with its name, and under it a "
+                     "table with Button, Input and Action columns",
+    "game_mode_name_unsafe": "The game mode '{mode}' {problem}. It becomes a QuadStick mode name, so change "
+                             "it in the file",
+    "game_unknown_button": "Line {line}: '{button}' is not a {platform} button, so that row was left out",
 }
 
 # How a Joined list is said in English. The page has its own words for each.

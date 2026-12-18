@@ -6,9 +6,10 @@ COPY core /app/core
 COPY api /app/api
 COPY fixtures /app/fixtures
 COPY actions /app/actions
+COPY games /app/games
 RUN pip install -e /app/core && pip install -e "/app/api[postgres]"
 WORKDIR /app/api
-ENV QS_FIXTURES_DIR=/app/fixtures QS_ACTIONS_DIR=/app/actions QS_EXPORTS_DIR=/app/exports
+ENV QS_FIXTURES_DIR=/app/fixtures QS_ACTIONS_DIR=/app/actions QS_GAMES_DIR=/app/games QS_EXPORTS_DIR=/app/exports
 # Stamped by deploy.sh so /api/version reports the commit that was built.
 ARG GIT_SHA=unknown
 ARG BUILD_TIME=unknown

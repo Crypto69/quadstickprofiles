@@ -112,5 +112,10 @@
   "prefs_unknown_key": "'{key}': 이 앱이 모르는 설정이에요. 그대로 유지해요",
   "import_filename_fixed": "A2 값 '{was}': {problem}. 여기서는 {filename} 이름으로 저장했어요. 다른 이름을 원하면 편집기에서 바꾸세요",
   "import_filename_missing": "A2에 파일 이름이 없어요. 여기서는 {filename} 이름으로 저장했어요. 다른 이름을 원하면 편집기에서 바꾸세요",
-  "import_labels_differ": "각 모드의 이름은 시트 탭 이름을 따르고, 내보낼 때 그 이름을 QuadStick에 써요. C1 셀의 레이블은 달라서 사용하지 않아요: {renamed}"
+  "import_labels_differ": "각 모드의 이름은 시트 탭 이름을 따르고, 내보낼 때 그 이름을 QuadStick에 써요. C1 셀의 레이블은 달라서 사용하지 않아요: {renamed}",
+  "game_no_name": "파일에 게임 이름이 없어요. '# Grand Theft Auto VI'처럼 게임 이름 제목으로 시작하세요",
+  "game_no_platform": "파일이 어느 컨트롤러의 버튼 이름을 쓰는지 적어 주세요. 게임 이름 아래에 'Platform: PlayStation' 또는 'Platform: Xbox' 줄을 넣으세요. 지금은 '{given}'예요",
+  "game_no_modes": "게임 모드를 찾지 못했어요. 각 모드에는 이름이 있는 '## ' 제목과 그 아래 Button, Input, Action 열이 있는 표가 필요해요",
+  "game_mode_name_unsafe": "게임 모드 '{mode}'에 문제가 있어요: {problem}. QuadStick 모드 이름이 되니 파일에서 바꿔 주세요",
+  "game_unknown_button": "{line}번째 줄: '{button}'은(는) {platform} 버튼이 아니라서 그 줄은 빠졌어요"
 }

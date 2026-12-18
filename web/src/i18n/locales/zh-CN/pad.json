@@ -91,5 +91,28 @@
     "addAnother": "添加另一种按法",
     "addFirst": "选择由什么按下它",
     "showMore": "再显示 {n} 项 | 再显示 {n} 项"
+  },
+  "games": {
+    "game": "游戏",
+    "searchPlaceholder": "输入游戏名，例如 GTA 6",
+    "clear": "取消游戏：显示此配置文件自己的标签",
+    "noMatch": "没有与 '{q}' 匹配的游戏列表。可用旁边的按钮导入。",
+    "matches": "1 个游戏匹配 | {n} 个游戏匹配",
+    "gameMode": "游戏模式",
+    "addModes": "为缺少的游戏模式建立 QuadStick 模式 | 为缺少的 {n} 个游戏模式各建立一个 QuadStick 模式",
+    "addModesHint": "每个新模式都从此模式的副本开始，所以同样的吸气和吹气按下同样的按键。在侧管上吸或吹，即可在模式之间切换。",
+    "added": "已建立模式 {names}。 | 已建立 {n} 个模式：{names}。",
+    "noRoom": "没有位置放 {names}：一个配置文件最多 {max} 个模式。",
+    "preview": "正在显示 {game} 的 {mode}。此配置文件还没有这个名字的 QuadStick 模式。",
+    "import": "导入游戏列表",
+    "importHint": "游戏列表是一个 Markdown（.md）文件：以游戏名作标题，一行 “Platform:”（PlayStation 或 Xbox），然后为每个游戏模式写一个标题和一张含 Button、Input、Action 三列的表（这些词保持英文）。再次导入同一游戏会替换它的列表。",
+    "imported": "已导入 {game}，含 1 个游戏模式。 | 已导入 {game}，含 {n} 个游戏模式。",
+    "replaced": "已替换 {game} 的列表，含 1 个游戏模式。 | 已替换 {game} 的列表，含 {n} 个游戏模式。",
+    "leftOut": "有些行未导入：",
+    "remove": "删除此游戏列表",
+    "removeConfirm": "删除 {game} 的列表？配置文件里已有的标签会保留。",
+    "removeYes": "删除",
+    "keep": "保留",
+    "removed": "已删除 {game} 的列表。"
   }
 }

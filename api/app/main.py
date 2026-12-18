@@ -5,7 +5,7 @@ import os
 from fastapi import APIRouter, FastAPI
 from .csrf import install_csrf_guard
 from .errors import install_error_handlers
-from .routers import backups, catalog, prefs, profiles, tester
+from .routers import backups, catalog, games, prefs, profiles, tester
 from .settings import settings
 
 API_PREFIX = "/api"
@@ -33,6 +33,7 @@ api.include_router(profiles.router)
 api.include_router(prefs.router)
 api.include_router(tester.router)
 api.include_router(backups.router)
+api.include_router(games.router)
 
 
 @api.get("/health", tags=["meta"])

@@ -13,6 +13,7 @@ DEV_MAP = {
     "web_dist": REPO / "web" / "dist",
     "fixtures": REPO / "fixtures",
     "actions": REPO / "actions",
+    "games": REPO / "games",
     "alembic": REPO / "api" / "alembic",
     "version.txt": REPO / "desktop" / "version.txt",
     "desktop_locales": REPO / "desktop" / "locales",        # words.py: the shell's own words

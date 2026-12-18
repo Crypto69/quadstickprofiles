@@ -297,7 +297,8 @@ api/                 FastAPI + SQLAlchemy + Alembic over the core (api/README.md
 web/                 Vue 3 + Vite + TypeScript front end (web/README.md)
 tests/               round-trip tests (pytest)
 fixtures/            real profiles from the owner (xlsx from Google Sheets, csv off the device)
-actions/             output → game-action labels (Fortnite, Call of Duty)
+actions/             output → game-action labels for the starter profiles (Fortnite, Call of Duty)
+games/               what each button does in 100+ games, per game mode; send yours in (games/README.md)
 samples/             rendered cards (PDF) and a converted CSV to try on the device
 ```
 

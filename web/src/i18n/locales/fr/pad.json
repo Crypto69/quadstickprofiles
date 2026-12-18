@@ -91,5 +91,28 @@
     "addAnother": "Ajouter une autre façon de l’actionner",
     "addFirst": "Choisir ce qui l’actionne",
     "showMore": "Afficher {n} de plus | Afficher {n} de plus"
+  },
+  "games": {
+    "game": "Jeu",
+    "searchPlaceholder": "Tapez le nom d’un jeu, par ex. GTA 6",
+    "clear": "Retirer le jeu : afficher les libellés propres à ce profil",
+    "noMatch": "Aucune liste de jeu ne correspond à '{q}'. Importez-en une avec le bouton à côté.",
+    "matches": "Un jeu correspond | {n} jeux correspondent",
+    "gameMode": "Mode de jeu",
+    "addModes": "Créer un mode QuadStick pour le mode de jeu manquant | Créer un mode QuadStick pour chacun des {n} modes de jeu manquants",
+    "addModesHint": "Chaque nouveau mode part d’une copie de celui-ci : les mêmes aspirations et souffles appuient sur les mêmes boutons. Aspirez ou soufflez dans le tube latéral pour passer d’un mode à l’autre.",
+    "added": "Mode {names} créé. | {n} modes créés : {names}.",
+    "noRoom": "Pas de place pour {names} : un profil compte au plus {max} modes.",
+    "preview": "Affichage de {mode} de {game}. Ce profil n’a pas encore de mode QuadStick de ce nom.",
+    "import": "Importer une liste de jeu",
+    "importHint": "Une liste de jeu est un fichier Markdown (.md) : le nom du jeu en titre, une ligne « Platform: » (PlayStation ou Xbox), puis pour chaque mode de jeu un titre et un tableau avec les colonnes Button, Input et Action (ces mots en anglais). Importer à nouveau un jeu remplace sa liste.",
+    "imported": "{game} importé avec un mode de jeu. | {game} importé avec {n} modes de jeu.",
+    "replaced": "Liste de {game} remplacée. Elle a un mode de jeu. | Liste de {game} remplacée. Elle a {n} modes de jeu.",
+    "leftOut": "Certaines lignes ont été laissées de côté :",
+    "remove": "Retirer cette liste de jeu",
+    "removeConfirm": "Retirer la liste de {game} ? Les profils gardent les libellés qu’ils ont déjà.",
+    "removeYes": "Retirer",
+    "keep": "La garder",
+    "removed": "Liste de {game} retirée."
   }
 }

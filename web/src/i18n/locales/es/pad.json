@@ -91,5 +91,28 @@
     "addAnother": "Añadir otra forma de pulsarlo",
     "addFirst": "Elegir qué lo pulsa",
     "showMore": "Mostrar {n} más | Mostrar {n} más"
+  },
+  "games": {
+    "game": "Juego",
+    "searchPlaceholder": "Escribe el nombre de un juego, como GTA 6",
+    "clear": "Quitar el juego: mostrar las etiquetas propias de este perfil",
+    "noMatch": "Ninguna lista de juego coincide con '{q}'. Importa una con el botón de al lado.",
+    "matches": "Coincide un juego | Coinciden {n} juegos",
+    "gameMode": "Modo de juego",
+    "addModes": "Crear un modo de QuadStick para el modo de juego que falta | Crear un modo de QuadStick para cada uno de los {n} modos de juego que faltan",
+    "addModesHint": "Cada modo nuevo empieza como copia de este, así que los mismos sorbos y soplos pulsan los mismos botones. Sorbe o sopla por el tubo lateral para pasar de un modo a otro.",
+    "added": "Se creó el modo {names}. | Se crearon {n} modos: {names}.",
+    "noRoom": "No hay sitio para {names}: un perfil tiene como máximo {max} modos.",
+    "preview": "Se muestra {mode} de {game}. Este perfil aún no tiene un modo de QuadStick con ese nombre.",
+    "import": "Importar una lista de juego",
+    "importHint": "Una lista de juego es un archivo Markdown (.md): el nombre del juego como título, una línea «Platform:» (PlayStation o Xbox) y, para cada modo de juego, un título y una tabla con las columnas Button, Input y Action (estas palabras en inglés). Importar de nuevo un juego reemplaza su lista.",
+    "imported": "{game} importado con un modo de juego. | {game} importado con {n} modos de juego.",
+    "replaced": "Se reemplazó la lista de {game}. Tiene un modo de juego. | Se reemplazó la lista de {game}. Tiene {n} modos de juego.",
+    "leftOut": "Algunas filas se dejaron fuera:",
+    "remove": "Quitar esta lista de juego",
+    "removeConfirm": "¿Quitar la lista de {game}? Los perfiles conservan las etiquetas que ya tienen.",
+    "removeYes": "Quitar",
+    "keep": "Conservarla",
+    "removed": "Se quitó la lista de {game}."
   }
 }

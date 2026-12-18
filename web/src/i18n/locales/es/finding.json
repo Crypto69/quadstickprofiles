@@ -112,5 +112,10 @@
   "prefs_unknown_key": "'{key}' no es una preferencia que esta aplicación conozca; se conserva tal cual",
   "import_filename_fixed": "A2 es '{was}': {problem}. Guardado aquí como {filename}; cámbialo en el editor si quieres otro nombre",
   "import_filename_missing": "A2 no contiene ningún nombre de archivo. Guardado aquí como {filename}; cámbialo en el editor si quieres otro nombre",
-  "import_labels_differ": "Cada modo lleva el nombre de su pestaña de hoja, y la exportación escribe ese nombre en el QuadStick. La etiqueta de la celda C1 era distinta y no se usa: {renamed}"
+  "import_labels_differ": "Cada modo lleva el nombre de su pestaña de hoja, y la exportación escribe ese nombre en el QuadStick. La etiqueta de la celda C1 era distinta y no se usa: {renamed}",
+  "game_no_name": "El archivo no tiene nombre de juego. Empiézalo con el nombre del juego como título, por ejemplo '# Grand Theft Auto VI'",
+  "game_no_platform": "Indica de qué mando son los nombres de botones del archivo: añade una línea 'Platform: PlayStation' o 'Platform: Xbox' bajo el nombre del juego. Ahora dice '{given}'",
+  "game_no_modes": "No se encontraron modos de juego. Cada uno necesita un título '## ' con su nombre y, debajo, una tabla con las columnas Button, Input y Action",
+  "game_mode_name_unsafe": "El modo de juego '{mode}' {problem}. Se convierte en el nombre de un modo de QuadStick, así que cámbialo en el archivo",
+  "game_unknown_button": "Línea {line}: '{button}' no es un botón de {platform}, así que esa fila se dejó fuera"
 }

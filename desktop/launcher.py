@@ -231,6 +231,7 @@ def main(argv=None) -> int:
     os.environ["QS_EXPORTS_DIR"] = str(exports)
     os.environ["QS_FIXTURES_DIR"] = str(resource_path("fixtures"))
     os.environ["QS_ACTIONS_DIR"] = str(resource_path("actions"))
+    os.environ["QS_GAMES_DIR"] = str(resource_path("games"))
     os.environ["QS_STATIC_DIR"] = str(resource_path("web_dist"))
     os.environ["QS_NO_DOTENV"] = "1"
     apply_version(resource_path("version.txt"))

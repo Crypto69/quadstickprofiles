@@ -112,5 +112,10 @@
   "prefs_unknown_key": "'{key}' is not a preference this app knows; it is kept as it is",
   "import_filename_fixed": "A2 is '{was}': {problem}. Saved here as {filename}; change it in the editor if you want another name",
   "import_filename_missing": "A2 holds no filename. Saved here as {filename}; change it in the editor if you want another name",
-  "import_labels_differ": "Each mode is named after its sheet tab, and the export writes that name to the QuadStick. The label in cell C1 differed and is not used: {renamed}"
+  "import_labels_differ": "Each mode is named after its sheet tab, and the export writes that name to the QuadStick. The label in cell C1 differed and is not used: {renamed}",
+  "game_no_name": "The file has no game name. Start it with the game's name as a heading, like '# Grand Theft Auto VI'",
+  "game_no_platform": "Say whose button names the file uses: add a line 'Platform: PlayStation' or 'Platform: Xbox' under the game's name. It says '{given}'",
+  "game_no_modes": "No game modes found. Each one needs a '## ' heading with its name, and under it a table with Button, Input and Action columns",
+  "game_mode_name_unsafe": "The game mode '{mode}' {problem}. It becomes a QuadStick mode name, so change it in the file",
+  "game_unknown_button": "Line {line}: '{button}' is not a {platform} button, so that row was left out"
 }

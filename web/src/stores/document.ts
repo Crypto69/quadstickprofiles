@@ -7,7 +7,7 @@ import { api } from '@/api/client'
 import { describe } from '@/api/errors'
 import { i18n } from '@/i18n'
 import type {
-  Budget, Channel, Console, Finding, FunctionParam, MappingIn, ModeIn, Profile, ProfileCreate,
+  Budget, Channel, Console, Finding, FunctionParam, GameList, MappingIn, ModeIn, Profile, ProfileCreate,
   ProfileMeta,
   Severity,
   Validation,
@@ -47,6 +47,9 @@ export interface EditMapping {
   inputs: string[]
   comment: string | null
 }
+
+/** The rows that step to another mode: a copied mode with one of these needs no more. */
+const MODE_STEPS = new Set(['increment_mode', 'decrement_mode', 'load_file'])
 
 let seq = 0
 const nextKey = (prefix: string) => `${prefix}${++seq}`
@@ -341,6 +344,59 @@ export const useDocumentStore = defineStore('document', () => {
   }
 
   /**
+   * One QuadStick mode per game mode of a game list ("On foot", "Vehicle", …), for
+   * each the profile does not have yet (by name, case ignored), after the modes it has.
+   * A new mode starts as a copy of the selected mode's rows, so the mouthpiece presses
+   * the same buttons and only what they do in the game changes; a copy with no way to
+   * change mode gets the side-tube rows `addMode` gives, so sip and puff on the side
+   * tube step through them. Each game mode's actions are copied into the profile for
+   * its QuadStick mode, so the drawing and the printed card show them; a mode the
+   * profile already had gets the ones it has no label for, never a label replaced.
+   * Stops at `max` modes: the ones left over are returned in `noRoom`.
+   */
+  function addGameModes(game: GameList, max: number) {
+    const added: string[] = []
+    const noRoom: string[] = []
+    if (!doc.value) return { added, noRoom }
+    const d = doc.value
+    const byName = new Map(d.modes.map((m) => [m.name.toLocaleLowerCase(), m]))
+    const source = selectedMode.value
+    const rows = source ? (JSON.parse(JSON.stringify(source.mappings)) as EditMapping[]) : []
+    for (const gm of game.modes) {
+      const actions = { ...game.outputs, ...gm.actions }
+      const had = byName.get(gm.name.toLocaleLowerCase())
+      if (had) {
+        for (const [output, action] of Object.entries(actions)) {
+          if (!d.game_actions.some((g) => g.mode_name === had.name && g.output === output)) {
+            setAction(output, action, had.name)
+          }
+        }
+        continue
+      }
+      if (d.modes.length >= max) {
+        noRoom.push(gm.name)
+        continue
+      }
+      const mode: EditMode = {
+        key: nextKey('m'),
+        name: gm.name,
+        label: gm.name,
+        channel: source?.channel ?? 'usb',
+        mappings: rows.map((r) => ({ ...r, inputs: [...r.inputs], params: [...r.params], key: nextKey('r') })),
+      }
+      d.modes.push(mode)
+      byName.set(gm.name.toLocaleLowerCase(), mode)
+      if (!mode.mappings.some((r) => r.kind === 'mapping' && MODE_STEPS.has(r.output))) {
+        addMapping(mode.key, { output: 'increment_mode', inputs: ['right_sip'] })
+        addMapping(mode.key, { output: 'decrement_mode', inputs: ['right_puff'] })
+      }
+      for (const [output, action] of Object.entries(actions)) setAction(output, action, gm.name)
+      added.push(gm.name)
+    }
+    return { added, noRoom }
+  }
+
+  /**
    * A mode's name and its label are one thing on the device (the C1 cell of the
    * Profile Name row), so they are renamed together. The API writes the name to C1
    * whatever the label says (an imported sheet can carry a different C1 under each
@@ -489,7 +545,7 @@ export const useDocumentStore = defineStore('document', () => {
     id, doc, validation, loading, saving, checking, error, selectedModeKey,
     dirty, selectedMode, selectedModeNumber, budget, canExport, fileFindings, worst,
     load, check, checkSoon, save, revert, findingsFor,
-    selectMode, addMode, renameMode, deleteMode, moveMode,
+    selectMode, addMode, addGameModes, renameMode, deleteMode, moveMode,
     addMapping, updateMapping, deleteMapping, mappingsForInput, mappingsForOutput,
     actionFor, setAction, inputName, setInputName, setPreference,
   }
